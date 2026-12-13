@@ -3,7 +3,7 @@
 Stand und Prompts für alle Bilder der Oberfläche. Kevin erzeugt die Bilder, Claude baut sie ein.
 
 - **Offene Bilder stehen oben**, erledigte unten. Neue Bilder kommen in die offene Liste.
-- **Ablage:** Kevin gibt die Bilder an Claude; Claude legt sie unter `assets/ui/<Dateiname>` ab, verkleinert sie und baut sie ein.
+- **Ablage:** Kevin gibt die Bilder an Claude; Claude legt sie als JPG unter `assets/ui/<Dateiname>` ab (Endung `.jpg`, auch wo unten `.png` steht), führt `python tools/build_ui_art.py` aus (Liste fürs Spiel, Papier der Strichzeichnungen wird weiß) – dann zeigt das Spiel sie automatisch.
 - **Format:** PNG oder JPG, so groß wie möglich. Auflösung egal, das Verhältnis zählt. Claude verkleinert.
 - **Nummern** (Kevin, 18.11.2026): Jedes Bild hat eine feste Nummer (Nr. 001 bis Nr. 412), zum Wiederfinden per Suche, z. B. „Nr. 042“. Die Nummer bleibt, auch wenn ein Bild nach „Erledigt“ wandert oder umsortiert wird. Neue Bilder bekommen die nächste freie Nummer – zuletzt vergeben: **Nr. 412**.
 - **Später überarbeiten:** Bilder, die nicht ganz passen, bleiben drin und stehen in der Liste „Später überarbeiten“ (vor „Erledigt“).
@@ -1251,7 +1251,7 @@ viewpoint: outside the town on the ground, behind a crowd of attacking skeletons
 
 Aus Kevins ComfyUI-Ordner `ComfyClaude` (`Qwen_image_2.1_00259` = Nr. 105 bis `00286` = Nr. 132), 2160 × 928, auf 2208 × 960 gebracht, JPG Qualität 84. Nr. 127 (Osterode): Dürer-Monogramm unten rechts wegretuschiert.
 
-Dazu die frühen UI-Entwürfe vom 9.11. als JPG unter `assets/ui/<Ordner>/` (noch nicht im Spiel eingebaut): Symbole 320 × 320 (Ressourcen, Aktionen, Werte, Tageszeiten), Banner 864 × 368, Wappen, Pantheon-Siegel und Artefakte 560 × 560, Gebäude 640 × 480, Einheitenbilder 480 × 640. Die Symbole sind klein; wenn sie größer gebraucht werden, neu erzeugen. Retuschiert: Nr. 337 (Bogner, Jahreszahl), Nr. 351 (Knochendrache, Signatur „Albrecht Dürer“), Nr. 352 (Wasserleiche, „Anno Dni 1371“ und Monogramm). Nicht übernommen und weiter offen: Grundlagen (Papier, Rahmen, Ecke, Trenner, Titelbilder – falsches Verhältnis oder zu klein), Nr. 250 `act_los` und Nr. 257 `act_abziehen` (passen nicht als Symbol), Nr. 340 Schleuderer (nur quadratischer Entwurf), Nr. 356 Ratsherr (lateinischer Text im Bild).
+Dazu die frühen UI-Entwürfe vom 9.11. als JPG unter `assets/ui/<Ordner>/` (eingebaut am 13.12.): Symbole 320 × 320 (Ressourcen, Aktionen, Werte, Tageszeiten), Banner 864 × 368, Wappen, Pantheon-Siegel und Artefakte 560 × 560, Gebäude 640 × 480, Einheitenbilder 480 × 640. Die Symbole sind klein; wenn sie größer gebraucht werden, neu erzeugen. Retuschiert: Nr. 337 (Bogner, Jahreszahl), Nr. 351 (Knochendrache, Signatur „Albrecht Dürer“), Nr. 352 (Wasserleiche, „Anno Dni 1371“ und Monogramm). Nicht übernommen und weiter offen: Grundlagen (Papier, Rahmen, Ecke, Trenner, Titelbilder – falsches Verhältnis oder zu klein), Nr. 250 `act_los` und Nr. 257 `act_abziehen` (passen nicht als Symbol), Nr. 340 Schleuderer (nur quadratischer Entwurf), Nr. 356 Ratsherr (lateinischer Text im Bild).
 
 #### Nr. 105 · `story/ort_parchim.jpg` · 21:9
 Verwendung: Erster Angriff auf Parchim (Dorf, 16×16)

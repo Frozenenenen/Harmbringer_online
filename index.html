@@ -204,6 +204,19 @@
   .recruitRow { display: grid; grid-template-columns: 72px 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px dotted var(--ink-soft); }
   .portrait { width: 72px; height: 72px; object-fit: contain; border-radius: 4px; background: radial-gradient(circle at 50% 40%, #8c826f, #4a4337); }
   .portrait.none { display: block; }
+  /* Drawn pictures (assets/ui): unit drawings are 3:4, cropped to the head in square slots; icons are
+     black lines on paper and are multiplied onto the panel. */
+  .portrait.drawn { object-fit: cover; object-position: 50% 18%; background: #3a332a; }
+  .artIcon { vertical-align: middle; mix-blend-mode: multiply; }
+  .crest { vertical-align: middle; mix-blend-mode: multiply; margin-right: 3px; }
+  .mBanner { margin: -20px -26px 12px; height: 150px; background: #2b2116 center 45% / cover no-repeat; border-bottom: 2px solid #2b2116; }
+  .bPic { float: left; width: 84px; height: 63px; margin: 0 8px 4px 0; background: center / cover no-repeat; border: 1px solid rgba(43,33,22,.5); }
+  .bCard.unbuilt .bPic { filter: grayscale(1) opacity(.55); }
+  .artPic { width: 56px; height: 56px; float: left; margin: 0 8px 0 0; mix-blend-mode: multiply; }
+  .sealPic { width: 40px; height: 40px; float: right; margin-left: 6px; mix-blend-mode: multiply; }
+  #dial img { display: block; width: 40px; height: 40px; border-radius: 50%; mix-blend-mode: multiply; }
+  #worldButtons button .ic img { width: 26px; height: 26px; display: block; }
+  #narrator .np.art { background-color: #efe4c8; }
   #unitCard .portrait { float: right; width: 64px; height: 64px; margin: 0 0 4px 8px; }
   .recruitRow.locked { opacity: .5; }
   .modal .panel.wide { max-width: 900px; }
@@ -351,6 +364,7 @@
 <script src="data/world_data.js?v=43"></script>
 <script src="data/ground_textures.js?v=7"></script>
 <script src="data/portraits.js?v=15"></script>
+<script src="data/ui_art.js?v=1"></script>
 <script type="importmap">
 { "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -385,6 +399,7 @@
     <button id="btnSound" title="Ton an/aus (Taste M)">Ton: aus</button>
     <label id="volRow" title="Lautstärke"><span class="small">Lautstärke</span> <input id="volume" type="range" min="0" max="150" step="5" value="100"></label>
     <button id="btnSaves" title="Spielstände: Plätze, Datei sichern und laden">Spielstände</button>
+    <button id="btnDrawn" title="Einheitenbilder: Zeichnungen oder Bilder der 3D-Figuren">Einheitenbilder: Zeichnung</button>
     <button id="btnStory" title="Bilder der Chronik: gesehene Zwischenbilder noch einmal ansehen, Zwischenbilder an/aus">Bilder der Chronik</button>
     <button id="btnHelp" title="Steuerung und Tastenkürzel">Tastenkürzel</button>
     <button id="btnCoop" title="Koop-Kampagne zu zweit: eröffnen oder beitreten">Koop-Spiel</button>
@@ -474,7 +489,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 183, "date": "2026-12-13", "changes": [{"date": "13.12. 17:40", "text": "179 Bilder aus ComfyUI übernommen: Story-Bilder Nr. 105–132, UI-Entwürfe (Symbole, Banner, Wappen, Siegel, Gebäude, Artefakte, Einheitenbilder)"}, {"date": "19.11. 17:01", "text": "Bilder-Dokument: Liste 'Später überarbeiten', neuer Prompt für Sturmleitern"}, {"date": "19.11. 16:03", "text": "52 Story-Bilder eingebaut (Kommandeure, Artefakte, erste Orte)"}, {"date": "18.11. 21:46", "text": "Bilder-Dokument: alle Bilder fest nummeriert"}, {"date": "18.11. 19:26", "text": "Bildstile je Epoche festgelegt (ui_bilder.md, Design-Dokument)"}, {"date": "18.11. 19:18", "text": "Arbeitsstand: Story-Texte für alle Orte"}, {"date": "18.11. 19:17", "text": "Story-Bilder für jeden Ort, jedes Artefakt und jeden Kommandeur (Texte, Auslöser, Prompts)"}, {"date": "18.11. 19:17", "text": "Design-Dokument: Epochen ohne feste Obergrenze"}, {"date": "18.11. 19:16", "text": "Design-Dokument: New Game+ mit Epochen (1471, 1571, 1671)"}, {"date": "18.11. 19:08", "text": "Design-Dokument: Entwurf New Game+ (nicht umgesetzt)"}, {"date": "18.11. 18:54", "text": "Versionsnummer korrigiert (Arbeitskopie war unvollständig geklont)"}, {"date": "18.11. 18:53", "text": "Anführer schwächer, stehen nach dem Kampf wieder auf, Auren für alle"}]};
+const BUILD = {"version": 185, "date": "2026-12-13", "changes": [{"date": "13.12. 19:09", "text": "Gezeichnete UI-Bilder eingebaut: Einheitenbilder, Banner, Symbole, Wappen, Siegel, Gebäude, Artefakte"}, {"date": "13.12. 17:40", "text": "Versionsnummer korrigiert (Arbeitskopie war unvollständig geklont)"}, {"date": "13.12. 17:40", "text": "179 Bilder aus ComfyUI übernommen: Story-Bilder Nr. 105–132, UI-Entwürfe als JPG"}, {"date": "19.11. 17:01", "text": "Bilder-Dokument: Liste 'Später überarbeiten', neuer Prompt für Sturmleitern"}, {"date": "19.11. 16:03", "text": "52 Story-Bilder eingebaut (Kommandeure, Artefakte, erste Orte)"}, {"date": "18.11. 21:46", "text": "Bilder-Dokument: alle Bilder fest nummeriert"}, {"date": "18.11. 19:26", "text": "Bildstile je Epoche festgelegt (ui_bilder.md, Design-Dokument)"}, {"date": "18.11. 19:18", "text": "Arbeitsstand: Story-Texte für alle Orte"}, {"date": "18.11. 19:17", "text": "Story-Bilder für jeden Ort, jedes Artefakt und jeden Kommandeur (Texte, Auslöser, Prompts)"}, {"date": "18.11. 19:17", "text": "Design-Dokument: Epochen ohne feste Obergrenze"}, {"date": "18.11. 19:16", "text": "Design-Dokument: New Game+ mit Epochen (1471, 1571, 1671)"}, {"date": "18.11. 19:08", "text": "Design-Dokument: Entwurf New Game+ (nicht umgesetzt)"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -1869,7 +1884,7 @@ const Pantheons = {
       const live = this.living(pid).length;
       return `<li>${esc(seat.name)} (${esc(P.name)}): ${live ? `noch ${live} ${live === 1 ? 'Mitglied' : 'Mitglieder'} unbesiegt` : 'Portal fehlt – dort mit dem Lich „Portal errichten“'}</li>`;
     }).filter(Boolean).join('');
-    UI.modal(`<h2>Ley-Sprung</h2><p class="small">Von ${esc(here.name)} über die Ley-Linien zu einem anderen aktiven Ley-Knoten: ${LEY.jumpDays} Tag, ${cost}. Aktiv sind das Hügelgrab und die Sitze gestürzter Pantheons mit Portal.</p>
+    UI.modal(`${Art.banner('ley')}<h2>Ley-Sprung</h2><p class="small">Von ${esc(here.name)} über die Ley-Linien zu einem anderen aktiven Ley-Knoten: ${LEY.jumpDays} Tag, ${cost}. Aktiv sind das Hügelgrab und die Sitze gestürzter Pantheons mit Portal.</p>
       ${short.length ? `<p class="warnline" style="color:var(--blood)">Es fehlen: ${short.join(', ')}.</p>` : ''}
       ${rows || '<p class="small">Noch kein anderer Ley-Knoten aktiv.</p>'}
       ${why ? `<h3>Noch nicht erreichbar</h3><ul class="small">${why}</ul>` : ''}`, [{ label: 'Schließen', primary: true, action: () => {} }]);
@@ -1880,7 +1895,7 @@ const Pantheons = {
     const P = DATA.pantheons[pid], live = this.living(pid), n = P.members.length;
     const state = live.length ? `${n - live.length} von ${n} Mitgliedern besiegt${node.id === P.seat ? ' · Heimvorteil am Sitz' : ''}` : `assimiliert – sicher vor Trupps${node.id === P.seat ? ((game.campaign.portals || {})[P.seat] ? ' · Portal steht' : ' · Portal fehlt noch') : ''}`;
     const extra = this.memberOf(node) ? (node.id === P.seat ? ' · <b>Sitz</b> (Ley-Knoten)' : ' · Mitglied') : '';
-    return `<tr><td>Pantheon</td><td>${esc(P.name)}${extra}<br><span class="small">${state}</span></td></tr>`;
+    return `<tr><td>Pantheon</td><td>${Art.has('pantheon', pid) ? `<img class="sealPic" src="${Art.url('pantheon', pid)}" alt="">` : ''}${esc(P.name)}${extra}<br><span class="small">${state}</span></td></tr>`;
   }
 };
 
@@ -2284,7 +2299,7 @@ const Base = {
       const pips = B.levels.map((_, i) => `<span class="pip ${i < L ? 'on' : busy && i === L ? 'busy' : ''}"></span>`).join('');
       const have = B.levels.slice(0, L).map((l, i) => `<div class="bLvl"><span class="small">Stufe ${i + 1}</span> ${esc(l.text || '')} ${this.chips(l)}</div>`).join('');
       const rc = Upgrades.count(k);
-      return `<div class="bCard ${L ? '' : 'unbuilt'} ${busy ? 'busy' : ''}">
+      return `<div class="bCard ${L ? '' : 'unbuilt'} ${busy ? 'busy' : ''}">${Art.has('gebaeude', k) ? `<div class="bPic" style="background-image:url(${Art.url('gebaeude', k)})"></div>` : ''}
         <div class="bHead"><b>${B.name}</b> <span class="pips" title="Stufe ${L} von ${B.levels.length}">${pips}</span>
           ${next ? `<span class="bBtn"><button data-build="${k}" ${block ? 'disabled' : ''} title="${block || ''}">${L ? 'Ausbauen' : 'Bauen'}</button></span>` : '<span class="bBtn small">ausgebaut</span>'}</div>
         ${busy ? `<div class="bBusy">Im Bau: noch ${c.construction.daysLeft} ${c.construction.daysLeft === 1 ? 'Tag' : 'Tage'}</div>` : ''}
@@ -2335,7 +2350,7 @@ const Base = {
     const openB = Object.keys(DATA.baseBuildings).filter(k => !this.blocker(k)).length, openR = c.research ? 0 : DATA.upgrades.filter(u => !Upgrades.blocker(u)).length;
     const tabs = [['build', '⚒ Gebäude', c.construction ? `${c.construction.daysLeft} T.` : openB || ''], ['research', '⚗ Forschung', c.research ? `${c.research.daysLeft} T.` : openR ? '!' : ''], ['lich', '♛ Pfade des Lichs', Skills.free() || '']];
     const body = this.tab === 'research' ? this.researchHtml() : this.tab === 'lich' ? this.lichHtml() : this.buildHtml();
-    UI.modal(`<h2>Hügelgrab</h2>
+    UI.modal(`${Art.banner('bauen')}<h2>Hügelgrab</h2>
       <div class="tabs">${tabs.map(([k, name, badge]) => `<button data-tab="${k}" class="${this.tab === k ? 'on' : ''}">${name}${badge ? ` <span class="tBadge">${badge}</span>` : ''}</button>`).join('')}</div>
       <div class="stickyRes">${resSummary(r)} <span class="cost" title="Kommando">${resIcon('command')}${Campaign.commandUsed()} / ${Campaign.commandLimit()}</span></div>
       ${body}`, [{ label: 'Schließen', primary: true, action: () => { UI.renderInfo(); UI.updateHeader(); } }]);
@@ -3010,7 +3025,7 @@ const SaveGame = {
   open(fromIntro = false) {
     const auto = this.load(), inGame = !fromIntro && game.campaign && (game.mode === 'world');
     const row = (label, info, btns) => `<div class="recruitRow"><div></div><div><b>${label}</b><br><span class="small">${info || 'leer'}</span></div><div class="recruitBtns">${btns}</div></div>`;
-    let html = `<h2>Spielstände</h2><p class="small">Gespeichert wird automatisch nach Kämpfen, Reisen und Aktionen. Zusätzlich gibt es ${this.SLOTS} feste Plätze und die Sicherung als Datei (z. B. für einen anderen Browser oder Rechner).</p>`;
+    let html = `${Art.banner('spielstaende')}<h2>Spielstände</h2><p class="small">Gespeichert wird automatisch nach Kämpfen, Reisen und Aktionen. Zusätzlich gibt es ${this.SLOTS} feste Plätze und die Sicherung als Datei (z. B. für einen anderen Browser oder Rechner).</p>`;
     html += row('Automatisch', auto ? esc(this.info(auto)) : null, auto && fromIntro ? `<button data-sv="loadauto">Laden</button>` : '');
     for (let i = 0; i < this.SLOTS; i++) {
       const sl = this.readSlot(i);
@@ -3584,16 +3599,16 @@ const Narrator = {
     this.busy = true;
     if (m.hint) {
       el.className = 'on hint';
-      el.innerHTML = `<div class="nb">💡</div><div><div class="nn">Erste Schritte</div><div class="nt">${esc(m.text)}</div><div class="small" style="opacity:.6;margin-top:3px">Klicken: weiter · <a href="#" data-hoff>Hinweise ausschalten</a></div></div>`;
+      el.innerHTML = `${Art.has('portraits', 'hinweis') ? `<div class="np art" style="border-color:#8a7a5a;background-image:url(${Art.url('portraits', 'hinweis')})"></div>` : '<div class="nb">💡</div>'}<div><div class="nn">Erste Schritte</div><div class="nt">${esc(m.text)}</div><div class="small" style="opacity:.6;margin-top:3px">Klicken: weiter · <a href="#" data-hoff>Hinweise ausschalten</a></div></div>`;
       el.querySelector('[data-hoff]').onclick = e => { e.preventDefault(); e.stopPropagation(); game.campaign.hintsOff = true; this.queue = this.queue.filter(x => !x.hint); this.next(); };
     } else if (m.type) {
       const u = DATA.units[m.type], col = m.faction ? (DATA.factions[m.faction] || {}).color : (u.side === 'undead' ? DATA.factions.UNDEAD.color : '#888');
       el.className = 'on char';
-      el.innerHTML = `<div class="np" style="border-color:${col};${PORTRAITS[m.type] ? `background-image:url(${PORTRAITS[m.type]})` : `background:${u.color}`}"></div>
+      el.innerHTML = `<div class="np" style="border-color:${col};${Art.unitBg(m.type) || `background:${u.color}`}"></div>
         <div><div class="nn">${esc(u.name)}</div><div class="nt">${esc(m.text)}</div></div>`;
     } else {
       el.className = 'on chron';
-      el.innerHTML = `<div class="nb">📖</div><div><div class="nn">Der Chronist</div><div class="nt">${esc(m.text)}</div></div>`;
+      el.innerHTML = `${Art.has('portraits', 'chronist') ? `<div class="np art" style="border-color:#8a7a5a;background-image:url(${Art.url('portraits', 'chronist')})"></div>` : '<div class="nb">📖</div>'}<div><div class="nn">Der Chronist</div><div class="nt">${esc(m.text)}</div></div>`;
     }
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this.next(), Math.max(6000, m.text.length * 75));
@@ -4015,8 +4030,40 @@ function splitStacks(groups, whole = null) {      // whole(type): this type stay
 }
 // Unit portrait (rendered from the Godot figures, data/portraits.js); colored placeholder otherwise.
 const PORTRAITS = window.HARMBRINGER_PORTRAITS || {};
+// Drawn UI pictures (assets/ui; folder list in data/ui_art.js, written by tools/build_ui_art.py).
+// Every use falls back to the old look when a picture is missing.
+const UI_ART = window.HARMBRINGER_UI_ART || {};
+const FACTION_ART = { UNDEAD: 'untote', HANSE: 'hanse', GUELPHS: 'welfen', ASKANIER: 'askanier', CLERGY: 'klerus', WITCHES: 'hexen', GRAFEN: 'grafen',
+  MECKLENBURG: 'mecklenburg', WETTINER: 'wettiner', WODAN: 'wodan', SPREEWALD: 'spreewald', WATTENMEER: 'wattenmeer', HEATHSPIRITS: 'heidegeister' };
+const RES_ART = { corpses: 'res_leichen', bones: 'res_knochen', souls: 'res_seelen', knowledge: 'res_wissen', command: 'res_kommando' };
+const Art = {
+  // Menu choice: drawn unit pictures (default) or the renders of the 3D figures (data/portraits.js).
+  drawnUnits: (() => { try { return localStorage.getItem('harmbringer_drawnUnits') !== '0'; } catch (e) { return true; } })(),
+  setDrawnUnits(on) { this.drawnUnits = on; try { localStorage.setItem('harmbringer_drawnUnits', on ? '1' : '0'); } catch (e) {} },
+  has(dir, n) { return !!n && (UI_ART[dir] || []).includes(n); },
+  url(dir, n) { return this.has(dir, n) ? `assets/ui/${dir}/${n}.jpg` : null; },
+  drawnUnit(type) { return this.drawnUnits && this.has('einheiten', type); },
+  unit(type) { return (this.drawnUnit(type) && this.url('einheiten', type)) || PORTRAITS[type] || null; },
+  icon(n, fallback, size = 18) { const u = this.url('icons', n); return u ? `<img class="artIcon" src="${u}" width="${size}" height="${size}" alt="">` : fallback; },
+  stat(n, fallback) { return this.icon('stat_' + n, fallback, 18); },
+  banner(n) { const u = this.url('banner', n); return u ? `<div class="mBanner" style="background-image:url(${u})"></div>` : ''; },
+  crest(f, size = 22) { const u = this.url('wappen', FACTION_ART[f]); return u ? `<img class="crest" src="${u}" width="${size}" height="${size}" alt="">` : ''; },
+  // Background style for small square portrait slots (initiative bar, narrator).
+  unitBg(type) { const u = this.unit(type); return u ? `background-image:url(${u});${this.drawnUnit(type) ? 'background-size:cover;background-position:50% 18%;' : ''}` : ''; },
+  // Static buttons: replace the text symbol by the drawn icon.
+  decorate() {
+    const set = (id, n, sel = '.ic') => { const b = $(id), u = this.url('icons', n); if (!b || !u) return;
+      const el = sel ? b.querySelector(sel) : b; if (el) el.innerHTML = `<img class="artIcon" src="${u}" alt="">`; };
+    [['btnHome', 'act_huegelgrab'], ['btnRecruitSite', 'act_rekrutieren'], ['btnBuild', 'act_bauen'], ['btnRest', 'act_rasten'],
+     ['btnInventory', 'act_inventar'], ['btnMenu', 'act_menue']].forEach(([id, n]) => set(id, n));
+    [['btnEdges', 'act_kanten'], ['btnTokens', 'act_token'], ['btnBattleHelp', 'act_hilfe']].forEach(([id, n]) => set(id, n, null));
+    const news = $('btnNews'), u = this.url('icons', 'act_chronik');
+    if (news && u) news.innerHTML = `<img class="artIcon" src="${u}" width="22" height="22" alt=""> Chronik`;
+  }
+};
 function portraitHtml(type, def) {
-  return PORTRAITS[type] ? `<img class="portrait" src="${PORTRAITS[type]}" alt="${def.name}">`
+  const src = Art.unit(type);
+  return src ? `<img class="portrait${Art.drawnUnit(type) ? ' drawn' : ''}" src="${src}" alt="${def.name}">`
     : `<span class="portrait none" style="background:${def.color}" title="${def.name}"></span>`;
 }
 // Height at which figures and overlays sit on a battle tile: water tiles lie below the water
@@ -6321,7 +6368,7 @@ const Battle = {
     const b = game.battle;
     if (b.node.encounter) return;
     setTimeout(() => { if (game.battle !== b || b.over || b.contact) return;
-      UI.modal(`<h2>${esc(title)}</h2><p>${esc(text)}</p><p class="small">Jetzt abziehen kostet nichts: Die ganze Armee verlässt das Feld und bleibt vor ${esc(b.node.name)} stehen. Sobald gekämpft wurde, kostet ein Rückzug ein Viertel der Truppen.</p>`,
+      UI.modal(`${/Mauer|Stadt/.test(title) ? Art.banner('belagerung') : ''}<h2>${esc(title)}</h2><p>${esc(text)}</p><p class="small">Jetzt abziehen kostet nichts: Die ganze Armee verlässt das Feld und bleibt vor ${esc(b.node.name)} stehen. Sobald gekämpft wurde, kostet ein Rückzug ein Viertel der Truppen.</p>`,
         [{ label: 'Abziehen (ohne Verluste)', primary: true, action: () => this.finish('withdraw') }, { label: 'Weiterkämpfen', action: () => {} }]); }, 900);
   },
   // Enemies that no player unit can ever reach or shoot (water, cliffs), ignoring other units.
@@ -6548,7 +6595,7 @@ const Battle = {
     Campaign.healAtPhylactery();
     SaveGame.save();
     setTimeout(() => {
-      UI.modal(html, [{ label: 'Weiter', primary: true, action: () => { this.exit(); if (endNow) UI.showEnd(); else if (c.travel) resumeTravel(); else if (c.march) Expeditions.go(true); } }]);
+      UI.modal(Art.banner(result === 'victory' ? 'sieg' : result === 'defeat' && !b.expedition ? 'niederlage' : 'rueckzug') + html, [{ label: 'Weiter', primary: true, action: () => { this.exit(); if (endNow) UI.showEnd(); else if (c.travel) resumeTravel(); else if (c.march) Expeditions.go(true); } }]);
     }, 700);
   },
   // Back to the world map.
@@ -7042,7 +7089,7 @@ const UI = {
       html += `<div class="newsItem ${n.i >= unreadFrom ? 'unread' : ''}"><span class="h">${n.h} Uhr</span><span>${ICON[n.k] || '✉'}</span><span>${esc(n.t)}</span></div>`;
     }
     const F = [['all', 'Alles'], ['world', 'Welt'], ['battle', 'Kämpfe'], ['story', 'Erzählung'], ['info', 'Sonstiges']];
-    this.modal(`<h2>Chronik</h2><div class="newsFilter">${F.map(([k, n]) => `<button data-nf="${k}" class="${k === filter ? 'on' : ''}">${n}</button>`).join('')}</div>
+    this.modal(`${Art.banner('chronik')}<h2>Chronik</h2><div class="newsFilter">${F.map(([k, n]) => `<button data-nf="${k}" class="${k === filter ? 'on' : ''}">${n}</button>`).join('')}</div>
       ${html || '<p class="small">Noch nichts verzeichnet.</p>'}`, [{ label: 'Schließen', primary: true, action: () => {} }]);
     document.querySelectorAll('[data-nf]').forEach(b => b.onclick = () => this.openNews(b.dataset.nf));
     c.newsUnread = 0; this.newsBadge();
@@ -7138,7 +7185,8 @@ const UI = {
     const day = c.dayCount + 1, weeks = Math.floor(c.dayCount / 7), rest = c.dayCount % 7;
     const phaseStarts = [[22, 'Nacht'], [4, 'Morgen'], [10, 'Tag'], [16, 'Abend']];
     const next = phaseStarts.map(([t, n]) => [n, (t - h + 24) % 24 || 24]).sort((x, y) => x[1] - y[1])[0];
-    $('dial').innerHTML = this.dialSvg(h);
+    { const zeit = { NIGHT: 'zeit_nacht', MORNING: 'zeit_morgen', DAY: 'zeit_tag', EVENING: 'zeit_abend' }[T.key];
+      $('dial').innerHTML = Art.has('icons', zeit) ? `<img src="${Art.url('icons', zeit)}" alt="${T.name}" title="${T.name}">` : this.dialSvg(h); }
     $('dayNo').textContent = `Tag ${day}`;
     $('dayNo').title = `Seit dem Erwachen: ${weeks ? `${weeks} ${weeks === 1 ? 'Woche' : 'Wochen'}${rest ? ', ' : ''}` : ''}${rest || !weeks ? `${rest} ${rest === 1 ? 'Tag' : 'Tage'}` : ''}.`;
     $('clock').innerHTML = `${h} Uhr · <b>${T.name}</b> <span class="small">· ${next[0]} in ${next[1]} Std.</span>`;
@@ -7148,7 +7196,7 @@ const UI = {
     const r = c.resources;
     const tip = k => esc(this.resourceTip(k)).replace(/\n/g, '&#10;');
     const used = Campaign.commandUsed(), lim = Campaign.commandLimit();
-    const chip = (k, v, lbl, cls = '') => `<span class="chip ${cls}" title="${tip(k)}">${resIcon(k, 18)}<b>${v}</b> <span class="lbl">${lbl}</span></span>`;
+    const chip = (k, v, lbl, cls = '') => `<span class="chip ${cls}" title="${tip(k)}">${Art.icon(RES_ART[k], resIcon(k, 18), 26)}<b>${v}</b> <span class="lbl">${lbl}</span></span>`;
     $('resources').innerHTML = chip('corpses', r.corpses, 'Leichen') + chip('bones', r.bones, 'Knochen') + chip('souls', r.souls, 'Seelen')
       + chip('knowledge', r.knowledge, 'Wissen') + chip('command', `${used}/${lim}`, 'Kommando', used >= lim ? 'full' : '');
     this.buildBadge(); this.todo(); this.newsBadge(); { const bd = $('btnDifficulty'); if (bd) bd.textContent = 'Schwierigkeit: ' + DIFF().name; } if (Coop.role) Coop.clockText();
@@ -7177,7 +7225,7 @@ const UI = {
     $('threats').innerHTML = list.map(({ f, v, living }) => {
       const t = troops[f] || 0, m = full[f] || 1, pct = Math.min(100, Math.round(t / m * 100));
       return `<div class="threat ${living ? '' : 'dead'} ${living && v >= 50 ? 'hot' : ''}" data-fac="${f}">
-        <span>${DATA.factions[f].name}</span><span style="text-align:right">${living ? v + ' %' : '†'}</span>
+        <span>${Art.crest(f, 18)}${DATA.factions[f].name}</span><span style="text-align:right">${living ? v + ' %' : '†'}</span>
         <div class="bar" title="Bedrohung ${v} %${living ? (v >= 50 ? ' – gewarnt: Wachen sind sofort alarmiert' : ' – noch ahnungslos') : ''}"><div style="width:${v}%;background:${DATA.factions[f].color}"></div></div>
         <div class="bar troops" title="Truppen: ${t} von ursprünglich ${m} leben noch (Orte und Trupps)"><div style="width:${pct}%"></div></div>
         <span class="small">Truppen ${t} / ${m}${Doctrine.of(f) ? ` · <span title="${esc(Doctrine.of(f).text)}" style="cursor:help;border-bottom:1px dotted">⚔ ${esc(Doctrine.of(f).name)} (${esc(Doctrine.of(f).style)})</span>` : ''}</span></div>`;
@@ -7263,7 +7311,7 @@ const UI = {
     const r = c.research, pts = Skills.free() && Coop.role !== 'guest' ? Skills.free() : 0;
     const open = Object.keys(DATA.baseBuildings).filter(k => !Base.blocker(k)).length + (r ? 0 : DATA.upgrades.some(u => !Upgrades.blocker(u)) ? 1 : 0) + pts;
     const busy = w || r, days = Math.min(w ? w.daysLeft : 99, r ? r.daysLeft : 99);
-    btn.innerHTML = '<span class="ic">⚒</span>Ausbau' + (busy ? `<span class="badge busy" title="in Arbeit">${days} T.</span>` : open ? `<span class="badge">${open}</span>` : '');
+    btn.innerHTML = `<span class="ic">${Art.has('icons', 'act_bauen') ? `<img class="artIcon" src="${Art.url('icons', 'act_bauen')}" alt="">` : '⚒'}</span>Ausbau` + (busy ? `<span class="badge busy" title="in Arbeit">${days} T.</span>` : open ? `<span class="badge">${open}</span>` : '');
     const ru = r && DATA.upgrades.find(u => u.id === r.id);
     btn.title = (w ? `Im Bau: ${DATA.baseBuildings[w.k].name} Stufe ${w.level}, noch ${w.daysLeft} ${w.daysLeft === 1 ? 'Tag' : 'Tage'}. ` : '')
       + (ru ? `Forschung: ${ru.name}, noch ${r.daysLeft} ${r.daysLeft === 1 ? 'Tag' : 'Tage'}. ` : '')
@@ -7348,7 +7396,7 @@ const UI = {
     const row = id => {
       const a = DATA.artifacts[id], on = c.equipped.includes(id);
       const full = !on && c.equipped.length >= slots;
-      return `<div class="recruitRow" style="grid-template-columns:1fr auto"><div><b>${a.name}</b>${on ? ' <span class="small">· angelegt</span>' : ''}<br><span class="small">${a.text}</span></div>
+      return `<div class="recruitRow" style="grid-template-columns:1fr auto"><div>${Art.has('artefakte', id) ? `<img class="artPic" src="${Art.url('artefakte', id)}" alt="">` : ''}<b>${a.name}</b>${on ? ' <span class="small">· angelegt</span>' : ''}<br><span class="small">${a.text}</span></div>
         <div><button data-art="${id}" ${full ? 'disabled title="Alle Plätze belegt"' : ''}>${on ? 'Ablegen' : 'Anlegen'}</button></div></div>`;
     };
     const arts = c.inventory.length ? c.inventory.map(row).join('')
@@ -7365,7 +7413,7 @@ const UI = {
     const income = {};
     for (const n of owned) for (const [k, v] of Object.entries(DATA.specials[n.special].income || {})) income[k] = (income[k] || 0) + v;
     const inc = Object.entries(income).map(([k, v]) => `${v} ${RESOURCE_NAMES[k]}`).join(', ') || 'keins';
-    this.modal(`<h2>Inventar</h2>
+    this.modal(`${Art.banner('inventar')}<h2>Inventar</h2>
       <p class="small">Angelegt: ${c.equipped.length} / ${slots} Plätze · Wirkung gesamt: ${total} · Einkommen pro Tag: ${inc}</p>
       <h3>Artefakte</h3>${arts}<h3>Besondere Orte</h3>${sites}`, [{ label: 'Schließen', primary: true, action: () => { this.renderInfo(); this.updateHeader(); } }]);
     $('modalBody').querySelectorAll('button[data-art]').forEach(b => b.onclick = () => {
@@ -7389,7 +7437,7 @@ const UI = {
       return `<div class="aCard ${isLich ? 'lich' : ''}" title="${esc(d.name)}: ${esc(d.desc || '')}">${portraitHtml(g.type, d)}${n > 1 ? `<span class="aCnt">${n}</span>` : ''}
         <div class="aBody"><div class="aName">${esc(d.name)}${isLich ? ` <span class="lvl" title="Stufe = 1 + eroberte Orte; jede Stufe +${ECON.lichArmyBonus.hpPerConquest} LP, +${ECON.lichArmyBonus.damagePerConquest} Schaden">Stufe ${L.level}</span>` : ''}</div>
         <div class="hpbar player" title="Lebenspunkte ${cur} / ${max}"><div style="width:${max ? 100 * cur / max : 0}%"></div></div>
-        <div class="aStats">${stat('❤', hp, 'Lebenspunkte je Kreatur')}${stat('⚔', dmg, 'Schaden je Kreatur (' + POWER_NAMES[d.power] + ')')}${stat(d.range > 1 ? '➶' : '✊', d.range, 'Reichweite')}${stat('👣', d.move, 'Bewegung')}${stat('⚡', d.initiative + um.ini, 'Initiative')}${(isLich ? L.shield : d.soulShield + um.shield) ? stat('⛨', isLich ? L.shield : d.soulShield + um.shield, 'Seelenschild') : ''}</div></div></div>`;
+        <div class="aStats">${stat(Art.stat('leben', '❤'), hp, 'Lebenspunkte je Kreatur')}${stat(Art.stat('schaden', '⚔'), dmg, 'Schaden je Kreatur (' + POWER_NAMES[d.power] + ')')}${stat(d.range > 1 ? Art.stat('reichweite', '➶') : Art.stat('nahkampf', '✊'), d.range, 'Reichweite')}${stat(Art.stat('bewegung', '👣'), d.move, 'Bewegung')}${stat(Art.stat('initiative', '⚡'), d.initiative + um.ini, 'Initiative')}${(isLich ? L.shield : d.soulShield + um.shield) ? stat(Art.stat('seelenschild', '⛨'), isLich ? L.shield : d.soulShield + um.shield, 'Seelenschild') : ''}</div></div></div>`;
     }).join('');
     return cards;
   },
@@ -7398,7 +7446,7 @@ const UI = {
 
     if (game.mode !== 'world') return;
     const h = Campaign.hour(), opts = [[22, 'Nacht'], [4, 'Morgen'], [10, 'Tag'], [16, 'Abend']].map(([t, n]) => [t, n, (t - h + 24) % 24 || 24]);
-    this.modal(`<h2>Rasten</h2><p class="small">Jetzt: ${Campaign.clockString(game.campaign.dayCount, h)}. Die Armee wartet, die Welt läuft weiter (Trupps, Bauten). Kämpfe beginnen zur Tageszeit der Ankunft – nachts sind die Toten stärker und schwerer zu entdecken.</p>
+    this.modal(`${Art.banner('rasten')}<h2>Rasten</h2><p class="small">Jetzt: ${Campaign.clockString(game.campaign.dayCount, h)}. Die Armee wartet, die Welt läuft weiter (Trupps, Bauten). Kämpfe beginnen zur Tageszeit der Ankunft – nachts sind die Toten stärker und schwerer zu entdecken.</p>
       <p>${opts.map(([t, n, w]) => `<button data-rest="${w}">bis ${n} (${t} Uhr, ${w} Std.)</button>`).join(' ')} <button data-rest="6">6 Stunden</button></p>`, [{ label: 'Abbrechen', action: () => {} }]);
     document.querySelectorAll('[data-rest]').forEach(b => b.onclick = () => { if (Coop.cmd({ op: 'rest', hours: +b.dataset.rest })) { this.closeModal(); this.toast('Gerastet (der Gastgeber rechnet die Zeit).', 3, false); return; } Campaign.advanceHours(+b.dataset.rest); this.closeModal(); Campaign.healAtPhylactery(); SaveGame.save(); this.updateHeader(); this.renderInfo(); WorldView.refresh(); this.toast(`Gerastet: ${Campaign.clockString(game.campaign.dayCount, Campaign.hour())}.`); });
   },
@@ -7440,7 +7488,7 @@ const UI = {
       const days = Raids.interceptDays(raid), t = NODE_BY_ID[raid.targetId];
       const units = Object.entries(raid.garrison).map(([u, n]) => `${n}× ${DATA.units[u].name}`).join('<br>');
       html += `<h2>⚔ ${esc(Raids.name(raid))}</h2><table>
-        <tr><td>Fraktion</td><td>${DATA.factions[raid.faction].name}</td></tr>
+        <tr><td>Fraktion</td><td>${Art.crest(raid.faction)}${DATA.factions[raid.faction].name}</td></tr>
         <tr><td>Ziel</td><td>${esc(t.name)} (${Math.ceil(hexDistance(Math.round(raid.q), Math.round(raid.r), t.q, t.r) / Raids.speed(raid))} Tage)</td></tr>
         <tr><td>Lage</td><td>${raid.holding ? 'Wartet – der Lich ist zu nah' : 'Auf dem Marsch'}</td></tr>
         <tr><td>Abfangen</td><td>${days} ${days === 1 ? 'Tag' : 'Tage'}, danach zurück nach ${esc(here.name)}</td></tr>
@@ -7462,7 +7510,7 @@ const UI = {
       }
       const thr = Math.round(c.threat[owner] || 0);
       html += `<h2>${esc(node.name)}</h2>
-        <div class="sub"><span class="dot" style="background:${DATA.factions[owner].color}"></span>${DATA.factions[owner].name}${owner !== node.faction ? ` (einst ${DATA.factions[node.faction].name})` : ''} · ${NODE_TYPE_NAMES[node.type]}${node.special ? ' · ★' : ''}</div>
+        <div class="sub">${Art.crest(owner) || `<span class="dot" style="background:${DATA.factions[owner].color}"></span>`}${DATA.factions[owner].name}${owner !== node.faction ? ` (einst ${DATA.factions[node.faction].name})` : ''} · ${NODE_TYPE_NAMES[node.type]}${node.special ? ' · ★' : ''}</div>
         ${enemy && Doctrine.of(node.faction) ? `<div class="doctrine" title="${esc(Doctrine.of(node.faction).text)}">⚔ ${esc(Doctrine.of(node.faction).name)} <span class="small">· ${esc(Doctrine.of(node.faction).style)}</span></div>` : ''}
         ${enemy && thr >= 50 && Campaign.isLiving(owner) ? `<div class="warnline">⚠ Gewarnt (Bedrohung ${thr} %): alle Wachen sind sofort alarmiert.</div>` : ''}
         <div class="buttons" id="nodeButtons"></div>
@@ -7581,7 +7629,7 @@ const UI = {
     }).join('');
     const r = c.resources;
     const place = Recruitment.site();
-    this.modal(`<h2>${esc(place.name)} – Rekrutieren</h2>
+    this.modal(`${Art.banner('rekrutieren')}<h2>${esc(place.name)} – Rekrutieren</h2>
       <p class="small">${Knowledge.hint()}</p>
       ${place.type !== 'PHYLACTERY' ? '<p class="small">Eroberte Orte erheben nur, was ihre Gräber hergeben. Alle Einheiten gibt es im Hügelgrab, Geister auch an mythischen Orten.</p>' : ''}
       <div class="stickyRes">${resSummary(r)} <span class="cost" title="Kommando">${resIcon('command')}${Campaign.commandUsed()} / ${Campaign.commandLimit()}</span></div>
@@ -7639,10 +7687,10 @@ const UI = {
     $('initBar').innerHTML = fr.map(({ u, round }, i) => {
       const sep = i > 0 && round !== fr[i - 1].round ? `<div class="initRound" title="Ab hier beginnt Runde ${round}">Runde<br><b>${round}</b></div>` : '';
       return sep + (() => {
-      const border = u.side === 'player' ? DATA.factions.UNDEAD.color : DATA.factions[u.faction].color, pic = PORTRAITS[u.type];
+      const border = u.side === 'player' ? DATA.factions.UNDEAD.color : DATA.factions[u.faction].color, pic = Art.unit(u.type);
       const st = Object.keys(u.status || {}).map(k => STATUS_ICONS[k] || '').join('');
       return `<div class="initSlot ${i === 0 ? 'current' : ''} ${u.side === 'player' ? 'player' : 'enemy'}" data-uid="${u.id}" style="opacity:${Math.max(0.45, 1 - i * 0.06)}">
-        <div class="pic" style="border-color:${border};background-color:${pic ? '#3a332a' : u.def.color};${pic ? `background-image:url(${pic})` : ''}">${stackCount(u) > 1 ? `<span class="cnt">${stackCount(u)}</span>` : ''}</div>
+        <div class="pic" style="border-color:${border};background-color:${pic ? '#3a332a' : u.def.color};${pic ? Art.unitBg(u.type) : ''}">${stackCount(u) > 1 ? `<span class="cnt">${stackCount(u)}</span>` : ''}</div>
         <div class="nm">${esc(u.def.name)}</div><div class="st">${st}</div><div class="hpbar ${u.side === 'player' ? 'player' : ''}"><div style="width:${100 * u.hp / u.maxHp}%"></div></div>
         ${i === 0 && u.def.energy ? `<div class="en" title="Energie ${u.energy}/${u.def.energy}"><div style="width:${100 * u.energy / u.def.energy}%"></div></div>` : ''}</div>`;
       })();
@@ -7701,15 +7749,15 @@ const UI = {
     const n = stackCount(u);
     const st = (ic, v, tip) => `<span class="st" title="${tip}">${ic} ${v}</span>`;
     const stealthy = game.battle && game.battle.arrival === 'SURPRISE';
-    const mark = u.side === 'enemy' && u.alert ? { unaware: ` · <i>${u.asleep ? 'schläft' : 'ahnungslos'}</i>`, suspicious: ' · <b style="color:#a07a00">misstrauisch</b>', alarmed: ` · <b style="color:var(--blood)">alarmiert${stealthy && !u.shouted ? ' (hat noch nicht gerufen)' : ''}</b>` }[u.alert]
+    const mark = u.side === 'enemy' && u.alert ? { unaware: ` · ${Art.stat('ahnungslos', '')}<i>${u.asleep ? 'schläft' : 'ahnungslos'}</i>`, suspicious: ` · ${Art.stat('misstrauisch', '')}<b style="color:#a07a00">misstrauisch</b>`, alarmed: ` · ${Art.stat('alarmiert', '')}<b style="color:var(--blood)">alarmiert${stealthy && !u.shouted ? ' (hat noch nicht gerufen)' : ''}</b>` }[u.alert]
       + (stealthy && u.alert !== 'alarmed' ? ` · ${u.asleep ? 'sieht nichts, hört halb so weit' : `${ROLE_NAMES[u.role] || 'Wache'}, Sicht ${Weather.sightOf(game.battle, u)}, Gehör ${u.def.hear * Alarm.sense(u)}, Geruch ${u.def.smell * Alarm.sense(u)}`}${u.aw ? ` · Argwohn ${Math.round(u.aw)} %` : ''}` : '') : '';
     $(target).innerHTML = `${portraitHtml(u.type, d)}<h3 style="margin:0">${n > 1 ? n + '× ' : ''}${esc(d.name)}</h3>
       <div class="small">${u.side === 'player' ? 'Untote' : DATA.factions[u.faction].name}${n !== u.startCount ? ` · ${n} von ${u.startCount}` : ''}${mark}</div>
       <div class="hpbar ${u.side === 'player' ? 'player' : ''}" style="margin-top:4px" title="Lebenspunkte gesamt"><div style="width:${100 * u.hp / u.maxHp}%"></div></div>
       <div class="small">LP ${Math.max(0, u.hp)} / ${u.maxHp}${n > 1 ? ` · vorderste ${n ? topHp(u) : 0} / ${d.hp}` : ''}${d.energy ? ` · Energie ${u.energy} / ${d.energy}` : ''}</div>
-      <div class="ucStats">${st('⚔', d.damage + (n > 1 ? ` ×${n}` : ''), `Schaden ${d.damage}${n > 1 ? ` × ${n} = ${d.damage * n}` : ''}, ${POWER_NAMES[d.power]}`)}${st(d.range > 1 ? '➶' : '✊', d.range, 'Reichweite')}${st('👣', d.move, 'Bewegung')}${st('⚡', d.initiative, 'Initiative')}
-        ${st('🛡', DEFENSE_NAMES[d.defense], 'Rüstung')}${d.magicResist ? st('✧', d.magicResist, 'Magieresistenz (5 % je Punkt)') : ''}${d.soulShield ? st('⛨', `${u.shield ?? d.soulShield}/${d.soulShield * u.startCount}`, 'Seelenschild') : ''}</div>
-      <div class="ucRow"><span>Sinne</span> 👁 ${d.sight} · 👂 ${d.hear} · 👃 ${d.smell}${flags ? ' · ' + flags : ''}</div>
+      <div class="ucStats">${st(Art.stat('schaden', '⚔'), d.damage + (n > 1 ? ` ×${n}` : ''), `Schaden ${d.damage}${n > 1 ? ` × ${n} = ${d.damage * n}` : ''}, ${POWER_NAMES[d.power]}`)}${st(d.range > 1 ? Art.stat('reichweite', '➶') : Art.stat('nahkampf', '✊'), d.range, 'Reichweite')}${st(Art.stat('bewegung', '👣'), d.move, 'Bewegung')}${st(Art.stat('initiative', '⚡'), d.initiative, 'Initiative')}
+        ${st(Art.stat('ruestung', '🛡'), DEFENSE_NAMES[d.defense], 'Rüstung')}${d.magicResist ? st(Art.stat('magieresistenz', '✧'), d.magicResist, 'Magieresistenz (5 % je Punkt)') : ''}${d.soulShield ? st(Art.stat('seelenschild', '⛨'), `${u.shield ?? d.soulShield}/${d.soulShield * u.startCount}`, 'Seelenschild') : ''}</div>
+      <div class="ucRow"><span>Sinne</span> ${Art.stat('auge', '👁')} ${d.sight} · ${Art.stat('ohr', '👂')} ${d.hear} · ${Art.stat('nase', '👃')} ${d.smell}${flags ? ' · ' + flags : ''}</div>
       ${u.side === 'player' && b.arrival === 'SURPRISE' && b.state === 'stealth' ? `<div class="ucRow"><span>Schleichen</span> Lautstärke ${Stealth.loudness(u, 99)} (leise bis ${Stealth.sneakSteps(u)} Felder: ${Stealth.loudness(u, 1)}) · Geruch ${d.spectral ? 0 : d.scent}</div>` : ''}
       ${traitHtml(d) ? `<div class="ucRow"><span>Merkmale</span> ${traitHtml(d)}</div>` : ''}
       ${isLeaderUnit(u) ? `<div class="ucRow"><span>Anführer</span> nimmt ${Math.round(LEADER_GUARD * 100)} % weniger Schaden (Leibwache)</div>` : ''}
@@ -8005,6 +8053,9 @@ function initInput() {
   $('btnInventory').onclick = () => { if (game.mode === 'world') UI.openInventory(); };
   $('btnSound').onclick = () => Sfx.toggle();
   $('btnStory').onclick = () => { UI.show('menuPop', false); Story.gallery(); };
+  const drawnLabel = () => { $('btnDrawn').textContent = `Einheitenbilder: ${Art.drawnUnits ? 'Zeichnung' : '3D-Figur'}`; };
+  drawnLabel(); Art.decorate();
+  $('btnDrawn').onclick = () => { Art.setDrawnUnits(!Art.drawnUnits); drawnLabel(); if (game.mode === 'world') UI.renderInfo(); };
   $('volume').value = Math.round(Sfx.volume * 100); $('volume').oninput = e => Sfx.setVolume(+e.target.value / 100);
   $('volume').onchange = () => Sfx.drum();
   $('btnSound').textContent = Sfx.muted ? 'Ton: aus (M)' : 'Ton: an (M)';

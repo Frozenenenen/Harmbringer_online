@@ -111,9 +111,15 @@ Kevin: „Mach den Lich und Kommandeure wieder schwächer. Wenn aber mindestens 
 - Test in der Sitzung: `rise.js` (Sieg, Rückzug, Niederlage, Aura erlischt).
 - **Nicht nachgemessen:** Balance-Matrix und Kampagnen mit den neuen Werten.
 
-## UI-Bilder abgelegt, noch nicht eingebaut (13.12.)
+## UI-Bilder eingebaut (13.12.)
 
-Aus Kevins ComfyUI-Ordner `ComfyClaude` die frühen UI-Entwürfe (9.11.) als JPG unter `assets/ui/{icons,banner,portraits,wappen,pantheon,gebaeude,artefakte,einheiten}/` abgelegt (151 Bilder, Liste in `design/ui_bilder.md` „Erledigt“). Das Spiel lädt `assets/ui` noch nicht – nächster Schritt wäre: Banner in Fenster-Köpfe, Einheitenbilder in Rekrutieren/Einheitenkarte (statt `data/portraits.js`?), Symbole per „Multiplizieren“ auf Papier. Symbole nur 320 px. Kevin räumt den ComfyUI-Ordner selbst auf (keine Löschrechte in der Sitzung).
+Aus Kevins ComfyUI-Ordner `ComfyClaude` die frühen UI-Entwürfe (9.11.) als JPG unter `assets/ui/{icons,banner,portraits,wappen,pantheon,gebaeude,artefakte,einheiten}/` (151 Bilder, Liste in `design/ui_bilder.md` „Erledigt“). Eingebaut über `Art` in `index.html` (Liste der vorhandenen Bilder: `data/ui_art.js` aus `tools/build_ui_art.py`, das Werkzeug macht auch das Papier der Strichzeichnungen weiß, damit „Multiplizieren“ sauber wirkt). Fehlt ein Bild, bleibt das alte Aussehen.
+
+- Einheitenbilder (Zeichnungen 3:4, im Quadrat auf den Kopf beschnitten): Rekrutieren, Armee, Einheitenkarte, Initiativeleiste, Erzähler, Verluste. Menü-Schalter „Einheitenbilder: Zeichnung / 3D-Figur“ (`harmbringer_drawnUnits`). Die 3D-Figuren im Kampf prüfen weiter `PORTRAITS`.
+- Banner (Kopf der Fenster, 150 px hoch): Hügelgrab, Rekrutieren, Chronik, Inventar, Rasten, Ley-Sprung, Spielstände, Kampfende (Sieg / Niederlage / Rückzug), Abzugsangebot vor Mauern (Belagerung).
+- Symbole: Ressourcenleiste, Seitenleisten-Knöpfe, Chronik-Knopf, Kampfknöpfe Kanten/Token/Hilfe, Werte in Armee- und Einheitenkarte, Sinne, Wachzustand; Tageszeit-Medaillon statt der Uhrscheibe. Kleine Kosten im Text behalten die SVG-Symbole.
+- Wappen: Ortsinfo, Bedrohungsliste, Trupps. Pantheon-Siegel in der Ortsinfo. Gebäudebilder im Bau-Reiter (unbebaut grau). Artefaktbilder im Inventar. Chronist und Lampe im Erzähler.
+- Getestet mit Attrappen statt Three.js (Bildschirmfotos aller Fenster, keine Fehler). **Nicht von Kevin gesehen** – Größe der Banner und Lesbarkeit der 18-px-Wertesymbole sind Geschmackssache.
 
 ## Story-Bilder für jeden Ort, jedes Artefakt, jeden Kommandeur (Texte fertig, Bilder offen)
 
