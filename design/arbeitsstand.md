@@ -2,7 +2,7 @@
 
 Diese Datei hält fest, woran gerade gearbeitet wird, damit eine andere Sitzung (auch ein anderes Modell) nahtlos weitermachen kann. Sie wird nach jeder Etappe aktualisiert. Erledigtes wandert ins Design-Dokument (`design/design_notes.md`) und fliegt hier raus.
 
-Stand: 23.12.2026 · letzte veröffentlichte Version: 186 (Story-Bilder Nr. 053–083; Versionsnummer zählt Commits, deshalb vor `make_version.py` vollständig klonen)
+Stand: 23.12.2026 · letzte veröffentlichte Version: 187 (Story-Bilder bis Nr. 161; Versionsnummer zählt Commits, deshalb vor `make_version.py` vollständig klonen)
 
 ## Auftrag (Kevin, 14.11.2026)
 
@@ -123,7 +123,7 @@ Aus Kevins ComfyUI-Ordner `ComfyClaude` die frühen UI-Entwürfe (9.11.) als JPG
 
 ## Story-Bilder für jeden Ort, jedes Artefakt, jeden Kommandeur (Texte fertig, Bilder offen)
 
-Kevin (18.11. abends): mindestens ein Story-Bild je Ort, je Artefakt und je Kommandeur, den man findet (geklärt: alle 192 Orte inkl. Dörfer, alle 7 Kommandeure = 4 Ahnen + 3 rekrutierbare). Eingebaut: 204 neue Szenen in `story` (`ort_<id>` mit `on: "battle"`, `art_<id>` mit `on: "artifact"`, `cmd_<id>` mit `on: "commander"`), Code `Story.gain` (Aufrufe beim Artefaktfund, beim Erheben eines Ahnen, in `Recruitment.recruit` für `commander`), `Story.beforeBattle` spielt Ort + Regel-Szene nacheinander, Galerie zeigt nur Gesehenes. Prompts in `design/ui_bilder.md` Abschnitt 0 (Orte nach Entfernung vom Hügelgrab sortiert). **Bilder:** Nr. 001–052 eingebaut (19.11.: 7 Kommandeure, 12 Artefakte, die ersten 33 Orte; Kevins Dateien `Qwen_image_2.1_00207…00258` in `Desktop/Story` = Nr. 001…052 in Erzeugungsreihenfolge). Nr. 040 Bergedorf retuschiert (Pseudoschrift, Logo). Nr. 105–132 eingebaut (13.12.: aus ComfyUI-Ordner `ComfyClaude`, `00259…00286`; Nr. 127 Osterode Monogramm retuschiert). Nr. 053–083 eingebaut (23.12.). Offen: Nr. 084–104 und ab Nr. 133 – bis dahin Platzhalter mit Titel. Texte geschätzt nach Ortsgeschichte um 1371; Fakten bewusst vorsichtig (keine späteren Ereignisse wie Luther, Universitäten, Vitalienbrüder).
+Kevin (18.11. abends): mindestens ein Story-Bild je Ort, je Artefakt und je Kommandeur, den man findet (geklärt: alle 192 Orte inkl. Dörfer, alle 7 Kommandeure = 4 Ahnen + 3 rekrutierbare). Eingebaut: 204 neue Szenen in `story` (`ort_<id>` mit `on: "battle"`, `art_<id>` mit `on: "artifact"`, `cmd_<id>` mit `on: "commander"`), Code `Story.gain` (Aufrufe beim Artefaktfund, beim Erheben eines Ahnen, in `Recruitment.recruit` für `commander`), `Story.beforeBattle` spielt Ort + Regel-Szene nacheinander, Galerie zeigt nur Gesehenes. Prompts in `design/ui_bilder.md` Abschnitt 0 (Orte nach Entfernung vom Hügelgrab sortiert). **Bilder:** Nr. 001–052 eingebaut (19.11.: 7 Kommandeure, 12 Artefakte, die ersten 33 Orte; Kevins Dateien `Qwen_image_2.1_00207…00258` in `Desktop/Story` = Nr. 001…052 in Erzeugungsreihenfolge). Nr. 040 Bergedorf retuschiert (Pseudoschrift, Logo). Nr. 105–132 eingebaut (13.12.: aus ComfyUI-Ordner `ComfyClaude`, `00259…00286`; Nr. 127 Osterode Monogramm retuschiert). Nr. 053–104 und 133–161 eingebaut (23.12., aus ComfyUI). Offen: Nr. 162–204 – bis dahin Platzhalter mit Titel. Texte geschätzt nach Ortsgeschichte um 1371; Fakten bewusst vorsichtig (keine späteren Ereignisse wie Luther, Universitäten, Vitalienbrüder).
 
 ### Bilder direkt in ComfyUI erzeugen (seit 23.12.)
 
