@@ -2,7 +2,7 @@
 
 Diese Datei hält fest, woran gerade gearbeitet wird, damit eine andere Sitzung (auch ein anderes Modell) nahtlos weitermachen kann. Sie wird nach jeder Etappe aktualisiert. Erledigtes wandert ins Design-Dokument (`design/design_notes.md`) und fliegt hier raus.
 
-Stand: 23.12.2026 · letzte veröffentlichte Version: 187 (Story-Bilder bis Nr. 161; Versionsnummer zählt Commits, deshalb vor `make_version.py` vollständig klonen)
+Stand: 24.12.2026 · letzte veröffentlichte Version: 188 (Story-Bilder bis Nr. 161, acht davon neu erzeugt; Versionsnummer zählt Commits, deshalb vor `make_version.py` vollständig klonen)
 
 ## Auftrag (Kevin, 14.11.2026)
 
@@ -131,6 +131,7 @@ Claude erreicht Kevins ComfyUI (`http://127.0.0.1:8188`) über den eingebauten B
 
 - Workflow `Qwen.json` laden (`app.loadGraphData`, dann `app.graphToPrompt`), Prompt in Knoten `459:474` (`on_false`) und `459:471`, Größe in `459:456` (21:9 = 2160 × 928), Zufalls-Seed in `459:458`, dann `POST /prompt`. Kevins gespeicherten Workflow nicht ändern.
 - **JPG, keine PNGs** (Kevin): ComfyUI speichert kein JPG. Deshalb Knoten `461` durch `PreviewImage` ersetzen (Temp-Ordner), fertiges Bild über `/view?...&preview=jpeg;92` holen und per `POST /upload/image` (`type=output`, `subfolder=Harmbringer`) als `Nr_<Nr>_<name>.jpg` ablegen.
+- **Prompt-Aufbau, der am besten klappt:** die Untoten bzw. den Lich als ersten Satz und konkret beschreiben („skeletons“, „skeletal king with a bare skull face“ statt „undead“, „crowned lich“), Lebende ausdrücklich „living“, danach Standpunkt und Umgebung.
 - Dauer rund 75 s je Bild. Ausgabe: `C:\Users\atomi\AppData\Local\Comfy-Desktop\ComfyUI-Shared\output\Harmbringer`.
 
 ## Was als Nächstes sinnvoll wäre (nichts davon begonnen)
