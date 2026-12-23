@@ -2,7 +2,7 @@
 
 Diese Datei hält fest, woran gerade gearbeitet wird, damit eine andere Sitzung (auch ein anderes Modell) nahtlos weitermachen kann. Sie wird nach jeder Etappe aktualisiert. Erledigtes wandert ins Design-Dokument (`design/design_notes.md`) und fliegt hier raus.
 
-Stand: 18.11.2026 · letzte veröffentlichte Version: 178 (Story-Texte für alle Orte, Artefakte, Kommandeure; Versionsnummer zählt Commits)
+Stand: 23.12.2026 · letzte veröffentlichte Version: 186 (Story-Bilder Nr. 053–083; Versionsnummer zählt Commits, deshalb vor `make_version.py` vollständig klonen)
 
 ## Auftrag (Kevin, 14.11.2026)
 
@@ -123,7 +123,15 @@ Aus Kevins ComfyUI-Ordner `ComfyClaude` die frühen UI-Entwürfe (9.11.) als JPG
 
 ## Story-Bilder für jeden Ort, jedes Artefakt, jeden Kommandeur (Texte fertig, Bilder offen)
 
-Kevin (18.11. abends): mindestens ein Story-Bild je Ort, je Artefakt und je Kommandeur, den man findet (geklärt: alle 192 Orte inkl. Dörfer, alle 7 Kommandeure = 4 Ahnen + 3 rekrutierbare). Eingebaut: 204 neue Szenen in `story` (`ort_<id>` mit `on: "battle"`, `art_<id>` mit `on: "artifact"`, `cmd_<id>` mit `on: "commander"`), Code `Story.gain` (Aufrufe beim Artefaktfund, beim Erheben eines Ahnen, in `Recruitment.recruit` für `commander`), `Story.beforeBattle` spielt Ort + Regel-Szene nacheinander, Galerie zeigt nur Gesehenes. Prompts in `design/ui_bilder.md` Abschnitt 0 (Orte nach Entfernung vom Hügelgrab sortiert). **Bilder:** Nr. 001–052 eingebaut (19.11.: 7 Kommandeure, 12 Artefakte, die ersten 33 Orte; Kevins Dateien `Qwen_image_2.1_00207…00258` in `Desktop/Story` = Nr. 001…052 in Erzeugungsreihenfolge). Nr. 040 Bergedorf retuschiert (Pseudoschrift, Logo). Nr. 105–132 eingebaut (13.12.: aus ComfyUI-Ordner `ComfyClaude`, `00259…00286`; Nr. 127 Osterode Monogramm retuschiert). Offen: Nr. 053–104 und ab Nr. 133 – bis dahin Platzhalter mit Titel. Texte geschätzt nach Ortsgeschichte um 1371; Fakten bewusst vorsichtig (keine späteren Ereignisse wie Luther, Universitäten, Vitalienbrüder).
+Kevin (18.11. abends): mindestens ein Story-Bild je Ort, je Artefakt und je Kommandeur, den man findet (geklärt: alle 192 Orte inkl. Dörfer, alle 7 Kommandeure = 4 Ahnen + 3 rekrutierbare). Eingebaut: 204 neue Szenen in `story` (`ort_<id>` mit `on: "battle"`, `art_<id>` mit `on: "artifact"`, `cmd_<id>` mit `on: "commander"`), Code `Story.gain` (Aufrufe beim Artefaktfund, beim Erheben eines Ahnen, in `Recruitment.recruit` für `commander`), `Story.beforeBattle` spielt Ort + Regel-Szene nacheinander, Galerie zeigt nur Gesehenes. Prompts in `design/ui_bilder.md` Abschnitt 0 (Orte nach Entfernung vom Hügelgrab sortiert). **Bilder:** Nr. 001–052 eingebaut (19.11.: 7 Kommandeure, 12 Artefakte, die ersten 33 Orte; Kevins Dateien `Qwen_image_2.1_00207…00258` in `Desktop/Story` = Nr. 001…052 in Erzeugungsreihenfolge). Nr. 040 Bergedorf retuschiert (Pseudoschrift, Logo). Nr. 105–132 eingebaut (13.12.: aus ComfyUI-Ordner `ComfyClaude`, `00259…00286`; Nr. 127 Osterode Monogramm retuschiert). Nr. 053–083 eingebaut (23.12.). Offen: Nr. 084–104 und ab Nr. 133 – bis dahin Platzhalter mit Titel. Texte geschätzt nach Ortsgeschichte um 1371; Fakten bewusst vorsichtig (keine späteren Ereignisse wie Luther, Universitäten, Vitalienbrüder).
+
+### Bilder direkt in ComfyUI erzeugen (seit 23.12.)
+
+Claude erreicht Kevins ComfyUI (`http://127.0.0.1:8188`) über den eingebauten Browser der Claude-App, ohne MCP-Server und ohne Konsole. ComfyUI muss laufen.
+
+- Workflow `Qwen.json` laden (`app.loadGraphData`, dann `app.graphToPrompt`), Prompt in Knoten `459:474` (`on_false`) und `459:471`, Größe in `459:456` (21:9 = 2160 × 928), Zufalls-Seed in `459:458`, dann `POST /prompt`. Kevins gespeicherten Workflow nicht ändern.
+- **JPG, keine PNGs** (Kevin): ComfyUI speichert kein JPG. Deshalb Knoten `461` durch `PreviewImage` ersetzen (Temp-Ordner), fertiges Bild über `/view?...&preview=jpeg;92` holen und per `POST /upload/image` (`type=output`, `subfolder=Harmbringer`) als `Nr_<Nr>_<name>.jpg` ablegen.
+- Dauer rund 75 s je Bild. Ausgabe: `C:\Users\atomi\AppData\Local\Comfy-Desktop\ComfyUI-Shared\output\Harmbringer`.
 
 ## Was als Nächstes sinnvoll wäre (nichts davon begonnen)
 
