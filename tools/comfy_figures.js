@@ -6,6 +6,10 @@
 // trellis_2_texture_vae_bf16, dino_v3_vit_l. About 2-2.5 minutes per model on an RTX 4060 (8 GB).
 // Then: python tools/build_cards.py card|pewter <unit> <file> [height] [turn]
 const card = d => `character sheet with exactly two full-body figures standing side by side with a wide gap between them: on the left the front view, on the right the back view of the same figure, ${d}. Complete from head to feet, feet and weapons fully visible, compact upright stance, thick clear outer contour line, pure plain white background, no ground, no shadow, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut, bold black hatching lines on white, strong contrast, readable at small size, no text, no lettering`;
+// Things and animals without a human shape: never write "figure", "character" or "upright", the model then draws a person.
+const cardObject = d => `two drawings of the same subject side by side with a wide gap between them, on the left seen from the front at a slight angle, on the right seen from behind at a slight angle. The subject: ${d}. Both drawings show it complete with nothing cut off, same size, thick clear outer contour line, pure plain white background, no ground, no shadow, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut, bold black hatching lines on white, strong contrast, readable at small size, no text, no lettering`;
+// Cut-out for step 3: tools/cut_pewter.py. Leftover background between limbs and soft shadows
+// would become solid plates in the 3D model.
 const pewter = d => `product photo of a single pewter tabletop miniature, ${d}. Full body from head to feet, compact pose with arms close to the body, chunky slightly exaggerated proportions, thick weapon, three-quarter front view, slightly from above, matte light grey unpainted metal, crisp sculpted details, soft even studio light, pure plain white background, no base, no shadow, no text`;
 // The coarse remesh ('lo', resolution 160, inner shell dropped) is essential: without it models with
 // many small inner parts (chain mail) fall apart when simplified. Fine detail comes from the normal map.
