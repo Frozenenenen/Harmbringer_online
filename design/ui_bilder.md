@@ -101,56 +101,56 @@ Kevins Wunsch: Jeder Ort, jedes Artefakt und jeder Kommandeur bekommt ein Story-
 Verwendung: Nachzehrer (Meuchler)
 
 ```
-half-length portrait of a gaunt revenant wrapped in a burial shroud, chewing on the end of the shroud, long clawed fingers, glowing eyes, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+half-length portrait of a gaunt undead revenant wrapped in a torn burial shroud, chewing on the end of the shroud, sunken face, long clawed fingers, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
 ```
 
 #### Nr. 206 · `einheiten/gruftwaechter.jpg` · 3:4
 Verwendung: Gruftwächter (Schildwache)
 
 ```
-half-length portrait of an armoured skeleton guard in a kettle helmet holding a coffin lid with an iron cross as a tower shield, a hammer in the other hand, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+half-length portrait of a skeleton guard with a bare skull in a kettle helmet and mail, holding a wooden coffin lid with an iron cross as a tower shield in front of him, a hammer in the other hand, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
 ```
 
 #### Nr. 207 · `einheiten/knochentrommler.jpg` · 3:4
 Verwendung: Knochentrommler
 
 ```
-half-length portrait of a skeleton drummer in a pointed cap beating a drum with two thigh bones, a skull tied to the drum, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+half-length portrait of a skeleton drummer in a pointed cap beating a drum with two thigh bones, a skull tied to the drum, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
 ```
 
 #### Nr. 208 · `einheiten/knochenhexer.jpg` · 3:4
 Verwendung: Knochenhexer
 
 ```
-half-length portrait of a skeleton sorcerer in a hooded robe with a bone staff, a ball of fog swirling in his open hand, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+half-length portrait of a skeleton sorcerer in a hooded robe with a bone staff, a ball of fog swirling in his open hand, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
 ```
 
 #### Nr. 209 · `einheiten/knochenreiter.jpg` · 3:4
 Verwendung: Knochenreiter
 
 ```
-portrait of a skeleton rider in a kettle helmet with lance and round shield on a skeletal horse, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+portrait of a skeleton rider with a bare skull in a kettle helmet, with lance and round shield on a skeletal horse, horse and rider seen from the front at an angle, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
 ```
 
 #### Nr. 210 · `einheiten/nachtvogt.jpg` · 3:4
 Verwendung: Nachtvogt (Kommandeur, Aura Schatten)
 
 ```
-half-length portrait of a medieval executioner in a black hood and mask with a long two-handed executioner's sword, standing in deep shadow, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+half-length portrait of a medieval executioner in a black hood and mask with a long two-handed executioner's sword, standing in deep shadow, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
 ```
 
 #### Nr. 211 · `einheiten/seuchenvogt.jpg` · 3:4
 Verwendung: Seuchenvogt (Kommandeur, Aura Horde)
 
 ```
-half-length portrait of a plague-year grave digger in a wide-brimmed hat and a beaked mask, a spade over his shoulder and a lantern in his hand, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+half-length portrait of an undead medieval grave digger from the plague years, gaunt rotten face, a cloth tied over his nose and mouth, a simple hood, a spade over his shoulder and a hand bell in his other hand, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
 ```
 
 #### Nr. 212 · `einheiten/gruftfuerst.jpg` · 3:4
 Verwendung: Gruftfürst (Kommandeur, Aura Bollwerk)
 
 ```
-half-length portrait of a crowned skeleton prince in heavy plate armour with a great shield and a war hammer, in front of a megalithic stone chamber, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+half-length portrait of a crowned skeleton prince in heavy plate armour with a great shield and a war hammer, in front of a megalithic stone chamber, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
 ```
 
 #### Nr. 213 · `icons/pfad_schatten.png` · 1:1
@@ -313,28 +313,28 @@ horizontal ornament: a femur bone with a thorn vine wound around it, ending in t
 Verwendung: Ladebildschirm und Titel
 
 ```
-a crowned lich in a tattered robe rises from an opened bronze-age burial mound on a heath hill at night, ravens circling, bare twisted trees, distant church tower, mist over the heather, dead lie around, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+A lich, a skeletal king with a bare skull face, an iron crown and a tattered robe, rises from an opened bronze-age burial mound on a heath hill at night. Far away on the horizon a single small fire burns on a broad bare mountain. Ravens circle, bare twisted trees, mist over the heather. Viewpoint: at the foot of the mound at eye level, looking slightly up at the lich, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
 ```
 
 #### Nr. 236 · `erwachen.jpg` · 16:9
 Verwendung: Fenster beim Spielstart (Erwachen)
 
 ```
-inside a dark burial chamber of stone slabs, a skeletal lich opening his eyes on a stone bier, a glowing phylactery jar beside him, roots hanging from the ceiling, grave goods of bronze, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+Inside a dark burial chamber of stone slabs a skeletal lich in bronze jewellery and rotten robes lies on a stone bier and lifts his skull. Beside him stands a small bronze vessel from which pale light shines. Torn ropes hang from his wrists, roots hang from the ceiling, bronze grave goods. Viewpoint: inside the chamber at the height of the bier, seen from the side, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
 ```
 
 #### Nr. 237 · `tod_lich.jpg` · 16:9
 Verwendung: Fenster, wenn der Lich fällt
 
 ```
-a lich collapsing on a battlefield, his crown rolling away, his spirit drawn back as smoke towards a distant burial mound, peasants with torches and pitchforks, corpses everywhere, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+A lich, a skeletal king, collapses to his knees on a battlefield and falls apart into dust, his iron crown rolls away over the ground. Pale smoke rises from him and drifts toward a small distant burial mound on the horizon. On the right a few living peasants with torches and pitchforks step back in fear. Dusk, viewpoint: on the battlefield at eye level, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
 ```
 
 #### Nr. 238 · `sieg_brocken.jpg` · 16:9
 Verwendung: Endbildschirm (Brocken erreicht)
 
 ```
-the lich standing on the bare Brocken summit at Walpurgis night, a vast army of skeletons and corpses below, witches fleeing on brooms, storm clouds, lightning, granite boulders, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+A lich, a skeletal king with a bare skull face, an iron crown and a long dark robe, stands alone and still on a bare mountain top among burnt-out fires, broken brooms lie in the ash around him, thin smoke rises. Far below in the plain stands his silent army of skeletons. Dawn, viewpoint: on the mountain top at eye level, seen from the side, granite boulders, wide sky, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
 ```
 
 ### 2 Ressourcen-Symbole
@@ -377,14 +377,14 @@ a closed city gate seen from outside, the army turning away, single isolated mot
 Verwendung: Knochenschleuderer
 
 ```
-half-length portrait of a skeleton with a sling and a pouch of skull stones, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+half-length portrait of a skeleton with a sling and a pouch of skull stones, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
 ```
 
 #### Nr. 356 · `einheiten/ratsherr.jpg` · 3:4
 Verwendung: Ratsherr von Rungholt
 
 ```
-half-length portrait of a drowned town councillor in rich robes covered in seaweed, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+half-length portrait of a drowned undead medieval town councillor, bloated pale dead face, rich fur-trimmed robes and a gold chain covered in seaweed and shells, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
 ```
 
 ## Später überarbeiten
@@ -530,7 +530,7 @@ A column of skeletons with spears, seen from behind, marches over a wooden bridg
 Verwendung: Erster Angriff auf Delitzsch (Dorf, 16×16)
 
 ```
-Skulls and bony hands peer out between the grain sacks on a big ox cart that rolls toward an open town gate. One living farmer in a straw hat walks in front beside the oxen and has noticed nothing; a living guard in a kettle hat at the gate waves the cart in. Grey day, viewpoint: on the road behind the cart at eye level, a small medieval town with a castle behind the gate, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+A big ox cart loaded with plump grain sacks, seen from behind, drives through an open town gate into the town. Between the sacks at the back of the cart two skulls peek out and one bony hand holds the edge. A living guard in a kettle hat leans on his spear beside the gate, yawns and looks the other way. Grey day, viewpoint: on the road directly behind the cart at eye level, roofs and a castle tower behind the town wall, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
 ```
 
 #### Nr. 180 · `story/ort_templin.jpg` · 21:9
@@ -1127,7 +1127,7 @@ autumn, viewpoint: on a vineyard slope above a small town on an island where two
 Verwendung: Erster Angriff auf Nienburg (Dorf, 16×16)
 
 ```
-Dripping skeletons climb out of a river onto a wooden landing stage. Before them one living proud count in plate armour sits on a rearing horse with a drawn sword, alone. Beside the landing lies a small open medieval river boat with a single mast. Grey day, viewpoint: on the riverbank at eye level, on the far bank a medieval castle with two round towers, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+One living proud count in plate armour, on foot, stands alone at the end of a wooden landing stage with a drawn sword and his legs apart. Dripping skeletons climb out of the river onto the landing stage in front of him and behind him. Beside the landing lies a small open medieval river boat with a single mast. Grey day, viewpoint: on the riverbank at eye level, on the far bank a medieval castle with two round towers, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
 ```
 
 #### Nr. 062 · `story/ort_bremen.jpg` · 21:9
@@ -3065,5 +3065,5 @@ Verwendung: Ende, Bild 2: Der lange Schatten
 Bildaufbau: Standpunkt: Vogelschau über das Tiefland
 
 ```
-A huge dark shadow in the shape of a crowned skull lies flat across a wide plain and covers fields, rivers and small towns with church towers. Around the shadow the land is still light. Far away on the horizon behind a dark mountain range pale light rises out of a few open graves. Dusk, viewpoint: from high above like a bird, looking down over the plain to the horizon, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+A lich, a tall skeletal king with an iron crown and a long robe, stands small on a bare mountain top on the left, seen from behind, with the low sun behind the viewer. His enormously long dark shadow with the crown falls from the mountain across the whole plain below, over fields, a river and small towns with church towers, up to the horizon. Evening, viewpoint: on the mountain top behind the lich, looking down over the wide northern German plain, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
 ```
