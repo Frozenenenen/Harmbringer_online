@@ -314,15 +314,15 @@ window.HARMBRINGER_DATA = {
       { img: "intro_kalkberg.jpg", title: "Lüneburg, im Jahr 1371",
         text: "Im Jahr des Herrn 1371 stürmten die Bürger von Lüneburg die Burg ihres Herzogs auf dem Kalkberg und rissen sie Stein um Stein nieder. Sie gruben tiefer, als je ein Mensch gegraben hatte." },
       { img: "intro_huegelgrab.jpg", title: "Der Wilseder Berg",
-        text: "Unter dem Kalkberg lief eine Ader alter Kraft, und sie zitterte bis weit in die Heide. Im Hügelgrab am Wilseder Berg, wo seit zweitausend Jahren niemand mehr geopfert hatte, sprang der Deckstein." },
+        text: "Unter dem Kalkberg lief eine Ader alter Kraft, und sie zitterte bis weit in die Heide. Im Hügelgrab am Wilseder Berg, wo seit zweitausend Jahren niemand mehr geopfert hatte, zerriss ein alter Bann, und der Deckstein sprang." },
       { img: "intro_erwachen.jpg", title: "Der Lich",
-        text: "Eine Hand aus Knochen und Bronze schob die Erde beiseite. Was dort lag, war nie ganz gestorben. Es erinnerte sich an nichts als an den Hunger – und an den Hass auf alles, was atmet." } ] },
+        text: "Eine Hand aus Knochen und Bronze schob die Erde beiseite. Was dort lag, war nie ganz gestorben. Es wusste seinen Namen nicht mehr. Es erinnerte sich nur an den Hunger, an den Hass – und an ein Feuer auf einem Berg im Süden." } ] },
     firstConquest: { on: "firstConquest", title: "Die erste Ernte", slides: [
       { img: "erste_ernte.jpg", title: "Die erste Ernte",
         text: "Am Morgen danach zogen die Toten die Toten aus den Häusern. Kein Glockenschlag, kein Gebet. Nur das Schleifen der Leiber über die Heide, zum Hügelgrab hin." } ] },
     clergy: { on: "battle", type: "CHRISTIAN", title: "Heiliger Boden", slides: [
       { img: "heiliges_licht.jpg", title: "Heiliger Boden",
-        text: "Hinter Klostermauern beten sie nicht nur. Wo die Kirche steht, steigt Licht vom Himmel, und unter dem Licht zerfällt das tote Fleisch zu Staub. Der Lich hat das nicht vergessen." } ] },
+        text: "Hinter Klostermauern beten sie nicht nur. Wo die Kirche steht, steigt Licht vom Himmel, und unter dem Licht zerfällt das tote Fleisch zu Staub. Der Lich merkt es sich." } ] },
     walls: { on: "battle", type: "WORLDLY", minSize: 32, title: "Vor den Mauern", slides: [
       { img: "sturmleitern.jpg", title: "Vor den Mauern",
         text: "Die Städte haben Mauern, Tore und Türme, und auf den Wehrgängen stehen Armbrüste. Leitern aus Gebein, Ballisten aus Knochen, Riesen aus Fleisch: Der Lich wird lernen müssen, Stein zu brechen." } ] },
@@ -346,10 +346,10 @@ window.HARMBRINGER_DATA = {
         text: "In den Fließen des Spreewalds glänzt eine goldene Krone im Schilf. Der Schlangenkönig herrscht über Wassermänner, Lutki und Rusalken, und keine Leiche, die dort versinkt, gehört dem Lich." } ] },
     brocken: { on: "battle", at: "brocken", title: "Der Brocken", slides: [
       { img: "brocken_sabbat.jpg", title: "Walpurgisnacht",
-        text: "Auf dem Brocken brennen die Feuer der Walpurgisnacht. Hexen tanzen auf dem kahlen Gipfel, der Wind trägt ihren Gesang bis ins Tal. Hier endet der Weg des Lichs – so oder so." } ] },
+        text: "Auf dem Brocken brennen die Feuer der Walpurgisnacht, und die Erbinnen der Sieben singen noch immer dasselbe Lied. Damals lag er gebunden und musste zuhören. Heute ist er gekommen, um es zu beenden." } ] },
     lichDeath: { on: "lichDeath", title: "Das Phylakterium", slides: [
       { img: "phylakterium.jpg", title: "Das Phylakterium",
-        text: "Der Lich fiel, doch was nie gelebt hat, kann nicht sterben. Im Hügelgrab glomm das Phylakterium auf, und Staub fand zu Knochen, Knochen zu Gestalt. Die Toten warten. Sie haben Zeit." } ] },
+        text: "Der Lich fiel, doch wem man den Tod genommen hat, der kann nicht sterben. Im Hügelgrab glomm das Phylakterium auf, und Staub fand zu Knochen, Knochen zu Gestalt. Die Toten warten. Sie haben Zeit." } ] },
     firstRaid: { on: "firstRaid", title: "Die Lebenden", slides: [
       { img: "fackeln.jpg", title: "Feuer und Eisen",
         text: "Die Lebenden lernen schnell. Wo der Lich nicht ist, ziehen Bauern mit Fackeln und Ritter mit Eisen aus, verbrennen die Toten auf Scheiterhaufen und hängen neue Glocken in die Türme." } ] },
@@ -361,9 +361,22 @@ window.HARMBRINGER_DATA = {
         text: "Als die alten Mächte fielen, glühten die Steinkreise auf. Wie Adern zogen die Ley-Linien durch das Land, und eine nach der anderen begann für den Lich zu singen." } ] },
     finale: { on: "finale", title: "Der lange Schatten", slides: [
       { img: "finale_brocken.jpg", title: "Der Gipfel",
-        text: "Die Feuer auf dem Brocken sind erloschen. Der Lich steht auf dem Gipfel, und unter ihm liegt das Land von der Nordsee bis zum Harz." },
+        text: "Die Feuer auf dem Brocken sind erloschen, das Lied ist verstummt. Dreitausend Jahre hat er auf diese Stille gewartet. Die letzte Hexe lachte noch, als sie fiel: „Ein Feuer lässt sich wieder anzünden, Namenloser.“" },
       { img: "finale_schatten.jpg", title: "Der lange Schatten",
-        text: "Die Heide ist grau, die Glocken schweigen. Über Norddeutschland legt sich ein langer Schatten. Und weiter im Süden, hinter dem Harz, regen sich andere Gräber." } ] },
+        text: "Die Heide ist grau, die Glocken schweigen, und über Norddeutschland liegt ein langer Schatten. Doch in dem Lich wird es still. Die Rache war alles, was ihn aufrecht hielt." },
+      { img: "finale_heimkehr.jpg", title: "Die letzte Glut",
+        text: "Eines Nachts kehrt er heim unter den Stein am Wilseder Berg, und die Erde schließt sich über ihm. Auf dem Brocken aber kniet ein Mädchen in der Asche und bläst in die letzte Glut." } ] },
+    // Memories: the Lich slowly recalls why he marches to the Brocken (after n conquered places;
+    // whatever is still open plays before the final battle).
+    erinnerung_1: { on: "memory", conquests: 4, title: "Erinnerung: Der Fürst der Heide", slides: [
+      { img: "erinnerung_fuerst.jpg", title: "Der Fürst der Heide",
+        text: "Bilder kommen zurück. Er hat einmal geatmet. Er war der Fürst der Heide, als Bronze das härteste Metall war. Weil er nicht sterben wollte, trank er das Leben aus dem Land: erst das der Felder, dann das der Menschen." } ] },
+    erinnerung_2: { on: "memory", conquests: 10, title: "Erinnerung: Die Sieben vom Brocken", slides: [
+      { img: "erinnerung_sieben.jpg", title: "Die Sieben vom Brocken",
+        text: "Die Krieger, die gegen ihn zogen, lagen tot in der Heide. Da kamen sieben Frauen vom Brocken herab. Sie brachten Feuer, Salz und ein Lied, das nicht aufhörte. Wer noch einen Speer halten konnte, hielt ihn nieder, und die Sieben sangen." } ] },
+    erinnerung_3: { on: "memory", conquests: 18, title: "Erinnerung: Lebendig begraben", slides: [
+      { img: "erinnerung_bann.jpg", title: "Lebendig begraben",
+        text: "Töten konnten sie ihn nicht. So nahmen sie ihm den Namen, schlossen seine Seele in ein Gefäß und legten ihn lebend unter den Stein. Das Gefäß sollte sein Kerker sein. Es wurde sein Phylakterium. Jetzt weiß er, wohin er geht." } ] },
     // --- One scene per place (before the first attack), per artifact (when found) and per commander
     //     (when raised or first recruited). Added 18.11.2026; prompts in design/ui_bilder.md section 0.
     cmd_reiterfuerst: { on: "commander", at: "reiterfuerst", title: "Der Reiterfürst", slides: [

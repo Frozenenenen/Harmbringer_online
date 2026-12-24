@@ -1002,12 +1002,16 @@ Diese werden als Set gebaut und später in den Halbbereichen der Gebäude platzi
 
 ## Hintergrund / Lore
 
-- Der Lich ist ein uralter untoter Overlord – die konkrete Vorgeschichte ist offen, aber nicht zwingend Rache-getrieben
-- **Motivation: Hass auf das Leben selbst.** Keine Tragödie nötig, keine nachvollziehbare Motivation. Pure Bosheit.
-  - Rechtfertigt unbegrenzte Expansion über mehrere Kampagnen/Regionen
-  - Vermeidet moralische Ambiguität – der Spieler *ist* das Böse
-- Phylakterium im Hügelgrab (Lüneburger Heide) – Erwachen aus langem Schlaf
-- **Möglicher Erzfeind:** Die Kirche / christliche Ordnung als zivilisatorische Gegenkraft
+**Motivation: Rache an den Hexen vom Brocken** (Kevin, 24.12.2026; ersetzt „pure Bosheit ohne Vorgeschichte“).
+
+- **Der Fürst der Heide:** Vor rund 3000 Jahren, in der Bronzezeit, war der Lich ein lebender Fürst. Weil er nicht sterben wollte, trank er das Leben aus dem Land, erst das der Felder, dann das der Menschen.
+- **Die Sieben vom Brocken:** Die Krieger der Heide scheiterten an ihm. Erst sieben Hexen vom Brocken bannten ihn, mit Feuer, Salz und einem Lied; die letzten Krieger hielten ihn nieder. Die Hexen trugen den Bann, aber nicht allein.
+- **Ihr Fehler:** Töten konnten sie ihn nicht. Sie nahmen ihm den Namen, schlossen seine Seele in ein Gefäß und begruben ihn lebend am Wilseder Berg. Das Gefäß war als Kerker gedacht und wurde sein **Phylakterium**: Die Hexen haben den Lich selbst erschaffen.
+- **Das Erwachen:** Der Bann hing an der Ley-Ader zwischen Brocken und Heide. Als die Lüneburger 1371 den Kalkberg aufgruben, zerriss er.
+- **Vergessen und Erinnern:** Beim Erwachen kennt der Lich weder Namen noch Schuldige, nur ein Feuer auf einem Berg im Süden. Drei Erinnerungen (nach 4, 10 und 18 eroberten Orten, spätestens vor dem Endkampf) enthüllen den Grund.
+- **Das Ende:** Mit der Rache endet auch, was ihn aufrecht hielt. Er kehrt ins Hügelgrab zurück und schläft. Auf dem Brocken hat ein Mädchen überlebt und bläst in die letzte Glut: Brennt dort wieder ein Feuer, weckt es seinen Hass, das New Game+ beginnt.
+- **Er bleibt der Böse:** Der Bann war verdient. Rache ist seine Sicht, keine Entschuldigung.
+- **Weiterer Gegner:** Die Kirche / christliche Ordnung als zivilisatorische Gegenkraft. Sie kennt den Lich nicht, sie steht nur im Weg
 
 ## Einheiten-Rang-System
 
@@ -2476,7 +2480,8 @@ Was die Spielgrafik nicht zeigen kann, erzählen **Vollbild-Bilder mit Erzählte
 | Die Lebenden | erster Trupp der Lebenden | 1 |
 | Das Bündnis | Bündnis der Lebenden | 1 |
 | Die alten Mächte | erstes Pantheon fällt | 1 |
-| Der lange Schatten | Brocken erobert (Ende) | 2 |
+| Erinnerungen (3) | nach 4, 10 und 18 eroberten Orten, Rest vor dem Endkampf | `erinnerung_fuerst`, `erinnerung_sieben`, `erinnerung_bann` |
+| Der lange Schatten | Brocken erobert (Ende) | 3 (neu: `finale_heimkehr`) |
 
 Vor einem Kampf spielt erst das Bild des Orts, danach – falls noch nicht gesehen – die passende Regel-Szene (Heiliger Boden, Vor den Mauern). Die Galerie zeigt nur gesehene Bilder und zählt mit („7 von 220“).
 
@@ -3079,7 +3084,7 @@ Nixen und verwandte Wassergeister können an allen größeren Flüssen vorkommen
 
 ### Erzählung
 
-Das Ende des ersten Feldzugs deutet es schon an: „hinter dem Harz regen sich andere Gräber“. Im New Game+ ist es 100 Jahre später (1471, 1571, 1671). Der Lich hat zu viel Kraft in den Brocken gegossen und erwacht geschwächt im Hügelgrab. Die Lebenden haben aus dem ersten Zug gelernt: Kirche, Hanse und Fürsten halten zusammen, und ein neuer Gegenspieler ist unterwegs. Neue Story-Bilder für Erwachen und Ende, der Chronist zitiert aus „dem ersten Buch“.
+Das Ende des ersten Feldzugs deutet es schon an: Der Lich schläft, weil seine Rache erfüllt ist, aber auf dem Brocken bläst ein Mädchen in die letzte Glut. Hundert Jahre später (1471, 1571, 1671) tanzen dort wieder Hexen, Erbinnen dieses Mädchens. Ihr Feuer weckt seinen Hass, und er steht geschwächt wieder auf, um erneut Rache zu nehmen. Der Kreislauf trägt jedes weitere New Game+. Die Lebenden haben aus dem ersten Zug gelernt: Kirche, Hanse und Fürsten halten zusammen, und ein neuer Gegenspieler ist unterwegs. Neue Story-Bilder für Erwachen und Ende, der Chronist zitiert aus „dem ersten Buch“.
 
 ### 1. Vermächtnis: was der Lich mitnimmt
 

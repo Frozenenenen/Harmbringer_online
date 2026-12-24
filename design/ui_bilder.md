@@ -5,7 +5,7 @@ Stand und Prompts für alle Bilder der Oberfläche. Kevin erzeugt die Bilder, Cl
 - **Offene Bilder stehen oben**, erledigte unten. Neue Bilder kommen in die offene Liste.
 - **Ablage:** Kevin gibt die Bilder an Claude; Claude legt sie als JPG unter `assets/ui/<Dateiname>` ab (Endung `.jpg`, auch wo unten `.png` steht), führt `python tools/build_ui_art.py` aus (Liste fürs Spiel, Papier der Strichzeichnungen wird weiß) – dann zeigt das Spiel sie automatisch.
 - **Format:** PNG oder JPG, so groß wie möglich. Auflösung egal, das Verhältnis zählt. Claude verkleinert.
-- **Nummern** (Kevin, 18.11.2026): Jedes Bild hat eine feste Nummer (Nr. 001 bis Nr. 412), zum Wiederfinden per Suche, z. B. „Nr. 042“. Die Nummer bleibt, auch wenn ein Bild nach „Erledigt“ wandert oder umsortiert wird. Neue Bilder bekommen die nächste freie Nummer – zuletzt vergeben: **Nr. 412**.
+- **Nummern** (Kevin, 18.11.2026): Jedes Bild hat eine feste Nummer (Nr. 001 bis Nr. 416), zum Wiederfinden per Suche, z. B. „Nr. 042“. Die Nummer bleibt, auch wenn ein Bild nach „Erledigt“ wandert oder umsortiert wird. Neue Bilder bekommen die nächste freie Nummer – zuletzt vergeben: **Nr. 416**.
 - **Später überarbeiten:** Bilder, die nicht ganz passen, bleiben drin und stehen in der Liste „Später überarbeiten“ (vor „Erledigt“).
 - **Seitenverhältnis nie im Prompt** (Kevin, 18.11.2026): Das Verhältnis wird im Bildprogramm vor dem Erzeugen eingestellt, der Prompt kann es nicht mehr ändern. Es steht deshalb nur in der Überschrift hinter dem Dateinamen (z. B. „· 21:9“) – dort ablesen und im Programm einstellen. Prompts beschreiben nur Motiv, Standpunkt und Stil.
 - **Symbole:** schwarze Linien auf hellem Papier. Claude legt sie im Spiel per „Multiplizieren“ über den Papiergrund, ein freigestellter Hintergrund ist nicht nötig.
@@ -55,7 +55,39 @@ saturated colors, bright colors, photo, 3d render, glossy, modern, anime, cartoo
 
 ## Offen
 
-38 Bilder. Reihenfolge = Priorität (Abschnitt 1–4 machen das UI schon spürbar schöner). Abschnitt 0 sind die neuesten.
+42 Bilder. Reihenfolge = Priorität (Abschnitt 1–4 machen das UI schon spürbar schöner). Abschnitt 0 sind die neuesten.
+
+### 0 Neu am 24.12.2026: Die Rache des Lichs
+
+Kevins Wunsch: Warum der Brocken das Ziel ist. Texte sind eingebaut, bis zum Bild erscheint der Platzhalter mit Titel.
+
+#### Nr. 413 · `story/erinnerung_fuerst.jpg` · 21:9
+Verwendung: Erinnerung 1 (nach 4 Eroberungen)
+
+```
+A living Bronze Age prince with a stern gaunt face, a long beard, a gold neck ring and a heavy fur cloak stands on a grave mound and stretches out one open hand. All around him the heath, the crops and the trees wither away from his feet outward; a few living villagers in simple woollen tunics sink to their knees, weak and hollow-cheeked. Dusk, viewpoint: at the foot of the mound at eye level, looking slightly up at the prince, thatched longhouses in the distance, northern Germany in the Bronze Age, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
+
+#### Nr. 414 · `story/erinnerung_sieben.jpg` · 21:9
+Verwendung: Erinnerung 2 (nach 10 Eroberungen)
+
+```
+Seven living women in long hooded cloaks stand in a wide ring around a great fire and sing with open mouths. In the middle beside the fire a bearded Bronze Age prince in a fur cloak is forced to his knees; two living warriors hold him down with crossed bronze spears. A line of white salt on the ground closes the ring. Night, viewpoint: outside the ring at eye level, open heath with juniper bushes, on the far horizon a single broad bare mountain with a tiny fire on its top, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
+
+#### Nr. 415 · `story/erinnerung_bann.jpg` · 21:9
+Verwendung: Erinnerung 3 (nach 18 Eroberungen)
+
+```
+A bearded Bronze Age prince lies bound with ropes in a stone burial chamber and stares up with wide open living eyes. Above him six men push a huge flat capstone over the opening. At the edge kneels an old woman in a hooded cloak and closes the lid of a small bronze vessel, from which pale light shines. Night, torchlight, viewpoint: from inside the burial chamber at the feet of the prince, looking up at the opening and the night sky, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
+
+#### Nr. 416 · `story/finale_heimkehr.jpg` · 21:9
+Verwendung: Finale, letztes Bild
+
+```
+A young living girl in a ragged hooded cloak kneels alone in a wide field of ash on a bare mountain top and blows gently into one last small glowing ember between her hands. Around her lie burnt logs and broken brooms. Night before dawn, viewpoint: on the mountain top at eye level beside the girl, behind her the wide dark plain far below to the horizon, on it one tiny distant grave mound, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
 
 ### 0 Neu am 18.11.2026 (abends): Story-Bilder für jeden Ort, jedes Artefakt und jeden Kommandeur
 
