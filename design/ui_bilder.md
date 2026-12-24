@@ -59,7 +59,7 @@ saturated colors, bright colors, photo, 3d render, glossy, modern, anime, cartoo
 
 ### 0 Neu am 24.12.2026: Forschung und Pfade des Lichs
 
-Kevin, 24.12.2026: Gebäude haben Bilder, Forschung und Pfade noch nicht. Ein Motiv je Bild, auch klein lesbar. Ziel: 480 × 480, Ordner `forschung/` und `pfade/`, Pfad-Symbole in `icons/`.
+Kevin, 24.12.2026: Gebäude haben Bilder, Forschung und Pfade noch nicht. Ein Motiv je Bild, auch klein lesbar. Erzeugt mit 768 × 768, Ziel: 256 × 256 (nur klein gezeigt, keine Großansicht), Ordner `forschung/` und `pfade/`, Pfad-Symbole in `icons/`.
 
 #### Nr. 213 · `icons/pfad_schatten.jpg` · 1:1
 Verwendung: Lich-Pfad Schatten
