@@ -1013,7 +1013,9 @@ Diese werden als Set gebaut und später in den Halbbereichen der Gebäude platzi
 - **Er bleibt der Böse:** Der Bann war verdient. Rache ist seine Sicht, keine Entschuldigung.
 - **Weiterer Gegner:** Die Kirche / christliche Ordnung als zivilisatorische Gegenkraft. Sie kennt den Lich nicht, sie steht nur im Weg
 
-### Das Lied der Sieben (Entwurf 24.12.2026, noch nicht eingebaut)
+### Das Lied der Sieben (Etappe 1 eingebaut am 24.12.2026)
+
+**Eingebaut:** Punkte 1–3 (Werte `song` in `data/world_data.js`, Regeln `Song` in `index.html`, Test `tools/test/song.js`). **Offen:** Punkt 4 (Name, zweites Ende) und 5 (New Game+).
 
 Kevin findet alle fünf Erweiterungen gut (24.12.2026). Sie greifen ineinander: Das **Lied** ist die Regel im Endkampf, die **Erbinnen** bestimmen seine Stärke, die **Heidekönigin** verrät, wo sie sind, der **Name** ist das Gegenmittel, das **Mädchen** trägt alles ins New Game+.
 
@@ -1029,13 +1031,14 @@ Kevin findet alle fünf Erweiterungen gut (24.12.2026). Sie greifen ineinander: 
 | Schierke | Kräuter |
 | Brocken (Hexenkönigin) | Name |
 
-Anführer kehren nach einer Rückeroberung nicht zurück, eine besiegte Erbin bleibt also besiegt. Der direkte Weg zum Brocken bleibt möglich, ist aber schwer. Anzeige: „Strophen 4 von 7“ in der Ortsinfo des Brockens und in der Chronik.
+Anführer kehren nach einer Rückeroberung nicht zurück, eine besiegte Erbin bleibt also besiegt. Der direkte Weg zum Brocken bleibt möglich, ist aber schwer. Anzeige: „4 von 7 Strophen leben“ in der Ortsinfo des Brockens, ♪ am Ortsnamen jeder lebenden Erbin. Namen: Geske (Teufelsmoor), Alheid (Arendsee), Ilsabe (Hameln), Runhild (Teufelsmauer), Mechthild (Hexentanzplatz), Oda (Schierke). Der Tod einer Erbin erhöht die Bedrohung nicht, sie leben verborgen.
 
 **2. Das Lied im Endkampf.** Nur am Brocken. Ein Zähler steigt am Ende jeder Runde um 1, höchstens bis zur Zahl der lebenden Strophen (1–7).
 
 - Je Stufe: Lich −5 % Schaden, alle Untoten −2 % Schaden.
 - Bei Stufe 7: **Bann**. Der Lich verliert seinen nächsten Zug, danach fällt der Zähler auf 3.
 - Unterbrechen: Trifft man in einer Runde die Hexenkönigin oder löscht einen Hexen-Stapel aus, steigt der Zähler nicht und sinkt um 1.
+- Das Lied beginnt erst, wenn die Hexenkönigin alarmiert ist, und endet, wenn sie fällt.
 - Sind alle sechs Erbinnen besiegt, bleibt das Lied bei Stufe 1; der Bann ist nur möglich, wenn noch alle leben.
 
 **3. Die Heidekönigin als Zeugin.** Fällt sie (Oldendorfer Totenstatt), spielt eine Szene: Sie bewachte sein Grab. Folge: Die nächste offene Erinnerung kommt sofort, alle Orte der Erbinnen werden auf der Karte aufgedeckt, dazu das erste Namensbruchstück. Wer sie nicht besiegt, findet die Erbinnen durch Erkunden.
@@ -1051,7 +1054,9 @@ Anführer kehren nach einer Rückeroberung nicht zurück, eine besiegte Erbin bl
 
 **Aufwand an Inhalten:** 1 neue Einheit (Figur, Porträt), 6 kurze Szenen für die Erbinnen, 1 für die Heidekönigin, 5 für die Bruchstücke, 1 fürs zweite Ende. Alle Zahlen sind geschätzt.
 
-**Technik:** `erbin` in `tools/gen_data.py` und `build_units.py`; `heirs` und `nameFragments` in `world_data.js`; neues Objekt `Song` in `index.html` (Zähler in `b.song`, Rundenende neben `Abilities.roundEnd`, Schaden in `Abilities.damageMul`); Szenen über `Story` (`on: "heir"`, `on: "fragment"`). Alte Spielstände: schon eroberte Orte zählen als besiegte Erbin bzw. gefundenes Bruchstück.
+**Messung (24.12.2026, Automatik spielt beide Seiten, Armee 1,3× so stark wie die Besatzung, 30 Kämpfe je Stufe):** 1 Strophe 9 Siege, im Mittel 9 % der Armee übrig; 7 Strophen 6 Siege, 2 % übrig, der Bann traf etwa einmal je Kampf. Die Streuung ist groß. Die Automatik unterbricht das Lied nicht gezielt, ein Mensch kann es.
+
+**Technik (Entwurf):** `erbin` in `tools/gen_data.py` und `build_units.py`; `heirs` und `nameFragments` in `world_data.js`; neues Objekt `Song` in `index.html` (Zähler in `b.song`, Rundenende neben `Abilities.roundEnd`, Schaden in `Abilities.damageMul`); Szenen über `Story` (`on: "heir"`, `on: "fragment"`). Alte Spielstände: schon eroberte Orte zählen als besiegte Erbin bzw. gefundenes Bruchstück.
 
 ## Einheiten-Rang-System
 
@@ -1326,6 +1331,7 @@ Prozentwert = wie viel des Schadens tatsächlich ankommt.
 | Mönch | Clergy | Warrior / Caster | 1 | 12 | 0 | 5 | 3 | 6 | 3 | Holy | Unarmored | 3 / 3 | 5/4/3 | 1/1 | – | +0 | – |
 | Priester | Clergy | Warrior / Support | 1 | 16 | 0 | 4 | 3 | 6 | 3 | Heal | Unarmored | 4 / 4 | 5/4/3 | 1/1 | – | +0 | – |
 | Rattenfänger | Witches | Unique / Caster | 2 | 35 | 0 | 8 | 4 | 9 | 4 | Arcane | Light | 5 / 3 | 7/7/3 | 2/1 | – | +0 | – |
+| Erbin der Sieben | Witches | Unique / Caster | 2 | 30 | 6 | 6 | 3 | 8 | 4 | Arcane | Light | 5 / 3 | 6/6/4 | 2/2 | – | +0 | – |
 | Hexenkönigin vom Brocken | Witches | Unique / Caster | 3 | 90 | 0 | 8 | 4 | 14 | 4 | Chaos | Divine | 6 / 6 | 8/8/8 | 2/2 | Flug | +0 | – |
 | Sachsenkrieger | WodanCult | Warrior / Melee | 2 | 20 | 0 | 5 | 3 | 7 | 1 | Pierce | Medium | 2 / 0 | 5/3/2 | 2/2 | – | +0 | – |
 | Wodansrabe | WodanCult | CannonFodder / Scout | 1 | 6 | 0 | 9 | 6 | 3 | 1 | Rend | Unarmored | 3 / 2 | 7/4/2 | 1/1 | Flug | +0 | – |
@@ -1395,7 +1401,7 @@ Sonderfälle, die die Tabelle nicht ausdrückt (Zweit-Effekte, Bedingungen wie �
 | `ClericCenser` | Weihrauch | Ophan, Seraph, Kleriker | Active | AllEnemies / Radius 1 | 0 | Damage (Holy) | 4 | – | 2 / 1 | 4 Holy-Schaden an alle angrenzenden Feinde |
 | `SisterHolyWater` | Weihwasser | Heideschwester | Active | Ally / SinglePoint | 2 | Heal (Heal) | 6 | – | 2 / 0 | Heilt Verbündeten um 6 HP |
 | `SisterConsecrate` | Geweihter Boden | Seraph, Heideschwester | Active | Ground / Radius 1 | 2 | ModifyTerrain (Holy) | 2 | – (3) | 3 / 3 | Felder werden 3 Runden HolyGround: 2 Holy-Schaden pro Runde an Untote |
-| `WitchHex` | Hexenschuss | Cherub, Hexe, Mittagsfrau, Wattjungfrau | Active | Enemy / SinglePoint | 4 | ApplyStatus (Arcane) | 0 | Marked (2) | 2 / 1 | Ziel nimmt 2 Züge lang +25 % Schaden |
+| `WitchHex` | Hexenschuss | Cherub, Hexe, Erbin der Sieben, Mittagsfrau, Wattjungfrau | Active | Enemy / SinglePoint | 4 | ApplyStatus (Arcane) | 0 | Marked (2) | 2 / 1 | Ziel nimmt 2 Züge lang +25 % Schaden |
 | `DruidMistletoe` | Mistelsegen | Druide, Schlangenkönig | Active | Ally / SinglePoint | 3 | ApplyStatus (Heal) | 3 | Regeneration (3) | 2 / 1 | Verbündeter regeneriert 3 HP pro Zug |
 | `DruidessGraveRest` | Grabesruhe | Hügelgrab-Druidin, Rusalka | Active | Enemy / SinglePoint | 4 | ApplyStatus (Arcane) | 0 | Cursed (2) | 3 / 2 | Nur gegen Untote: -25 % Schaden |
 | `DruidessEarthBind` | Erdbindung | Hügelgrab-Druidin, Grabdruidin | Active | Ground / SinglePoint | 3 | ModifyTerrain (Arcane) | 0 | – (2) | 2 / 3 | Feld wird 2 Runden unpassierbar, Kanten ringsum Cover |

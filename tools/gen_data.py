@@ -137,6 +137,8 @@ units = [
    16,0,4,3,6,3,"Heal",1,F,"Unarmored",4,4, 5,4,3,1,1,1,F,F,0),
  U("PiedPiper","Rattenfänger","Unique","Caster","Witches","Der Rattenfänger von Hameln. Seine Flöte lenkt Ratten und Kinder.",
    35,0,8,4,9,4,"Arcane",1,F,"Light",5,3, 7,7,3,2,1,2,F,F,0),
+ U("Heiress","Erbin der Sieben","Unique","Caster","Witches","Nachfahrin einer der sieben Hexen, die den Lich bannten. Jede kennt eine Strophe des Bannlieds.",
+   30,6,6,3,8,4,"Arcane",1,F,"Light",5,3, 6,6,4,2,2,2,F,F,0, ab=("WitchHex",)),
  U("BrockenQueen","Hexenkönigin vom Brocken","Unique","Caster","Witches","Herrin der Walpurgisnacht, Finale der Kampagne.",
    90,0,8,4,14,4,"Chaos",1,T,"Divine",6,6, 8,8,8,2,2,3,F,T,0),
  # --- Mythische Fraktionen: Wodan-Kult, Spreewald, Wattenmeer ---
@@ -207,6 +209,7 @@ GAME_UNITS = [
  ("irrlicht", "WillOWisp", dict(shape="sphere", color="#d9e86a")),
  ("moorgeist", "BogSpirit", dict(shape="capsule", color="#3a4a3a")),
  ("rattenfaenger", "PiedPiper", dict(shape="octahedron", color="#b0422e")),
+ ("erbin", "Heiress", dict(shape="octahedron", color="#c8bfa8")),
  ("brockenhexe", "BrockenQueen", dict(shape="octahedron", color="#1d1d1d")),
  # Advanced undead from the design data (unlocked by knowledge; where to recruit: RECRUIT_AT in index.html)
  ("knochenschuetze", "BoneArcher", dict(shape="cylinder", color="#e0d8c0", requiresKnowledge=4)),

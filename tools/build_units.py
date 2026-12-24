@@ -442,6 +442,11 @@ def build(unit):
     if unit == "hexe":
         m = robed("#43364f", skin="#b8a888", hair="#2a2a2a"); witch_hat(m, "#2a2030"); staff(m, wood="#5a4a3a", orb="#8a5bb0", length=1.6)
         m.B((0, 1.08, 0.0), (0.36, 0.05, 0.24), "#8a5bb0"); return m
+    if unit == "erbin":                                                         # heiress of the seven: pale robe, knotted cord
+        m = robed("#c8bfa8", skin="#c8a888", hair="#4a3a2a", sleeve="#b4aa92", belt="#7a2a2a"); hood(m, "#a89c80", 1.53); cloak(m, "#8a7e66", w=0.52)
+        for k in range(7):
+            a = (k - 3) * 0.32; m.O((math.sin(a) * 0.16, 1.36 - math.cos(a) * 0.1, 0.14), (0.025, 0.025, 0.025), "#7a2a2a", 2, 4)
+        staff(m, wood="#6a5a44", orb="#f0e8c0", length=1.7); return m
     if unit == "brockenhexe":
         m = robed("#1d1d1d", skin="#a89880", sleeve="#141414", eyes="#ff4a2a", r_bot=0.4); cloak(m, "#3a1414", w=0.6); horns(m, "#1d1d1d", 1.62)
         crown(m, "#8a1a1a", 1.64, 0.12, 7); staff(m, wood="#1d1d1d", orb="#ff4a2a", length=2.1); return m
@@ -658,7 +663,7 @@ def ballista(wood, dark, metal, skulls=False):
     return m
 
 UNITS = ["lich", "ghul", "skelett", "bogner", "leichenhund", "zombie", "schleuderer", "geist", "bauer", "stadtwache", "armbrust",
-         "ritter", "balliste", "moench", "priester", "hexe", "irrlicht", "moorgeist", "rattenfaenger", "brockenhexe", "kleriker",
+         "ritter", "balliste", "moench", "priester", "hexe", "irrlicht", "moorgeist", "rattenfaenger", "erbin", "brockenhexe", "kleriker",
          "heideschwester", "druide", "druidin", "schwarzer_hund", "wode", "zwergenkoenig", "heidekoenigin", "knochenschuetze",
          "moorleiche", "todesritter", "totenlicht", "gefallene_schwester", "grabdruidin", "nekromant", "knochenballiste",
          "fleischriese", "totenjaeger", "knochendrache",

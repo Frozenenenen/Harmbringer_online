@@ -165,6 +165,7 @@
   .hpbar { height: 5px; border: 1px solid var(--ink); background: #f4ecd6; }
   .hpbar div { height: 100%; background: var(--blood); }
   .hpbar.player div { background: var(--undead); }
+  .songHud { color: #8a1a1a; font-weight: bold; }
   #roundInfo { position: absolute; top: 124px; left: 50%; transform: translateX(-50%); padding: 2px 12px; font-size: 13px; z-index: 5; }
   /* Battle console at the bottom (reference: Heroes III): chronicle in the middle, actions on the right,
      the unit card above it on the left. */
@@ -489,7 +490,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 197, "date": "2026-12-24", "changes": [{"date": "24.12. 15:38", "text": "Bild-Prompts zum Lied der Sieben"}, {"date": "24.12. 15:31", "text": "Entwurf: Das Lied der Sieben"}, {"date": "24.12. 15:30", "text": "21 Bild-Prompts überarbeitet"}, {"date": "24.12. 15:25", "text": "Geschichte: Rache an den Hexen vom Brocken, drei Erinnerungen, neuer Schluss"}, {"date": "24.12. 13:11", "text": "45 Story-Bilder in zweiter Fassung"}, {"date": "24.12. 02:20", "text": "45 Bild-Prompts neu gedacht"}, {"date": "24.12. 02:11", "text": "Alle Story-Bilder geprüft, Bergedorf retuschiert, Liste zum Überarbeiten ergänzt"}, {"date": "24.12. 01:24", "text": "Story-Bilder Nr. 162–204 eingebaut, alle Orte haben ein Bild"}, {"date": "24.12. 00:12", "text": "Bild-Prompts Nr. 162–204 überarbeitet"}, {"date": "23.12. 23:58", "text": "Acht Story-Bilder neu erzeugt (Gardelegen, Dümmer, Rendsburg, Wismar, Quedlinburg, Waren, Emden, Lehnin)"}, {"date": "23.12. 23:29", "text": "Story-Bilder Nr. 084–104 und 133–161 eingebaut (50 Orte)"}, {"date": "23.12. 20:08", "text": "Story-Bilder Nr. 053–083 eingebaut (31 Orte)"}]};
+const BUILD = {"version": 198, "date": "2026-12-24", "changes": [{"date": "24.12. 15:52", "text": "Das Lied der Sieben: Erbinnen, Lied am Brocken, Heidekönigin als Zeugin"}, {"date": "24.12. 15:38", "text": "Bild-Prompts zum Lied der Sieben (Nr. 417–430)"}, {"date": "24.12. 15:31", "text": "Entwurf: Das Lied der Sieben"}, {"date": "24.12. 15:30", "text": "21 Bild-Prompts überarbeitet"}, {"date": "24.12. 15:25", "text": "Geschichte: Rache an den Hexen vom Brocken, drei Erinnerungen, neuer Schluss"}, {"date": "24.12. 13:11", "text": "45 Story-Bilder in zweiter Fassung"}, {"date": "24.12. 02:20", "text": "45 Bild-Prompts neu gedacht"}, {"date": "24.12. 02:11", "text": "Alle Story-Bilder geprüft, Bergedorf retuschiert, Liste zum Überarbeiten ergänzt"}, {"date": "24.12. 01:24", "text": "Story-Bilder Nr. 162–204 eingebaut, alle Orte haben ein Bild"}, {"date": "24.12. 00:12", "text": "Bild-Prompts Nr. 162–204 überarbeitet"}, {"date": "23.12. 23:58", "text": "Acht Story-Bilder neu erzeugt (Gardelegen, Dümmer, Rendsburg, Wismar, Quedlinburg, Waren, Emden, Lehnin)"}, {"date": "23.12. 23:29", "text": "Story-Bilder Nr. 084–104 und 133–161 eingebaut (50 Orte)"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -3225,7 +3226,7 @@ const WorldView = {
       Settlements.setFlag(node, revealed ? DATA.factions[owner].color : '#8a8a8a');
       nv.known = revealed; nv.el.style.display = revealed ? '' : 'none';
       nv.el.classList.toggle('faded', revealed && !Campaign.inSight(node));
-      nv.el.textContent = revealed ? node.name + (node.special ? ' ★' : '') + (node !== PHYLACTERY && Pantheons.isLeyNode(node) ? ' ✦' : '') + (Garrisons.of(node).length ? ` 🛡${Garrisons.of(node).length}` : '') : '';
+      nv.el.textContent = revealed ? node.name + (node.special ? ' ★' : '') + (Song.marked(node) ? ' ♪' : '') + (node !== PHYLACTERY && Pantheons.isLeyNode(node) ? ' ✦' : '') + (Garrisons.of(node).length ? ` 🛡${Garrisons.of(node).length}` : '') : '';
       nv.el.classList.toggle('unknown', !revealed);
       const dg = revealed ? Campaign.danger(node) : null;
       nv.el.dataset.danger = dg || '';
@@ -5326,7 +5327,7 @@ const Sfx = {
 // one surprise hit dies without a sound. Priests, witches and druids sense the dead: double
 // hearing and smell, they never sleep and shout twice as far.
 // =============================================================================
-const SENSE_TYPES = new Set(['hexe', 'brockenhexe', 'druidin', 'druide', 'heidekoenigin', 'zwergenkoenig', 'priester', 'moench', 'kleriker', 'heideschwester']);
+const SENSE_TYPES = new Set(['hexe', 'erbin', 'brockenhexe', 'druidin', 'druide', 'heidekoenigin', 'zwergenkoenig', 'priester', 'moench', 'kleriker', 'heideschwester']);
 const ALARM = { surpriseBonus: 1.25 };
 // Playstyles: traits are special rules of a unit type (data: units[*].traits), auras belong to
 // commanders (units[*].aura) and hold for the whole battle if the commander takes part.
@@ -5625,6 +5626,82 @@ const Alarm = {
 };
 
 // =============================================================================
+// Song of the seven (DATA.song): six heiresses on the map each keep one verse, the witch queen on
+// the Brocken the seventh. In the final battle the song rises once per round up to the number of
+// living verses; it weakens the undead and at the seventh step takes a turn from the Lich.
+// A hit on the queen or a wiped out witch stack breaks a verse; it ends when the queen falls.
+// Nothing is stored: an heiress is dead once her place was conquered (like every leader).
+// =============================================================================
+const Song = {
+  heir(node) { return node && DATA.song.heirs[node.id]; },
+  alive(id) { const c = game.campaign; return !(c.plundered || {})[id] && c.owners[id] !== 'UNDEAD'; },
+  living() { return Object.keys(DATA.song.heirs).filter(id => this.alive(id)); },
+  total() { return Object.keys(DATA.song.heirs).length + 1; },
+  verses() { return this.living().length + 1; },
+  // Known heiresses show a note on the map label.
+  marked(node) { return !!this.heir(node) && this.alive(node.id); },
+  reveal() {
+    for (const id of this.living()) { const n = NODE_BY_ID[id]; Fow.note(n.q, n.r, DATA.song.revealRadius); }
+    Fow.sig = '';
+  },
+  infoRow(node) {
+    const H = this.heir(node), row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`;
+    if (H && this.alive(node.id)) return row('Erbin der Sieben', `♪ <b>${esc(H.name)}</b> kennt die Strophe „${esc(H.verse)}“.<br><span class="small">Fällt sie, wird das Lied am Brocken schwächer.</span>`);
+    if (H) return row('Erbin der Sieben', `${esc(H.name)} ist tot, die Strophe „${esc(H.verse)}“ verstummt.`);
+    if (!node.finale || game.campaign.won) return '';
+    return row('Lied der Sieben', `♪ <b>${this.verses()} von ${this.total()}</b> Strophen leben.<br><span class="small">Je Runde steigt das Lied eine Stufe, höchstens bis ${this.verses()}. Je Stufe: Lich −${Math.round(DATA.song.lichPerStep * 100)} %, Untote −${Math.round(DATA.song.undeadPerStep * 100)} % Schaden.${this.verses() >= DATA.song.bannedAt ? ` Bei Stufe ${DATA.song.bannedAt} verliert der Lich einen Zug.` : ''} Wer die Erbinnen vorher besiegt, schwächt es.</span>`);
+  },
+  // --- battle ---
+  queen(b) { return b.units.find(u => u.alive && u.type === 'brockenhexe'); },
+  start(b) {
+    const H = this.heir(b.node);
+    for (const u of b.units) if (H && u.type === 'erbin') u.def = { ...u.def, name: H.name };
+    if (!b.node.finale || !this.queen(b)) return;
+    b.song = { step: 0, max: this.verses(), broken: false };
+    Battle.log(`Das Lied der Sieben: ${b.song.max} von ${this.total()} Strophen leben. Je Runde wird es stärker und schwächt die Untoten. Wer die Hexenkönigin trifft oder eine Gruppe Hexen auslöscht, unterbricht es.`, 'hit');
+  },
+  hit(u, dmg) {
+    const s = game.battle && game.battle.song;
+    if (s && dmg > 0 && u.type === 'brockenhexe') s.broken = true;
+  },
+  fallen(u) {
+    const b = game.battle, s = b && b.song; if (!s) return;
+    if (u.type === 'hexe') s.broken = true;
+    if (u.type === 'brockenhexe') { b.song = null; Battle.log('Das Lied ist verstummt.', 'good'); UI.toast('Das Lied ist verstummt.', 4); }
+  },
+  roundEnd() {
+    const b = game.battle, s = b.song, q = s && this.queen(b);
+    if (!s || !q || q.alert !== 'alarmed') return;      // unaware: nobody sings yet
+    if (s.broken) {
+      s.broken = false; s.step = Math.max(0, s.step - 1);
+      Battle.log(`Das Lied stockt (Stufe ${s.step}).`, 'good'); return;
+    }
+    if (s.step < s.max) { s.step++; Battle.log(`Das Lied wird lauter: Stufe ${s.step} von ${s.max}.`, 'hit'); }
+    if (s.step === 1) Narrator.hint('Die Hexen singen das Lied, das den Lich einst band. Jede Runde wird es stärker. Trefft die Hexenkönigin oder löscht eine Gruppe Hexen aus, um es zu unterbrechen.', 'song');
+    if (s.step < DATA.song.bannedAt) return;
+    const lich = b.units.find(u => u.alive && u.type === 'lich'); if (!lich) return;
+    s.step = DATA.song.afterBan;
+    Abilities.addStatus(lich, 'STUNNED', 1);
+    UI.toast('Alle sieben Strophen! Der Lich ist gebannt und verliert einen Zug.', 5, false);
+    Battle.log(`Das Bannlied ist vollendet: Der Lich verliert einen Zug. Das Lied beginnt neu (Stufe ${s.step}).`, 'hit');
+  },
+  damageMul(b, att) {
+    const s = b && b.song; if (!s || !s.step || !att || att.side !== 'player') return 1;
+    return 1 - s.step * (att.type === 'lich' ? DATA.song.lichPerStep : DATA.song.undeadPerStep);
+  },
+  hud(b) {
+    const s = b.song; if (!s) return '';
+    const S = DATA.song;
+    return ` · <span class="songHud" title="Das Lied der Sieben, Stufe ${s.step} von ${s.max}: Lich −${Math.round(s.step * S.lichPerStep * 100)} %, Untote −${Math.round(s.step * S.undeadPerStep * 100)} % Schaden. Steigt jede Runde.${s.max >= S.bannedAt ? ` Bei Stufe ${S.bannedAt} verliert der Lich einen Zug.` : ''} Unterbrechen: Hexenkönigin treffen oder eine Gruppe Hexen auslöschen.">♪ Lied ${s.step}/${s.max}${s.broken ? ' (gestört)' : ''}</span>`;
+  },
+  // Text for the victory window at an heiress' place.
+  victoryText(node, wasAlive) {
+    const H = this.heir(node); if (!H || !wasAlive) return '';
+    return `<h3>Eine Erbin der Sieben</h3><p><b>${esc(H.name)}</b> ist tot, die Strophe „${esc(H.verse)}“ verstummt. Am Brocken leben noch <b>${this.verses()} von ${this.total()}</b> Strophen.</p>`;
+  }
+};
+
+// =============================================================================
 // Battle
 // Initiative, turns, movement, attacks, round effects, victory and defeat.
 // Rules work on plain data objects; BattleView only mirrors them.
@@ -5693,6 +5770,7 @@ const Battle = {
       const add = Math.min(20, (Pantheons.living(pidB).length - 1) * DATA.abilities.HeathQueenLeyBond.value);
       if (add > 0) { u.shield += add; this.log(`Ley-Bund: ${u.def.name} +${add} Seelenschild (${Pantheons.living(pidB).length - 1} Mitglieder leben).`, 'hit'); }
     }
+    Song.start(b);
     this.deploy(b);
 
     // View: lock the tile window on the node, dim everything outside the field.
@@ -5724,6 +5802,7 @@ const Battle = {
     for (const u of b.units) if (u.side === 'enemy' && u.view) { Alarm.turn(u, u.facing); BattleView.updateHp(u); }
     Weather.apply(b);
     for (const u of b.units) if (u.side === 'enemy' && BOSS_LINES[u.type]) { Narrator.speak(u.type, BOSS_LINES[u.type], 'boss_' + u.type, u.faction); break; }
+    if (Song.heir(node) && b.units.some(u => u.type === 'erbin')) Narrator.speak('erbin', Song.heir(node).line, 'heir_' + node.id, node.faction);
     const T = TIMES[b.time], windTxt = b.fx.attackPlan ? ` · Wind aus ${DIR_NAMES[(b.wind + 3) % 6]}` : '';
     this.log(`${T.name}${T.foggy ? ', Nebel' : ''}${windTxt}. ${b.time === 0 ? 'Die Toten sind in ihrem Element.' : b.time === 2 ? 'Das Tageslicht stärkt die Lebenden.' : ''}`);
     const alarm = warned;
@@ -5983,6 +6062,7 @@ const Battle = {
     Doctrine.ambush(b); Difficulty.relief(b);
     Alarm.roundEnd();
     Abilities.roundEnd();
+    Song.roundEnd();
     if ((b.round - 1) % ROUNDS_PER_TIME === 0) {
       b.time = (b.time + 1) % 4; Weather.apply(b);
       const T = TIMES[b.time];
@@ -6217,6 +6297,7 @@ const Battle = {
     target.shield = (target.shield || 0) - absorbed;
     const before = stackCount(target);
     target.hp -= dmg - absorbed;
+    Song.hit(target, dmg);
     let deaths = before - stackCount(target);
     if (deaths) { const i = game.battle.field.index(game.battle.field.get(target.q, target.r)); game.battle.corpses.set(i, (game.battle.corpses.get(i) || 0) + deaths); if (target.side === 'enemy' && game.battle.bodies) game.battle.bodies.add(i); }
     if (target.hp <= 0 && Abilities.beforeDeath(target, power)) deaths = before - stackCount(target);
@@ -6271,7 +6352,7 @@ const Battle = {
     if (!u.alive) return;
     Sfx.death();
     // A fallen leader alarms the living.
-    if (u.side === 'enemy' && u.def.rank === 'UNIQUE') {
+    if (u.side === 'enemy' && u.def.rank === 'UNIQUE' && u.type !== 'erbin') {      // the heiresses live hidden: nobody hears of it
       const c = game.campaign;
       for (const f of ENEMY_FACTIONS) if (Campaign.isLiving(f)) c.threat[f] = Math.min(100, c.threat[f] + (f === u.faction ? 15 : 5));
       this.log(`Der Tod von ${u.def.name} erschüttert die Lebenden (Bedrohung steigt).`, 'hit');
@@ -6294,6 +6375,7 @@ const Battle = {
       // Fell while it was his own turn and nothing else is running: hand on to the next unit.
       if (b.current === u && !b.busy) setTimeout(() => { if (game.battle === b && !b.over && b.current === u) this.endTurn(); }, 300);
     }
+    Song.fallen(u);
     Abilities.afterDeath(u);
     if (u.side === 'player' && (u.def.commandPoints || 0) < 0) this.checkLeaderless(u);
     if (!this.alive('enemy').length) this.finish('victory');
@@ -6466,13 +6548,21 @@ const Battle = {
       Campaign.addResources(loot);
       if (node.raidId) Raids.remove(node.raidId);
       const pidWon = !node.encounter && Pantheons.memberOf(node), wasLiving = pidWon && Pantheons.living(pidWon).length;
+      const heirWas = !node.encounter && !!Song.heir(node) && !plundered;
       const factionWasLiving = !node.encounter && Campaign.isLiving(Campaign.owner(node)) ? Campaign.owner(node) : null;
       if (!node.encounter) { c.owners[node.id] = 'UNDEAD'; (c.conqueredDay = c.conqueredDay || {})[node.id] = c.dayCount; }
       setTimeout(() => Narrator.hint('Nach dem Sieg: Im Hügelgrab (Taste H) kannst du neue Untote rekrutieren und Gebäude bauen. Eroberte Orte wie Städte und Klöster sind auch Rekrutierungsorte.', 'victory'), 3200);
       if (!node.encounter) Story.on('firstConquest');
-      if (!node.encounter && !node.finale) Story.memory(DATA.nodes.filter(n => c.owners[n.id] === 'UNDEAD' && n.faction !== 'UNDEAD').length);
+      if (!node.encounter && !node.finale) {
+        if (heirWas) Story.gain('heir', node.id);
+        // The heath queen tells what she guarded: the next memory comes at once, the heiresses are shown.
+        const witness = node.id === DATA.song.witness && !Story.seen('zeugin');
+        if (witness) { Story.gain('witness', 'heidekoenigin'); Story.mark('zeugin'); Song.reveal(); }
+        Story.memory(witness ? Infinity : DATA.nodes.filter(n => c.owners[n.id] === 'UNDEAD' && n.faction !== 'UNDEAD').length);
+      }
       if (!node.encounter) setTimeout(() => Narrator.say(`Wo die Toten gehen, welkt die Heide. Um ${node.name} wird das Land grau, und es wird nicht wieder grün.`, 'firstConquest'), 2500);
-      let pantheonText = '';
+      let pantheonText = Song.victoryText(node, heirWas);
+      if (node.id === DATA.song.witness && !plundered && Song.living().length) pantheonText += `<h3>Die Zeugin</h3><p>Die Heidekönigin hat verraten, wo die Erbinnen der Sieben leben: ${Song.living().map(id => esc(NODE_BY_ID[id].name)).join(', ')}. Sie sind auf der Karte mit ♪ markiert.</p>`;
       // A faction that just lost its last place is wiped out: chronicle line and a reward (once).
       if (factionWasLiving && factionWasLiving !== 'UNDEAD' && !Campaign.isLiving(factionWasLiving) && !(c.extinct = c.extinct || []).includes(factionWasLiving)) {
         c.extinct.push(factionWasLiving);
@@ -6677,7 +6767,7 @@ const Abilities = {
   },
   // Damage multiplier from statuses (attacker deals, target takes).
   damageMul(att, tgt) {
-    let m = att && game.battle ? Weather.damageMul(game.battle, att) : 1; const a = att && att.status || {}, t = tgt && tgt.status || {};
+    let m = att && game.battle ? Weather.damageMul(game.battle, att) * Song.damageMul(game.battle, att) : 1; const a = att && att.status || {}, t = tgt && tgt.status || {};
     if (a.ENHANCED) m *= 1.25; if (a.CURSED) m *= 0.75; if (a.CONFUSED) m *= 0.5; if (t.MARKED) m *= 1.25;
     const b = game.battle, fx = (b && b.fx) || {};
     if (att && b) {
@@ -7536,6 +7626,7 @@ const UI = {
           <tr><td>Besatzung</td><td>${garrison}${enemy && Campaign.recovery(node) < 1 ? `<br><span class="small">${(c.weakened || {})[node.id] && !(c.retaken || {})[node.id] ? 'Ein Trupp ist ausgezogen, die Besatzung füllt sich auf' : 'Zurückerobert, erholt sich'}: ${Math.round(Campaign.recovery(node) * 100)} % (voll in ${Math.ceil((1 - Campaign.recovery(node)) / (1 - DATA.recovery.startShare) * Campaign.recoveryDays(node))} Tagen)</span>` : ''}${enemy && (c.plundered || {})[node.id] && Object.keys(node.garrison).some(t => DATA.units[t].rank === 'UNIQUE') ? '<br><span class="small">Der Anführer ist gefallen und kehrt nicht zurück.</span>' : ''}</td></tr>
           ${enemy ? `<tr><td>Beute</td><td>${this.rewardText(node)}</td></tr>` : ''}
           ${node.special ? `<tr><td>Besonderheit</td><td>${this.specialText(node)}</td></tr>` : ''}
+          ${Song.infoRow(node)}
           ${Pantheons.infoRow(node)}
           ${Garrisons.infoRow(node)}
           ${Stranded.of(node).length ? `<tr><td>Verwaist</td><td><b>${Stranded.of(node).length} Untote</b> warten hier auf den Lich</td></tr>` : ''}
@@ -7721,7 +7812,7 @@ const UI = {
     const who = !cur ? '' : cur.side === 'player' ? `Am Zug: ${cur.def.name}` : `Gegner am Zug: ${cur.def.name}`;
     const T = TIMES[b.time], left = ROUNDS_PER_TIME - ((b.round - 1) % ROUNDS_PER_TIME);
     const myNext = fr.findIndex((x, i) => i > 0 && x.u.side === 'player');
-    $('roundInfo').innerHTML = `Runde ${b.round} · <span title="${T.name}: Untote ${Math.round((T.undead - 1) * 100)} %, Lebende ${Math.round((T.living - 1) * 100)} % Schaden, Sicht der Gegner ${T.sight >= 0 ? '+' : ''}${T.sight}${T.foggy ? ', Nebel: Fernkampf −1 Reichweite' : ''}. Wechsel in ${left} ${left === 1 ? 'Runde' : 'Runden'}.">${T.name}${T.foggy ? ' (Nebel)' : ''}</span>${b.fx && b.fx.attackPlan ? ` · <span title="Windlesen: Gegen den Wind riecht euch niemand, mit dem Wind trägt der Leichengeruch weit.">Wind aus ${DIR_NAMES[(b.wind + 3) % 6]}</span>` : ''} · ${b.state === 'stealth' ? 'Schleich-Modus · ' : ''}<b>${esc(who)}</b>${cur && cur.side !== 'player' && myNext > 0 ? ` · deine nächste Einheit in ${myNext} ${myNext === 1 ? 'Zug' : 'Zügen'}` : ''}${b.retreatPending ? ' · Rückzug befohlen' : ''}`;
+    $('roundInfo').innerHTML = `Runde ${b.round} · <span title="${T.name}: Untote ${Math.round((T.undead - 1) * 100)} %, Lebende ${Math.round((T.living - 1) * 100)} % Schaden, Sicht der Gegner ${T.sight >= 0 ? '+' : ''}${T.sight}${T.foggy ? ', Nebel: Fernkampf −1 Reichweite' : ''}. Wechsel in ${left} ${left === 1 ? 'Runde' : 'Runden'}.">${T.name}${T.foggy ? ' (Nebel)' : ''}</span>${b.fx && b.fx.attackPlan ? ` · <span title="Windlesen: Gegen den Wind riecht euch niemand, mit dem Wind trägt der Leichengeruch weit.">Wind aus ${DIR_NAMES[(b.wind + 3) % 6]}</span>` : ''}${Song.hud(b)} · ${b.state === 'stealth' ? 'Schleich-Modus · ' : ''}<b>${esc(who)}</b>${cur && cur.side !== 'player' && myNext > 0 ? ` · deine nächste Einheit in ${myNext} ${myNext === 1 ? 'Zug' : 'Zügen'}` : ''}${b.retreatPending ? ' · Rückzug befohlen' : ''}`;
     this.renderUnitCard(b.selected || cur);
     const myTurn = cur && cur.side === 'player' && !b.busy && !b.over;
     $('btnEndTurn').disabled = !myTurn;

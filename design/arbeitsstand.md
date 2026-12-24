@@ -2,7 +2,7 @@
 
 Diese Datei hält fest, woran gerade gearbeitet wird, damit eine andere Sitzung (auch ein anderes Modell) nahtlos weitermachen kann. Sie wird nach jeder Etappe aktualisiert. Erledigtes wandert ins Design-Dokument (`design/design_notes.md`) und fliegt hier raus.
 
-Stand: 24.12.2026 · letzte veröffentlichte Version: 196 (Entwurf „Das Lied der Sieben“ im Design-Dokument, Abschnitt „Hintergrund / Lore“, wartet auf Kevins Ja; Geschichte „Rache an den Hexen vom Brocken“ eingebaut, 4 Bilder dazu offen: Nr. 413–416; alle 223 Story-Bilder eingebaut und geprüft, 45 davon in zweiter Fassung; nur noch 3 stehen auf „Später überarbeiten“; Versionsnummer zählt Commits, deshalb vor `make_version.py` vollständig klonen)
+Stand: 24.12.2026 · letzte veröffentlichte Version: 198 („Das Lied der Sieben“ Etappe 1 eingebaut: Erbinnen, Lied am Brocken, Heidekönigin als Zeugin; nächster Schritt Etappe 2: Name und zweites Ende, Beschreibung im Design-Dokument; Bilder Nr. 417–430 laufen in ComfyUI, bis dahin Platzhalter; Geschichte „Rache an den Hexen vom Brocken“ eingebaut, 4 Bilder dazu offen: Nr. 413–416; alle 223 Story-Bilder eingebaut und geprüft, 45 davon in zweiter Fassung; nur noch 3 stehen auf „Später überarbeiten“; Versionsnummer zählt Commits, deshalb vor `make_version.py` vollständig klonen)
 
 ## Auftrag (Kevin, 14.11.2026)
 

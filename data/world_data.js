@@ -188,6 +188,7 @@ window.HARMBRINGER_DATA = {
     irrlicht: {"name": "Irrlicht", "side": "enemy", "faction": "HEATH_SPIRITS", "rank": "CANNON_FODDER", "role": "SCOUT", "hp": 6, "initiative": 9, "move": 5, "damage": 3, "range": 1, "power": "ARCANE", "counter": false, "defense": "UNARMORED", "magicResist": 6, "soulShield": 4, "sight": 6, "hear": 3, "smell": 0, "size": 1, "scent": 0, "noise": 0, "spectral": true, "flying": true, "abilities": ["WispConfusion", "WispFalseLight"], "energy": 0, "shape": "sphere", "color": "#d9e86a", "desc": "Schwebende Lichtkugel."},
     moorgeist: {"name": "Moorgeist", "side": "enemy", "faction": "HEATH_SPIRITS", "rank": "WARRIOR", "role": "TANK", "hp": 30, "initiative": 3, "move": 2, "damage": 8, "range": 1, "power": "BLUNT", "counter": true, "defense": "UNARMORED", "magicResist": 3, "soulShield": 2, "sight": 3, "hear": 4, "smell": 2, "size": 3, "scent": 3, "noise": 2, "spectral": false, "flying": false, "abilities": ["MoorGrip", "FromThePeat"], "energy": 2, "shape": "capsule", "color": "#3a4a3a", "desc": "Torfkörper, wächst aus dem Boden."},
     rattenfaenger: {"name": "Rattenfänger", "side": "enemy", "faction": "WITCHES", "rank": "UNIQUE", "role": "CASTER", "hp": 35, "initiative": 8, "move": 4, "damage": 9, "range": 4, "power": "ARCANE", "counter": false, "defense": "LIGHT", "magicResist": 5, "soulShield": 3, "sight": 7, "hear": 7, "smell": 3, "size": 2, "scent": 1, "noise": 2, "spectral": false, "flying": false, "abilities": [], "energy": 0, "shape": "octahedron", "color": "#b0422e", "desc": "Der Rattenfänger von Hameln. Seine Flöte lenkt Ratten und Kinder."},
+    erbin: {"name": "Erbin der Sieben", "side": "enemy", "faction": "WITCHES", "rank": "UNIQUE", "role": "CASTER", "hp": 30, "initiative": 6, "move": 3, "damage": 8, "range": 4, "power": "ARCANE", "counter": false, "defense": "LIGHT", "magicResist": 5, "soulShield": 3, "sight": 6, "hear": 6, "smell": 4, "size": 2, "scent": 2, "noise": 2, "spectral": false, "flying": false, "abilities": ["WitchHex"], "energy": 6, "shape": "octahedron", "color": "#c8bfa8", "desc": "Nachfahrin einer der sieben Hexen, die den Lich bannten. Jede kennt eine Strophe des Bannlieds."},
     brockenhexe: {"name": "Hexenkönigin vom Brocken", "side": "enemy", "faction": "WITCHES", "rank": "UNIQUE", "role": "CASTER", "hp": 90, "initiative": 8, "move": 4, "damage": 14, "range": 4, "power": "CHAOS", "counter": true, "defense": "DIVINE", "magicResist": 6, "soulShield": 6, "sight": 8, "hear": 8, "smell": 8, "size": 3, "scent": 2, "noise": 2, "spectral": false, "flying": true, "abilities": [], "energy": 0, "shape": "octahedron", "color": "#1d1d1d", "desc": "Herrin der Walpurgisnacht, Finale der Kampagne."},
     knochenschuetze: {"name": "Knochenschütze", "side": "undead", "faction": "UNDEAD", "rank": "CANNON_FODDER", "role": "RANGED", "hp": 12, "initiative": 4, "move": 3, "damage": 10, "range": 5, "power": "PIERCE", "counter": false, "defense": "LIGHT", "magicResist": 0, "soulShield": 0, "sight": 5, "hear": 2, "smell": 0, "size": 2, "scent": 1, "noise": 2, "spectral": false, "flying": false, "abilities": ["CrossbowPavise"], "commandPoints": 2, "cost": {"bones": 450}, "requiresKnowledge": 4, "rarityBonus": 0.2, "energy": 0, "shape": "cylinder", "color": "#e0d8c0", "desc": "Skelett-Armbrustschütze. Wird nie führerlos (kein Leaderless)."},
     moorleiche: {"name": "Moorleiche", "side": "undead", "faction": "UNDEAD", "rank": "WARRIOR", "role": "TANK", "hp": 35, "initiative": 3, "move": 2, "damage": 10, "range": 1, "power": "BLUNT", "counter": true, "defense": "UNARMORED", "magicResist": 2, "soulShield": 0, "sight": 3, "hear": 3, "smell": 2, "size": 3, "scent": 4, "noise": 2, "spectral": false, "flying": false, "abilities": ["MoorGrip", "BogCorpseMire"], "commandPoints": 3, "cost": {"corpses": 9}, "requiresKnowledge": 3, "rarityBonus": 0.25, "requiresPantheon": "heide", "energy": 2, "shape": "capsule", "color": "#4a4030", "desc": "Untote Version des Moorgeists. Freigeschaltet durch Moorgeist-Kills."},
@@ -377,6 +378,28 @@ window.HARMBRINGER_DATA = {
     erinnerung_3: { on: "memory", conquests: 18, title: "Erinnerung: Lebendig begraben", slides: [
       { img: "erinnerung_bann.jpg", title: "Lebendig begraben",
         text: "Töten konnten sie ihn nicht. So nahmen sie ihm den Namen, schlossen seine Seele in ein Gefäß und legten ihn lebend unter den Stein. Das Gefäß sollte sein Kerker sein. Es wurde sein Phylakterium. Jetzt weiß er, wohin er geht." } ] },
+    // Heiresses of the seven (after their place falls) and the heath queen as witness.
+    erbin_teufelsmoor: { on: "heir", at: "teufelsmoor", title: "Die Strophe des Wassers", slides: [
+      { img: "erbin_teufelsmoor.jpg", title: "Die Strophe des Wassers",
+        text: "Geske aus dem Moor stand bis zur Hüfte im schwarzen Wasser und sang, und das Wasser hörte auf sie. Als sie fiel, schlossen sich die Ringe über ihr. Der Lich kennt die Weise. Er hat sie dreitausend Jahre lang im Schlaf gehört." } ] },
+    erbin_arendsee: { on: "heir", at: "arendsee", title: "Die Strophe des Salzes", slides: [
+      { img: "erbin_arendsee.jpg", title: "Die Strophe des Salzes",
+        text: "Alheid vom Arendsee zog einen Kreis aus Salz, und kein Toter konnte über die weiße Linie. Sie sang, bis der Wind vom See das Salz verwehte. Da war der Kreis offen und das Lied zu Ende." } ] },
+    erbin_hameln: { on: "heir", at: "hameln", title: "Die Strophe des Atems", slides: [
+      { img: "erbin_hameln.jpg", title: "Die Strophe des Atems",
+        text: "Man sagt, die Kinder von Hameln seien einer Pfeife gefolgt. In Wahrheit folgten sie einem Lied. Ilsabe kannte es von ihrer Großmutter, und ihr Atem reichte weit über das Land. Nun ist es still über der Weser." } ] },
+    erbin_teufelsmauer: { on: "heir", at: "teufelsmauer", title: "Die Strophe des Steins", slides: [
+      { img: "erbin_teufelsmauer.jpg", title: "Die Strophe des Steins",
+        text: "Runhild sang mit beiden Händen am Fels, und der Fels griff nach den Toten. So war einst auch der Deckstein über den Fürsten der Heide gekommen. Als sie fiel, ließ die Mauer los." } ] },
+    erbin_hexentanzplatz: { on: "heir", at: "hexentanzplatz", title: "Die Strophe des Feuers", slides: [
+      { img: "erbin_hexentanzplatz.jpg", title: "Die Strophe des Feuers",
+        text: "Mechthild sang das Feuer aus dem Boden, wie es ihre Mütter getan hatten. Durch die Flammen sah sie ihn stehen, und zum ersten Mal in ihrem Leben vergaß sie ein Wort. Mehr brauchte er nicht." } ] },
+    erbin_schierke: { on: "heir", at: "schierke", title: "Die Strophe der Kräuter", slides: [
+      { img: "erbin_schierke.jpg", title: "Die Strophe der Kräuter",
+        text: "Die alte Oda saß am Tisch und band Kräuter, als er eintrat. Sie hatte ihn erwartet. „Setz dich“, sagte sie, „du musst müde sein.“ Er blieb stehen. Es war das erste freundliche Wort seit dreitausend Jahren." } ] },
+    zeugin: { on: "witness", at: "heidekoenigin", title: "Die Zeugin", slides: [
+      { img: "heidekoenigin_zeugin.jpg", title: "Die Zeugin",
+        text: "„Ich habe dein Grab bewacht“, sagte die Heidekönigin, als sie fiel. „Nicht für dich. Für die, die du leer getrunken hast.“ Dann hob sie den Arm und zeigte nach Süden. „Sechs Erbinnen singen im Land. Die siebte wartet auf dem Brocken.“" } ] },
     // --- One scene per place (before the first attack), per artifact (when found) and per commander
     //     (when raised or first recruited). Added 18.11.2026; prompts in design/ui_bilder.md section 0.
     cmd_reiterfuerst: { on: "commander", at: "reiterfuerst", title: "Der Reiterfürst", slides: [
@@ -1081,11 +1104,11 @@ window.HARMBRINGER_DATA = {
     { id: "uelzen",        name: "Uelzen",            q: 948,  r: 785, type: "WORLDLY",   faction: "HANSE",    size: 16,
       garrison: { bauer: 12, stadtwache: 8 } },
     { id: "teufelsmoor",   name: "Teufelsmoor",       q: 506,  r: 685, type: "MYTHIC",    faction: "HEATHSPIRITS",  size: 16,
-      garrison: { irrlicht: 12, moorgeist: 8 } },
+      garrison: { erbin: 1, irrlicht: 12, moorgeist: 8 } },
     { id: "verden",        name: "Verden",            q: 589,  r: 805, type: "CHRISTIAN", faction: "CLERGY",   size: 16,
       garrison: { moench: 12, priester: 4, stadtwache: 8 } },
     { id: "hameln",        name: "Hameln",            q: 624,  r: 1125, type: "MYTHIC",    faction: "WITCHES",  size: 16,
-      garrison: { rattenfaenger: 1, hexe: 8, irrlicht: 8 } },
+      garrison: { erbin: 1, rattenfaenger: 1, hexe: 8, irrlicht: 8 } },
     { id: "wittenberg",    name: "Wittenberg",        q: 1541, r: 1195, type: "WORLDLY",   faction: "ASKANIER", size: 16,
       garrison: { ritter: 8, armbrust: 8, stadtwache: 8 } },
 
@@ -1144,7 +1167,7 @@ window.HARMBRINGER_DATA = {
     { id: "wolfenbuettel", name: "Wolfenbüttel", q: 949, r: 1098, type: "VILLAGE", faction: "GUELPHS", size: 16, garrison: { bauer: 12 } },
     { id: "harzburg", name: "Harzburg", q: 959, r: 1207, type: "VILLAGE", faction: "GUELPHS", size: 16, garrison: { bauer: 12 } },
     { id: "ilsenburg", name: "Ilsenburg", q: 993, r: 1213, type: "VILLAGE", faction: "CLERGY", size: 16, garrison: { bauer: 8, moench: 4 } },
-    { id: "schierke", name: "Schierke", q: 990, r: 1252, type: "VILLAGE", faction: "WITCHES", size: 16, garrison: { irrlicht: 8 } },
+    { id: "schierke", name: "Schierke", q: 990, r: 1252, type: "VILLAGE", faction: "WITCHES", size: 16, garrison: { erbin: 1, irrlicht: 8 } },
     { id: "oschersleben", name: "Oschersleben", q: 1144, r: 1145, type: "VILLAGE", faction: "CLERGY", size: 16, garrison: { bauer: 8, moench: 4 } },
     { id: "haldensleben", name: "Haldensleben", q: 1190, r: 1043, type: "VILLAGE", faction: "CLERGY", size: 16, garrison: { bauer: 8, moench: 4 } },
     { id: "gardelegen", name: "Gardelegen", q: 1182, r: 952, type: "VILLAGE", faction: "ASKANIER", size: 16, garrison: { bauer: 12 } },
@@ -1310,9 +1333,9 @@ window.HARMBRINGER_DATA = {
     { id: "quedlinburg", name: "Quedlinburg", q: 1122, r: 1240, type: "CHRISTIAN", faction: "CLERGY", size: 16,
       garrison: { moench: 8, priester: 4, kleriker: 4 }, special: "quedlinburg", desc: "Damenstift mit dem Domschatz der Ottonen.", lat: 51.789, lon: 11.141 },
     { id: "hexentanzplatz", name: "Hexentanzplatz", q: 1092, r: 1262, type: "MYTHIC", faction: "WITCHES", size: 32,
-      garrison: { hexe: 16, irrlicht: 8, heideschwester: 8 }, special: "hexentanzplatz", desc: "Felsplateau über dem Bodetal. In der Walpurgisnacht fliegen von hier die Hexen zum Brocken.", lat: 51.735, lon: 11.03 },
+      garrison: { erbin: 1, hexe: 16, irrlicht: 8, heideschwester: 8 }, special: "hexentanzplatz", desc: "Felsplateau über dem Bodetal. In der Walpurgisnacht fliegen von hier die Hexen zum Brocken.", lat: 51.735, lon: 11.03 },
     { id: "teufelsmauer", name: "Teufelsmauer", q: 1076, r: 1239, type: "MYTHIC", faction: "WITCHES", size: 16,
-      garrison: { hexe: 8, schwarzer_hund: 8 }, special: "teufelsmauer", desc: "Der Teufel baute die Mauer, um sein Reich vom Gottes abzugrenzen.", lat: 51.795, lon: 10.975 },
+      garrison: { erbin: 1, hexe: 8, schwarzer_hund: 8 }, special: "teufelsmauer", desc: "Der Teufel baute die Mauer, um sein Reich vom Gottes abzugrenzen.", lat: 51.795, lon: 10.975 },
     { id: "wernigerode", name: "Wernigerode", q: 1022, r: 1224, type: "VILLAGE", faction: "GRAFEN", size: 16,
       garrison: { bauer: 12, armbrust: 4 }, lat: 51.835, lon: 10.785 },
     { id: "nordhausen", name: "Nordhausen", q: 1028, r: 1353, type: "WORLDLY", faction: "HANSE", size: 16,
@@ -1402,7 +1425,7 @@ window.HARMBRINGER_DATA = {
     { id: "osterburg", name: "Osterburg", q: 1276, r: 846, type: "VILLAGE", faction: "ASKANIER", size: 16,
       garrison: { bauer: 12 }, lat: 52.787, lon: 11.753 },
     { id: "arendsee", name: "Arendsee", q: 1199, r: 808, type: "MYTHIC", faction: "HEATHSPIRITS", size: 16,
-      garrison: { moorgeist: 8, irrlicht: 8 }, special: "arendsee", desc: "Im See versank eine Burg samt ihrer Besatzung. Manchmal steigen Blasen auf, als atme jemand.", lat: 52.888, lon: 11.478 },
+      garrison: { erbin: 1, moorgeist: 8, irrlicht: 8 }, special: "arendsee", desc: "Im See versank eine Burg samt ihrer Besatzung. Manchmal steigen Blasen auf, als atme jemand.", lat: 52.888, lon: 11.478 },
     { id: "kloetze", name: "Klötze", q: 1117, r: 913, type: "VILLAGE", faction: "ASKANIER", size: 16,
       garrison: { bauer: 12 }, lat: 52.627, lon: 11.164 },
     { id: "gifhorn", name: "Gifhorn", q: 950, r: 974, type: "VILLAGE", faction: "GUELPHS", size: 16,
@@ -1640,6 +1663,23 @@ window.HARMBRINGER_DATA = {
     spreewald:  { name: "Wendische Geister",   seat: "spreewald",   factions: ["SPREEWALD"],  members: ["spreewald", "arkona"] },
     wattenmeer: { name: "Versunkene Städte",   seat: "rungholt",    factions: ["WATTENMEER"], members: ["rungholt", "vineta"] },
     harz:       { name: "Walpurgis-Zirkel",    seat: "brocken",     factions: ["WITCHES"],    members: ["brocken", "hexentanzplatz", "teufelsmauer", "hameln"] }
+  },
+  // The song of the seven (Song in index.html): six heiresses (unit "erbin") each keep one verse of
+  // the ban song, the witch queen on the Brocken keeps the seventh. In the final battle the song
+  // rises by one step per round, up to the number of living verses, and weakens the undead.
+  song: {
+    lichPerStep: 0.05, undeadPerStep: 0.02,   // damage lost per step
+    bannedAt: 7, afterBan: 3,                 // at this step the Lich loses a turn, then the song falls back
+    witness: "oldendorf",                     // the heath queen reveals where the heiresses live
+    revealRadius: 40,
+    heirs: {
+      teufelsmoor:    { name: "Geske",     verse: "Wasser",  line: "Das Moor gibt nichts wieder her. Dich hätte es behalten sollen." },
+      arendsee:       { name: "Alheid",    verse: "Salz",    line: "Bis hierher, Namenloser. Über das Salz kommst du nicht." },
+      hameln:         { name: "Ilsabe",    verse: "Atem",    line: "Du hast keinen Atem mehr. Ich habe genug für ein ganzes Lied." },
+      teufelsmauer:   { name: "Runhild",   verse: "Stein",   line: "Der Stein erinnert sich an dich. Er hat dich lange genug getragen." },
+      hexentanzplatz: { name: "Mechthild", verse: "Feuer",   line: "Unsere Mütter hatten sieben Fackeln. Eine hat gereicht, um dich zu finden." },
+      schierke:       { name: "Oda",       verse: "Kräuter", line: "Du kommst spät. Ich habe schon zwei Tassen hingestellt." }
+    }
   },
   ley: { regionRadius: 260, jumpDays: 1, jumpCost: { souls: 4 },
          portalCost: { corpses: 20, souls: 10 }, portalDays: 3,   // a portal at an assimilated seat opens the ley node

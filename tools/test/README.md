@@ -11,5 +11,6 @@ Fehler erkennt man an Zeilen mit `pageerror`, `TypeError`, `is not defined` am E
 
 - `matrix.js` – Reihenkämpfe: jede Fraktion gegen sieben Armee-Typen gleicher Stärke, mit und ohne Doktrin; die Automatik des Spiels spielt beide Seiten.
   `node tools/test/matrix.js [Verhältnis 1.3] [Stunde 12] [Orte je Fraktion 3] [Teil k/n] [Fraktionen oder -] [easy|normal|hard]` – JSON-Zeilen auf stdout, Tabelle auf stderr.
+- `song.js` – Lied der Sieben: `node tools/test/song.js flow` prüft Erbinnen, Zeugin und Szenen; `… brocken [Verhältnis] [Kämpfe] [Strophen 1,7]` misst den Endkampf.
 - `campaign.js` – Kampagnen-Bot: baut, forscht, lernt Pfade, rekrutiert, reist und greift an; Kämpfe spielt die Automatik (ohne Schleichen, ohne menschliches Geschick – eher zu vorsichtig als zu günstig).
   `node tools/test/campaign.js <gemischt|masse|klasse|schatten|eile|bollwerk|hexerei> [Tage 150] [Mindestverhältnis 1.0] [Saat 1] [easy|normal|hard]`
