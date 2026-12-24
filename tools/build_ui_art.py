@@ -16,7 +16,7 @@ UI = ROOT / 'assets' / 'ui'
 # Line drawings on paper are multiplied onto the panels in the game. Their paper must be white for
 # that, so divide each picture by its paper colour (median of the outer border). Idempotent: a
 # picture whose border is already white stays as it is.
-PAPER_FOLDERS = ('icons', 'artefakte', 'wappen', 'pantheon', 'portraits')
+PAPER_FOLDERS = ('icons', 'artefakte', 'wappen', 'pantheon', 'portraits', 'forschung', 'pfade')
 
 
 def whiten(path):

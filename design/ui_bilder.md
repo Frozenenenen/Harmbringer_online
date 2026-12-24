@@ -5,7 +5,7 @@ Stand und Prompts für alle Bilder der Oberfläche. Kevin erzeugt die Bilder, Cl
 - **Offene Bilder stehen oben**, erledigte unten. Neue Bilder kommen in die offene Liste.
 - **Ablage:** Kevin gibt die Bilder an Claude; Claude legt sie als JPG unter `assets/ui/<Dateiname>` ab (Endung `.jpg`, auch wo unten `.png` steht), führt `python tools/build_ui_art.py` aus (Liste fürs Spiel, Papier der Strichzeichnungen wird weiß) – dann zeigt das Spiel sie automatisch.
 - **Format:** PNG oder JPG, so groß wie möglich. Auflösung egal, das Verhältnis zählt. Claude verkleinert.
-- **Nummern** (Kevin, 18.11.2026): Jedes Bild hat eine feste Nummer (Nr. 001 bis Nr. 430), zum Wiederfinden per Suche, z. B. „Nr. 042“. Die Nummer bleibt, auch wenn ein Bild nach „Erledigt“ wandert oder umsortiert wird. Neue Bilder bekommen die nächste freie Nummer – zuletzt vergeben: **Nr. 430**.
+- **Nummern** (Kevin, 18.11.2026): Jedes Bild hat eine feste Nummer (Nr. 001 bis Nr. 482), zum Wiederfinden per Suche, z. B. „Nr. 042“. Die Nummer bleibt, auch wenn ein Bild nach „Erledigt“ wandert oder umsortiert wird. Neue Bilder bekommen die nächste freie Nummer – zuletzt vergeben: **Nr. 482**.
 - **Später überarbeiten:** Bilder, die nicht ganz passen, bleiben drin und stehen in der Liste „Später überarbeiten“ (vor „Erledigt“).
 - **Seitenverhältnis nie im Prompt** (Kevin, 18.11.2026): Das Verhältnis wird im Bildprogramm vor dem Erzeugen eingestellt, der Prompt kann es nicht mehr ändern. Es steht deshalb nur in der Überschrift hinter dem Dateinamen (z. B. „· 21:9“) – dort ablesen und im Programm einstellen. Prompts beschreiben nur Motiv, Standpunkt und Stil.
 - **Symbole:** schwarze Linien auf hellem Papier. Claude legt sie im Spiel per „Multiplizieren“ über den Papiergrund, ein freigestellter Hintergrund ist nicht nötig.
@@ -55,7 +55,417 @@ saturated colors, bright colors, photo, 3d render, glossy, modern, anime, cartoo
 
 ## Offen
 
-56 Bilder. Reihenfolge = Priorität (Abschnitt 1–4 machen das UI schon spürbar schöner). Abschnitt 0 sind die neuesten.
+108 Bilder. Reihenfolge = Priorität (Abschnitt 1–4 machen das UI schon spürbar schöner). Abschnitt 0 sind die neuesten.
+
+### 0 Neu am 24.12.2026: Forschung und Pfade des Lichs
+
+Kevin, 24.12.2026: Gebäude haben Bilder, Forschung und Pfade noch nicht. Ein Motiv je Bild, auch klein lesbar. Ziel: 480 × 480, Ordner `forschung/` und `pfade/`, Pfad-Symbole in `icons/`.
+
+#### Nr. 213 · `icons/pfad_schatten.jpg` · 1:1
+Verwendung: Lich-Pfad Schatten
+
+```
+a hooded skeleton with a bare skull face crouching inside a black shadow, one bony finger held to its teeth, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 214 · `icons/pfad_flut.jpg` · 1:1
+Verwendung: Lich-Pfad Flut
+
+```
+a dense crowd of skeletons climbing out of one open grave like a breaking wave, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 215 · `icons/pfad_auslese.jpg` · 1:1
+Verwendung: Lich-Pfad Auslese
+
+```
+a single crowned skeleton knight in full plate armour standing upright on a heap of broken swords, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 216 · `icons/pfad_hexerei.jpg` · 1:1
+Verwendung: Lich-Pfad Hexerei
+
+```
+a skeletal hand with the palm up, a tall burning flame with a small skull face in it hovering above the palm, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 217 · `icons/pfad_eile.jpg` · 1:1
+Verwendung: Lich-Pfad Eile
+
+```
+a skeleton horse in full gallop seen from the side, with flying mane, all four hooves in the air, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 218 · `icons/pfad_bollwerk.jpg` · 1:1
+Verwendung: Lich-Pfad Bollwerk
+
+```
+three tall wooden coffin lids standing side by side like a wall of shields, a skull looking over the rim, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 431 · `forschung/sharpBones.jpg` · 1:1
+Verwendung: Forschung Geschärfte Knochen
+
+```
+a thigh bone ground to a sharp blade on a round whetstone, sparks flying, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 432 · `forschung/wrappedBones.jpg` · 1:1
+Verwendung: Forschung Umwickelte Knochen
+
+```
+a skeletal foot and shin wrapped tightly in strips of linen cloth, standing on dry leaves, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 433 · `forschung/bracedJoints.jpg` · 1:1
+Verwendung: Forschung Verstrebte Gelenke
+
+```
+a skeletal knee joint held together with iron braces, bolts and rivets, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 434 · `forschung/lightFrames.jpg` · 1:1
+Verwendung: Forschung Leichte Gerippe
+
+```
+a slender skeleton leaping high in the air with thin hollow bones, seen from the side, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 435 · `forschung/boneSights.jpg` · 1:1
+Verwendung: Forschung Knochenvisiere
+
+```
+a crossbow made of bones with a small ring of bone as a sight, seen from the side, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 436 · `forschung/longSinews.jpg` · 1:1
+Verwendung: Forschung Lange Sehnen
+
+```
+a very tall longbow made of rib bones, its long sinew string drawn back by a skeletal hand, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 437 · `forschung/limePitch.jpg` · 1:1
+Verwendung: Forschung Kalk und Pech
+
+```
+a wooden bucket of dripping black pitch with a brush, beside it an open sack of white lime with a skull on it, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 438 · `forschung/embalmed.jpg` · 1:1
+Verwendung: Forschung Einbalsamiert
+
+```
+an undead corpse wrapped in linen bandages like a mummy, bundles of herbs tied to its chest, seen from the front to the waist, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 439 · `forschung/rotBite.jpg` · 1:1
+Verwendung: Forschung Fäulnisbiss
+
+```
+a wide open rotten human jaw with broken pointed teeth, dripping, seen from the side, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 440 · `forschung/packInstinct.jpg` · 1:1
+Verwendung: Forschung Rudeltrieb
+
+```
+five gaunt ghouls with bare teeth crowded tightly together, all lunging in the same direction, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 441 · `forschung/stitched.jpg` · 1:1
+Verwendung: Forschung Doppelte Nähte
+
+```
+a severed forearm with a double row of thick stitches around it, a large curved needle with thread pulled through, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 442 · `forschung/rampantFlesh.jpg` · 1:1
+Verwendung: Forschung Wucherndes Fleisch
+
+```
+a skeletal hand on which new muscle and skin grow in twisting strands, half bone and half flesh, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 443 · `forschung/soulBind.jpg` · 1:1
+Verwendung: Forschung Seelenbindung
+
+```
+a pale wailing ghost bound with a heavy iron chain to a stone ring, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 444 · `forschung/hungrySouls.jpg` · 1:1
+Verwendung: Forschung Hungrige Seelen
+
+```
+a ghost with a huge open mouth devouring a small candle flame, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 445 · `forschung/coldFlame.jpg` · 1:1
+Verwendung: Forschung Kalte Flamme
+
+```
+a candle made of ice with a tall sharp flame and icicles hanging from it, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 446 · `forschung/graveChill.jpg` · 1:1
+Verwendung: Forschung Grabeskälte
+
+```
+a ghost hand reaching out of a frost-covered gravestone and grasping from behind, ice crystals around the fingers, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 447 · `forschung/deadBanner.jpg` · 1:1
+Verwendung: Forschung Banner der Toten
+
+```
+a torn war banner with a large skull on it, on a pole made of bones, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 448 · `forschung/lifeGuard.jpg` · 1:1
+Verwendung: Forschung Leibgarde
+
+```
+two armoured skeletons with crossed halberds standing in front of an empty throne, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 449 · `forschung/ironDiscipline.jpg` · 1:1
+Verwendung: Forschung Eiserne Zucht
+
+```
+an iron gauntlet closed to a fist around a bundle of bones bound with an iron ring, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 450 · `forschung/forcedMarch.jpg` · 1:1
+Verwendung: Forschung Gewaltmarsch
+
+```
+three marching pairs of skeletal legs in worn boots, side by side in step, dust rising, seen from the side, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 451 · `forschung/forbidden.jpg` · 1:1
+Verwendung: Forschung Verbotene Schriften
+
+```
+a thick old book closed with an iron chain and a padlock, a skull lying on top of it, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 452 · `forschung/anatomy.jpg` · 1:1
+Verwendung: Forschung Anatomie der Lebenden
+
+```
+an anatomical figure of a standing man with open rib cage showing the heart, a dagger pointing at the heart, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 453 · `forschung/windLore.jpg` · 1:1
+Verwendung: Forschung Windkunde
+
+```
+a weather vane in the shape of a skeletal raven, its pennon blown sideways by strong curling wind lines, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 454 · `forschung/roadLore.jpg` · 1:1
+Verwendung: Forschung Wegekunde
+
+```
+an old wooden signpost with three blank arms at a crossroads, a skull on top of the post, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 455 · `forschung/soulAnchor.jpg` · 1:1
+Verwendung: Forschung Seelenanker
+
+```
+a heavy iron ship's anchor with a glowing heart-shaped urn bound to it by a chain, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 456 · `forschung/soulWell.jpg` · 1:1
+Verwendung: Forschung Seelenquell
+
+```
+a round stone well from which pale ghosts rise like water from a spring, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 457 · `forschung/crownOfDust.jpg` · 1:1
+Verwendung: Forschung Krone aus Staub
+
+```
+an old iron crown crumbling into dust on one side, the dust blown away, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 458 · `forschung/rulersWill.jpg` · 1:1
+Verwendung: Forschung Herrscherwille
+
+```
+a skeletal hand holding up a royal sceptre topped by a skull, rays around the skull, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 459 · `pfade/sh1.jpg` · 1:1
+Verwendung: Pfad-Stufe Windlesen
+
+```
+a skeletal hand held up into the wind, dry leaves and curling wind lines streaming through the fingers, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 460 · `pfade/sh2.jpg` · 1:1
+Verwendung: Pfad-Stufe Leiser Tritt
+
+```
+a skeletal foot wrapped in cloth stepping silently over a dry twig, seen from the side, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 461 · `pfade/sh3.jpg` · 1:1
+Verwendung: Pfad-Stufe Meuchelkunst
+
+```
+a skeletal hand holding a thin dagger behind the back of a cloaked figure, seen from behind, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 462 · `pfade/sh4.jpg` · 1:1
+Verwendung: Pfad-Stufe Nachtmantel
+
+```
+a wide dark cloak covered with stars and a crescent moon, spread out like wings, a skull in its hood, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 463 · `pfade/fl1.jpg` · 1:1
+Verwendung: Pfad-Stufe Offene Gräber
+
+```
+three open graves side by side with skeletal arms reaching up out of each of them, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 464 · `pfade/fl2.jpg` · 1:1
+Verwendung: Pfad-Stufe Reiche Ernte
+
+```
+a skeleton reaper with a scythe cutting a sheaf of bones instead of corn, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 465 · `pfade/fl3.jpg` · 1:1
+Verwendung: Pfad-Stufe Wimmelnde Flut
+
+```
+a tight heap of many small skulls swarming over each other like ants, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 466 · `pfade/fl4.jpg` · 1:1
+Verwendung: Pfad-Stufe Endloser Zug
+
+```
+a long winding column of skeletons with banners marching over hills into the far distance, seen from above, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 467 · `pfade/au1.jpg` · 1:1
+Verwendung: Pfad-Stufe Gehärtet
+
+```
+a breastplate on an anvil, a hammer striking it, sparks flying, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 468 · `pfade/au2.jpg` · 1:1
+Verwendung: Pfad-Stufe Geschärft
+
+```
+a long sword standing upright with a gleaming sharp edge, a whetstone beside the blade, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 469 · `pfade/au3.jpg` · 1:1
+Verwendung: Pfad-Stufe Seelenpanzer
+
+```
+a suit of plate armour with no one inside, pale ghosts circling around it as a protecting ring, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 470 · `pfade/au4.jpg` · 1:1
+Verwendung: Pfad-Stufe Auserwählte
+
+```
+a kneeling skeleton knight being crowned with a laurel wreath by a skeletal hand from above, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 471 · `pfade/hx1.jpg` · 1:1
+Verwendung: Pfad-Stufe Tiefer Brunnen
+
+```
+a very deep round stone well seen from above at an angle, a glowing light far down at the bottom, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 472 · `pfade/hx2.jpg` · 1:1
+Verwendung: Pfad-Stufe Dunkle Macht
+
+```
+a skeletal fist from which jagged lightning bursts in all directions, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 473 · `pfade/hx3.jpg` · 1:1
+Verwendung: Pfad-Stufe Rascher Geist
+
+```
+an hourglass with a tiny skull in it, its sand rushing down in a whirl, wings on both sides, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 474 · `pfade/hx4.jpg` · 1:1
+Verwendung: Pfad-Stufe Seelensturm
+
+```
+a whirlwind made of screaming ghost faces, seen from the side, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 475 · `pfade/ei1.jpg` · 1:1
+Verwendung: Pfad-Stufe Totenmarsch
+
+```
+a skeleton drummer in full stride leading a march, beating a drum hanging at his side, seen from the side, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 476 · `pfade/ei2.jpg` · 1:1
+Verwendung: Pfad-Stufe Flinke Glieder
+
+```
+a skeletal hand snatching a flying arrow out of the air, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 477 · `pfade/ei3.jpg` · 1:1
+Verwendung: Pfad-Stufe Hetzjagd
+
+```
+two skeletal hounds running at full stretch, seen from the side, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 478 · `pfade/ei4.jpg` · 1:1
+Verwendung: Pfad-Stufe Anlauf
+
+```
+a skeleton rider with a lowered lance charging on a skeletal horse, seen from the side, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 479 · `pfade/bo1.jpg` · 1:1
+Verwendung: Pfad-Stufe Zähe Knochen
+
+```
+a massive thigh bone wrapped in iron bands, an axe blade breaking on it, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 480 · `pfade/bo2.jpg` · 1:1
+Verwendung: Pfad-Stufe Geschlossene Reihen
+
+```
+a closed row of four skeleton warriors behind overlapping round shields, spears pointing forward, seen from the front, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 481 · `pfade/bo3.jpg` · 1:1
+Verwendung: Pfad-Stufe Unverwüstlich
+
+```
+a broken skull whose cracks are closing again, held together with iron staples, a small plant growing from it, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
+
+#### Nr. 482 · `pfade/bo4.jpg` · 1:1
+Verwendung: Pfad-Stufe Band des Phylakteriums
+
+```
+a glowing reliquary jar with a chain running from it to a crowned skull, one single large bold motif, centered and filling most of the picture, clearly readable at small size, plain off-white paper background, no frame, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on off-white paper, monochrome, high contrast, grim, macabre, memento mori, no text, no lettering
+```
 
 ### 0 Neu am 24.12.2026: Das Lied der Sieben
 
@@ -253,48 +663,6 @@ Verwendung: Gruftfürst (Kommandeur, Aura Bollwerk)
 
 ```
 half-length portrait of a crowned skeleton prince in heavy plate armour with a great shield and a war hammer, in front of a megalithic stone chamber, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
-```
-
-#### Nr. 213 · `icons/pfad_schatten.png` · 1:1
-Verwendung: Lich-Pfad Schatten (Schleichen)
-
-```
-a hooded figure melting into its own long shadow, a sleeping watchman's lantern on the ground, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
-```
-
-#### Nr. 214 · `icons/pfad_flut.png` · 1:1
-Verwendung: Lich-Pfad Flut (Masse statt Klasse)
-
-```
-an endless crowd of skeletons pouring out of open graves like a wave, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
-```
-
-#### Nr. 215 · `icons/pfad_auslese.png` · 1:1
-Verwendung: Lich-Pfad Auslese (Klasse statt Masse)
-
-```
-a single crowned skeleton knight standing on a heap of broken weapons, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
-```
-
-#### Nr. 216 · `icons/pfad_hexerei.png` · 1:1
-Verwendung: Lich-Pfad Hexerei (aktive Fähigkeiten)
-
-```
-a skeletal hand holding a burning soul flame above an open book of spells, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
-```
-
-#### Nr. 217 · `icons/pfad_eile.png` · 1:1
-Verwendung: Lich-Pfad Eile (Beweglichkeit)
-
-```
-a skeleton horse in full gallop with flying mane, seen from the side, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
-```
-
-#### Nr. 218 · `icons/pfad_bollwerk.png` · 1:1
-Verwendung: Lich-Pfad Bollwerk (schwer, untötbar)
-
-```
-a wall of overlapping coffin-lid shields with a skull looking over the rim, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
 ```
 
 #### Nr. 219 · `icons/merkmal_meuchler.png` · 1:1

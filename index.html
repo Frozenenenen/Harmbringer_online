@@ -212,6 +212,10 @@
   .crest { vertical-align: middle; mix-blend-mode: multiply; margin-right: 3px; }
   .mBanner { margin: -20px -26px 12px; height: 150px; background: #2b2116 center 45% / cover no-repeat; border-bottom: 2px solid #2b2116; }
   .bPic { float: left; width: 84px; height: 63px; margin: 0 8px 4px 0; background: center / cover no-repeat; border: 1px solid rgba(43,33,22,.5); }
+  .rPic { float: left; width: 72px; height: 72px; margin: 0 9px 4px 0; background: center / cover no-repeat; mix-blend-mode: multiply; }
+  .rOpt::after { content: ''; display: block; clear: both; } .rSlot.locked .rPic { opacity: .55; }
+  .sPic { display: block; width: 64px; height: 64px; margin: 0 auto 4px; background: center / cover no-repeat; mix-blend-mode: multiply; } .sStep.locked .sPic { opacity: .5; }
+  .sEmblem { width: 46px; height: 46px; vertical-align: middle; margin-right: 6px; mix-blend-mode: multiply; }
   .bCard.unbuilt .bPic { filter: grayscale(1) opacity(.55); }
   .artPic { width: 56px; height: 56px; float: left; margin: 0 8px 0 0; mix-blend-mode: multiply; }
   .sealPic { width: 40px; height: 40px; float: right; margin-left: 6px; mix-blend-mode: multiply; }
@@ -490,7 +494,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 198, "date": "2026-12-24", "changes": [{"date": "24.12. 15:52", "text": "Das Lied der Sieben: Erbinnen, Lied am Brocken, Heidekönigin als Zeugin"}, {"date": "24.12. 15:38", "text": "Bild-Prompts zum Lied der Sieben (Nr. 417–430)"}, {"date": "24.12. 15:31", "text": "Entwurf: Das Lied der Sieben"}, {"date": "24.12. 15:30", "text": "21 Bild-Prompts überarbeitet"}, {"date": "24.12. 15:25", "text": "Geschichte: Rache an den Hexen vom Brocken, drei Erinnerungen, neuer Schluss"}, {"date": "24.12. 13:11", "text": "45 Story-Bilder in zweiter Fassung"}, {"date": "24.12. 02:20", "text": "45 Bild-Prompts neu gedacht"}, {"date": "24.12. 02:11", "text": "Alle Story-Bilder geprüft, Bergedorf retuschiert, Liste zum Überarbeiten ergänzt"}, {"date": "24.12. 01:24", "text": "Story-Bilder Nr. 162–204 eingebaut, alle Orte haben ein Bild"}, {"date": "24.12. 00:12", "text": "Bild-Prompts Nr. 162–204 überarbeitet"}, {"date": "23.12. 23:58", "text": "Acht Story-Bilder neu erzeugt (Gardelegen, Dümmer, Rendsburg, Wismar, Quedlinburg, Waren, Emden, Lehnin)"}, {"date": "23.12. 23:29", "text": "Story-Bilder Nr. 084–104 und 133–161 eingebaut (50 Orte)"}]};
+const BUILD = {"version": 199, "date": "2026-12-24", "changes": [{"date": "24.12. 16:19", "text": "Bild-Prompts und Bildplätze für Forschung und Pfade des Lichs"}, {"date": "24.12. 15:52", "text": "Das Lied der Sieben: Erbinnen, Lied am Brocken, Heidekönigin als Zeugin"}, {"date": "24.12. 15:38", "text": "Bild-Prompts zum Lied der Sieben (Nr. 417–430)"}, {"date": "24.12. 15:31", "text": "Entwurf: Das Lied der Sieben"}, {"date": "24.12. 15:30", "text": "21 Bild-Prompts überarbeitet"}, {"date": "24.12. 15:25", "text": "Geschichte: Rache an den Hexen vom Brocken, drei Erinnerungen, neuer Schluss"}, {"date": "24.12. 13:11", "text": "45 Story-Bilder in zweiter Fassung"}, {"date": "24.12. 02:20", "text": "45 Bild-Prompts neu gedacht"}, {"date": "24.12. 02:11", "text": "Alle Story-Bilder geprüft, Bergedorf retuschiert, Liste zum Überarbeiten ergänzt"}, {"date": "24.12. 01:24", "text": "Story-Bilder Nr. 162–204 eingebaut, alle Orte haben ein Bild"}, {"date": "24.12. 00:12", "text": "Bild-Prompts Nr. 162–204 überarbeitet"}, {"date": "23.12. 23:58", "text": "Acht Story-Bilder neu erzeugt (Gardelegen, Dümmer, Rendsburg, Wismar, Quedlinburg, Waren, Emden, Lehnin)"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -2319,7 +2323,7 @@ const Base = {
         const opts = DATA.upgrades.filter(u => u.slot === sl), lvl = opts[0].level, locked = this.level(k) < lvl;
         const card = u => {
           const own = Upgrades.has(u.id), rv = Upgrades.rival(u), swap = rv && Upgrades.has(rv.id), run = r && r.id === u.id, b = Upgrades.blocker(u);
-          return `<div class="rOpt ${own ? 'own' : ''} ${run ? 'run' : ''} ${swap && !run ? 'other' : ''}"><b>${own ? '✔ ' : ''}${esc(u.name)}</b> <span class="small">· ${DATA.unitGroups[u.group] === '*' ? 'alle' : u.group === 'lich' ? 'Lich' : GROUP_NAMES[u.group] || u.group}</span>
+          return `<div class="rOpt ${own ? 'own' : ''} ${run ? 'run' : ''} ${swap && !run ? 'other' : ''}">${Art.has('forschung', u.id) ? `<div class="rPic" style="background-image:url(${Art.url('forschung', u.id)})"></div>` : ''}<b>${own ? '✔ ' : ''}${esc(u.name)}</b> <span class="small">· ${DATA.unitGroups[u.group] === '*' ? 'alle' : u.group === 'lich' ? 'Lich' : GROUP_NAMES[u.group] || u.group}</span>
             <div class="small">${esc(u.text)}</div>
             ${own ? '' : run ? `<div class="bBusy">Wird erforscht: noch ${r.daysLeft} ${r.daysLeft === 1 ? 'Tag' : 'Tage'}</div>`
               : `<div class="small">${cost(u.cost)} · ${Upgrades.days(u)} Tage</div><button data-upg="${u.id}" ${b ? 'disabled' : ''} title="${b || ''}">${swap ? 'Stattdessen erforschen' : 'Erforschen'}</button>${b && !locked && b !== 'Es wird schon geforscht' ? ` <span class="small bad">${esc(b)}</span>` : ''}`}</div>`;
@@ -2336,9 +2340,9 @@ const Base = {
     const c = game.campaign, won = DATA.nodes.filter(n => n.type !== 'PHYLACTERY' && Campaign.isConquered(n)).length, free = Skills.free();
     const paths = Object.entries(DATA.skills).map(([k, p]) => {
       const steps = p.steps.map((st, i) => { const s2 = { ...st, path: k, i }, own = Skills.has(st.id), b = Skills.blocker(s2);
-        return `${i ? '<span class="sArrow">›</span>' : ''}<button class="sStep ${own ? 'own' : b ? 'locked' : 'open'}" data-skill="${st.id}" ${own || b ? 'disabled' : ''} title="${esc(st.text)}${own ? '' : b ? ' – ' + b : ' – klicken zum Lernen'}"><b>${esc(st.name)}</b><span>${esc(st.text)}</span></button>`; }).join('');
+        return `${i ? '<span class="sArrow">›</span>' : ''}<button class="sStep ${own ? 'own' : b ? 'locked' : 'open'}" data-skill="${st.id}" ${own || b ? 'disabled' : ''} title="${esc(st.text)}${own ? '' : b ? ' – ' + b : ' – klicken zum Lernen'}">${Art.has('pfade', st.id) ? `<i class="sPic" style="background-image:url(${Art.url('pfade', st.id)})"></i>` : ''}<b>${esc(st.name)}</b><span>${esc(st.text)}</span></button>`; }).join('');
       const n = p.steps.filter(st => Skills.has(st.id)).length;
-      return `<div class="sPath ${n ? 'has' : ''}"><div class="sHead"><span class="sIcon">${p.icon}</span><b>${esc(p.name)}</b> <span class="small">${n} / ${p.steps.length} · ${esc(p.text)}</span></div><div class="sSteps">${steps}</div></div>`;
+      return `<div class="sPath ${n ? 'has' : ''}"><div class="sHead">${Art.has('icons', 'pfad_' + k) ? `<img class="sEmblem" src="${Art.url('icons', 'pfad_' + k)}" alt="">` : `<span class="sIcon">${p.icon}</span>`}<b>${esc(p.name)}</b> <span class="small">${n} / ${p.steps.length} · ${esc(p.text)}</span></div><div class="sSteps">${steps}</div></div>`;
     }).join('');
     const cmds = COMMANDER_TYPES.filter(t => DATA.units[t].aura && (Knowledge.known(t) || c.army.some(u => u.type === t))).map(t => `<span class="uchip" title="${esc(AURAS[DATA.units[t].aura].text)}"><i style="background:${DATA.units[t].color}"></i>${esc(DATA.units[t].name)}: ${AURAS[DATA.units[t].aura].name}</span>`).join('');
     return `<p><b>${free}</b> ${free === 1 ? 'Punkt' : 'Punkte'} frei (${Skills.owned().length} von ${Skills.points()} vergeben). <span class="small">Der Lich wächst mit seinen Eroberungen: ${won} ${won === 1 ? 'Ort' : 'Orte'} erobert, der nächste Punkt kommt bei ${Skills.nextAt()}. Es gibt 24 Stufen, aber höchstens 20 Punkte – wählt, wie ihr Krieg führt.</span></p>
