@@ -498,7 +498,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 210, "date": "2026-12-25", "changes": [{"date": "25.12. 00:15", "text": "42 Zinnfiguren eingebaut"}, {"date": "24.12. 22:34", "text": "Alle 69 Pappfiguren eingebaut"}, {"date": "24.12. 20:46", "text": "Figuren: Wahl zwischen Pappe und Zinn"}, {"date": "24.12. 20:43", "text": "Probe: Pappfiguren und Zinnfiguren (Taste F im Kampf)"}, {"date": "24.12. 19:58", "text": "Der Name des Lichs: fünf Bruchstücke, Fähigkeit und zweites Ende"}, {"date": "24.12. 17:44", "text": "Bilder zum Lied der Sieben, zu Forschung und Pfaden"}, {"date": "24.12. 16:50", "text": "Fensterbild ohne Lücke unter dem Schließen-Knopf"}, {"date": "24.12. 16:49", "text": "Neue Bilder: Erinnerungen, Fensterbilder, neun Einheiten"}, {"date": "24.12. 16:24", "text": "UI-Bilder auf Spielgröße verkleinert, Vorschaubilder für die Galerie"}, {"date": "24.12. 16:21", "text": "Forschungs- und Pfadbilder: kleinere Auflösung"}, {"date": "24.12. 16:20", "text": "Forschung und Pfade: Bildplätze verfeinert"}, {"date": "24.12. 16:19", "text": "Bild-Prompts und Bildplätze für Forschung und Pfade des Lichs (Nr. 213–218, 431–482)"}]};
+const BUILD = {"version": 211, "date": "2026-12-25", "changes": [{"date": "25.12. 00:32", "text": "Kamera per Maus am Rand: auch rechts und unten"}, {"date": "25.12. 00:15", "text": "42 Zinnfiguren eingebaut"}, {"date": "24.12. 22:34", "text": "Alle 69 Pappfiguren eingebaut"}, {"date": "24.12. 20:46", "text": "Figuren: Wahl zwischen Pappe und Zinn"}, {"date": "24.12. 20:43", "text": "Probe: Pappfiguren und Zinnfiguren (Taste F im Kampf)"}, {"date": "24.12. 19:58", "text": "Der Name des Lichs: fünf Bruchstücke, Fähigkeit und zweites Ende"}, {"date": "24.12. 17:44", "text": "Bilder zum Lied der Sieben, zu Forschung und Pfaden"}, {"date": "24.12. 16:50", "text": "Fensterbild ohne Lücke unter dem Schließen-Knopf"}, {"date": "24.12. 16:49", "text": "Neue Bilder: Erinnerungen, Fensterbilder, neun Einheiten"}, {"date": "24.12. 16:24", "text": "UI-Bilder auf Spielgröße verkleinert, Vorschaubilder für die Galerie"}, {"date": "24.12. 16:21", "text": "Forschungs- und Pfadbilder: kleinere Auflösung"}, {"date": "24.12. 16:20", "text": "Forschung und Pfade: Bildplätze verfeinert"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -8217,7 +8217,7 @@ function initInput() {
   canvas.addEventListener('lostpointercapture', () => { inp.rmb = false; });
   window.addEventListener('pointercancel', releaseAll);
   document.addEventListener('visibilitychange', () => { if (document.hidden) releaseAll(); });
-  document.addEventListener('mouseleave', () => { inp.overCanvas = false; });
+  document.addEventListener('mouseleave', () => { inp.overCanvas = inp.overBar = false; });
   window.addEventListener('pointerup', e => {
     if (e.button === 2) inp.rmb = false;
     if (e.button === 0 && e.target === canvas && Math.hypot(e.clientX - inp.downX, e.clientY - inp.downY) < 6) onLeftClick(e);
@@ -8232,6 +8232,8 @@ function initInput() {
       inp.lastX = e.clientX; inp.lastY = e.clientY;
     }
     inp.mx = e.clientX; inp.my = e.clientY; inp.overCanvas = e.target === canvas;
+    // The bars cover the right and lower screen edge: the outermost strip still scrolls there, unless something is dragged.
+    inp.overBar = !inp.overCanvas && !e.buttons && !!(e.target.closest && e.target.closest('#sidebar, #header, #bottomBar, #battleBar, #battleButtons'));
     if (e.target === canvas) onHover(e); else { $('edgeTip').classList.add('hidden'); if (game.mode === 'battle' && !(e.target.closest && e.target.closest('#initBar'))) UI.renderHoverCard(null); }
   });
   canvas.addEventListener('wheel', e => { e.preventDefault(); game.view.cam.zoom(e.deltaY); }, { passive: false });
@@ -8458,9 +8460,12 @@ function frame(now) {
   if (fpsAcc >= 0.5) { game.fps = fpsFrames / fpsAcc; fpsAcc = 0; fpsFrames = 0; }
   const v = game.view;
   let keys = (game.mode === 'world' || game.mode === 'battle' || game.mode === 'travel' || game.mode === 'end') ? game.input.keys : new Set();
-  // Mouse at the screen edge moves the camera (only over the 3D view, not while rotating).
+  // Mouse at the screen edge moves the camera (over the 3D view or the bars, not while rotating).
+  // Over a bar it starts after a moment, so a quick move to a button does not shift the map.
   const inp = game.input, E = 10;
-  if (inp.overCanvas && !inp.rmb && document.hasFocus() && (game.mode === 'world' || game.mode === 'battle') && $('modal').classList.contains('hidden')) {
+  const atEdge = inp.mx <= E || inp.my <= E || inp.mx >= innerWidth - 1 - E || inp.my >= innerHeight - 1 - E;
+  inp.barTime = inp.overBar && atEdge ? (inp.barTime || 0) + dt : 0;
+  if ((inp.overCanvas || inp.barTime > 0.2) && !inp.rmb && document.hasFocus() && (game.mode === 'world' || game.mode === 'battle') && $('modal').classList.contains('hidden')) {
     const edge = new Set(keys);
     if (inp.mx <= E) edge.add('KeyA'); if (inp.mx >= innerWidth - 1 - E) edge.add('KeyD');
     if (inp.my <= E) edge.add('KeyW'); if (inp.my >= innerHeight - 1 - E) edge.add('KeyS');
