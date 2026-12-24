@@ -5,7 +5,7 @@ Stand und Prompts für alle Bilder der Oberfläche. Kevin erzeugt die Bilder, Cl
 - **Offene Bilder stehen oben**, erledigte unten. Neue Bilder kommen in die offene Liste.
 - **Ablage:** Kevin gibt die Bilder an Claude; Claude legt sie als JPG unter `assets/ui/<Dateiname>` ab (Endung `.jpg`, auch wo unten `.png` steht), führt `python tools/build_ui_art.py` aus (Liste fürs Spiel, Papier der Strichzeichnungen wird weiß) – dann zeigt das Spiel sie automatisch.
 - **Format:** PNG oder JPG, so groß wie möglich. Auflösung egal, das Verhältnis zählt. Claude verkleinert.
-- **Nummern** (Kevin, 18.11.2026): Jedes Bild hat eine feste Nummer (Nr. 001 bis Nr. 416), zum Wiederfinden per Suche, z. B. „Nr. 042“. Die Nummer bleibt, auch wenn ein Bild nach „Erledigt“ wandert oder umsortiert wird. Neue Bilder bekommen die nächste freie Nummer – zuletzt vergeben: **Nr. 416**.
+- **Nummern** (Kevin, 18.11.2026): Jedes Bild hat eine feste Nummer (Nr. 001 bis Nr. 430), zum Wiederfinden per Suche, z. B. „Nr. 042“. Die Nummer bleibt, auch wenn ein Bild nach „Erledigt“ wandert oder umsortiert wird. Neue Bilder bekommen die nächste freie Nummer – zuletzt vergeben: **Nr. 430**.
 - **Später überarbeiten:** Bilder, die nicht ganz passen, bleiben drin und stehen in der Liste „Später überarbeiten“ (vor „Erledigt“).
 - **Seitenverhältnis nie im Prompt** (Kevin, 18.11.2026): Das Verhältnis wird im Bildprogramm vor dem Erzeugen eingestellt, der Prompt kann es nicht mehr ändern. Es steht deshalb nur in der Überschrift hinter dem Dateinamen (z. B. „· 21:9“) – dort ablesen und im Programm einstellen. Prompts beschreiben nur Motiv, Standpunkt und Stil.
 - **Symbole:** schwarze Linien auf hellem Papier. Claude legt sie im Spiel per „Multiplizieren“ über den Papiergrund, ein freigestellter Hintergrund ist nicht nötig.
@@ -55,7 +55,109 @@ saturated colors, bright colors, photo, 3d render, glossy, modern, anime, cartoo
 
 ## Offen
 
-42 Bilder. Reihenfolge = Priorität (Abschnitt 1–4 machen das UI schon spürbar schöner). Abschnitt 0 sind die neuesten.
+56 Bilder. Reihenfolge = Priorität (Abschnitt 1–4 machen das UI schon spürbar schöner). Abschnitt 0 sind die neuesten.
+
+### 0 Neu am 24.12.2026: Das Lied der Sieben
+
+Entwurf im Design-Dokument („Hintergrund / Lore“). Etappe 1: Nr. 417–424, Etappe 2: Nr. 425–430.
+
+#### Nr. 417 · `story/erbin_teufelsmoor.jpg` · 21:9
+Verwendung: Etappe 1: Erbin im Teufelsmoor besiegt (Strophe Wasser)
+
+```
+A living old woman in a wet hooded cloak stands up to her waist in a black bog pool, sings with an open mouth and lets water run through her raised fingers; the rings on the water around her stand still like frozen. On the near bank in the foreground two skeletons wait, seen from behind. Dusk, mist, viewpoint: on the bank at eye level, dead birch trees and flat moor behind her, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
+
+#### Nr. 418 · `story/erbin_arendsee.jpg` · 21:9
+Verwendung: Etappe 1: Erbin am Arendsee besiegt (Strophe Salz)
+
+```
+A living young woman in a plain hooded cloak kneels on a lake shore and draws a wide circle of white salt around herself with her hand, singing. Outside the circle skeletons stand shoulder to shoulder and cannot step over the white line. Night, moonlight, viewpoint: outside the circle at eye level, behind her a wide dark lake, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
+
+#### Nr. 419 · `story/erbin_hameln.jpg` · 21:9
+Verwendung: Etappe 1: Erbin bei Hameln besiegt (Strophe Atem)
+
+```
+A living woman with long loose hair stands on a bare hill and sings; her breath streams out of her open mouth as a long white cloud over the land and bends the grass and trees before it. In front of her skeletons in rags lean against the wind and are pushed back. Autumn evening, viewpoint: on the hillside at eye level, seen from the side, far below a medieval town on a river, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
+
+#### Nr. 420 · `story/erbin_teufelsmauer.jpg` · 21:9
+Verwendung: Etappe 1: Erbin an der Teufelsmauer besiegt (Strophe Stein)
+
+```
+A living strong middle-aged woman in a hooded cloak presses both palms against a high jagged sandstone cliff wall and sings; at her feet several skeletons are half enclosed in the rock, only skulls and arms stick out of the stone. Grey evening, viewpoint: at the foot of the rock wall at eye level, the long row of bizarre rocks runs over the hill into the distance, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
+
+#### Nr. 421 · `story/erbin_hexentanzplatz.jpg` · 21:9
+Verwendung: Etappe 1: Erbin am Hexentanzplatz besiegt (Strophe Feuer)
+
+```
+A living woman with wild hair and a torn dress stands with raised arms in front of a wall of high flames that she sings up out of the ground in a half circle. On the other side of the flames stands the dark outline of a lich, a tall skeletal king with an iron crown. Night, viewpoint: on a rocky plateau at eye level behind the woman, who is seen from behind, beyond the flames a deep gorge, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
+
+#### Nr. 422 · `story/erbin_schierke.jpg` · 21:9
+Verwendung: Etappe 1: Erbin in Schierke besiegt (Strophe Kräuter)
+
+```
+A living old village woman with a kind wrinkled face sits calmly at a wooden table in a low cottage and binds a bundle of herbs; many bundles of herbs hang from the ceiling beams. In the open door behind her stands a lich, a skeletal king with a bare skull face and an iron crown, and has to bow his head under the low lintel. Evening, light from the hearth fire, viewpoint: inside the cottage at the height of the table, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
+
+#### Nr. 423 · `story/heidekoenigin_zeugin.jpg` · 21:9
+Verwendung: Etappe 1: Die Heidekönigin fällt (Oldendorfer Totenstatt)
+
+```
+An ancient queen with long white hair, a crown of heather twigs and a cloak of moss sits exhausted against a huge megalith stone and points with an outstretched arm at the far horizon, where a single tiny fire burns on a broad mountain. In front of her stands a lich, a tall figure in a dark robe with an iron crown, seen from behind, and follows her arm with his gaze. Night, viewpoint: behind the lich at eye level, a megalithic tomb in the heath, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
+
+#### Nr. 424 · `einheiten/erbin.jpg` · 3:4
+Verwendung: Etappe 1: Erbin der Sieben (Einheit)
+
+```
+half-length portrait of a living medieval witch in a hooded cloak, singing with an open mouth and closed eyes, one hand raised, a cord with seven knots around her neck, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
+```
+
+#### Nr. 425 · `story/name_oldendorf.jpg` · 21:9
+Verwendung: Etappe 2: Namensbruchstück Oldendorf
+
+```
+A skeletal hand wipes moss and earth from the underside of a huge megalith capstone; under the moss old carved spirals, cup marks and a sun wheel appear. Torchlight, viewpoint: inside a low megalithic burial chamber close to the stone, looking slightly up, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
+
+#### Nr. 426 · `story/name_pestrup.jpg` · 21:9
+Verwendung: Etappe 2: Namensbruchstück Pestrup
+
+```
+A skeletal hand lifts a broad bronze-age arm ring, engraved with spirals and ships, out of the ashes of a broken clay urn. Around it lie bronze pins and burnt bones. Viewpoint: close, looking down at a slight angle into an opened small grave, behind it blurred many round grave mounds in the evening light, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
+
+#### Nr. 427 · `story/name_steinhaeuser.jpg` · 21:9
+Verwendung: Etappe 2: Namensbruchstück Sieben Steinhäuser
+
+```
+A lich, a skeletal king with an iron crown and a dark robe, kneels in front of the low entrance of a megalithic tomb and holds his ear against the stone as if he were listening. Pale breath of mist comes out of the dark entrance. Night, moonlight, viewpoint: beside the tomb at eye level, seen from the side, more great stone tombs in the heath behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
+
+#### Nr. 428 · `story/name_ebstorf.jpg` · 21:9
+Verwendung: Etappe 2: Namensbruchstück Ebstorf
+
+```
+A bony finger points at a tiny drawing of a grave mound with a crown on it on a huge old parchment map with rivers, towers and beasts; a candle held in another skeletal hand lights the spot. Night, viewpoint: very close in front of the map at eye level, seen at a slight angle, the edges of the map vanish in the darkness, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
+
+#### Nr. 429 · `story/name_merseburg.jpg` · 21:9
+Verwendung: Etappe 2: Namensbruchstück Merseburg
+
+```
+A living old monk in a hooded robe kneels on the floor of a dark library and holds up an open old book with both hands, his eyes shut in fear. A lich, a skeletal king with a bare skull face and an iron crown, bends over the book and opens his jaw to read aloud; the candle flames all bend away from him. Night, viewpoint: in the library at eye level, seen from the side, shelves with chained books, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
+
+#### Nr. 430 · `story/finale_name.jpg` · 21:9
+Verwendung: Etappe 2: Zweites Ende (den Namen aussprechen)
+
+```
+On a bare mountain top at sunrise an empty dark robe and an iron crown lie on the granite, fine dust blows away from them in the wind into the light. Beside them stands the faint transparent figure of a living bearded bronze-age prince in a fur cloak, who looks at the rising sun with a calm face. Viewpoint: on the mountain top at eye level, seen from the side, the wide plain far below in the morning light, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
 
 ### 0 Neu am 24.12.2026: Die Rache des Lichs
 
