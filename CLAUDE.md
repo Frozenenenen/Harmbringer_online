@@ -21,7 +21,7 @@ Fantasy-Taktikspiel mit norddeutscher Mythologie: Ein Lich erwacht 1371 im Hüge
 | `prototypes/einheitenbuch/` | Einheitenbuch (Lesbarkeit der Einheiten) |
 | `assets/figures/` | Figuren aus dem Godot-Projekt, verkleinert mit `tools/slim_figures.py` (Betrachter: `prototypes/figuren/`) |
 | `assets/figures/Generated/` | **Eigene Low-Poly-Figuren aller Einheiten** aus `tools/build_units.py` (einheitlicher Stil, echte Größenverhältnisse: Mensch 1,8) – das sind die Figuren im Spiel |
-| `assets/ui/<Ordner>/` | Gezeichnete UI-Bilder (Banner, Symbole, Wappen, Siegel, Gebäude, Artefakte, Einheitenbilder), Liste fürs Spiel in `data/ui_art.js` (`python tools/build_ui_art.py` nach jedem neuen Bild, auch nach neuen Story-Bildern: verkleinert UI-Bilder auf Spielgröße und schreibt Vorschaubilder nach `assets/story/thumb/`) |
+| `assets/ui/<Ordner>/` | Gezeichnete UI-Bilder (Banner, Symbole, Wappen, Siegel, Gebäude, Artefakte, Einheitenbilder, Fensterbilder), Liste fürs Spiel in `data/ui_art.js` (`python tools/build_ui_art.py` nach jedem neuen Bild, auch nach neuen Story-Bildern: verkleinert UI-Bilder auf Spielgröße und schreibt Vorschaubilder nach `assets/story/thumb/`) |
 | `data/portraits.js` | Einheitenbilder (Rekrutieren, Einheitenkarte), gerendert mit `tools/render_portraits.py` aus den Generated-Figuren |
 | `data/figures/<einheit>.js` | Figuren fürs Kampffeld (Base64-GLB, beim Kampfstart per `<script>` nachgeladen), erzeugt mit `tools/build_game_figures.py` |
 | `BUGS.md` | Fehlerliste (von Kevin gemeldete Fehler und ihr Status) |

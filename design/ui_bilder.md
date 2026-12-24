@@ -55,7 +55,7 @@ saturated colors, bright colors, photo, 3d render, glossy, modern, anime, cartoo
 
 ## Offen
 
-108 Bilder. Reihenfolge = Priorität (Abschnitt 1–4 machen das UI schon spürbar schöner). Abschnitt 0 sind die neuesten.
+92 Bilder. Reihenfolge = Priorität (Abschnitt 1–4 machen das UI schon spürbar schöner). Abschnitt 0 sind die neuesten.
 
 **Größen im Spiel (24.12.2026):** `tools/build_ui_art.py` verkleinert UI-Bilder selbst auf rund das Dreifache der Anzeigegröße: Einheiten 300 × 400, Gebäude 320 × 240, Artefakte, Siegel, Forschung und Pfade 256 × 256, Wappen 160 × 160, Symbole 128 × 128. Banner und Story-Bilder bleiben groß; für die Bilder-Galerie entstehen Vorschaubilder in `assets/story/thumb/`. Große Originale: Git-Verlauf bis Version 201 und Kevins ComfyUI-Ordner.
 
@@ -571,37 +571,6 @@ Verwendung: Etappe 2: Zweites Ende (den Namen aussprechen)
 On a bare mountain top at sunrise an empty dark robe and an iron crown lie on the granite, fine dust blows away from them in the wind into the light. Beside them stands the faint transparent figure of a living bearded bronze-age prince in a fur cloak, who looks at the rising sun with a calm face. Viewpoint: on the mountain top at eye level, seen from the side, the wide plain far below in the morning light, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
 ```
 
-### 0 Neu am 24.12.2026: Die Rache des Lichs
-
-Kevins Wunsch: Warum der Brocken das Ziel ist. Texte sind eingebaut, bis zum Bild erscheint der Platzhalter mit Titel.
-
-#### Nr. 413 · `story/erinnerung_fuerst.jpg` · 21:9
-Verwendung: Erinnerung 1 (nach 4 Eroberungen)
-
-```
-A living Bronze Age prince with a stern gaunt face, a long beard, a gold neck ring and a heavy fur cloak stands on a grave mound and stretches out one open hand. All around him the heath, the crops and the trees wither away from his feet outward; a few living villagers in simple woollen tunics sink to their knees, weak and hollow-cheeked. Dusk, viewpoint: at the foot of the mound at eye level, looking slightly up at the prince, thatched longhouses in the distance, northern Germany in the Bronze Age, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
-```
-
-#### Nr. 414 · `story/erinnerung_sieben.jpg` · 21:9
-Verwendung: Erinnerung 2 (nach 10 Eroberungen)
-
-```
-Seven living women in long hooded cloaks stand in a wide ring around a great fire and sing with open mouths. In the middle beside the fire a bearded Bronze Age prince in a fur cloak is forced to his knees; two living warriors hold him down with crossed bronze spears. A line of white salt on the ground closes the ring. Night, viewpoint: outside the ring at eye level, open heath with juniper bushes, on the far horizon a single broad bare mountain with a tiny fire on its top, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
-```
-
-#### Nr. 415 · `story/erinnerung_bann.jpg` · 21:9
-Verwendung: Erinnerung 3 (nach 18 Eroberungen)
-
-```
-A bearded Bronze Age prince lies bound with ropes in a stone burial chamber and stares up with wide open living eyes. Above him six men push a huge flat capstone over the opening. At the edge kneels an old woman in a hooded cloak and closes the lid of a small bronze vessel, from which pale light shines. Night, torchlight, viewpoint: from inside the burial chamber at the feet of the prince, looking up at the opening and the night sky, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
-```
-
-#### Nr. 416 · `story/finale_heimkehr.jpg` · 21:9
-Verwendung: Finale, letztes Bild
-
-```
-A young living girl in a ragged hooded cloak kneels alone in a wide field of ash on a bare mountain top and blows gently into one last small glowing ember between her hands. Around her lie burnt logs and broken brooms. Night before dawn, viewpoint: on the mountain top at eye level beside the girl, behind her the wide dark plain far below to the horizon, on it one tiny distant grave mound, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
-```
 
 ### 0 Neu am 18.11.2026 (abends): Story-Bilder für jeden Ort, jedes Artefakt und jeden Kommandeur
 
@@ -611,60 +580,18 @@ Kevins Wunsch: Jeder Ort, jedes Artefakt und jeder Kommandeur bekommt ein Story-
 
 ### 0 Neu am 15.11.2026: Spielstile, Skillbaum, Schleichen
 
-#### Nr. 205 · `einheiten/nachzehrer.jpg` · 3:4
-Verwendung: Nachzehrer (Meuchler)
+#### Nr. 209 · `einheiten/knochenreiter.jpg` · 3:4
+Verwendung: Knochenreiter (vorläufiges Bild eingebaut, Pferd lebt noch)
 
 ```
-half-length portrait of a gaunt undead revenant wrapped in a torn burial shroud, chewing on the end of the shroud, sunken face, long clawed fingers, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
-```
-
-#### Nr. 206 · `einheiten/gruftwaechter.jpg` · 3:4
-Verwendung: Gruftwächter (Schildwache)
-
-```
-half-length portrait of a skeleton guard with a bare skull in a kettle helmet and mail, holding a wooden coffin lid with an iron cross as a tower shield in front of him, a hammer in the other hand, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
+a skeleton warrior with a bare skull in a kettle helmet, with a lance and a round shield, rides the skeleton of a horse: the horse has a bare long horse skull with empty eye sockets, bare neck bones and open ribs, seen from the front at an angle, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
 ```
 
 #### Nr. 207 · `einheiten/knochentrommler.jpg` · 3:4
 Verwendung: Knochentrommler
 
 ```
-half-length portrait of a skeleton drummer in a pointed cap beating a drum with two thigh bones, a skull tied to the drum, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
-```
-
-#### Nr. 208 · `einheiten/knochenhexer.jpg` · 3:4
-Verwendung: Knochenhexer
-
-```
-half-length portrait of a skeleton sorcerer in a hooded robe with a bone staff, a ball of fog swirling in his open hand, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
-```
-
-#### Nr. 209 · `einheiten/knochenreiter.jpg` · 3:4
-Verwendung: Knochenreiter
-
-```
-portrait of a skeleton rider with a bare skull in a kettle helmet, with lance and round shield on a skeletal horse, horse and rider seen from the front at an angle, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
-```
-
-#### Nr. 210 · `einheiten/nachtvogt.jpg` · 3:4
-Verwendung: Nachtvogt (Kommandeur, Aura Schatten)
-
-```
-half-length portrait of a medieval executioner in a black hood and mask with a long two-handed executioner's sword, standing in deep shadow, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
-```
-
-#### Nr. 211 · `einheiten/seuchenvogt.jpg` · 3:4
-Verwendung: Seuchenvogt (Kommandeur, Aura Horde)
-
-```
-half-length portrait of an undead medieval grave digger from the plague years, gaunt rotten face, a cloth tied over his nose and mouth, a simple hood, a spade over his shoulder and a hand bell in his other hand, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
-```
-
-#### Nr. 212 · `einheiten/gruftfuerst.jpg` · 3:4
-Verwendung: Gruftfürst (Kommandeur, Aura Bollwerk)
-
-```
-half-length portrait of a crowned skeleton prince in heavy plate armour with a great shield and a war hammer, in front of a megalithic stone chamber, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
+a skeleton in a pointed cap walks upright and beats one single small medieval tabor drum that hangs at his hip on a leather strap, he strikes it with two thigh bones held in his bony hands, seen to the knees, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
 ```
 
 #### Nr. 219 · `icons/merkmal_meuchler.png` · 1:1
@@ -781,34 +708,6 @@ Verwendung: Trennlinie zwischen Abschnitten
 horizontal ornament: a femur bone with a thorn vine wound around it, ending in tiny skulls at both ends, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
 ```
 
-#### Nr. 235 · `titel.jpg` · 16:9
-Verwendung: Ladebildschirm und Titel
-
-```
-A lich, a skeletal king with a bare skull face, an iron crown and a tattered robe, rises from an opened bronze-age burial mound on a heath hill at night. Far away on the horizon a single small fire burns on a broad bare mountain. Ravens circle, bare twisted trees, mist over the heather. Viewpoint: at the foot of the mound at eye level, looking slightly up at the lich, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
-```
-
-#### Nr. 236 · `erwachen.jpg` · 16:9
-Verwendung: Fenster beim Spielstart (Erwachen)
-
-```
-Inside a dark burial chamber of stone slabs a skeletal lich in bronze jewellery and rotten robes lies on a stone bier and lifts his skull. Beside him stands a small bronze vessel from which pale light shines. Torn ropes hang from his wrists, roots hang from the ceiling, bronze grave goods. Viewpoint: inside the chamber at the height of the bier, seen from the side, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
-```
-
-#### Nr. 237 · `tod_lich.jpg` · 16:9
-Verwendung: Fenster, wenn der Lich fällt
-
-```
-A lich, a skeletal king, collapses to his knees on a battlefield and falls apart into dust, his iron crown rolls away over the ground. Pale smoke rises from him and drifts toward a small distant burial mound on the horizon. On the right a few living peasants with torches and pitchforks step back in fear. Dusk, viewpoint: on the battlefield at eye level, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
-```
-
-#### Nr. 238 · `sieg_brocken.jpg` · 16:9
-Verwendung: Endbildschirm (Brocken erreicht)
-
-```
-A lich, a skeletal king with a bare skull face, an iron crown and a long dark robe, stands alone and still on a bare mountain top among burnt-out fires, broken brooms lie in the ash around him, thin smoke rises. Far below in the plain stands his silent army of skeletons. Dawn, viewpoint: on the mountain top at eye level, seen from the side, granite boulders, wide sky, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
-```
-
 ### 2 Ressourcen-Symbole
 
 ### 3 Aktions-Symbole (Seitenleiste, Kampf)
@@ -845,6 +744,120 @@ a closed city gate seen from outside, the army turning away, single isolated mot
 
 ### 12 Einheitenbilder (Rekrutieren, Einheitenkarte, Initiativeleiste)
 
+## Später überarbeiten
+
+Kevin (19.11.2026): Bilder, die nicht ganz zum Prompt passen, bleiben vorerst drin – wichtiger ist, dass überhaupt ein Bild da ist. Hier gesammelt, damit sie später neu erzeugt werden können. Die Nummer bleibt dieselbe, die Datei wird einfach ersetzt.
+
+| Nr. | Bild | Was nicht passt | Hinweis für den neuen Prompt |
+|-|-|-|-|
+| – | – | zurzeit nichts offen | – |
+
+**Lehre für Prompts:** Kommen Untote und Lebende im selben Bild vor, überträgt das Bildprogramm „skeleton/undead“ gern auf alle Figuren. Die Lebenden deshalb ausdrücklich als lebende Menschen mit Gesichtern beschreiben (z. B. „living human townsmen with bearded faces“), möglichst früh im Prompt. Am besten hat jedes Bild eine einzige klare Idee, passend zur Pointe des Erzähltextes, mit wenigen Figuren. „Room for subtitle text“ nicht mehr schreiben (erzeugt vermutlich chinesische Untertitel).
+
+## Erledigt
+
+### Rache des Lichs, Fensterbilder, neue Einheiten (eingebaut 24.12.2026)
+
+Je zwei Varianten, die bessere eingebaut, Papierränder abgeschnitten. Nr. 061, 179 und 412 sind jetzt in dritter Fassung drin.
+
+#### Nr. 413 · `story/erinnerung_fuerst.jpg` · 21:9
+Verwendung: Erinnerung 1 (nach 4 Eroberungen)
+
+```
+A living Bronze Age prince with a stern gaunt face, a long beard, a gold neck ring and a heavy fur cloak stands on a grave mound and stretches out one open hand. All around him the heath, the crops and the trees wither away from his feet outward; a few living villagers in simple woollen tunics sink to their knees, weak and hollow-cheeked. Dusk, viewpoint: at the foot of the mound at eye level, looking slightly up at the prince, thatched longhouses in the distance, northern Germany in the Bronze Age, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
+
+#### Nr. 414 · `story/erinnerung_sieben.jpg` · 21:9
+Verwendung: Erinnerung 2 (nach 10 Eroberungen)
+
+```
+Seven living women in long hooded cloaks stand in a wide ring around a great fire and sing with open mouths. In the middle beside the fire a bearded Bronze Age prince in a fur cloak is forced to his knees; two living warriors hold him down with crossed bronze spears. A line of white salt on the ground closes the ring. Night, viewpoint: outside the ring at eye level, open heath with juniper bushes, on the far horizon a single broad bare mountain with a tiny fire on its top, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
+
+#### Nr. 415 · `story/erinnerung_bann.jpg` · 21:9
+Verwendung: Erinnerung 3 (nach 18 Eroberungen)
+
+```
+A bearded Bronze Age prince lies bound with ropes in a stone burial chamber and stares up with wide open living eyes. Above him six men push a huge flat capstone over the opening. At the edge kneels an old woman in a hooded cloak and closes the lid of a small bronze vessel, from which pale light shines. Night, torchlight, viewpoint: from inside the burial chamber at the feet of the prince, looking up at the opening and the night sky, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
+
+#### Nr. 416 · `story/finale_heimkehr.jpg` · 21:9
+Verwendung: Finale, letztes Bild
+
+```
+A young living girl in a ragged hooded cloak kneels alone in a wide field of ash on a bare mountain top and blows gently into one last small glowing ember between her hands. Around her lie burnt logs and broken brooms. Night before dawn, viewpoint: on the mountain top at eye level beside the girl, behind her the wide dark plain far below to the horizon, on it one tiny distant grave mound, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+```
+
+#### Nr. 235 · `fenster/titel.jpg` · 16:9
+Verwendung: Ladebildschirm und Titel
+
+```
+A lich, a skeletal king with a bare skull face, an iron crown and a tattered robe, rises from an opened bronze-age burial mound on a heath hill at night. Far away on the horizon a single small fire burns on a broad bare mountain. Ravens circle, bare twisted trees, mist over the heather. Viewpoint: at the foot of the mound at eye level, looking slightly up at the lich, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
+```
+
+#### Nr. 236 · `fenster/erwachen.jpg` · 16:9
+Verwendung: Fenster beim Spielstart (Erwachen)
+
+```
+Inside a dark burial chamber of stone slabs a skeletal lich in bronze jewellery and rotten robes lies on a stone bier and lifts his skull. Beside him stands a small bronze vessel from which pale light shines. Torn ropes hang from his wrists, roots hang from the ceiling, bronze grave goods. Viewpoint: inside the chamber at the height of the bier, seen from the side, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
+```
+
+#### Nr. 237 · `fenster/tod_lich.jpg` · 16:9
+Verwendung: Fenster, wenn der Lich fällt
+
+```
+A lich, a skeletal king, collapses to his knees on a battlefield and falls apart into dust, his iron crown rolls away over the ground. Pale smoke rises from him and drifts toward a small distant burial mound on the horizon. On the right a few living peasants with torches and pitchforks step back in fear. Dusk, viewpoint: on the battlefield at eye level, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
+```
+
+#### Nr. 238 · `fenster/sieg_brocken.jpg` · 16:9
+Verwendung: Endbildschirm (Brocken erreicht)
+
+```
+A lich, a skeletal king with a bare skull face, an iron crown and a long dark robe, stands alone and still on a bare mountain top among burnt-out fires, broken brooms lie in the ash around him, thin smoke rises. Far below in the plain stands his silent army of skeletons. Dawn, viewpoint: on the mountain top at eye level, seen from the side, granite boulders, wide sky, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
+```
+
+#### Nr. 205 · `einheiten/nachzehrer.jpg` · 3:4
+Verwendung: Nachzehrer (Meuchler)
+
+```
+half-length portrait of a gaunt undead revenant wrapped in a torn burial shroud, chewing on the end of the shroud, sunken face, long clawed fingers, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
+```
+
+#### Nr. 206 · `einheiten/gruftwaechter.jpg` · 3:4
+Verwendung: Gruftwächter (Schildwache)
+
+```
+half-length portrait of a skeleton guard with a bare skull in a kettle helmet and mail, holding a wooden coffin lid with an iron cross as a tower shield in front of him, a hammer in the other hand, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
+```
+
+#### Nr. 208 · `einheiten/knochenhexer.jpg` · 3:4
+Verwendung: Knochenhexer
+
+```
+half-length portrait of a skeleton sorcerer in a hooded robe with a bone staff, a ball of fog swirling in his open hand, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
+```
+
+#### Nr. 210 · `einheiten/nachtvogt.jpg` · 3:4
+Verwendung: Nachtvogt (Kommandeur, Aura Schatten)
+
+```
+half-length portrait of a medieval executioner in a black hood and mask with a long two-handed executioner's sword, standing in deep shadow, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
+```
+
+#### Nr. 211 · `einheiten/seuchenvogt.jpg` · 3:4
+Verwendung: Seuchenvogt (Kommandeur, Aura Horde)
+
+```
+half-length portrait of an undead medieval grave digger from the plague years, gaunt rotten face, a cloth tied over his nose and mouth, a simple hood, a spade over his shoulder and a hand bell in his other hand, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
+```
+
+#### Nr. 212 · `einheiten/gruftfuerst.jpg` · 3:4
+Verwendung: Gruftfürst (Kommandeur, Aura Bollwerk)
+
+```
+half-length portrait of a crowned skeleton prince in heavy plate armour with a great shield and a war hammer, in front of a megalithic stone chamber, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
+```
+
 #### Nr. 340 · `einheiten/schleuderer.jpg` · 3:4
 Verwendung: Knochenschleuderer
 
@@ -858,20 +871,6 @@ Verwendung: Ratsherr von Rungholt
 ```
 half-length portrait of a drowned undead medieval town councillor, bloated pale dead face, rich fur-trimmed robes and a gold chain covered in seaweed and shells, dark background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371, monochrome, no text, no lettering
 ```
-
-## Später überarbeiten
-
-Kevin (19.11.2026): Bilder, die nicht ganz zum Prompt passen, bleiben vorerst drin – wichtiger ist, dass überhaupt ein Bild da ist. Hier gesammelt, damit sie später neu erzeugt werden können. Die Nummer bleibt dieselbe, die Datei wird einfach ersetzt.
-
-| Nr. | Bild | Was nicht passt | Hinweis für den neuen Prompt |
-|-|-|-|-|
-| 061 | `story/ort_nienburg.jpg` | Pferd des Grafen ohne Kopf, zweites Pferd daneben | Graf zu Fuß: „one proud count in plate armour stands alone with a drawn sword“, kein Pferd |
-| 179 | `story/ort_delitzsch.jpg` | Fuhrwerk fährt vom Tor weg, Knochenfinger liegen auf der Straße | „ox cart seen from behind drives into the gate“, nur „two skulls peek out between sacks“ |
-| 412 | `story/finale_schatten.jpg` | Schatten nur grob als gekrönter Kopf zu erkennen | „long shadow of a standing king with a crown falls across the land“, von einem Hügel aus gesehen |
-
-**Lehre für Prompts:** Kommen Untote und Lebende im selben Bild vor, überträgt das Bildprogramm „skeleton/undead“ gern auf alle Figuren. Die Lebenden deshalb ausdrücklich als lebende Menschen mit Gesichtern beschreiben (z. B. „living human townsmen with bearded faces“), möglichst früh im Prompt. Am besten hat jedes Bild eine einzige klare Idee, passend zur Pointe des Erzähltextes, mit wenigen Figuren. „Room for subtitle text“ nicht mehr schreiben (erzeugt vermutlich chinesische Untertitel).
-
-## Erledigt
 
 **Zweite Fassung (24.12.2026):** 45 Story-Bilder mit neu gedachten Motiven und Prompts ersetzt, je zwei Varianten erzeugt, die bessere eingebaut (Nr. 003, 013, 014, 022, 033, 045, 054, 056, 057, 058, 059, 061, 071, 073, 074, 075, 079, 081, 087, 096, 100, 102, 107, 132, 136, 142, 146, 147, 148, 149, 153, 154, 155, 158, 169, 179, 187, 190, 192, 194, 201, 202, 399, 404, 412). Retuschiert: Nr. 146 (schwache Pseudoschrift unten links), Nr. 073 (Grünstich auf Papierton).
 

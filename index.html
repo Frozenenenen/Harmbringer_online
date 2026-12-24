@@ -211,6 +211,7 @@
   .artIcon { vertical-align: middle; mix-blend-mode: multiply; }
   .crest { vertical-align: middle; mix-blend-mode: multiply; margin-right: 3px; }
   .mBanner { margin: -20px -26px 12px; height: 150px; background: #2b2116 center 45% / cover no-repeat; border-bottom: 2px solid #2b2116; }
+  .mPic { display: block; width: calc(100% + 52px); max-width: none; height: min(300px, 34vh); object-fit: cover; object-position: 50% 40%; margin: -20px -26px 12px; border-bottom: 2px solid #2b2116; background: #d9caa4; }
   .bPic { float: left; width: 84px; height: 63px; margin: 0 8px 4px 0; background: center / cover no-repeat; border: 1px solid rgba(43,33,22,.5); }
   .rPic { float: left; width: 72px; height: 72px; margin: 0 9px 4px 0; background: center / cover no-repeat; mix-blend-mode: multiply; }
   .rOpt::after { content: ''; display: block; clear: both; }
@@ -457,6 +458,7 @@
 
 <!-- Modals -->
 <div id="loading" class="modal"><div class="panel">
+  <img class="mPic" src="assets/ui/fenster/titel.jpg" alt="" onerror="this.remove()">
   <h2>Harmbringer</h2>
   <p id="loadingText">Lade Höhenkarte …</p>
   <div class="bar"><div id="loadingBar"></div></div>
@@ -494,7 +496,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 202, "date": "2026-12-24", "changes": [{"date": "24.12. 16:24", "text": "UI-Bilder auf Spielgröße verkleinert, Vorschaubilder für die Galerie"}, {"date": "24.12. 16:21", "text": "Forschungs- und Pfadbilder: kleinere Auflösung"}, {"date": "24.12. 16:20", "text": "Forschung und Pfade: Bildplätze verfeinert"}, {"date": "24.12. 16:19", "text": "Bild-Prompts und Bildplätze für Forschung und Pfade des Lichs (Nr. 213–218, 431–482)"}, {"date": "24.12. 15:52", "text": "Das Lied der Sieben: Erbinnen, Lied am Brocken, Heidekönigin als Zeugin"}, {"date": "24.12. 15:38", "text": "Bild-Prompts zum Lied der Sieben (Nr. 417–430)"}, {"date": "24.12. 15:31", "text": "Entwurf: Das Lied der Sieben"}, {"date": "24.12. 15:30", "text": "21 Bild-Prompts überarbeitet"}, {"date": "24.12. 15:25", "text": "Geschichte: Rache an den Hexen vom Brocken, drei Erinnerungen, neuer Schluss"}, {"date": "24.12. 13:11", "text": "45 Story-Bilder in zweiter Fassung"}, {"date": "24.12. 02:20", "text": "45 Bild-Prompts neu gedacht"}, {"date": "24.12. 02:11", "text": "Alle Story-Bilder geprüft, Bergedorf retuschiert, Liste zum Überarbeiten ergänzt"}]};
+const BUILD = {"version": 203, "date": "2026-12-24", "changes": [{"date": "24.12. 16:49", "text": "Neue Bilder: Erinnerungen, Fensterbilder, neun Einheiten"}, {"date": "24.12. 16:24", "text": "UI-Bilder auf Spielgröße verkleinert, Vorschaubilder für die Galerie"}, {"date": "24.12. 16:21", "text": "Forschungs- und Pfadbilder: kleinere Auflösung"}, {"date": "24.12. 16:20", "text": "Forschung und Pfade: Bildplätze verfeinert"}, {"date": "24.12. 16:19", "text": "Bild-Prompts und Bildplätze für Forschung und Pfade des Lichs (Nr. 213–218, 431–482)"}, {"date": "24.12. 15:52", "text": "Das Lied der Sieben: Erbinnen, Lied am Brocken, Heidekönigin als Zeugin"}, {"date": "24.12. 15:38", "text": "Bild-Prompts zum Lied der Sieben (Nr. 417–430)"}, {"date": "24.12. 15:31", "text": "Entwurf: Das Lied der Sieben"}, {"date": "24.12. 15:30", "text": "21 Bild-Prompts überarbeitet"}, {"date": "24.12. 15:25", "text": "Geschichte: Rache an den Hexen vom Brocken, drei Erinnerungen, neuer Schluss"}, {"date": "24.12. 13:11", "text": "45 Story-Bilder in zweiter Fassung"}, {"date": "24.12. 02:20", "text": "45 Bild-Prompts neu gedacht"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -4065,6 +4067,7 @@ const Art = {
   unit(type) { return (this.drawnUnit(type) && this.url('einheiten', type)) || PORTRAITS[type] || null; },
   icon(n, fallback, size = 18) { const u = this.url('icons', n); return u ? `<img class="artIcon" src="${u}" width="${size}" height="${size}" alt="">` : fallback; },
   stat(n, fallback) { return this.icon('stat_' + n, fallback, 18); },
+  window(n) { const u = this.url('fenster', n); return u ? `<img class="mPic" src="${u}" alt="">` : ''; },
   banner(n) { const u = this.url('banner', n); return u ? `<div class="mBanner" style="background-image:url(${u})"></div>` : ''; },
   crest(f, size = 22) { const u = this.url('wappen', FACTION_ART[f]); return u ? `<img class="crest" src="${u}" width="${size}" height="${size}" alt="">` : ''; },
   // Background style for small square portrait slots (initiative bar, narrator).
@@ -6664,7 +6667,7 @@ const Battle = {
       c.nodeId = PHYLACTERY.id; c.prevNodeId = null;
       const deathDays = Base.lichDeathDays(); Story.on('lichDeath');
       Campaign.advanceDays(deathDays);
-      html = `<h2>Der Lich fällt</h2><p>Die Armee zerfällt zu Staub. ${deathDays} ${deathDays === 1 ? 'Tag' : 'Tage'} später erwacht der Lich erneut im Hügelgrab am Wilseder Berg.</p>`;
+      html = `${Art.window('tod_lich')}<h2>Der Lich fällt</h2><p>Die Armee zerfällt zu Staub. ${deathDays} ${deathDays === 1 ? 'Tag' : 'Tage'} später erwacht der Lich erneut im Hügelgrab am Wilseder Berg.</p>`;
     } else {
       // Retreat: the army gets away, a quarter of every stack stays behind as rearguard.
       c.travel = null;
@@ -6704,7 +6707,7 @@ const Battle = {
     Campaign.healAtPhylactery();
     SaveGame.save();
     setTimeout(() => {
-      UI.modal(Art.banner(result === 'victory' ? 'sieg' : result === 'defeat' && !b.expedition ? 'niederlage' : 'rueckzug') + html, [{ label: 'Weiter', primary: true, action: () => { this.exit(); if (endNow) UI.showEnd(); else if (c.travel) resumeTravel(); else if (c.march) Expeditions.go(true); } }]);
+      UI.modal((html.startsWith('<img') ? '' : Art.banner(result === 'victory' ? 'sieg' : result === 'defeat' && !b.expedition ? 'niederlage' : 'rueckzug')) + html, [{ label: 'Weiter', primary: true, action: () => { this.exit(); if (endNow) UI.showEnd(); else if (c.travel) resumeTravel(); else if (c.march) Expeditions.go(true); } }]);
     }, 700);
   },
   // Back to the world map.
@@ -7768,7 +7771,7 @@ const UI = {
     const c = game.campaign;
     const conquered = DATA.nodes.filter(n => Campaign.isConquered(n)).length;
     game.mode = 'end';
-    this.modal(`<h2>Der Brocken ist gefallen</h2>
+    this.modal(`${Art.window('sieg_brocken')}<h2>Der Brocken ist gefallen</h2>
       <p>Das Lied, das den Lich einst unter den Stein bannte, ist verstummt. Seine Rache ist vollbracht. Er wird schlafen – bis auf dem Brocken wieder ein Feuer brennt.</p>
       <table><tr><td>Vergangene Tage</td><td>${c.dayCount}</td></tr><tr><td>Kämpfe</td><td>${c.battles}</td></tr>
       <tr><td>Eroberte Orte</td><td>${conquered} von ${DATA.nodes.length - 1}</td></tr><tr><td>Datum</td><td>${Campaign.dateString(c.dayCount)}</td></tr></table>`,
@@ -8361,7 +8364,7 @@ function showIntro() {
   buttons.push({ label: 'Erwachen', primary: true, keepOpen: true, action: () => Difficulty.choose('Wie schwer soll es werden?', key => { SaveGame.clear(); startGame(Campaign.create()); Difficulty.set(key, true); Story.on('start').then(() => setTimeout(() => { Narrator.speak('lich', LICH_LINES.awaken, 'awaken');
     Narrator.hint('Klicke auf der Karte ein nahes Dorf an, zum Beispiel Undeloh, und wähle „Hierher ziehen“. Die Farbe links am Ortsnamen zeigt die Gefahr: grün, gelb, rot.', 'start');
     Narrator.hint('Kamera: W/A/S/D oder Maus an den Rand, rechte Maustaste drehen, Mausrad zoomen. H springt zum Hügelgrab, F3 zeigt das Debug-Fenster.', 'camera'); }, 1200)); }) });
-  UI.modal(`<h2>Harmbringer</h2>
+  UI.modal(`${Art.window('erwachen')}<h2>Harmbringer</h2>
     <p>Mai 1371. Unter dem Wilseder Berg, in einem Hügelgrab aus der Bronzezeit, öffnet ein Toter die Augen.
     Dreitausend Jahre lag der Lich unter einem Bann, nun ist er zerrissen. Wer ihn dort begrub, weiß er nicht mehr. Noch nicht.</p>
     <p>Über die Heide ziehen Bauern, Mönche und Hansekaufleute, und keiner von ihnen ahnt, was sich unter ihren Füßen regt.
