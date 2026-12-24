@@ -1,4 +1,4 @@
-// Figurenstile auf dem Kampffeld (Baukasten, Pappe, Zinn): Laden, Umschalten im Kampf, Drehen, Fallen.
+// Figurenstile auf dem Kampffeld (Pappe, Zinn): Laden, Umschalten im Kampf, Drehen, Fallen.
 // Aufruf: node tools/test/figures.js
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const REPO = path.join(__dirname, '..', '..'), SP = __dirname;
@@ -14,7 +14,7 @@ const REPO = path.join(__dirname, '..', '..'), SP = __dirname;
     Figures.parse = async () => { const g = new (class { constructor() { this.userData = { height: 1 }; this.scale = { y: 1, setScalar() {} }; this.position = {}; this.rotation = { y: 0 }; } clone() { return new this.constructor(); } traverse() {} })(); return g; };
     startGame(Campaign.create()); const c = game.campaign; c.army = [{ type: 'lich', hp: 60 }, ...Array(6).fill(0).map(() => ({ type: 'skelett', hp: DATA.units.skelett.hp }))]; c.nodeId = 'undeloh';
     await Battle.start(NODE_BY_ID.undeloh); const b = game.battle; b.busy = false;
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 3; i++) {
       out.push({ stil: F.get(), pappe: b.units.filter(u => u.view.body.userData.card).map(u => u.type), geladen: [Object.keys(F.cards).filter(k => F.cards[k]), Object.keys(F.pewter).filter(k => F.pewter[k])], knopf: document.getElementById('btnFigures').textContent });
       if (F.get() === 'card') { const u = b.units.find(x => x.type === 'lich'), k = u.view.body.userData.card, r = []; for (const [h, y] of [[0, 0], [Math.PI, 0], [Math.PI / 2, 0], [-Math.PI / 2, 0], [0, Math.PI]]) { u.view.body.rotation.y = h; F.turn(u, y); r.push([k.away ? 'hinten' : 'vorne', k.pivot.scale.x]); } out.push(r); }
       await F.cycle();

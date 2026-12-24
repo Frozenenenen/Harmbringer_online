@@ -1,0 +1,332 @@
+{
+ "ghul": {
+  "h": 0.95,
+  "beast": 0,
+  "d": "a ghoul: a hunched emaciated undead man with bald head, long claws and bare teeth, only a ragged loincloth"
+ },
+ "bogner": {
+  "h": 1,
+  "beast": 0,
+  "d": "a skeleton archer: a complete bare human skeleton with a bare skull and a ragged hood, holding a longbow with an arrow on the string, a quiver on the back"
+ },
+ "leichenhund": {
+  "h": 0.6,
+  "beast": 1,
+  "d": "a rotting undead hound on four legs with exposed ribs, torn skin and bare teeth"
+ },
+ "zombie": {
+  "h": 1,
+  "beast": 0,
+  "d": "a zombie: a shambling rotting dead peasant in torn clothes, sunken face, arms half raised"
+ },
+ "schleuderer": {
+  "h": 1,
+  "beast": 0,
+  "d": "a skeleton slinger: a complete bare human skeleton with a bare skull, a leather sling with a small skull in it in one hand, a full pouch at the hip"
+ },
+ "geist": {
+  "h": 1.05,
+  "beast": 0,
+  "d": "a wailing ghost in a long burial shroud with an open mouth and outstretched thin hands, the shroud ends in torn wisps instead of feet"
+ },
+ "bauer": {
+  "h": 1,
+  "beast": 0,
+  "d": "a living medieval peasant with a felt cap, simple tunic and a wooden pitchfork held upright"
+ },
+ "stadtwache": {
+  "h": 1,
+  "beast": 0,
+  "d": "a living medieval town guard with a kettle hat, padded gambeson and a halberd held upright"
+ },
+ "armbrust": {
+  "h": 1,
+  "beast": 0,
+  "d": "a living medieval town crossbowman with a kettle hat, a crossbow held in front of the chest and a tall pavise shield on his back"
+ },
+ "balliste": {
+  "h": 1,
+  "beast": 1,
+  "d": "a medieval siege ballista, a giant crossbow on a sturdy wooden frame with a loaded bolt, no people"
+ },
+ "moench": {
+  "h": 0.95,
+  "beast": 0,
+  "d": "a living tonsured medieval monk in a hooded habit with a rope belt, holding a lantern"
+ },
+ "priester": {
+  "h": 1,
+  "beast": 0,
+  "d": "a living medieval priest in a chasuble raising a crucifix with one hand, a book in the other"
+ },
+ "hexe": {
+  "h": 1,
+  "beast": 0,
+  "d": "a living medieval witch with loose hair and a ragged dress, a gnarled staff in one hand and a bundle of herbs in the other"
+ },
+ "irrlicht": {
+  "h": 0.7,
+  "beast": 1,
+  "d": "a will-o'-the-wisp: a floating ball of flame with a small sly face in it and a long flickering tail of fire"
+ },
+ "moorgeist": {
+  "h": 1.35,
+  "beast": 0,
+  "d": "a bog spirit: a tall broad figure of mud, roots and reeds with hollow eyes and long dripping arms, its lower body a mound of bog"
+ },
+ "rattenfaenger": {
+  "h": 1.05,
+  "beast": 0,
+  "d": "the living pied piper of Hameln in a parti-coloured medieval costume with a feathered hat, playing a long flute, three rats at his feet"
+ },
+ "erbin": {
+  "h": 1,
+  "beast": 0,
+  "d": "a living medieval witch in a long hooded cloak, singing with an open mouth, one hand raised, a cord with seven knots around her neck"
+ },
+ "brockenhexe": {
+  "h": 1.35,
+  "beast": 0,
+  "d": "a living witch queen with a tall crown of antlers, long wild hair and a wide feathered cloak, a twisted staff in one hand"
+ },
+ "knochenschuetze": {
+  "h": 1,
+  "beast": 0,
+  "d": "a skeleton crossbowman: a complete bare human skeleton with a bare skull and a mail hood, holding a heavy crossbow made of bones"
+ },
+ "moorleiche": {
+  "h": 1.2,
+  "beast": 0,
+  "d": "a bog body: a tall leathery shrivelled dead man with a braided rope around his neck, tufts of hair and strips of peat hanging from him"
+ },
+ "todesritter": {
+  "h": 1.15,
+  "beast": 0,
+  "d": "a death knight: a skeletal knight with a bare skull face in black full plate armour with a torn cape, holding a great two-handed sword upright, on foot"
+ },
+ "totenlicht": {
+  "h": 0.6,
+  "beast": 1,
+  "d": "a floating human skull with a burning candle inside, light shining out of its eyes, wax dripping, wisps of smoke below it instead of a body"
+ },
+ "gefallene_schwester": {
+  "h": 1,
+  "beast": 0,
+  "d": "a dead undead nun with a gaunt skull-like face, a torn veil and habit, holding a rosary of finger bones"
+ },
+ "grabdruidin": {
+  "h": 1,
+  "beast": 0,
+  "d": "an undead druid woman with a gaunt dead face, a long ragged robe, a sickle in one hand and a branch of mistletoe in the other"
+ },
+ "nekromant": {
+  "h": 1.05,
+  "beast": 0,
+  "d": "a gaunt necromancer with a hollow face in a long hooded robe, holding a staff with a hanging skull lantern"
+ },
+ "knochenballiste": {
+  "h": 1,
+  "beast": 1,
+  "d": "a siege ballista, a giant crossbow on a frame, built entirely from bones, skulls and sinew, with a loaded bone bolt, no people"
+ },
+ "fleischriese": {
+  "h": 1.8,
+  "beast": 0,
+  "d": "a huge fat stitched giant made of many corpses, thick crooked seams, one arm larger than the other, a small head"
+ },
+ "knochendrache": {
+  "h": 1.7,
+  "beast": 1,
+  "d": "the complete skeleton of a dragon standing on four legs, long skull with horns, open ribs, half spread tattered wings"
+ },
+ "wasserleiche": {
+  "h": 1,
+  "beast": 0,
+  "d": "a bloated drowned undead corpse in wet torn clothes, water dripping, seaweed over the shoulders"
+ },
+ "nachzehrer": {
+  "h": 0.95,
+  "beast": 0,
+  "d": "a gaunt undead revenant wrapped in a torn burial shroud, chewing on the end of the shroud, long clawed fingers"
+ },
+ "gruftwaechter": {
+  "h": 1.05,
+  "beast": 0,
+  "d": "a skeleton guard with a bare skull in a kettle helmet and a mail shirt, holding a big wooden coffin lid with an iron cross as a tower shield, a hammer in the other hand"
+ },
+ "knochenhexer": {
+  "h": 1,
+  "beast": 0,
+  "d": "a skeleton sorcerer with a bare skull in a long hooded robe, a staff of bones in one hand, a swirling ball of fog above the other hand"
+ },
+ "knochenreiter": {
+  "h": 1.45,
+  "beast": 1,
+  "d": "a skeleton warrior with a bare skull in a kettle helmet, with an upright lance and a round shield, riding the complete skeleton of a horse with bare horse skull and open ribs"
+ },
+ "nachtvogt": {
+  "h": 1.1,
+  "beast": 0,
+  "d": "a medieval executioner in a black pointed hood that hides the face, a long black coat, leaning on a long two-handed executioner's sword"
+ },
+ "seuchenvogt": {
+  "h": 1.05,
+  "beast": 0,
+  "d": "an undead medieval grave digger with a gaunt rotten face, a cloth tied over nose and mouth, a simple hood, a spade over his shoulder and a hand bell in the other hand"
+ },
+ "gruftfuerst": {
+  "h": 1.3,
+  "beast": 0,
+  "d": "a skeleton prince with a bare skull and a crown in heavy plate armour, with a great shield and a war hammer"
+ },
+ "ophan": {
+  "h": 1.3,
+  "beast": 1,
+  "d": "an ophan angel: a wheel within a wheel, both rims covered with open eyes, small flames around it, floating"
+ },
+ "cherub": {
+  "h": 1.35,
+  "beast": 0,
+  "d": "a biblical cherub with four wings and four faces, man, lion, ox and eagle, in a long robe, holding a flaming sword"
+ },
+ "seraph": {
+  "h": 1.7,
+  "beast": 0,
+  "d": "a biblical seraph: a tall angel with six large wings, two covering the face, two covering the feet, two spread, flames around it"
+ },
+ "reiterfuerst": {
+  "h": 1.5,
+  "beast": 1,
+  "d": "a skeletal bronze-age chieftain with a bare skull and a horned bronze helmet, a bronze sword raised, riding a skeletal horse"
+ },
+ "huenenkoenig": {
+  "h": 1.6,
+  "beast": 0,
+  "d": "a giant skeletal king with a bare skull and a crown of stone, fur cloak, a huge stone club over the shoulder"
+ },
+ "widukind": {
+  "h": 1.15,
+  "beast": 0,
+  "d": "the ghost of a Saxon duke with a hollow bearded face, a winged helmet, mail shirt and long cloak, a seax in one hand and a round shield in the other"
+ },
+ "ratsherr": {
+  "h": 1.1,
+  "beast": 0,
+  "d": "a drowned undead medieval town councillor with a bloated dead face, rich fur-trimmed long robe, broad hat and gold chain, covered in seaweed and shells"
+ },
+ "totenjaeger": {
+  "h": 1.2,
+  "beast": 0,
+  "d": "an undead huntsman with a skull face, wide hat and long coat, a hunting spear held upright, a skeletal hound at his side"
+ },
+ "kleriker": {
+  "h": 1,
+  "beast": 0,
+  "d": "a living medieval cleric in a long robe with a mail hood, swinging a censer on a chain, a staff with a cross in the other hand"
+ },
+ "heideschwester": {
+  "h": 1,
+  "beast": 0,
+  "d": "a living medieval nun with veil and apron, a basket of herbs on her arm, a small bottle in the other hand"
+ },
+ "druide": {
+  "h": 1.05,
+  "beast": 0,
+  "d": "a living old druid with a long white beard, a hooded robe and a wreath of oak leaves, a gnarled staff in one hand"
+ },
+ "druidin": {
+  "h": 1.05,
+  "beast": 0,
+  "d": "a living druidess in a long robe with a cloak of moss and a headdress of twigs, a sickle in one hand, a stone amulet in the other"
+ },
+ "schwarzer_hund": {
+  "h": 0.85,
+  "beast": 1,
+  "d": "a huge black demon hound on four legs with shaggy fur, burning eyes and bared teeth"
+ },
+ "wode": {
+  "h": 1.4,
+  "beast": 0,
+  "d": "the one-eyed old god Wode with a long beard, a wide-brimmed hat and a long storm-blown cloak, a tall spear held upright, a raven on his shoulder"
+ },
+ "zwergenkoenig": {
+  "h": 0.8,
+  "beast": 0,
+  "d": "a stout old dwarf king with a very long braided beard, a crown and heavy armour, a big war hammer in both hands"
+ },
+ "heidekoenigin": {
+  "h": 1.35,
+  "beast": 0,
+  "d": "an ancient pale queen with long white hair, a crown of heather twigs and a long cloak of moss and heather, one hand raised"
+ },
+ "sachsenkrieger": {
+  "h": 1.05,
+  "beast": 0,
+  "d": "a living old Saxon warrior with a beard, a simple iron helmet, tunic and cloak, a seax in one hand and a round shield in the other"
+ },
+ "wodansrabe": {
+  "h": 0.8,
+  "beast": 1,
+  "d": "a huge black raven with spread wings and an open beak, claws stretched out"
+ },
+ "wilder_jaeger": {
+  "h": 1.5,
+  "beast": 1,
+  "d": "a spectral huntsman with a stag-horned helmet and a flying cloak, a spear in his hand, riding a wild rearing horse"
+ },
+ "hackelberg": {
+  "h": 1.35,
+  "beast": 0,
+  "d": "the cursed huntsman Hackelberg, a big bearded man in a wide hat and hunting coat with a hunting horn, a boar spear held upright, two hounds at his feet"
+ },
+ "lutki": {
+  "h": 0.6,
+  "beast": 0,
+  "d": "a tiny Wendish house spirit, a small old man with a big red cap, long beard and wooden shoes, holding a big wooden spoon like a weapon"
+ },
+ "wassermann": {
+  "h": 1.05,
+  "beast": 0,
+  "d": "a water man with fish-like skin, wet long hair and webbed hands, in an old long coat dripping water, a fishing net over his shoulder"
+ },
+ "rusalka": {
+  "h": 1,
+  "beast": 0,
+  "d": "a pale water maiden with very long wet hair reaching to the ground, in a long wet white shirt, water lilies in her hair, arms stretched out"
+ },
+ "mittagsfrau": {
+  "h": 1.1,
+  "beast": 0,
+  "d": "the noon witch Mittagsfrau, a tall gaunt woman in a long white linen dress and headscarf, a large sickle in one hand"
+ },
+ "schlangenkoenig": {
+  "h": 1.25,
+  "beast": 1,
+  "d": "a giant serpent with a small golden crown on its head, coiled body, raised head and open mouth with fangs"
+ },
+ "ertrunkener": {
+  "h": 1,
+  "beast": 0,
+  "d": "a drowned undead medieval sailor with a bloated dead face, torn clothes, a rope around the body and a boat hook in his hand"
+ },
+ "wattjungfrau": {
+  "h": 1.05,
+  "beast": 0,
+  "d": "a ghostly maiden of the mudflats in a long dress made of mud, shells and seaweed, long wet hair, the dress melts into mud at the bottom"
+ },
+ "klabautermann": {
+  "h": 0.65,
+  "beast": 0,
+  "d": "a small ship goblin Klabautermann, a stocky bearded little sailor with a pointed hood, a wooden mallet in one hand and a clay pipe in his mouth"
+ },
+ "blanker_hans": {
+  "h": 1.8,
+  "beast": 0,
+  "d": "Blanker Hans, a giant old man made of storm waves, beard and hair of white foam, a crown of driftwood, his lower body a breaking wave, one fist raised"
+ },
+ "knochentrommler": {
+  "h": 1,
+  "beast": 0,
+  "d": "a skeleton drummer: a complete bare human skeleton with a bare skull and a pointed cap, one small medieval drum hanging at his hip on a strap, a thigh bone as a drumstick in each hand"
+ }
+}

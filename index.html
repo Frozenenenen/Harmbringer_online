@@ -407,7 +407,7 @@
     <label id="volRow" title="Lautstärke"><span class="small">Lautstärke</span> <input id="volume" type="range" min="0" max="150" step="5" value="100"></label>
     <button id="btnSaves" title="Spielstände: Plätze, Datei sichern und laden">Spielstände</button>
     <button id="btnDrawn" title="Einheitenbilder: Zeichnungen oder Bilder der 3D-Figuren">Einheitenbilder: Zeichnung</button>
-    <button id="btnFigures" title="Figuren auf dem Kampffeld (Taste F): Baukasten, Pappe oder Zinn">Figuren: Baukasten</button>
+    <button id="btnFigures" title="Figuren auf dem Kampffeld (Taste F): Pappe oder Zinn">Figuren: Pappe</button>
     <button id="btnStory" title="Bilder der Chronik: gesehene Zwischenbilder noch einmal ansehen, Zwischenbilder an/aus">Bilder der Chronik</button>
     <button id="btnHelp" title="Steuerung und Tastenkürzel">Tastenkürzel</button>
     <button id="btnCoop" title="Koop-Kampagne zu zweit: eröffnen oder beitreten">Koop-Spiel</button>
@@ -498,7 +498,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 207, "date": "2026-12-24", "changes": [{"date": "24.12. 20:43", "text": "Probe: Pappfiguren und Zinnfiguren (Taste F im Kampf)"}, {"date": "24.12. 19:58", "text": "Der Name des Lichs: fünf Bruchstücke, Fähigkeit und zweites Ende"}, {"date": "24.12. 17:44", "text": "Bilder zum Lied der Sieben, zu Forschung und Pfaden"}, {"date": "24.12. 16:50", "text": "Fensterbild ohne Lücke unter dem Schließen-Knopf"}, {"date": "24.12. 16:49", "text": "Neue Bilder: Erinnerungen, Fensterbilder, neun Einheiten"}, {"date": "24.12. 16:24", "text": "UI-Bilder auf Spielgröße verkleinert, Vorschaubilder für die Galerie"}, {"date": "24.12. 16:21", "text": "Forschungs- und Pfadbilder: kleinere Auflösung"}, {"date": "24.12. 16:20", "text": "Forschung und Pfade: Bildplätze verfeinert"}, {"date": "24.12. 16:19", "text": "Bild-Prompts und Bildplätze für Forschung und Pfade des Lichs (Nr. 213–218, 431–482)"}, {"date": "24.12. 15:52", "text": "Das Lied der Sieben: Erbinnen, Lied am Brocken, Heidekönigin als Zeugin"}, {"date": "24.12. 15:38", "text": "Bild-Prompts zum Lied der Sieben (Nr. 417–430)"}, {"date": "24.12. 15:31", "text": "Entwurf: Das Lied der Sieben"}]};
+const BUILD = {"version": 208, "date": "2026-12-24", "changes": [{"date": "24.12. 20:46", "text": "Figuren: Wahl zwischen Pappe und Zinn"}, {"date": "24.12. 20:43", "text": "Probe: Pappfiguren und Zinnfiguren (Taste F im Kampf)"}, {"date": "24.12. 19:58", "text": "Der Name des Lichs: fünf Bruchstücke, Fähigkeit und zweites Ende"}, {"date": "24.12. 17:44", "text": "Bilder zum Lied der Sieben, zu Forschung und Pfaden"}, {"date": "24.12. 16:50", "text": "Fensterbild ohne Lücke unter dem Schließen-Knopf"}, {"date": "24.12. 16:49", "text": "Neue Bilder: Erinnerungen, Fensterbilder, neun Einheiten"}, {"date": "24.12. 16:24", "text": "UI-Bilder auf Spielgröße verkleinert, Vorschaubilder für die Galerie"}, {"date": "24.12. 16:21", "text": "Forschungs- und Pfadbilder: kleinere Auflösung"}, {"date": "24.12. 16:20", "text": "Forschung und Pfade: Bildplätze verfeinert"}, {"date": "24.12. 16:19", "text": "Bild-Prompts und Bildplätze für Forschung und Pfade des Lichs (Nr. 213–218, 431–482)"}, {"date": "24.12. 15:52", "text": "Das Lied der Sieben: Erbinnen, Lied am Brocken, Heidekönigin als Zeugin"}, {"date": "24.12. 15:38", "text": "Bild-Prompts zum Lied der Sieben (Nr. 417–430)"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -4138,14 +4138,14 @@ const Figures = {
   ensure(types) { return Promise.all([...new Set(types)].map(t => Promise.all([this.load(t), FigureStyle.load(t)]))); }
 };
 // =============================================================================
-// Figure styles on the battlefield (trial, Dec. 2026): 'kit' = low-poly figures from build_units.py,
-// 'card' = drawn cardboard figures (data/cards/<unit>.js), 'pewter' = generated 3D figures
-// (data/pewter/<unit>.js). Units without a figure in the chosen style keep the kit figure.
+// Figure styles on the battlefield (player's choice, key F or menu): 'card' = drawn cardboard figures
+// (data/cards/<unit>.js), 'pewter' = generated 3D figures (data/pewter/<unit>.js). Units without a
+// figure in the chosen style fall back to the low-poly kit figure from build_units.py.
 // =============================================================================
 const FigureStyle = {
-  ORDER: ['kit', 'card', 'pewter'], NAMES: { kit: 'Baukasten', card: 'Pappe', pewter: 'Zinn' },
+  ORDER: ['card', 'pewter'], NAMES: { card: 'Pappe', pewter: 'Zinn' },
   cards: {}, pewter: {},
-  get() { if (!this.now) { try { this.now = localStorage.getItem('hb_figures'); } catch (e) { /* storage blocked */ } if (!this.NAMES[this.now]) this.now = 'kit'; } return this.now; },
+  get() { if (!this.now) { try { this.now = localStorage.getItem('hb_figures'); } catch (e) { /* storage blocked */ } if (!this.NAMES[this.now]) this.now = 'card'; } return this.now; },
   script(src) { return new Promise(res => { const el = document.createElement('script'); el.src = src; el.onload = () => res(true); el.onerror = () => res(false); document.head.appendChild(el); }); },
   async load(type) {
     const st = this.get();
@@ -4206,7 +4206,7 @@ const FigureStyle = {
     this.now = this.ORDER[(this.ORDER.indexOf(this.get()) + 1) % this.ORDER.length];
     try { localStorage.setItem('hb_figures', this.now); } catch (e) { /* storage blocked */ }
     if (this.onChange) this.onChange();
-    UI.toast(`Figuren: ${this.NAMES[this.now]}${this.now === 'kit' ? '' : ' (Probe: nur Lich, Skelett und Ritter)'}`, 4);
+    UI.toast(`Figuren: ${this.NAMES[this.now]}`, 3);
     const b = game.battle; if (!b || b.busy) return;
     await Figures.ensure(b.units.map(u => u.type));
     if (game.battle !== b) return;
@@ -7526,7 +7526,7 @@ const UI = {
     const row = (k, t) => `<tr><td><kbd>${k}</kbd></td><td>${t}</td></tr>`;
     this.modal(`<h2>Steuerung</h2><h3>Weltkarte</h3><table>${row('W A S D', 'Kamera bewegen (oder Maus an den Rand)')}${row('Q E / rechte Maus', 'drehen und neigen')}${row('Mausrad', 'Zoom')}
       ${row('Klick', 'Ort, Trupp oder Gelände auswählen')}${row('H', 'Hügelgrab')}${row('R', 'nächster Ort zum Rekrutieren')}${row('B', 'Bauen')}${row('I', 'Inventar')}${row('N', 'Chronik der Weltereignisse')}${row('G', 'Los (Befehle mehrerer Armeen)')}${row('Leertaste halten', 'Reise beschleunigen')}</table>
-      <h3>Kampf</h3><table>${row('Klick', 'bewegen, angreifen, auswählen')}${row('1–4', 'Fähigkeiten')}${row('Leertaste', 'Zug beenden')}${row('R', 'Rückzug')}${row('T', 'Feldkanten')}${row('K', 'Token-Modus')}</table>
+      <h3>Kampf</h3><table>${row('Klick', 'bewegen, angreifen, auswählen')}${row('1–4', 'Fähigkeiten')}${row('F', 'Figuren: Pappe oder Zinn')}${row('Leertaste', 'Zug beenden')}${row('R', 'Rückzug')}${row('T', 'Feldkanten')}${row('K', 'Token-Modus')}</table>
       <h3>Allgemein</h3><table>${row('Esc', 'Fenster schließen, Auswahl aufheben')}${row('Enter', 'Koop: Chat')}${row('M', 'Ton an/aus')}${row('F3', 'Debug-Fenster')}</table>`, [{ label: 'Schließen', primary: true, action: () => {} }]);
   },
   // Prompts like in Civilization: whenever a building, a research or a Lich path can be started
