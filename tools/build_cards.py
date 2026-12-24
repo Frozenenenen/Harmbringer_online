@@ -68,11 +68,40 @@ def card(unit, sheet, height=1.0):
         f.write(f"(window.HARMBRINGER_CARDS = window.HARMBRINGER_CARDS || {{}}).{unit} = {json.dumps(d)};\n")
 
 
+def drop_shadow_plates(j, blob):
+    """Removes leftovers of the white picture ground between the feet (bright faces in the lowest 6 %)."""
+    from PIL import Image
+    blob = bytearray(blob); gone = 0
+    def view(a, dtype, c):
+        v = j["bufferViews"][a["bufferView"]]; o = v.get("byteOffset", 0) + a.get("byteOffset", 0)
+        return np.frombuffer(blob, dtype, a["count"] * c, o).reshape(-1, c), o
+    for m in j["meshes"]:
+        for q in m["primitives"]:
+            A = j["accessors"]; ia = A[q["indices"]]
+            if ia["componentType"] != 5125: continue
+            P = view(A[q["attributes"]["POSITION"]], np.float32, 3)[0]; UV = view(A[q["attributes"]["TEXCOORD_0"]], np.float32, 2)[0]
+            I, off = view(ia, np.uint32, 1); I = I.reshape(-1, 3).copy()
+            im = j["images"][j["textures"][j["materials"][q["material"]]["pbrMetallicRoughness"]["baseColorTexture"]["index"]]["source"]]
+            v = j["bufferViews"][im["bufferView"]]; o = v.get("byteOffset", 0)
+            t = np.asarray(Image.open(io.BytesIO(bytes(blob[o:o + v["byteLength"]]))).convert("L")).astype(float)
+            h, w = t.shape; T = UV[I]; lum = np.zeros(len(I))
+            for k in ((1/3, 1/3, 1/3), (.6, .2, .2), (.2, .6, .2), (.2, .2, .6)):
+                c = np.tensordot(T, k, axes=(1, 0))
+                lum = np.maximum(lum, t[(np.clip(c[:, 1], 0, .9999) * h).astype(int), (np.clip(c[:, 0], 0, .9999) * w).astype(int)])
+            e = P[I]; nrm = np.cross(e[:, 1] - e[:, 0], e[:, 2] - e[:, 0]); flat = np.abs(nrm[:, 1]) > .5 * (np.linalg.norm(nrm, axis=1) + 1e-12)
+            y = P[I][:, :, 1].mean(1); lo, hi = P[:, 1].min(), P[:, 1].max()
+            bad = flat & (y < lo + .06 * (hi - lo)) & (lum > max(165, np.median(lum) + 35))
+            if not bad.any(): continue
+            K = I[~bad].astype(np.uint32).tobytes(); blob[off:off + len(K)] = K; ia["count"] = int((~bad).sum() * 3); gone += int(bad.sum())
+    return bytes(blob), gone
+
+
 def pewter(unit, glb, height=1.0, yaw=0.0):
     """Scales the model to its height, puts the images in as WebP and wraps it as a script."""
     from PIL import Image
     b = open(glb, "rb").read(); n = struct.unpack("<I", b[12:16])[0]
     j = json.loads(b[20:20 + n]); blob = b[28 + n:]
+    blob, gone = drop_shadow_plates(j, blob)
     # Without an environment map metal renders black: plain matt surface, metal map dropped.
     for m in j["materials"]:
         r = m["pbrMetallicRoughness"]; r.pop("metallicRoughnessTexture", None); r["metallicFactor"] = 0.0; r["roughnessFactor"] = 0.6
@@ -100,7 +129,7 @@ def pewter(unit, glb, height=1.0, yaw=0.0):
     os.makedirs(os.path.join(ROOT, "data", "pewter"), exist_ok=True)
     with open(os.path.join(ROOT, "data", "pewter", unit + ".js"), "w") as f:
         f.write(f"(window.HARMBRINGER_PEWTER = window.HARMBRINGER_PEWTER || {{}}).{unit} = \"{base64.b64encode(out).decode()}\";\n")
-    print(unit, "GLB", len(out) // 1024, "KB")
+    print(unit, "GLB", len(out) // 1024, "KB", f"{gone} shadow faces removed" if gone else "")
     return out
 
 
