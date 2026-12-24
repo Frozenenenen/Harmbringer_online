@@ -23,7 +23,7 @@ T, F = True, False
 units = [
  # --- Lich-Armee ---
  U("Lich","Lich","Unique","Commander","Undead","Der Spieler. Unsterblich durch das Phylakterium.",
-   60,10,6,3,12,3,"Soul",1,F,"Unarmored",8,20, 5,4,2,1,3,2,F,F,0, ab=("LichSoulDrain","LichGraveWhisper","LichRetreat")),
+   60,10,6,3,12,3,"Soul",1,F,"Unarmored",8,20, 5,4,2,1,3,2,F,F,0, ab=("LichSoulDrain","LichGraveWhisper","LichRetreat","LichTrueName")),
  U("Skeleton","Skelett","CannonFodder","Melee","Undead","Speer und Rundschild. Billig, leise, zerbrechlich.",
    10,0,5,3,5,1,"Pierce",1,T,"Light",0,0, 3,2,0,2,1,1,F,F,-1, k=2, ab=("SkeletonReassemble",)),
  U("Zombie","Zombie","CannonFodder","Melee","Undead","Langsam, zäh, stinkt.",
@@ -278,6 +278,8 @@ abilities = [
    desc="8 Seelenschaden; Lich heilt sich um den angerichteten Schaden"),
  A("LichGraveWhisper","Totenflüstern","Active","Ground","Radius",3,6,"Lure","Arcane",0,en=2,cd=2,
    desc="Ein Flüstern auf dem Zielfeld: Wachen im Umkreis 3 werden misstrauisch und gehen nachsehen, schlagen aber keinen Alarm"),
+ A("LichTrueName","Der wahre Name","Active","AllEnemies","Radius",99,0,"ApplyStatus","Arcane",0,"Cursed",2,en=4,cd=99,
+   desc="Alle Gegner sind 2 Züge verflucht (−25 % Schaden); am Brocken bricht das Lied der Sieben. Einmal je Kampf. Erst mit allen fünf Bruchstücken des Namens"),
  A("DeathLightLure","Irrlichtern","Active","Ground","Radius",4,6,"Lure","Arcane",0,cd=2,
    desc="Ein Licht auf dem Zielfeld lockt Wachen im Umkreis 4 dorthin; sie schlagen keinen Alarm"),
  A("HexerGraveFog","Grabesnebel","Active","Ground","Radius",1,4,"Fog","Arcane",0,dur=3,en=3,cd=3,

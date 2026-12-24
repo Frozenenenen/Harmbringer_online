@@ -233,7 +233,7 @@ Kevin (19.11.2026): Bilder, die nicht ganz zum Prompt passen, bleiben vorerst dr
 
 ### Lied der Sieben, Forschung, Pfade des Lichs (eingebaut 24.12.2026)
 
-Nr. 425–430 liegen schon in `assets/story/`, erscheinen aber erst mit Etappe 2 (Name des Lichs).
+Nr. 425–430 gehören zu Etappe 2 (Name des Lichs), aus Nr. 430 ist auch das Fensterbild `fenster/fuerst.jpg` geschnitten.
 
 #### Nr. 207 · `einheiten/knochentrommler.jpg` · 3:4
 Verwendung: Knochentrommler

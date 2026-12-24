@@ -496,7 +496,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 205, "date": "2026-12-24", "changes": [{"date": "24.12. 17:44", "text": "Bilder zum Lied der Sieben, zu Forschung und Pfaden"}, {"date": "24.12. 16:50", "text": "Fensterbild ohne Lücke unter dem Schließen-Knopf"}, {"date": "24.12. 16:49", "text": "Neue Bilder: Erinnerungen, Fensterbilder, neun Einheiten"}, {"date": "24.12. 16:24", "text": "UI-Bilder auf Spielgröße verkleinert, Vorschaubilder für die Galerie"}, {"date": "24.12. 16:21", "text": "Forschungs- und Pfadbilder: kleinere Auflösung"}, {"date": "24.12. 16:20", "text": "Forschung und Pfade: Bildplätze verfeinert"}, {"date": "24.12. 16:19", "text": "Bild-Prompts und Bildplätze für Forschung und Pfade des Lichs (Nr. 213–218, 431–482)"}, {"date": "24.12. 15:52", "text": "Das Lied der Sieben: Erbinnen, Lied am Brocken, Heidekönigin als Zeugin"}, {"date": "24.12. 15:38", "text": "Bild-Prompts zum Lied der Sieben (Nr. 417–430)"}, {"date": "24.12. 15:31", "text": "Entwurf: Das Lied der Sieben"}, {"date": "24.12. 15:30", "text": "21 Bild-Prompts überarbeitet"}, {"date": "24.12. 15:25", "text": "Geschichte: Rache an den Hexen vom Brocken, drei Erinnerungen, neuer Schluss"}]};
+const BUILD = {"version": 206, "date": "2026-12-24", "changes": [{"date": "24.12. 19:58", "text": "Der Name des Lichs: fünf Bruchstücke, Fähigkeit und zweites Ende"}, {"date": "24.12. 17:44", "text": "Bilder zum Lied der Sieben, zu Forschung und Pfaden"}, {"date": "24.12. 16:50", "text": "Fensterbild ohne Lücke unter dem Schließen-Knopf"}, {"date": "24.12. 16:49", "text": "Neue Bilder: Erinnerungen, Fensterbilder, neun Einheiten"}, {"date": "24.12. 16:24", "text": "UI-Bilder auf Spielgröße verkleinert, Vorschaubilder für die Galerie"}, {"date": "24.12. 16:21", "text": "Forschungs- und Pfadbilder: kleinere Auflösung"}, {"date": "24.12. 16:20", "text": "Forschung und Pfade: Bildplätze verfeinert"}, {"date": "24.12. 16:19", "text": "Bild-Prompts und Bildplätze für Forschung und Pfade des Lichs (Nr. 213–218, 431–482)"}, {"date": "24.12. 15:52", "text": "Das Lied der Sieben: Erbinnen, Lied am Brocken, Heidekönigin als Zeugin"}, {"date": "24.12. 15:38", "text": "Bild-Prompts zum Lied der Sieben (Nr. 417–430)"}, {"date": "24.12. 15:31", "text": "Entwurf: Das Lied der Sieben"}, {"date": "24.12. 15:30", "text": "21 Bild-Prompts überarbeitet"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -3232,7 +3232,7 @@ const WorldView = {
       Settlements.setFlag(node, revealed ? DATA.factions[owner].color : '#8a8a8a');
       nv.known = revealed; nv.el.style.display = revealed ? '' : 'none';
       nv.el.classList.toggle('faded', revealed && !Campaign.inSight(node));
-      nv.el.textContent = revealed ? node.name + (node.special ? ' ★' : '') + (Song.marked(node) ? ' ♪' : '') + (node !== PHYLACTERY && Pantheons.isLeyNode(node) ? ' ✦' : '') + (Garrisons.of(node).length ? ` 🛡${Garrisons.of(node).length}` : '') : '';
+      nv.el.textContent = revealed ? node.name + (node.special ? ' ★' : '') + (Song.marked(node) ? ' ♪' : '') + (node !== PHYLACTERY && Pantheons.isLeyNode(node) ? ' ✦' : '') + (TrueName.marked(node) ? ' ❖' : '') + (Garrisons.of(node).length ? ` 🛡${Garrisons.of(node).length}` : '') : '';
       nv.el.classList.toggle('unknown', !revealed);
       const dg = revealed ? Campaign.danger(node) : null;
       nv.el.dataset.danger = dg || '';
@@ -5709,6 +5709,57 @@ const Song = {
 };
 
 // =============================================================================
+// His true name (DATA.trueName): five fragments at old places, on top of the usual loot. Each one
+// shows the way to the nearest open one. All five: ability LichTrueName and a second ending.
+// Nothing is stored: a fragment is found once its place was conquered (old saves count as well).
+// =============================================================================
+const TrueName = {
+  ids() { return Object.keys(DATA.trueName.fragments); },
+  has(id) { const c = game.campaign; return !!c && (!!(c.plundered || {})[id] || c.owners[id] === 'UNDEAD'); },
+  found() { return this.ids().filter(id => this.has(id)); },
+  complete() { return this.ids().every(id => this.has(id)); },
+  spelled() { return this.ids().map(id => this.has(id) ? DATA.trueName.fragments[id].part : '…').join(' · '); },
+  // Nearest open fragment, seen from a place.
+  next(from) {
+    return this.ids().filter(id => !this.has(id)).map(id => NODE_BY_ID[id])
+      .sort((a, b) => hexDistance(from.q, from.r, a.q, a.r) - hexDistance(from.q, from.r, b.q, b.r))[0] || null;
+  },
+  marked(node) { return !!DATA.trueName.fragments[node.id] && !this.has(node.id) && this.found().length > 0; },
+  infoRow(node) {
+    const F = DATA.trueName.fragments[node.id]; if (!F) return '';
+    const row = t => `<tr><td>Sein Name</td><td>${t}</td></tr>`;
+    if (this.has(node.id)) return row(`Bruchstück „<b>${esc(F.part)}</b>“, ${esc(F.text)}.`);
+    return row(this.found().length ? '❖ Hier liegt ein Bruchstück seines Namens.' : 'Etwas an diesem Ort kennt den Lich noch.');
+  },
+  // Text for the victory window; also shows the next place on the map.
+  victory(node) {
+    const F = DATA.trueName.fragments[node.id]; if (!F) return '';
+    const N = DATA.trueName, n = this.found().length, nx = this.next(node);
+    if (nx) { Fow.note(nx.q, nx.r, DATA.song.revealRadius); Fow.sig = ''; }
+    if (this.complete()) {
+      setTimeout(() => Narrator.speak('lich', `${N.full}. So hieß ich: ${N.meaning}. Einen Harmbringer habt ihr daraus gemacht.`, 'truename'), 1500);
+      UI.news(`Der Lich kennt seinen Namen wieder: ${N.full}.`, 'world');
+      return `<h3>Sein wahrer Name</h3><p><b>${esc(N.full)}</b>, „${esc(N.meaning)}“. Der Lich kann ihn nun einmal je Kampf aussprechen: Alle Gegner sind verflucht, und am Brocken bricht das Lied. Am Ende seines Weges hat er damit auch eine Wahl.</p>`;
+    }
+    return `<h3>Ein Bruchstück seines Namens</h3><p><b>${esc(this.spelled())}</b> <span class="small">(${n} von ${this.ids().length})</span><br>${nx ? `Der Klang führt weiter nach <b>${esc(nx.name)}</b> (❖ auf der Karte).` : ''}</p>`;
+  },
+  inventoryHtml() {
+    const N = DATA.trueName, n = this.found().length;
+    if (!n) return '';
+    return `<h3>Sein Name</h3><p><b>${esc(this.complete() ? N.full : this.spelled())}</b> <span class="small">${this.complete() ? `„${esc(N.meaning)}“ · Fähigkeit „Der wahre Name“ (einmal je Kampf)` : `${n} von ${this.ids().length} Bruchstücken`}</span></p>
+      <ul class="small">${this.found().map(id => `<li>„${esc(N.fragments[id].part)}“, ${esc(N.fragments[id].text)} (${esc(NODE_BY_ID[id].name)})</li>`).join('')}</ul>`;
+  },
+  // Spoken in battle: the song of the seven falls silent and starts again from nothing.
+  spoken(b) {
+    Battle.log(`Der Lich spricht seinen Namen: ${DATA.trueName.full}!`, 'good');
+    if (!b.song) return;
+    b.song.step = 0; b.song.broken = false;
+    Battle.log('Das Lied bricht ab. Die Hexen müssen von vorn beginnen.', 'good');
+    UI.toast('Der wahre Name bricht das Lied.', 4);
+  }
+};
+
+// =============================================================================
 // Battle
 // Initiative, turns, movement, attacks, round effects, victory and defeat.
 // Rules work on plain data objects; BattleView only mirrors them.
@@ -6555,6 +6606,7 @@ const Battle = {
       Campaign.addResources(loot);
       if (node.raidId) Raids.remove(node.raidId);
       const pidWon = !node.encounter && Pantheons.memberOf(node), wasLiving = pidWon && Pantheons.living(pidWon).length;
+      const nameFound = !node.encounter && !!DATA.trueName.fragments[node.id] && !plundered;
       const heirWas = !node.encounter && !!Song.heir(node) && !plundered;
       const factionWasLiving = !node.encounter && Campaign.isLiving(Campaign.owner(node)) ? Campaign.owner(node) : null;
       if (!node.encounter) { c.owners[node.id] = 'UNDEAD'; (c.conqueredDay = c.conqueredDay || {})[node.id] = c.dayCount; }
@@ -6565,11 +6617,13 @@ const Battle = {
         // The heath queen tells what she guarded: the next memory comes at once, the heiresses are shown.
         const witness = node.id === DATA.song.witness && !Story.seen('zeugin');
         if (witness) { Story.gain('witness', 'heidekoenigin'); Story.mark('zeugin'); Song.reveal(); }
+        if (nameFound) Story.gain('fragment', node.id);
         Story.memory(witness ? Infinity : DATA.nodes.filter(n => c.owners[n.id] === 'UNDEAD' && n.faction !== 'UNDEAD').length);
       }
       if (!node.encounter) setTimeout(() => Narrator.say(`Wo die Toten gehen, welkt die Heide. Um ${node.name} wird das Land grau, und es wird nicht wieder grün.`, 'firstConquest'), 2500);
       let pantheonText = Song.victoryText(node, heirWas);
       if (node.id === DATA.song.witness && !plundered && Song.living().length) pantheonText += `<h3>Die Zeugin</h3><p>Die Heidekönigin hat verraten, wo die Erbinnen der Sieben leben: ${Song.living().map(id => esc(NODE_BY_ID[id].name)).join(', ')}. Sie sind auf der Karte mit ♪ markiert.</p>`;
+      if (nameFound) pantheonText += TrueName.victory(node);
       // A faction that just lost its last place is wiped out: chronicle line and a reward (once).
       if (factionWasLiving && factionWasLiving !== 'UNDEAD' && !Campaign.isLiving(factionWasLiving) && !(c.extinct = c.extinct || []).includes(factionWasLiving)) {
         c.extinct.push(factionWasLiving);
@@ -6645,7 +6699,7 @@ const Battle = {
 <h3>Beute</h3><p class="loot">${Object.entries(loot).filter(([, v]) => v > 0).map(([k, v]) => `<span class="cost">${resIcon(k, 20)}<b>${v}</b> ${RESOURCE_NAMES[k]}</span>`).join(' ') || 'nichts'}</p>${Object.values(recycled).some(v => v > 0) ? `<p class="small">Davon aus den eigenen Gefallenen zurückgewonnen: ${costHtml(recycled)}</p>` : ''}
         <p class="small">Die Überlebenden sammeln neue Kraft: +${Math.round(healShare * 100)} % ihrer Lebenspunkte (${healed} LP insgesamt).</p>${found}${ancestorText}${pantheonText}`;
       // Show the end screen only once (the campaign may go on afterwards).
-      if (node.finale && !c.won) { c.won = true; endNow = true; }
+      if (node.finale && !c.won) { c.won = true; c.endingOpen = true; endNow = true; }
       // Fallen leaders stand up again (at least one undead is left after a victory).
       const risen = this.risen(c.army);
       if (risen.length) { c.army = [...risen, ...c.army]; html += this.risenText(risen); }
@@ -6879,13 +6933,14 @@ const Abilities = {
   blocker(u, id) {
     const a = DATA.abilities[id];
     if (u.hasAttacked) return 'Schon gehandelt';
+    if (id === 'LichTrueName' && (u.cd[id] || 0) > 0) return 'In diesem Kampf schon gesprochen';
     if ((u.cd[id] || 0) > 0) return `Abklingzeit ${u.cd[id]}`;
     if ((u.energy || 0) < a.energy) return `Energie ${u.energy}/${a.energy}`;
     if (a.corpse && !this.corpseTiles(u, a).length) return 'Keine Leiche in Reichweite';
     if (a.target !== 'SELF' && a.target !== 'ALL_ALLIES' && a.target !== 'ALL_ENEMIES' && !this.validTiles(u, id).length) return 'Kein Ziel';
     return null;
   },
-  actives(u) { return this.list(u, 'ACTIVE').filter(([id]) => id !== 'LichRetreat'); },
+  actives(u) { return this.list(u, 'ACTIVE').filter(([id]) => id !== 'LichRetreat' && (id !== 'LichTrueName' || TrueName.complete())); },
   corpseTiles(u, a) {
     const b = game.battle, f = b.field;
     return [...(b.corpses || new Map()).entries()].filter(([, c]) => c > 0).map(([i]) => f.tiles[i]).filter(t => t && hexDistance(u.q, u.r, t.q, t.r) <= Math.max(1, a.range));
@@ -6924,6 +6979,7 @@ const Abilities = {
     BattleView.floatText(u, a.name, true); Sfx.ability(); BattleView.castFlash(u, a.power);
     if (t && t !== f.get(u.q, u.r)) { const p = hexToWorld(t.q, t.r); BattleView.face(u, p.x, p.z); }
     await wait(0.25);
+    if (id === 'LichTrueName') TrueName.spoken(b);
     if (a.effect === 'SUMMON') { this.summon(u, id, t, Math.max(1, a.value * (id === 'WodeWildHunt' ? 4 : 1) * (id === 'NecroRaiseDead' ? Math.min(4 * n, b.corpses.get(f.index(t)) || 1) : 1))); return true; }
     if (id === 'GhoulCorpseEater') { this.heal(u, a.value * n, a.name); b.corpses.set(f.index(t), Math.max(0, (b.corpses.get(f.index(t)) || 1) - n)); BattleView.syncCorpses(); return true; }
     if (a.effect === 'LURE') {
@@ -7527,7 +7583,7 @@ const UI = {
     const inc = Object.entries(income).map(([k, v]) => `${v} ${RESOURCE_NAMES[k]}`).join(', ') || 'keins';
     this.modal(`${Art.banner('inventar')}<h2>Inventar</h2>
       <p class="small">Angelegt: ${c.equipped.length} / ${slots} Plätze · Wirkung gesamt: ${total} · Einkommen pro Tag: ${inc}</p>
-      <h3>Artefakte</h3>${arts}<h3>Besondere Orte</h3>${sites}`, [{ label: 'Schließen', primary: true, action: () => { this.renderInfo(); this.updateHeader(); } }]);
+      <h3>Artefakte</h3>${arts}${TrueName.inventoryHtml()}<h3>Besondere Orte</h3>${sites}`, [{ label: 'Schließen', primary: true, action: () => { this.renderInfo(); this.updateHeader(); } }]);
     $('modalBody').querySelectorAll('button[data-art]').forEach(b => b.onclick = () => {
       const id = b.dataset.art, i = c.equipped.indexOf(id);
       if (i >= 0) c.equipped.splice(i, 1); else if (c.equipped.length < slots) c.equipped.push(id);
@@ -7634,6 +7690,7 @@ const UI = {
           ${enemy ? `<tr><td>Beute</td><td>${this.rewardText(node)}</td></tr>` : ''}
           ${node.special ? `<tr><td>Besonderheit</td><td>${this.specialText(node)}</td></tr>` : ''}
           ${Song.infoRow(node)}
+          ${TrueName.infoRow(node)}
           ${Pantheons.infoRow(node)}
           ${Garrisons.infoRow(node)}
           ${Stranded.of(node).length ? `<tr><td>Verwaist</td><td><b>${Stranded.of(node).length} Untote</b> warten hier auf den Lich</td></tr>` : ''}
@@ -7766,16 +7823,34 @@ const UI = {
     });
     $('modalBody').querySelectorAll('input[data-count]').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') $('modalBody').querySelector(`button[data-n="input"][data-type="${i.dataset.count}"]`).click(); });
   },
-  showEnd() { Story.on('finale').then(() => this.showEndModal()); },
+  // The summit first; then he sleeps, or (with his full name) the player chooses.
+  showEnd() { game.mode = 'end'; Story.on('finale').then(() => TrueName.complete() ? this.chooseEnding() : this.ending('silence')); },
+  chooseEnding() {
+    game.mode = 'end';
+    this.modal(`${Art.window('sieg_brocken')}<h2>Der Name</h2>
+      <p>Auf dem Brocken ist es still. Der Lich könnte heimkehren und schlafen, bis wieder ein Feuer brennt. Doch er weiß jetzt, wie er heißt, und wer einen Namen hat, hat auch einen Tod.</p>
+      <p><b>${esc(DATA.trueName.full)}</b>, ${esc(DATA.trueName.meaning)}.</p>`,
+      [{ label: 'Schweigen und schlafen', action: () => this.ending('silence') }, { label: 'Den Namen aussprechen', primary: true, action: () => this.ending('name') }]);
+  },
+  ending(kind) {
+    const c = game.campaign;
+    c.ending = kind; c.endingOpen = false; c.sparedHeirs = Song.living();      // for New Game+
+    SaveGame.save();
+    return Story.gain('ending', kind).then(() => this.showEndModal());
+  },
   showEndModal() {
     const c = game.campaign;
     const conquered = DATA.nodes.filter(n => Campaign.isConquered(n)).length;
     game.mode = 'end';
-    this.modal(`${Art.window('sieg_brocken')}<h2>Der Brocken ist gefallen</h2>
-      <p>Das Lied, das den Lich einst unter den Stein bannte, ist verstummt. Seine Rache ist vollbracht. Er wird schlafen – bis auf dem Brocken wieder ein Feuer brennt.</p>
+    const named = c.ending === 'name', nf = TrueName.found().length;
+    this.modal(`${Art.window(named ? 'fuerst' : 'sieg_brocken')}<h2>${named ? 'Der Fürst der Heide ist tot' : 'Der Brocken ist gefallen'}</h2>
+      ${named ? '<p>Diesmal wirklich. Sein Heer legt sich hin, wo es steht, und niemand ruft es mehr. Im August blüht auf den grauen Stellen der Heide zum ersten Mal wieder das Kraut.</p>'
+        : `<p>Das Lied, das den Lich einst unter den Stein bannte, ist verstummt. Seine Rache ist vollbracht. Er wird schlafen – bis auf dem Brocken wieder ein Feuer brennt.</p>${nf < TrueName.ids().length ? `<p class="small">Seinen Namen hat er nicht wiedergefunden (${nf} von ${TrueName.ids().length} Bruchstücken). Es gibt noch ein anderes Ende.</p>` : ''}`}
       <table><tr><td>Vergangene Tage</td><td>${c.dayCount}</td></tr><tr><td>Kämpfe</td><td>${c.battles}</td></tr>
       <tr><td>Eroberte Orte</td><td>${conquered} von ${DATA.nodes.length - 1}</td></tr><tr><td>Datum</td><td>${Campaign.dateString(c.dayCount)}</td></tr></table>`,
-      [{ label: 'Neues Spiel', primary: true, action: () => newGame() }, { label: 'Weiter umherziehen', action: () => { game.mode = 'world'; } }]);
+      [{ label: 'Neues Spiel', primary: true, action: () => newGame() },
+        ...(TrueName.complete() ? [{ label: 'Anders entscheiden', action: () => this.chooseEnding() }] : []),
+        ...(named ? [] : [{ label: 'Weiter umherziehen', action: () => { game.mode = 'world'; } }])]);
   },
 
   // ---- Battle -------------------------------------------------------------
@@ -7875,7 +7950,7 @@ const UI = {
       ${traitHtml(d) ? `<div class="ucRow"><span>Merkmale</span> ${traitHtml(d)}</div>` : ''}
       ${isLeaderUnit(u) ? `<div class="ucRow"><span>Anführer</span> nimmt ${Math.round(LEADER_GUARD * 100)} % weniger Schaden (Leibwache)</div>` : ''}
       ${Abilities.statusHtml(u) ? `<div class="ucRow"><span>Zustand</span> ${Abilities.statusHtml(u)}</div>` : ''}
-      ${(d.abilities || []).length ? `<div class="ucRow"><span>Fähigkeiten</span> ${d.abilities.map(id => DATA.abilities[id]).filter(Boolean).map(a => `<span title="${esc(a.desc || '')}" style="border-bottom:1px dotted">${esc(a.name)}</span>`).join(', ')}</div>` : ''}
+      ${(d.abilities || []).length ? `<div class="ucRow"><span>Fähigkeiten</span> ${d.abilities.filter(id => id !== 'LichTrueName' || TrueName.complete()).map(id => DATA.abilities[id]).filter(Boolean).map(a => `<span title="${esc(a.desc || '')}" style="border-bottom:1px dotted">${esc(a.name)}</span>`).join(', ')}</div>` : ''}
       <div class="ucRow"><span>Feld</span> ${DATA.floorTypes[t.floor].name}, Stufe ${t.level}${t.building !== null ? ' · ' + b.field.buildings[t.building].name : ''}${(() => { const e = DATA.floorTypes[t.floor].effect || {};
         return u.def.flying ? '' : e.damageUndeadPerRound ? ` · Untote −${e.damageUndeadPerRound} LP/Runde` : e.healUndeadPerRound ? ` · Untote +${e.healUndeadPerRound} LP/Runde` : ''; })()}</div>`;
   }
@@ -8381,6 +8456,7 @@ function startGame(campaign) {
   UI.enterWorld();
   UI.selectNode(n.id);
   SaveGame.save();
+  if (campaign.endingOpen) UI.showEnd();      // closed the game before choosing an ending
 }
 
 async function boot() {

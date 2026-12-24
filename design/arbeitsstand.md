@@ -2,7 +2,7 @@
 
 Diese Datei hält fest, woran gerade gearbeitet wird, damit eine andere Sitzung (auch ein anderes Modell) nahtlos weitermachen kann. Sie wird nach jeder Etappe aktualisiert. Erledigtes wandert ins Design-Dokument (`design/design_notes.md`) und fliegt hier raus.
 
-Stand: 24.12.2026 · letzte veröffentlichte Version: 205 (alle Bilder vom 24.12. eingebaut: Lied der Sieben Nr. 417–430, Forschung und Pfade Nr. 213–218 und 431–482, Trommler und Reiter neu; „Das Lied der Sieben“ Etappe 1 eingebaut: Erbinnen, Lied am Brocken, Heidekönigin als Zeugin; nächster Schritt Etappe 2: Name und zweites Ende, Beschreibung im Design-Dokument; Geschichte „Rache an den Hexen vom Brocken“ eingebaut, alle 223 Story-Bilder eingebaut und geprüft, 45 davon in zweiter Fassung; auf „Später überarbeiten“ steht nichts mehr; Versionsnummer zählt Commits, deshalb vor `make_version.py` vollständig klonen)
+Stand: 24.12.2026 · letzte veröffentlichte Version: 206 (Lied der Sieben Etappe 2 eingebaut: Name in fünf Bruchstücken, Fähigkeit „Der wahre Name“, zwei Enden; nächster großer Schritt wäre New Game+; alle Bilder vom 24.12. eingebaut: Lied der Sieben Nr. 417–430, Forschung und Pfade Nr. 213–218 und 431–482, Trommler und Reiter neu; „Das Lied der Sieben“ Etappe 1 eingebaut: Erbinnen, Lied am Brocken, Heidekönigin als Zeugin; Geschichte „Rache an den Hexen vom Brocken“ eingebaut, alle 223 Story-Bilder eingebaut und geprüft, 45 davon in zweiter Fassung; auf „Später überarbeiten“ steht nichts mehr; Versionsnummer zählt Commits, deshalb vor `make_version.py` vollständig klonen)
 
 ## Auftrag (Kevin, 14.11.2026)
 

@@ -1013,9 +1013,9 @@ Diese werden als Set gebaut und später in den Halbbereichen der Gebäude platzi
 - **Er bleibt der Böse:** Der Bann war verdient. Rache ist seine Sicht, keine Entschuldigung.
 - **Weiterer Gegner:** Die Kirche / christliche Ordnung als zivilisatorische Gegenkraft. Sie kennt den Lich nicht, sie steht nur im Weg
 
-### Das Lied der Sieben (Etappe 1 eingebaut am 24.12.2026)
+### Das Lied der Sieben (Etappen 1 und 2 eingebaut am 24.12.2026)
 
-**Eingebaut:** Punkte 1–3 (Werte `song` in `data/world_data.js`, Regeln `Song` in `index.html`, Test `tools/test/song.js`). **Offen:** Punkt 4 (Name, zweites Ende) und 5 (New Game+).
+**Eingebaut:** Punkte 1–4 (Werte `song` und `trueName` in `data/world_data.js`, Regeln `Song` und `TrueName` in `index.html`, Test `tools/test/song.js`). **Offen:** Punkt 5 (New Game+).
 
 Kevin findet alle fünf Erweiterungen gut (24.12.2026). Sie greifen ineinander: Das **Lied** ist die Regel im Endkampf, die **Erbinnen** bestimmen seine Stärke, die **Heidekönigin** verrät, wo sie sind, der **Name** ist das Gegenmittel, das **Mädchen** trägt alles ins New Game+.
 
@@ -1047,6 +1047,18 @@ Anführer kehren nach einer Rückeroberung nicht zurück, eine besiegte Erbin bl
 
 - Fähigkeit **„Der wahre Name“** (einmal je Kampf): alle Gegner 2 Züge verflucht; am Brocken fällt das Lied auf 0.
 - **Zweites Ende zur Wahl:** Wer wieder einen Namen hat, hat auch wieder einen Tod. *Den Namen aussprechen:* Der Fürst der Heide stirbt endlich wirklich. *Schweigen:* Er schläft wie bisher, New Game+.
+
+Der Name lautet **Harambringari**, „der das Heer heimbringt“ (erfunden, altgermanisch klingend). Die Menschen haben daraus „Harmbringer“ gemacht.
+
+| Ort | Silbe | Wo |
+|-|-|-|
+| Oldendorfer Totenstatt | Ha | geritzt in den Deckstein |
+| Pestruper Gräberfeld | ram | geschworen auf einen Armring |
+| Sieben Steinhäuser | brin | geflüstert von den Gräbern |
+| Kloster Ebstorf | ga | ausgekratzt auf der Karte |
+| Merseburg | ri | im dritten Zauberspruch |
+
+Die Reihenfolge ist frei. Jedes Bruchstück zeigt den nächstgelegenen offenen Ort auf der Karte (❖). Ein Ort zählt, sobald er einmal erobert war. Nach dem Ende lässt sich die Wahl zurücknehmen („Anders entscheiden“), um beide Enden zu sehen. Ohne vollständigen Namen kommt immer der Schlaf, das Endfenster nennt dann die Zahl der gefundenen Bruchstücke. Fähigkeit: 4 Energie, nur der Lich.
 
 **5. Das Mädchen im New Game+.** Gebaut wird es erst mit dem New Game+, gespeichert schon jetzt (`c.ending`, besiegte Erbinnen). 1471 ist ihre Enkelin Hexenkönigin; für jede verschonte Erbin beginnt das Lied eine Stufe höher. 1571 werden die Hexen verfolgt: Bündnis gegen die Hexenjäger (Hexen kämpfen mit, das Ende ändert sich) oder Rache an ihnen.
 
@@ -1386,6 +1398,7 @@ Sonderfälle, die die Tabelle nicht ausdrückt (Zweit-Effekte, Bedingungen wie �
 |-|-|-|-|-|-|-|-|-|-|-|
 | `LichSoulDrain` | Seelenentzug | Lich | Active | Enemy / SinglePoint | 3 | Damage (Soul) | 8 | – | 3 / 1 | 8 Seelenschaden; Lich heilt sich um den angerichteten Schaden |
 | `LichGraveWhisper` | Totenflüstern | Lich | Active | Ground / Radius 3 | 6 | Lure (Arcane) | 0 | – | 2 / 2 | Ein Flüstern auf dem Zielfeld: Wachen im Umkreis 3 werden misstrauisch und gehen nachsehen, schlagen aber keinen Alarm |
+| `LichTrueName` | Der wahre Name | Lich | Active | AllEnemies / Radius 99 | 0 | ApplyStatus (Arcane) | 0 | Cursed (2) | 4 / 99 | Alle Gegner sind 2 Züge verflucht (−25 % Schaden); am Brocken bricht das Lied der Sieben. Einmal je Kampf. Erst mit allen fünf Bruchstücken des Namens |
 | `DeathLightLure` | Irrlichtern | Totenlicht | Active | Ground / Radius 4 | 6 | Lure (Arcane) | 0 | – | 0 / 2 | Ein Licht auf dem Zielfeld lockt Wachen im Umkreis 4 dorthin; sie schlagen keinen Alarm |
 | `HexerGraveFog` | Grabesnebel | Knochenhexer | Active | Ground / Radius 1 | 4 | Fog (Arcane) | 0 | – (3) | 3 / 3 | Nebel auf dem Zielfeld und seinen Nachbarn für 3 Runden: Wer darin steht, wird nur aus 1 Feld gesehen; Fernangriffe auf ihn −50 % |
 | `HexerMarrowBolt` | Markbolzen | Knochenhexer | Active | Enemy / SinglePoint | 4 | Damage (Soul) | 5 | Cursed (2) | 2 / 1 | 5 Seelenschaden je Hexer; das Ziel ist 2 Züge verflucht (−25 % Schaden) |
@@ -2527,7 +2540,10 @@ Was die Spielgrafik nicht zeigen kann, erzählen **Vollbild-Bilder mit Erzählte
 | Das Bündnis | Bündnis der Lebenden | 1 |
 | Die alten Mächte | erstes Pantheon fällt | 1 |
 | Erinnerungen (3) | nach 4, 10 und 18 eroberten Orten, Rest vor dem Endkampf | `erinnerung_fuerst`, `erinnerung_sieben`, `erinnerung_bann` |
-| Der lange Schatten | Brocken erobert (Ende) | 3 (neu: `finale_heimkehr`) |
+| Der Gipfel | Brocken erobert | 1 |
+| Die letzte Glut | Ende „Schweigen“ | 2 |
+| Der Fürst der Heide | Ende „Den Namen aussprechen“ | 1 |
+| Sein Name (fünf Szenen) | Orte der Bruchstücke erobert | je 1 |
 
 Vor einem Kampf spielt erst das Bild des Orts, danach – falls noch nicht gesehen – die passende Regel-Szene (Heiliger Boden, Vor den Mauern). Die Galerie zeigt nur gesehene Bilder und zählt mit („7 von 220“).
 
