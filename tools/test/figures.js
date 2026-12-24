@@ -19,6 +19,13 @@ const REPO = path.join(__dirname, '..', '..'), SP = __dirname;
       if (F.get() === 'card') { const u = b.units.find(x => x.type === 'lich'), k = u.view.body.userData.card, r = []; for (const [h, y] of [[0, 0], [Math.PI, 0], [Math.PI / 2, 0], [-Math.PI / 2, 0], [0, Math.PI]]) { u.view.body.rotation.y = h; F.turn(u, y); r.push([k.away ? 'hinten' : 'vorne', k.pivot.scale.x]); } out.push(r); }
       await F.cycle();
     }
+    // Zoom: Pappe bleibt weit draußen stehen (nur K „an“ zeigt Scheiben), Zinn wechselt automatisch.
+    while (F.get() !== 'card') await F.cycle();
+    const w = ms => new Promise(r => setTimeout(r, ms)), cam = game.view.cam, u = b.units.find(x => x.type === 'lich'), zoom = [];
+    for (const [style, d, mode] of [['card', 40, 'auto'], ['card', 160, 'auto'], ['card', 160, 'on'], ['card', 160, 'auto'], ['pewter', 160, 'auto'], ['pewter', 40, 'auto']]) {
+      while (F.get() !== style) await F.cycle(); cam.distance = d; game.tokenMode = mode; await w(300);
+      zoom.push([style, d, mode, u.view.body.visible !== false ? 'Figur' : 'fehlt', u.view.token.visible ? 'Scheibe' : '-', u.view.body.userData.card ? +u.view.body.userData.card.far.toFixed(2) : null].join(' ')); }
+    out.push(zoom);
     BattleView.removeUnit(b.units.find(u => u.type === 'skelett')); return out;
   }), null, 1)); await pg.waitForTimeout(800); console.log('errs', errs.slice(0, 5)); await br.close();
 })();

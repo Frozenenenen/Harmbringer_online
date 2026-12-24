@@ -498,7 +498,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 212, "date": "2026-12-25", "changes": [{"date": "25.12. 00:37", "text": "Farbiger Rand der Pappfiguren passgenau"}, {"date": "25.12. 00:32", "text": "Kamera per Maus am Rand: auch rechts und unten"}, {"date": "25.12. 00:15", "text": "42 Zinnfiguren eingebaut"}, {"date": "24.12. 22:34", "text": "Alle 69 Pappfiguren eingebaut"}, {"date": "24.12. 20:46", "text": "Figuren: Wahl zwischen Pappe und Zinn"}, {"date": "24.12. 20:43", "text": "Probe: Pappfiguren und Zinnfiguren (Taste F im Kampf)"}, {"date": "24.12. 19:58", "text": "Der Name des Lichs: fünf Bruchstücke, Fähigkeit und zweites Ende"}, {"date": "24.12. 17:44", "text": "Bilder zum Lied der Sieben, zu Forschung und Pfaden"}, {"date": "24.12. 16:50", "text": "Fensterbild ohne Lücke unter dem Schließen-Knopf"}, {"date": "24.12. 16:49", "text": "Neue Bilder: Erinnerungen, Fensterbilder, neun Einheiten"}, {"date": "24.12. 16:24", "text": "UI-Bilder auf Spielgröße verkleinert, Vorschaubilder für die Galerie"}, {"date": "24.12. 16:21", "text": "Forschungs- und Pfadbilder: kleinere Auflösung"}]};
+const BUILD = {"version": 213, "date": "2026-12-25", "changes": [{"date": "25.12. 00:45", "text": "Pappfiguren bleiben beim Herauszoomen sichtbar"}, {"date": "25.12. 00:37", "text": "Farbiger Rand der Pappfiguren passgenau"}, {"date": "25.12. 00:32", "text": "Kamera per Maus am Rand: auch rechts und unten"}, {"date": "25.12. 00:15", "text": "42 Zinnfiguren eingebaut"}, {"date": "24.12. 22:34", "text": "Alle 69 Pappfiguren eingebaut"}, {"date": "24.12. 20:46", "text": "Figuren: Wahl zwischen Pappe und Zinn"}, {"date": "24.12. 20:43", "text": "Probe: Pappfiguren und Zinnfiguren (Taste F im Kampf)"}, {"date": "24.12. 19:58", "text": "Der Name des Lichs: fünf Bruchstücke, Fähigkeit und zweites Ende"}, {"date": "24.12. 17:44", "text": "Bilder zum Lied der Sieben, zu Forschung und Pfaden"}, {"date": "24.12. 16:50", "text": "Fensterbild ohne Lücke unter dem Schließen-Knopf"}, {"date": "24.12. 16:49", "text": "Neue Bilder: Erinnerungen, Fensterbilder, neun Einheiten"}, {"date": "24.12. 16:24", "text": "UI-Bilder auf Spielgröße verkleinert, Vorschaubilder für die Galerie"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -4164,6 +4164,7 @@ const FigureStyle = {
     }
   },
   // Drawing with room around it plus the matching outline: an even band just outside the silhouette (white, colored later).
+  FAR: 90,                                     // camera distance from which cardboard figures grow
   RIM: 0.024,                                  // width of the outline, part of the figure's height
   sheet(im) {
     const r = Math.round(im.height * this.RIM), p = r + 2, W = im.width + 2 * p, H = im.height + 2 * p;
@@ -4209,6 +4210,9 @@ const FigureStyle = {
     const back = Math.cos(a) < (c.away ? 0.05 : -0.15);      // small hysteresis against flicker
     c.away = back; c.sheets[0].visible = !back; c.sheets[1].visible = back;
     if (Math.abs(side) > 0.15) c.pivot.scale.x = side < 0 ? -1 : 1;
+    // Far out the figure grows a little so it stays readable.
+    const far = Math.min(1.7, Math.max(1, game.view.cam.distance / this.FAR));
+    if (far !== c.far) { c.far = far; c.sheets.forEach(g => g.scale.setScalar(far)); u.view.label.position.y = u.view.body.userData.y0 + c.h * far + 0.4; }
     if (u.view.arrow) u.view.arrow.rotation.y = u.view.body.rotation.y;
   },
   // Small arrow on the pedestal: the direction still matters for sight cones.
@@ -8498,9 +8502,11 @@ function frame(now) {
     BattleView.animate(now);
     // Token mode: K cycles auto / on / off; auto switches on when zoomed far out.
     const tok = game.tokenMode === 'on' || ((game.tokenMode || 'auto') === 'auto' && v.cam.distance > TOKEN_ZOOM);
-    if (tok !== game.tokensShown) {
-      game.tokensShown = tok; document.body.classList.toggle('tokens', tok);
-      for (const u of game.battle.units) if (u.view && u.alive) { u.view.body.visible = !tok; if (u.view.token) u.view.token.visible = tok; }
+    const forced = game.tokenMode === 'on';
+    if (tok !== game.tokensShown || forced !== game.tokensForced) {
+      game.tokensShown = tok; game.tokensForced = forced; document.body.classList.toggle('tokens', tok);
+      // Cardboard figures are upright tokens themselves: discs replace them only when switched on with K.
+      for (const u of game.battle.units) if (u.view && u.alive) { const disc = tok && (forced || !u.view.body.userData.card); u.view.body.visible = !disc; if (u.view.token) u.view.token.visible = disc; }
     }
   } else if (game.tokensShown) { game.tokensShown = false; document.body.classList.remove('tokens'); }
   updateTweens(dt);

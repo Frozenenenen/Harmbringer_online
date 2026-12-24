@@ -2647,7 +2647,7 @@ Die untoten Versionen **erben die Magien**, werden aber kälter/böser in der Au
 - **Tageszeit** (Nacht, Morgen, Tag, Abend; Wechsel alle 3 Runden): Nacht Untote +15 %, Gegner −2 Sicht; Tag Lebende +15 %; Morgen Nebel (Sicht −3, Fernkampf −1 Reichweite). Licht und Nebel der Szene folgen der Tageszeit. Die Wilde Jagd kämpft immer nachts.
 - **Wind:** Gegner riechen die Untoten mit dem Wind 1,5× so weit, gegen den Wind nur halb so weit.
 - **Ankunft:** Hinterhalt (Begegnung unterwegs: Gegner zuerst, eigene Einheiten im ersten Zug verlangsamt), Vorwarnung (Bedrohung ≥ 50 %, Trupps derselben Fraktion unterwegs, oder Gegner, die Tote spüren: Hexen, Druidinnen, Priester, Zwergenkönig), Überraschung (unbemerkt; leise Armee bei Nacht oder Nebel bleibt immer unbemerkt), sonst entdeckt.
-- **Token-Modus:** Taste K (automatisch / an / aus); automatisch ab weitem Zoom. Scheiben in Einheitenfarbe mit Namen statt Figuren.
+- **Token-Modus:** Taste K (automatisch / an / aus); automatisch ab weitem Zoom. Scheiben in Einheitenfarbe mit Namen statt Figuren. Pappfiguren bleiben im automatischen Modus stehen und wachsen ab Entfernung 90 leicht mit.
 
 ### Expeditionen und Kommandeure (umgesetzt 04.11.2026)
 
