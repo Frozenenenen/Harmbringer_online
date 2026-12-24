@@ -213,8 +213,8 @@
   .mBanner { margin: -20px -26px 12px; height: 150px; background: #2b2116 center 45% / cover no-repeat; border-bottom: 2px solid #2b2116; }
   .bPic { float: left; width: 84px; height: 63px; margin: 0 8px 4px 0; background: center / cover no-repeat; border: 1px solid rgba(43,33,22,.5); }
   .rPic { float: left; width: 72px; height: 72px; margin: 0 9px 4px 0; background: center / cover no-repeat; mix-blend-mode: multiply; }
-  .rOpt::after { content: ''; display: block; clear: both; } .rSlot.locked .rPic { opacity: .55; }
-  .sPic { display: block; width: 64px; height: 64px; margin: 0 auto 4px; background: center / cover no-repeat; mix-blend-mode: multiply; } .sStep.locked .sPic { opacity: .5; }
+  .rOpt::after { content: ''; display: block; clear: both; }
+  .sPic { display: block; width: 64px; height: 64px; margin: 0 auto 4px; background: center / cover no-repeat; mix-blend-mode: multiply; } .sStep.own .sPic { mix-blend-mode: normal; border-radius: 3px; }
   .sEmblem { width: 46px; height: 46px; vertical-align: middle; margin-right: 6px; mix-blend-mode: multiply; }
   .bCard.unbuilt .bPic { filter: grayscale(1) opacity(.55); }
   .artPic { width: 56px; height: 56px; float: left; margin: 0 8px 0 0; mix-blend-mode: multiply; }
@@ -247,7 +247,7 @@
   .sPath { border: 1px solid var(--ink-soft); border-radius: 4px; padding: 6px 9px; margin: 6px 0; background: rgba(255,255,255,.15); } .sPath.has { border-color: #6a3a9a; }
   .sHead { margin-bottom: 4px; } .sIcon { display: inline-block; width: 24px; font-size: 19px; text-align: center; }
   .sSteps { display: flex; align-items: stretch; gap: 4px; } .sArrow { align-self: center; font-size: 20px; opacity: .6; }
-  .sStep { flex: 1; text-align: left; padding: 5px 7px; margin: 0; line-height: 1.25; white-space: normal; } .sStep b { display: block; font-size: 13px; } .sStep span { font-size: 11px; }
+  .sStep { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; text-align: left; padding: 5px 7px; margin: 0; line-height: 1.25; white-space: normal; } .sStep b { display: block; font-size: 13px; } .sStep span { font-size: 11px; }
   .sStep.own { background: var(--undead); color: #f4ecd6; opacity: 1; border-color: var(--undead); } .sStep.open { border: 2px solid #c9a227; cursor: pointer; } .sStep.locked { opacity: .45; }
   @media (max-width: 760px) { .rPair, .sSteps { flex-direction: column; } .rOr, .sArrow { display: none; } }
   .buildRow .bHead { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 2px; }
@@ -494,7 +494,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 199, "date": "2026-12-24", "changes": [{"date": "24.12. 16:19", "text": "Bild-Prompts und Bildplätze für Forschung und Pfade des Lichs"}, {"date": "24.12. 15:52", "text": "Das Lied der Sieben: Erbinnen, Lied am Brocken, Heidekönigin als Zeugin"}, {"date": "24.12. 15:38", "text": "Bild-Prompts zum Lied der Sieben (Nr. 417–430)"}, {"date": "24.12. 15:31", "text": "Entwurf: Das Lied der Sieben"}, {"date": "24.12. 15:30", "text": "21 Bild-Prompts überarbeitet"}, {"date": "24.12. 15:25", "text": "Geschichte: Rache an den Hexen vom Brocken, drei Erinnerungen, neuer Schluss"}, {"date": "24.12. 13:11", "text": "45 Story-Bilder in zweiter Fassung"}, {"date": "24.12. 02:20", "text": "45 Bild-Prompts neu gedacht"}, {"date": "24.12. 02:11", "text": "Alle Story-Bilder geprüft, Bergedorf retuschiert, Liste zum Überarbeiten ergänzt"}, {"date": "24.12. 01:24", "text": "Story-Bilder Nr. 162–204 eingebaut, alle Orte haben ein Bild"}, {"date": "24.12. 00:12", "text": "Bild-Prompts Nr. 162–204 überarbeitet"}, {"date": "23.12. 23:58", "text": "Acht Story-Bilder neu erzeugt (Gardelegen, Dümmer, Rendsburg, Wismar, Quedlinburg, Waren, Emden, Lehnin)"}]};
+const BUILD = {"version": 200, "date": "2026-12-24", "changes": [{"date": "24.12. 16:20", "text": "Forschung und Pfade: Bildplätze verfeinert"}, {"date": "24.12. 16:19", "text": "Bild-Prompts und Bildplätze für Forschung und Pfade des Lichs (Nr. 213–218, 431–482)"}, {"date": "24.12. 15:52", "text": "Das Lied der Sieben: Erbinnen, Lied am Brocken, Heidekönigin als Zeugin"}, {"date": "24.12. 15:38", "text": "Bild-Prompts zum Lied der Sieben (Nr. 417–430)"}, {"date": "24.12. 15:31", "text": "Entwurf: Das Lied der Sieben"}, {"date": "24.12. 15:30", "text": "21 Bild-Prompts überarbeitet"}, {"date": "24.12. 15:25", "text": "Geschichte: Rache an den Hexen vom Brocken, drei Erinnerungen, neuer Schluss"}, {"date": "24.12. 13:11", "text": "45 Story-Bilder in zweiter Fassung"}, {"date": "24.12. 02:20", "text": "45 Bild-Prompts neu gedacht"}, {"date": "24.12. 02:11", "text": "Alle Story-Bilder geprüft, Bergedorf retuschiert, Liste zum Überarbeiten ergänzt"}, {"date": "24.12. 01:24", "text": "Story-Bilder Nr. 162–204 eingebaut, alle Orte haben ein Bild"}, {"date": "24.12. 00:12", "text": "Bild-Prompts Nr. 162–204 überarbeitet"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
