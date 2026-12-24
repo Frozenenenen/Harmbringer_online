@@ -211,7 +211,7 @@
   .artIcon { vertical-align: middle; mix-blend-mode: multiply; }
   .crest { vertical-align: middle; mix-blend-mode: multiply; margin-right: 3px; }
   .mBanner { margin: -20px -26px 12px; height: 150px; background: #2b2116 center 45% / cover no-repeat; border-bottom: 2px solid #2b2116; }
-  .mPic { display: block; width: calc(100% + 52px); max-width: none; height: min(300px, 34vh); object-fit: cover; object-position: 50% 40%; margin: -20px -26px 12px; border-bottom: 2px solid #2b2116; background: #d9caa4; }
+  .mPic { display: block; height: min(300px, 34vh); margin: -20px -26px 12px; border-bottom: 2px solid #2b2116; background: #d9caa4 50% 40% / cover no-repeat; } img.mPic { width: calc(100% + 52px); max-width: none; object-fit: cover; object-position: 50% 40%; }
   .bPic { float: left; width: 84px; height: 63px; margin: 0 8px 4px 0; background: center / cover no-repeat; border: 1px solid rgba(43,33,22,.5); }
   .rPic { float: left; width: 72px; height: 72px; margin: 0 9px 4px 0; background: center / cover no-repeat; mix-blend-mode: multiply; }
   .rOpt::after { content: ''; display: block; clear: both; }
@@ -496,7 +496,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 203, "date": "2026-12-24", "changes": [{"date": "24.12. 16:49", "text": "Neue Bilder: Erinnerungen, Fensterbilder, neun Einheiten"}, {"date": "24.12. 16:24", "text": "UI-Bilder auf Spielgröße verkleinert, Vorschaubilder für die Galerie"}, {"date": "24.12. 16:21", "text": "Forschungs- und Pfadbilder: kleinere Auflösung"}, {"date": "24.12. 16:20", "text": "Forschung und Pfade: Bildplätze verfeinert"}, {"date": "24.12. 16:19", "text": "Bild-Prompts und Bildplätze für Forschung und Pfade des Lichs (Nr. 213–218, 431–482)"}, {"date": "24.12. 15:52", "text": "Das Lied der Sieben: Erbinnen, Lied am Brocken, Heidekönigin als Zeugin"}, {"date": "24.12. 15:38", "text": "Bild-Prompts zum Lied der Sieben (Nr. 417–430)"}, {"date": "24.12. 15:31", "text": "Entwurf: Das Lied der Sieben"}, {"date": "24.12. 15:30", "text": "21 Bild-Prompts überarbeitet"}, {"date": "24.12. 15:25", "text": "Geschichte: Rache an den Hexen vom Brocken, drei Erinnerungen, neuer Schluss"}, {"date": "24.12. 13:11", "text": "45 Story-Bilder in zweiter Fassung"}, {"date": "24.12. 02:20", "text": "45 Bild-Prompts neu gedacht"}]};
+const BUILD = {"version": 204, "date": "2026-12-24", "changes": [{"date": "24.12. 16:50", "text": "Fensterbild ohne Lücke unter dem Schließen-Knopf"}, {"date": "24.12. 16:49", "text": "Neue Bilder: Erinnerungen, Fensterbilder, neun Einheiten"}, {"date": "24.12. 16:24", "text": "UI-Bilder auf Spielgröße verkleinert, Vorschaubilder für die Galerie"}, {"date": "24.12. 16:21", "text": "Forschungs- und Pfadbilder: kleinere Auflösung"}, {"date": "24.12. 16:20", "text": "Forschung und Pfade: Bildplätze verfeinert"}, {"date": "24.12. 16:19", "text": "Bild-Prompts und Bildplätze für Forschung und Pfade des Lichs (Nr. 213–218, 431–482)"}, {"date": "24.12. 15:52", "text": "Das Lied der Sieben: Erbinnen, Lied am Brocken, Heidekönigin als Zeugin"}, {"date": "24.12. 15:38", "text": "Bild-Prompts zum Lied der Sieben (Nr. 417–430)"}, {"date": "24.12. 15:31", "text": "Entwurf: Das Lied der Sieben"}, {"date": "24.12. 15:30", "text": "21 Bild-Prompts überarbeitet"}, {"date": "24.12. 15:25", "text": "Geschichte: Rache an den Hexen vom Brocken, drei Erinnerungen, neuer Schluss"}, {"date": "24.12. 13:11", "text": "45 Story-Bilder in zweiter Fassung"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -4067,7 +4067,7 @@ const Art = {
   unit(type) { return (this.drawnUnit(type) && this.url('einheiten', type)) || PORTRAITS[type] || null; },
   icon(n, fallback, size = 18) { const u = this.url('icons', n); return u ? `<img class="artIcon" src="${u}" width="${size}" height="${size}" alt="">` : fallback; },
   stat(n, fallback) { return this.icon('stat_' + n, fallback, 18); },
-  window(n) { const u = this.url('fenster', n); return u ? `<img class="mPic" src="${u}" alt="">` : ''; },
+  window(n) { const u = this.url('fenster', n); return u ? `<div class="mPic" style="background-image:url(${u})"></div>` : ''; },
   banner(n) { const u = this.url('banner', n); return u ? `<div class="mBanner" style="background-image:url(${u})"></div>` : ''; },
   crest(f, size = 22) { const u = this.url('wappen', FACTION_ART[f]); return u ? `<img class="crest" src="${u}" width="${size}" height="${size}" alt="">` : ''; },
   // Background style for small square portrait slots (initiative bar, narrator).
@@ -6707,7 +6707,7 @@ const Battle = {
     Campaign.healAtPhylactery();
     SaveGame.save();
     setTimeout(() => {
-      UI.modal((html.startsWith('<img') ? '' : Art.banner(result === 'victory' ? 'sieg' : result === 'defeat' && !b.expedition ? 'niederlage' : 'rueckzug')) + html, [{ label: 'Weiter', primary: true, action: () => { this.exit(); if (endNow) UI.showEnd(); else if (c.travel) resumeTravel(); else if (c.march) Expeditions.go(true); } }]);
+      UI.modal((html.startsWith('<div class="mPic"') ? '' : Art.banner(result === 'victory' ? 'sieg' : result === 'defeat' && !b.expedition ? 'niederlage' : 'rueckzug')) + html, [{ label: 'Weiter', primary: true, action: () => { this.exit(); if (endNow) UI.showEnd(); else if (c.travel) resumeTravel(); else if (c.march) Expeditions.go(true); } }]);
     }, 700);
   },
   // Back to the world map.
