@@ -381,6 +381,31 @@ Kevin (19.11.2026): Bilder, die nicht ganz zum Prompt passen, bleiben vorerst dr
 | 201 | `story/ort_luebben.jpg` | Keine Dorfbewohner mit Brot, Straßenlaterne | Dorfbewohner zuerst beschreiben, weniger Skelette |
 | 190 | `story/ort_naumburg.jpg` | Schatten wirken wie kleine hängende Figuren | „two large soft shadows of skeletons“ |
 | 192 | `story/ort_vineta.jpg` | Stadt ragt aus dem Wasser statt am Meeresgrund zu liegen | Blick von oben ins Wasser, „rooftops deep under water“ |
+| 148 | `story/ort_brandenburg.jpg` | Fähre sieht aus wie ein Ausflugsdampfer | „small flat wooden ferry raft with one living ferryman“ |
+| 147 | `story/ort_muenden.jpg` | Rechts ein Motorboot mit Kajüte und Rettungsring, keine Untoten | Skelette an den Anfang, „small open wooden river boats“ |
+| 132 | `story/ort_husum.jpg` | Fischer mit Schiebermützen wie um 1900 | „living fishermen in hooded wool tunics“ |
+| 158 | `story/ort_neuruppin.jpg` | Auch der Prediger trägt eine Krone | Lich und Mönch getrennt beschreiben, „bareheaded friar with a tonsure“ |
+| 003 | `story/kommandeur_widukind.jpg` | Widukind ist ein Engel mit Flügeln statt eines Sachsenherzogs | „bearded Saxon duke in chain mail and an iron helmet“, Flügel nicht erwähnen |
+| 404 | `story/kyffhaeuser.jpg` | Kaiser liegt auf dem Tisch, vier gekrönte Liche statt einem | „sits at a stone table, head on his arms“, nur ein Lich mit Krone |
+| 412 | `story/finale_schatten.jpg` | Schatten sieht aus wie ein fliegendes Tier mit Krone | „shadow of a crowned skull on the land“ als erster Satz |
+| 087 | `story/ort_braunschweig.jpg` | Löwe liegt statt zu stehen, keine Untoten | Skelette an den Anfang, „standing bronze lion on four legs“ |
+| 154 | `story/ort_nordhausen.jpg` | Barockes Rathaus, thronende Figur statt Roland | „small medieval town hall“, „standing stone knight with a raised sword“ |
+| 153 | `story/ort_zerbst.jpg` | Figur mit Fackeln statt Roland, Untote nicht zu erkennen | Skelette im Tanz an den Anfang, „standing stone knight with a raised sword“ |
+| 056 | `story/ort_wittingen.jpg` | Untote sehen wie lebende Leute aus | Skelette an den Anfang |
+| 058 | `story/ort_burgdorf.jpg` | Untote sehen wie Soldaten aus | Skelette an den Anfang |
+| 074 | `story/ort_neumuenster.jpg` | Untote Mönche sehen lebendig aus | „skeletons in rotten monk habits“ |
+| 096 | `story/ort_kiel.jpg` | Die Ruderer sehen lebendig aus | „skeletons at the oars“ an den Anfang |
+| 102 | `story/ort_rinteln.jpg` | Die Leute auf den Sargflößen sehen lebendig aus | „skeletons on rafts made of coffins“ an den Anfang |
+| 136 | `story/ort_goettingen.jpg` | Angreifer sehen lebendig aus, Verteidiger wie Skelette | Skelette mit Leitern zuerst, „living bearded burghers“ auf der Mauer |
+| 142 | `story/ort_rostock.jpg` | Untote im Rauch nicht zu erkennen | Skelette an den Anfang |
+| 155 | `story/ort_kassel.jpg` | Untote nicht von den Rittern zu unterscheiden | Skelette im Vordergrund an den Anfang |
+| 107 | `story/ort_gandersheim.jpg` | Kanonissen sehen selbst untot aus | „living young canonesses with round faces“ |
+| 059 | `story/ort_syke.jpg` | Untote hinter dem Wild fehlen | Skelette an den Anfang, weniger Hirsche |
+| 054 | `story/ort_hoya.jpg` | Untote am Seil im Dunkeln kaum zu sehen | Skelette am Seil an den Anfang, größer, helles Wasser |
+| 073 | `story/ort_itzehoe.jpg` | Untote winzig und kaum zu sehen | wenige große Skelette im Vordergrund |
+| 149 | `story/ort_paderborn.jpg` | Barocke Kleidung, Untote sehen aus wie Badende | Skelette an den Anfang, „hooded medieval townsfolk“, Quelle im Freien |
+| 146 | `story/ort_hexentanzplatz.jpg` | Kein Tanz, Lich sieht wie ein König aus | Lich mit Schädelgesicht zuerst, „witches dancing in a ring“ |
+| 100 | `story/ort_hameln.jpg` | Dudelsack statt Flöte | „plays one simple straight wooden flute“ |
 
 **Lehre für Prompts:** Kommen Untote und Lebende im selben Bild vor, überträgt das Bildprogramm „skeleton/undead“ gern auf alle Figuren. Die Lebenden deshalb ausdrücklich als lebende Menschen mit Gesichtern beschreiben (z. B. „living human townsmen with bearded faces“), möglichst früh im Prompt.
 
