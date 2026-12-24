@@ -1013,6 +1013,46 @@ Diese werden als Set gebaut und später in den Halbbereichen der Gebäude platzi
 - **Er bleibt der Böse:** Der Bann war verdient. Rache ist seine Sicht, keine Entschuldigung.
 - **Weiterer Gegner:** Die Kirche / christliche Ordnung als zivilisatorische Gegenkraft. Sie kennt den Lich nicht, sie steht nur im Weg
 
+### Das Lied der Sieben (Entwurf 24.12.2026, noch nicht eingebaut)
+
+Kevin findet alle fünf Erweiterungen gut (24.12.2026). Sie greifen ineinander: Das **Lied** ist die Regel im Endkampf, die **Erbinnen** bestimmen seine Stärke, die **Heidekönigin** verrät, wo sie sind, der **Name** ist das Gegenmittel, das **Mädchen** trägt alles ins New Game+.
+
+**1. Sieben Erbinnen.** Die Hexenkönigin am Brocken ist die siebte. Sechs weitere stehen von Anfang an als Anführerin (eine neue Einheit `erbin`, eigener Name je Ort) in der Besatzung, jede kennt eine Strophe:
+
+| Ort | Strophe |
+|-|-|
+| Teufelsmoor | Wasser |
+| Arendsee | Salz |
+| Hameln | Atem |
+| Teufelsmauer | Stein |
+| Hexentanzplatz | Feuer |
+| Schierke | Kräuter |
+| Brocken (Hexenkönigin) | Name |
+
+Anführer kehren nach einer Rückeroberung nicht zurück, eine besiegte Erbin bleibt also besiegt. Der direkte Weg zum Brocken bleibt möglich, ist aber schwer. Anzeige: „Strophen 4 von 7“ in der Ortsinfo des Brockens und in der Chronik.
+
+**2. Das Lied im Endkampf.** Nur am Brocken. Ein Zähler steigt am Ende jeder Runde um 1, höchstens bis zur Zahl der lebenden Strophen (1–7).
+
+- Je Stufe: Lich −5 % Schaden, alle Untoten −2 % Schaden.
+- Bei Stufe 7: **Bann**. Der Lich verliert seinen nächsten Zug, danach fällt der Zähler auf 3.
+- Unterbrechen: Trifft man in einer Runde die Hexenkönigin oder löscht einen Hexen-Stapel aus, steigt der Zähler nicht und sinkt um 1.
+- Sind alle sechs Erbinnen besiegt, bleibt das Lied bei Stufe 1; der Bann ist nur möglich, wenn noch alle leben.
+
+**3. Die Heidekönigin als Zeugin.** Fällt sie (Oldendorfer Totenstatt), spielt eine Szene: Sie bewachte sein Grab. Folge: Die nächste offene Erinnerung kommt sofort, alle Orte der Erbinnen werden auf der Karte aufgedeckt, dazu das erste Namensbruchstück. Wer sie nicht besiegt, findet die Erbinnen durch Erkunden.
+
+**4. Der Name.** Fünf Bruchstücke: Oldendorfer Totenstatt, Pestruper Gräberfeld, Sieben Steinhäuser, Kloster Ebstorf (Weltkarte), Merseburg (Zaubersprüche). Sie liegen zusätzlich zur bisherigen Beute dort, Anzeige im Inventar. Mit allen fünf:
+
+- Fähigkeit **„Der wahre Name“** (einmal je Kampf): alle Gegner 2 Züge verflucht; am Brocken fällt das Lied auf 0.
+- **Zweites Ende zur Wahl:** Wer wieder einen Namen hat, hat auch wieder einen Tod. *Den Namen aussprechen:* Der Fürst der Heide stirbt endlich wirklich. *Schweigen:* Er schläft wie bisher, New Game+.
+
+**5. Das Mädchen im New Game+.** Gebaut wird es erst mit dem New Game+, gespeichert schon jetzt (`c.ending`, besiegte Erbinnen). 1471 ist ihre Enkelin Hexenkönigin; für jede verschonte Erbin beginnt das Lied eine Stufe höher. 1571 werden die Hexen verfolgt: Bündnis gegen die Hexenjäger (Hexen kämpfen mit, das Ende ändert sich) oder Rache an ihnen.
+
+**Reihenfolge:** Etappe 1 = Erbinnen, Lied, Heidekönigin (gehören zusammen, danach Balance am Brocken mit `tools/test/` messen). Etappe 2 = Name und zweites Ende. Etappe 3 = mit dem New Game+.
+
+**Aufwand an Inhalten:** 1 neue Einheit (Figur, Porträt), 6 kurze Szenen für die Erbinnen, 1 für die Heidekönigin, 5 für die Bruchstücke, 1 fürs zweite Ende. Alle Zahlen sind geschätzt.
+
+**Technik:** `erbin` in `tools/gen_data.py` und `build_units.py`; `heirs` und `nameFragments` in `world_data.js`; neues Objekt `Song` in `index.html` (Zähler in `b.song`, Rundenende neben `Abilities.roundEnd`, Schaden in `Abilities.damageMul`); Szenen über `Story` (`on: "heir"`, `on: "fragment"`). Alte Spielstände: schon eroberte Orte zählen als besiegte Erbin bzw. gefundenes Bruchstück.
+
 ## Einheiten-Rang-System
 
 Abgestimmt mit `UnitRank` (siehe Datenstruktur):
