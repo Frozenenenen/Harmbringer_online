@@ -498,7 +498,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 213, "date": "2026-12-25", "changes": [{"date": "25.12. 00:45", "text": "Pappfiguren bleiben beim Herauszoomen sichtbar"}, {"date": "25.12. 00:37", "text": "Farbiger Rand der Pappfiguren passgenau"}, {"date": "25.12. 00:32", "text": "Kamera per Maus am Rand: auch rechts und unten"}, {"date": "25.12. 00:15", "text": "42 Zinnfiguren eingebaut"}, {"date": "24.12. 22:34", "text": "Alle 69 Pappfiguren eingebaut"}, {"date": "24.12. 20:46", "text": "Figuren: Wahl zwischen Pappe und Zinn"}, {"date": "24.12. 20:43", "text": "Probe: Pappfiguren und Zinnfiguren (Taste F im Kampf)"}, {"date": "24.12. 19:58", "text": "Der Name des Lichs: fünf Bruchstücke, Fähigkeit und zweites Ende"}, {"date": "24.12. 17:44", "text": "Bilder zum Lied der Sieben, zu Forschung und Pfaden"}, {"date": "24.12. 16:50", "text": "Fensterbild ohne Lücke unter dem Schließen-Knopf"}, {"date": "24.12. 16:49", "text": "Neue Bilder: Erinnerungen, Fensterbilder, neun Einheiten"}, {"date": "24.12. 16:24", "text": "UI-Bilder auf Spielgröße verkleinert, Vorschaubilder für die Galerie"}]};
+const BUILD = {"version": 214, "date": "2026-12-25", "changes": [{"date": "25.12. 00:57", "text": "Bremsender Boden im Kampf deutlich seltener"}, {"date": "25.12. 00:45", "text": "Pappfiguren bleiben beim Herauszoomen sichtbar"}, {"date": "25.12. 00:37", "text": "Farbiger Rand der Pappfiguren passgenau"}, {"date": "25.12. 00:32", "text": "Kamera per Maus am Rand: auch rechts und unten"}, {"date": "25.12. 00:15", "text": "42 Zinnfiguren eingebaut"}, {"date": "24.12. 22:34", "text": "Alle 69 Pappfiguren eingebaut"}, {"date": "24.12. 20:46", "text": "Figuren: Wahl zwischen Pappe und Zinn"}, {"date": "24.12. 20:43", "text": "Probe: Pappfiguren und Zinnfiguren (Taste F im Kampf)"}, {"date": "24.12. 19:58", "text": "Der Name des Lichs: fünf Bruchstücke, Fähigkeit und zweites Ende"}, {"date": "24.12. 17:44", "text": "Bilder zum Lied der Sieben, zu Forschung und Pfaden"}, {"date": "24.12. 16:50", "text": "Fensterbild ohne Lücke unter dem Schließen-Knopf"}, {"date": "24.12. 16:49", "text": "Neue Bilder: Erinnerungen, Fensterbilder, neun Einheiten"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -4242,6 +4242,11 @@ function groupByType(list) {
 }
 
 const APPROACH = { small: 30, large: 40, margin: 2 };   // field size incl. approach zone; distance kept from the guards' sight
+// Slowing ground: on the world map its patches are as large as a whole battlefield. In battle only
+// small islands of it stay (value noise above `keep`, patches of about `cell` tiles), the rest becomes firm.
+const SLOW_GROUND = { cell: 3.5, keep: 0.72,
+  firm: { SAND: 'DRY_EARTH', WET_EARTH: 'GRASS_SHORT', MUD: 'GRASS_TALL', BOG: 'GRASS_TALL', SWAMP: 'GRASS_TALL', RAW_STONE: 'GRAVEL' },
+  floor(key, q, r) { const f = this.firm[key]; return f && valueNoise(q, r, this.cell, 11) < this.keep ? f : key; } };
 class Battlefield {
   constructor(node) {
     this.node = node;
@@ -4260,9 +4265,10 @@ class Battlefield {
       const q = this.q0 + i, r = this.r0 + j;
       const y = w.heightAt(q, r);
       this.tiles[j * this.size + i] = inMap(q, r)
-        ? { q, r, floor: w.floorKeyAt(q, r), y, level: Math.round(y), edges: ['OPEN','OPEN','OPEN','OPEN','OPEN','OPEN'], unit: null, building: null }
+        ? { q, r, floor: SLOW_GROUND.floor(w.floorKeyAt(q, r), q, r), y, level: Math.round(y), edges: ['OPEN','OPEN','OPEN','OPEN','OPEN','OPEN'], unit: null, building: null }
         : null;   // field corner outside the map (does not happen with the given nodes)
     }
+    this.drain();
     this.build();
   }
   get(q, r) {
@@ -4334,8 +4340,18 @@ class Battlefield {
     }
     // Rungholt is fought at low tide: the sea becomes tidal flats and tideways (slow, but walkable).
     if (this.node.id === 'rungholt')
-      for (const t of this.tiles) if (t && t.floor === 'DEEP_WATER') { const x = this.rng(); t.floor = x < 0.65 ? 'WATT' : x < 0.85 ? 'MUD' : 'SHALLOW_WATER'; }
+      for (const t of this.tiles) if (t && t.floor === 'DEEP_WATER') { const x = this.rng(); t.floor = x < 0.88 ? 'WATT' : x < 0.95 ? 'MUD' : 'SHALLOW_WATER'; }
     this.connectLand();
+  }
+  // Marsh towns lie just below sea level and would stand in shallow water: behind the dikes the land is dry.
+  // Water stays along the open sea (next to deep water) and as small ponds; mythic places get tidal flats.
+  drain() {
+    const deep = t => t && t.floor === 'DEEP_WATER', out = [];
+    for (const t of this.tiles) {
+      if (!t || t.floor !== 'SHALLOW_WATER' || valueNoise(t.q, t.r, SLOW_GROUND.cell, 12) >= SLOW_GROUND.keep) continue;
+      if (![0, 1, 2, 3, 4, 5].some(d => deep(this.neighborTile(t, d)))) out.push(t);
+    }
+    for (const t of out) { t.floor = this.node.type === 'MYTHIC' ? 'WATT' : 'GRASS_SHORT'; t.y = Math.max(t.y, HEX.waterLevel + 0.25); t.level = Math.round(t.y); }
   }
   // Every piece of walkable ground must be reachable: separate islands get fords (shallow water)
   // along the shortest way through deep water to the largest piece.
