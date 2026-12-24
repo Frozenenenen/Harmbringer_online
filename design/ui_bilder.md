@@ -361,55 +361,15 @@ Kevin (19.11.2026): Bilder, die nicht ganz zum Prompt passen, bleiben vorerst dr
 
 | Nr. | Bild | Was nicht passt | Hinweis für den neuen Prompt |
 |-|-|-|-|
-| 399 | `story/sturmleitern.jpg` | Die Verteidiger auf der Mauer sind Skelette – ergibt keinen Sinn | neuer Prompt unten |
-| 033 | `story/ort_ebstorf.jpg` | Moderne Weltkarte mit Kontinenten statt der runden Ebstorfer Karte | „round medieval T-O world map, Jerusalem in the centre, Christ's head at the top, his hands left and right, his feet at the bottom“ |
-| 013 | `story/artefakt_merseburger_sprueche.jpg` | Auf der Buchseite ist ein Skelett gezeichnet statt nur Schriftzeilen | „the open pages show only two short blocks of handwriting, no pictures on the pages“ |
-| 022 | `story/ort_schneverdingen.jpg` | Der verdorrte graue Heidestreifen fehlt | Streifen an den Anfang des Prompts stellen |
-| 014 | `story/artefakt_reliquienkasten.jpg` | Schädel im Schrein statt Hand, die einen Knochen herausnimmt | Hand und Knochen an den Anfang stellen |
-| 045 | `story/ort_unterluess.jpg` | Kohlenmeiler sieht aus wie eine leuchtende Scheibe am Boden | „a tall dome-shaped charcoal kiln covered with earth, smoke rising from its top“ |
-| 061 | `story/ort_nienburg.jpg` | Rechts ein Dampfer mit Schornstein, links eine moderne Brücke | „small medieval wooden river boat with a single mast“ |
-| 075 | `story/ort_gadebusch.jpg` | Telegrafenmast mit Leitungen rechts | Himmel und Straße als leer beschreiben, „no poles, no wires“ |
-| 071 | `story/ort_gifhorn.jpg` | Wagen sieht aus wie ein Eisenbahnwaggon | „open two-wheeled medieval carts loaded with salt barrels“ |
-| 081 | `story/ort_fallersleben.jpg` | Dorfbewohner sehen selbst wie Untote aus | „living human villagers with frightened faces“ an den Anfang |
-| 057 | `story/ort_moelln.jpg` | Lich ohne Krone, Tag statt Nacht | Krone und Nacht an den Anfang |
-| 079 | `story/ort_otterndorf.jpg` | Bauern laufen auf den Wellen statt hinter dem Deich | Deich als Grenze zwischen Meer und Land beschreiben |
-| 194 | `story/ort_luckau.jpg` | Herold trägt einen Zylinder | „flat felt cap and tabard“ statt nur „herald“ |
-| 169 | `story/ort_eisleben.jpg` | Petroleumlampe mit Glaszylinder | „small open clay oil lamp with a bare flame“ |
-| 202 | `story/ort_fuerstenwalde.jpg` | Bischof und Reiter sehen wie Untote aus | Bischof zuerst beschreiben, „living old man with a round face“ |
-| 187 | `story/ort_koenigswusterhausen.jpg` | Die Jäger zu Pferd sind selbst Skelette | Jäger zuerst beschreiben, „living noblemen with bearded faces“ |
-| 179 | `story/ort_delitzsch.jpg` | Skelette sitzen auf den Wagen, keine Fuhrleute, Laterne links | Fuhrleute zuerst beschreiben, Skelette „far behind on the road“ |
-| 201 | `story/ort_luebben.jpg` | Keine Dorfbewohner mit Brot, Straßenlaterne | Dorfbewohner zuerst beschreiben, weniger Skelette |
-| 190 | `story/ort_naumburg.jpg` | Schatten wirken wie kleine hängende Figuren | „two large soft shadows of skeletons“ |
-| 192 | `story/ort_vineta.jpg` | Stadt ragt aus dem Wasser statt am Meeresgrund zu liegen | Blick von oben ins Wasser, „rooftops deep under water“ |
-| 148 | `story/ort_brandenburg.jpg` | Fähre sieht aus wie ein Ausflugsdampfer | „small flat wooden ferry raft with one living ferryman“ |
-| 147 | `story/ort_muenden.jpg` | Rechts ein Motorboot mit Kajüte und Rettungsring, keine Untoten | Skelette an den Anfang, „small open wooden river boats“ |
-| 132 | `story/ort_husum.jpg` | Fischer mit Schiebermützen wie um 1900 | „living fishermen in hooded wool tunics“ |
-| 158 | `story/ort_neuruppin.jpg` | Auch der Prediger trägt eine Krone | Lich und Mönch getrennt beschreiben, „bareheaded friar with a tonsure“ |
-| 003 | `story/kommandeur_widukind.jpg` | Widukind ist ein Engel mit Flügeln statt eines Sachsenherzogs | „bearded Saxon duke in chain mail and an iron helmet“, Flügel nicht erwähnen |
-| 404 | `story/kyffhaeuser.jpg` | Kaiser liegt auf dem Tisch, vier gekrönte Liche statt einem | „sits at a stone table, head on his arms“, nur ein Lich mit Krone |
-| 412 | `story/finale_schatten.jpg` | Schatten sieht aus wie ein fliegendes Tier mit Krone | „shadow of a crowned skull on the land“ als erster Satz |
-| 087 | `story/ort_braunschweig.jpg` | Löwe liegt statt zu stehen, keine Untoten | Skelette an den Anfang, „standing bronze lion on four legs“ |
-| 154 | `story/ort_nordhausen.jpg` | Barockes Rathaus, thronende Figur statt Roland | „small medieval town hall“, „standing stone knight with a raised sword“ |
-| 153 | `story/ort_zerbst.jpg` | Figur mit Fackeln statt Roland, Untote nicht zu erkennen | Skelette im Tanz an den Anfang, „standing stone knight with a raised sword“ |
-| 056 | `story/ort_wittingen.jpg` | Untote sehen wie lebende Leute aus | Skelette an den Anfang |
-| 058 | `story/ort_burgdorf.jpg` | Untote sehen wie Soldaten aus | Skelette an den Anfang |
-| 074 | `story/ort_neumuenster.jpg` | Untote Mönche sehen lebendig aus | „skeletons in rotten monk habits“ |
-| 096 | `story/ort_kiel.jpg` | Die Ruderer sehen lebendig aus | „skeletons at the oars“ an den Anfang |
-| 102 | `story/ort_rinteln.jpg` | Die Leute auf den Sargflößen sehen lebendig aus | „skeletons on rafts made of coffins“ an den Anfang |
-| 136 | `story/ort_goettingen.jpg` | Angreifer sehen lebendig aus, Verteidiger wie Skelette | Skelette mit Leitern zuerst, „living bearded burghers“ auf der Mauer |
-| 142 | `story/ort_rostock.jpg` | Untote im Rauch nicht zu erkennen | Skelette an den Anfang |
-| 155 | `story/ort_kassel.jpg` | Untote nicht von den Rittern zu unterscheiden | Skelette im Vordergrund an den Anfang |
-| 107 | `story/ort_gandersheim.jpg` | Kanonissen sehen selbst untot aus | „living young canonesses with round faces“ |
-| 059 | `story/ort_syke.jpg` | Untote hinter dem Wild fehlen | Skelette an den Anfang, weniger Hirsche |
-| 054 | `story/ort_hoya.jpg` | Untote am Seil im Dunkeln kaum zu sehen | Skelette am Seil an den Anfang, größer, helles Wasser |
-| 073 | `story/ort_itzehoe.jpg` | Untote winzig und kaum zu sehen | wenige große Skelette im Vordergrund |
-| 149 | `story/ort_paderborn.jpg` | Barocke Kleidung, Untote sehen aus wie Badende | Skelette an den Anfang, „hooded medieval townsfolk“, Quelle im Freien |
-| 146 | `story/ort_hexentanzplatz.jpg` | Kein Tanz, Lich sieht wie ein König aus | Lich mit Schädelgesicht zuerst, „witches dancing in a ring“ |
-| 100 | `story/ort_hameln.jpg` | Dudelsack statt Flöte | „plays one simple straight wooden flute“ |
+| 061 | `story/ort_nienburg.jpg` | Pferd des Grafen ohne Kopf, zweites Pferd daneben | Graf zu Fuß: „one proud count in plate armour stands alone with a drawn sword“, kein Pferd |
+| 179 | `story/ort_delitzsch.jpg` | Fuhrwerk fährt vom Tor weg, Knochenfinger liegen auf der Straße | „ox cart seen from behind drives into the gate“, nur „two skulls peek out between sacks“ |
+| 412 | `story/finale_schatten.jpg` | Schatten nur grob als gekrönter Kopf zu erkennen | „long shadow of a standing king with a crown falls across the land“, von einem Hügel aus gesehen |
 
 **Lehre für Prompts:** Kommen Untote und Lebende im selben Bild vor, überträgt das Bildprogramm „skeleton/undead“ gern auf alle Figuren. Die Lebenden deshalb ausdrücklich als lebende Menschen mit Gesichtern beschreiben (z. B. „living human townsmen with bearded faces“), möglichst früh im Prompt. Am besten hat jedes Bild eine einzige klare Idee, passend zur Pointe des Erzähltextes, mit wenigen Figuren. „Room for subtitle text“ nicht mehr schreiben (erzeugt vermutlich chinesische Untertitel).
 
 ## Erledigt
+
+**Zweite Fassung (24.12.2026):** 45 Story-Bilder mit neu gedachten Motiven und Prompts ersetzt, je zwei Varianten erzeugt, die bessere eingebaut (Nr. 003, 013, 014, 022, 033, 045, 054, 056, 057, 058, 059, 061, 071, 073, 074, 075, 079, 081, 087, 096, 100, 102, 107, 132, 136, 142, 146, 147, 148, 149, 153, 154, 155, 158, 169, 179, 187, 190, 192, 194, 201, 202, 399, 404, 412). Retuschiert: Nr. 146 (schwache Pseudoschrift unten links), Nr. 073 (Grünstich auf Papierton).
 
 ### Story-Bilder Orte Nr. 162–204 (eingebaut 24.12.2026)
 
