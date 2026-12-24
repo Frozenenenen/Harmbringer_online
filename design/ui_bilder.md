@@ -57,6 +57,8 @@ saturated colors, bright colors, photo, 3d render, glossy, modern, anime, cartoo
 
 108 Bilder. Reihenfolge = Priorität (Abschnitt 1–4 machen das UI schon spürbar schöner). Abschnitt 0 sind die neuesten.
 
+**Größen im Spiel (24.12.2026):** `tools/build_ui_art.py` verkleinert UI-Bilder selbst auf rund das Dreifache der Anzeigegröße: Einheiten 300 × 400, Gebäude 320 × 240, Artefakte, Siegel, Forschung und Pfade 256 × 256, Wappen 160 × 160, Symbole 128 × 128. Banner und Story-Bilder bleiben groß; für die Bilder-Galerie entstehen Vorschaubilder in `assets/story/thumb/`. Große Originale: Git-Verlauf bis Version 201 und Kevins ComfyUI-Ordner.
+
 ### 0 Neu am 24.12.2026: Forschung und Pfade des Lichs
 
 Kevin, 24.12.2026: Gebäude haben Bilder, Forschung und Pfade noch nicht. Ein Motiv je Bild, auch klein lesbar. Erzeugt mit 768 × 768, Ziel: 256 × 256 (nur klein gezeigt, keine Großansicht), Ordner `forschung/` und `pfade/`, Pfad-Symbole in `icons/`.

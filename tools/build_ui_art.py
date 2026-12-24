@@ -2,7 +2,11 @@
 
 index.html runs from file:// and cannot list folders, so this writes data/ui_art.js:
 window.HARMBRINGER_UI_ART = {"<folder>": ["<name without .jpg>", ...], ...}
-Run after adding or removing pictures in assets/ui:  python tools/build_ui_art.py
+Run after adding or removing pictures in assets/ui or assets/story:  python tools/build_ui_art.py
+
+It also shrinks UI pictures to MAX_SIZE (about three times the size they are shown at, so they stay
+sharp on high-density screens) and writes small thumbnails of the story pictures for the gallery.
+The large originals are in the git history (up to version 201) and in Kevin's ComfyUI output folder.
 """
 import json
 from pathlib import Path
@@ -17,6 +21,39 @@ UI = ROOT / 'assets' / 'ui'
 # that, so divide each picture by its paper colour (median of the outer border). Idempotent: a
 # picture whose border is already white stays as it is.
 PAPER_FOLDERS = ('icons', 'artefakte', 'wappen', 'pantheon', 'portraits', 'forschung', 'pfade')
+
+# Longest side in pixels per folder; folders not listed (banner) stay as they are.
+MAX_SIZE = {'einheiten': 400, 'gebaeude': 320, 'artefakte': 256, 'pantheon': 256, 'portraits': 256,
+            'forschung': 256, 'pfade': 256, 'wappen': 160, 'icons': 128}
+STORY = ROOT / 'assets' / 'story'
+THUMB_WIDTH = 360
+
+
+def shrink(path, longest):
+    im = Image.open(path).convert('RGB')
+    if max(im.size) <= longest:
+        return False
+    k = longest / max(im.size)
+    im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).save(path, quality=88, optimize=True, progressive=True)
+    return True
+
+
+def thumbs():
+    out = STORY / 'thumb'
+    out.mkdir(exist_ok=True)
+    made = 0
+    names = {f.name for f in STORY.glob('*.jpg')}
+    for old in out.glob('*.jpg'):
+        if old.name not in names:
+            old.unlink()
+    for n in names:
+        src, dst = STORY / n, out / n
+        if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime:
+            continue
+        im = Image.open(src).convert('RGB')
+        im.resize((THUMB_WIDTH, round(im.height * THUMB_WIDTH / im.width)), Image.LANCZOS).save(dst, quality=80, optimize=True)
+        made += 1
+    return made
 
 
 def whiten(path):
@@ -35,6 +72,9 @@ def whiten(path):
 changed = sum(whiten(f) for d in PAPER_FOLDERS if (UI / d).is_dir() for f in sorted((UI / d).glob('*.jpg')))
 if changed:
     print(f'paper made white in {changed} pictures')
+
+small = sum(shrink(f, m) for d, m in MAX_SIZE.items() if (UI / d).is_dir() for f in sorted((UI / d).glob('*.jpg')))
+print(f'{small} pictures shrunk, {thumbs()} story thumbnails written')
 
 art = {}
 for d in sorted(p for p in UI.iterdir() if p.is_dir()):
