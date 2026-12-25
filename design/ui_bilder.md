@@ -65,116 +65,11 @@ saturated colors, bright colors, photo, 3d render, glossy, modern, anime, cartoo
 
 Kevin, 25.12.2026: Jeder Ort bekommt zwei Bilder. `_ahnungslos`: Die Menschen merken nichts, schauen weg, die Toten sind schon da. `_aufruhr`: Flucht, Kampf, Entsetzen. Erste Runde: die Orte rund um das Hügelgrab. Fehlt ein Bild, zeigt das Spiel das normale.
 
-#### Nr. 483 · `story/ort_undeloh_ahnungslos.jpg` · 21:9
-Verwendung: Undeloh, überrascht
-
-```
-A living shepherd sits on a boulder with his back to the viewer's right side, carves a stick with his knife and hums, his dog asleep at his feet; he looks down at his work. Far behind his back, unnoticed, skeletons rise silently out of the heather one after another. Dusk, viewpoint: on a sandy track in the heather at eye level, a tiny heath village with a small fieldstone church, a separate wooden bell tower and thatched farmhouses behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 484 · `story/ort_egestorf_ahnungslos.jpg` · 21:9
-Verwendung: Egestorf, überrascht
-
-```
-Living villagers in linen clothes carry baskets and firewood home and chat with each other under a wooden bell tower, their faces turned to each other; a man yawns in a doorway. Nobody looks toward the dark fence in the foreground, where three skeletons crouch and wait. Evening, viewpoint: behind the crouching skeletons at eye level, looking into a heath village with half-timbered houses, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 485 · `story/ort_schneverdingen_aufruhr.jpg` · 21:9
-Verwendung: Schneverdingen, in Aufruhr
-
-```
-A living beekeeper in a hooded smock hurls a burning straw beehive at skeletons that come at him along a sandy path; a dense swarm of bees whirls around the bones, a second beekeeper runs away with his arms over his head. Afternoon, viewpoint: beside the row of straw beehives at eye level, blooming heath to the horizon, a few farmhouses behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 486 · `story/ort_bispingen_aufruhr.jpg` · 21:9
-Verwendung: Bispingen, in Aufruhr
-
-```
-Living villagers flee screaming from a stone-strewn field, a stone cart is overturned, an old man swings a crowbar at skeletons that push up between the boulders and grab at ankles. Grey day, viewpoint: in the field at eye level, a small fieldstone church on a rise behind them, its door just being slammed shut by a priest, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 487 · `story/ort_hanstedt_ahnungslos.jpg` · 21:9
-Verwendung: Hanstedt, überrascht
-
-```
-Two living woodcutters sit side by side on a felled trunk with their backs to the forest, share bread and a jug and laugh, their axes stuck in the stump. Directly behind them, unnoticed, pale skulls look out from between the dark tree trunks. Dusk, viewpoint: in front of the two men at eye level in a clearing, a woodpile beside them, dense forest behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 488 · `story/ort_salzhausen_aufruhr.jpg` · 21:9
-Verwendung: Salzhausen, in Aufruhr
-
-```
-A living woman at a stone well throws her bucket at a skeleton and screams, water splashing, her headscarf flying; behind her other villagers run uphill toward a church, dragging children by the hand. More skeletons come out of the bushes around the well. Afternoon, viewpoint: beside the well at eye level, a village with a church in gently rolling land behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 489 · `story/ort_tostedt_aufruhr.jpg` · 21:9
-Verwendung: Tostedt, in Aufruhr
-
-```
-Living travellers and pilgrims scramble away from a table in front of a roadside inn, benches and jugs overturned, a pilgrim strikes out with his staff, the innkeeper drags her child through the door. A column of skeletons with the crowned lich at its head has reached the table. Evening, viewpoint: beside the inn at eye level, timber-framed houses, the setting sun behind the dead, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
 #### Nr. 490 · `story/ort_amelinghausen_ahnungslos.jpg` · 21:9
 Verwendung: Amelinghausen, überrascht
 
 ```
-A living farmer walks behind his plough and two oxen away from the viewer, his head bowed over the furrow, whistling. Behind his back, close to the viewer, the top of an ancient burial mound in the field has cracked open and a skeletal hand and a skull with a bronze circlet rise from it, unnoticed. Dusk, viewpoint: beside the burial mound at eye level, a small heath village by a stream in the distance, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 491 · `story/ort_soltau_ahnungslos.jpg` · 21:9
-Verwendung: Soltau, überrascht
-
-```
-A living shepherd walks at the head of his flock of horned heath sheep toward a small town, tired, his eyes on the path in front of him, his crook over his shoulder. At the very end of the flock, unnoticed, skeletons walk on all fours among the last sheep with fleeces over their backs. Dusk, viewpoint: beside the end of the flock at eye level, a watermill and a church tower behind thatched roofs ahead, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 492 · `story/ort_munster_aufruhr.jpg` · 21:9
-Verwendung: Munster, in Aufruhr
-
-```
-Living townsfolk pile carts and barrels into a barricade across a sandy village street in a storm wind and shout to each other, cloaks torn by the wind; men with flails and bows stand ready behind it, one points outward with a stretched arm. Out of the blowing sand a line of ragged undead leans against the wind and comes toward them. Grey stormy day, viewpoint: behind the barricade at eye level among the defenders, a small town with a church behind the sand, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 493 · `story/ort_visselhoevede_aufruhr.jpg` · 21:9
-Verwendung: Visselhövede, in Aufruhr
-
-```
-A living gravedigger smashes his spade into a skeleton that climbs out of an open grave, his face twisted with fear; his companion has fallen backwards over the heap of earth and crawls away, a skeletal hand holds his boot. Around them more graves break open. Grey morning, viewpoint: at the edge of the open grave at eye level, a church with a pointed tower and bare trees behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 494 · `story/ort_ebstorf_ahnungslos.jpg` · 21:9
-Verwendung: Kloster Ebstorf, überrascht
-
-```
-Three living nuns kneel in prayer in a row with their eyes closed, facing an altar with candles on the left. Far behind their backs, unnoticed, the crowned lich with a bare skull face stands in a half-open door on the right and looks at a huge round medieval world map on the wall. Night, viewpoint: in a vaulted convent hall at eye level from the side, the map is a medieval circle map with tiny towers and beasts and the head of Christ at the top edge, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 495 · `story/ort_bergen_aufruhr.jpg` · 21:9
-Verwendung: Bergen, in Aufruhr
-
-```
-Living villagers defend a churchyard wall: men and women with scythes and torches strike at skeletons that climb over it from both sides, a boy rings a hand bell with all his strength. Stormy evening, viewpoint: inside the churchyard among the defenders at eye level, a windmill and a church tower behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 496 · `story/ort_fallingbostel_ahnungslos.jpg` · 21:9
-Verwendung: Fallingbostel, überrascht
-
-```
-A living miller stands in the open door of his watermill, wipes his hands on his apron and looks up at the sky to judge the weather, his wife beside him feeds chickens, her back turned to the river. Below them, unnoticed, only the tops of skulls stick out of the foaming water at the foot of a small weir. Morning, viewpoint: on the river bank below the weir at water level, the turning mill wheel, a village church behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 497 · `story/ort_bienenbuettel_ahnungslos.jpg` · 21:9
-Verwendung: Bienenbüttel, überrascht
-
-```
-A living carter sits half asleep on the seat of his loaded wagon, the reins slack in his hands, his chin on his chest; his horse trots over a small wooden bridge. Under the bridge, unnoticed, skeletons hang from the beams and look up between the planks. Afternoon, viewpoint: on the river bank beside the bridge at water level, a village with a church behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 498 · `story/ort_hermannsburg_ahnungslos.jpg` · 21:9
-Verwendung: Hermannsburg, überrascht
-
-```
-Living boys sit on a river bank with fishing rods, their feet in the water, and laugh at a joke, looking at each other. In the brown water right in front of their feet, unnoticed by them, pale skulls look up from below the surface. Summer afternoon, viewpoint: from the water at water level, looking up at the boys on the bank, a village with a church behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+A living bearded medieval farmer in a linen smock and straw hat walks behind his wooden plough and two oxen, seen from behind, moving away from the viewer, his head bowed over the furrow, mouth closed, nothing in his mouth. Behind his back, close to the viewer, the top of an ancient burial mound in the field has cracked open and, unnoticed by him, a bony hand and a skull with a bronze circlet rise out of it. Morning, viewpoint: beside the burial mound at eye level, a small village with a church in the distance, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 499 · `story/ort_buxtehude_aufruhr.jpg` · 21:9
@@ -184,48 +79,6 @@ Verwendung: Buxtehude, in Aufruhr
 Living harbour people flee from a narrow quay between brick houses, a fishwife hurls a basket at a skeleton climbing up a mooring rope, two dock men fight back with boat hooks, a man falls into the water. Skeletons climb out of the canal on all sides. Evening, viewpoint: on the quay at eye level, small sailing barges, gabled brick houses and a church tower behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
-#### Nr. 500 · `story/ort_medingen_aufruhr.jpg` · 21:9
-Verwendung: Kloster Medingen, in Aufruhr
-
-```
-Living nuns run across a convent courtyard at night with torches and habits flying, two of them throw their weight against a wooden gate to hold it shut, an abbess holds up a crucifix toward the wall, over whose top skeletons climb. Viewpoint: inside the courtyard at eye level, a tall brick church with lit windows behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 501 · `story/ort_bergedorf_aufruhr.jpg` · 21:9
-Verwendung: Bergedorf, in Aufruhr
-
-```
-Living castle guards on a wooden drawbridge shoot crossbows and shout, one cranks the winch of the bridge in panic, farmers with bundles push past them into the gate. Along the causeway through the marsh a long line of undead comes toward them. Grey evening, viewpoint: on the drawbridge among the guards at eye level, looking along the causeway, a small moated castle at the side, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 502 · `story/ort_walsrode_ahnungslos.jpg` · 21:9
-Verwendung: Kloster Walsrode, überrascht
-
-```
-Living nuns with candles in their hands walk in a calm row through a dark cloister gate, heads bowed, singing. In the black shadow of the wall beside the path, unnoticed by them, skeletons stand pressed against the stones, motionless. Night, viewpoint: on the path opposite the wall at eye level, a Romanesque convent church with two towers behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 503 · `story/ort_lauenburg_ahnungslos.jpg` · 21:9
-Verwendung: Lauenburg, überrascht
-
-```
-Living ferrymen and washerwomen work on a river bank at the foot of a steep hill, bent over ropes and linen, all with their backs to the river. Behind them, unnoticed, flat boats full of skeletons glide toward the bank without a sound. Misty morning, viewpoint: from one of the boats at water level over the shoulders of the skeletons, a town on a steep slope with a castle on top, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 504 · `story/ort_uelzen_aufruhr.jpg` · 21:9
-Verwendung: Uelzen, in Aufruhr
-
-```
-Living merchants drive their covered wagons in a mad rush through a town gate, a wagon has tipped over, sacks and barrels roll, a guard waves them in with both arms and shouts, two spearmen brace themselves on the road. Skeletons run out of the mist along the road toward the wagons. Morning, viewpoint: beside the gate at eye level, a brick town wall and a tall church tower, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 505 · `story/ort_suderburg_aufruhr.jpg` · 21:9
-Verwendung: Suderburg, in Aufruhr
-
-```
-A living priest stands in the middle of a wooden bridge with a processional cross held out like a spear, his mouth open in a shout, while villagers behind him flee toward a small church. Two drowned dead have climbed over the railing and more pull themselves up from the stream. Evening, viewpoint: on the bridge at eye level, a large old oak and a small church with a wooden tower behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
 #### Nr. 506 · `story/ort_unterluess_aufruhr.jpg` · 21:9
 Verwendung: Unterlüß, in Aufruhr
 
@@ -233,74 +86,11 @@ Verwendung: Unterlüß, in Aufruhr
 Living charcoal burners in sooty smocks defend themselves with burning logs in both hands, sparks flying, back to back in front of a smoking charcoal kiln; skeletons with singed shrouds close in around them. Night, viewpoint: beside the kiln at eye level, dark trunks of a dense forest lit by the fire, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
-#### Nr. 507 · `story/ort_zeven_ahnungslos.jpg` · 21:9
-Verwendung: Zeven, überrascht
-
-```
-A living rider in a cloak dozes in the saddle of his slowly walking horse on a sandy road, his hood pulled deep over his face; only the horse has pricked up its ears. On both sides of the road, unnoticed by the rider, the undead lie flat in the heather and lift their skulls. Night, viewpoint: in the heather beside the road at ground level, a lonely convent church on the horizon, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 508 · `story/ort_verden_aufruhr.jpg` · 21:9
-Verwendung: Verden, in Aufruhr
-
-```
-Living farmers and monks flee from a plain full of old bones toward a town gate, looking back in terror, a monk stumbles; behind them thousands of skeletons with rusted swords and round shields stand up from the ground. Dawn, viewpoint: on the plain at eye level with the fleeing people running toward the viewer, a large unfinished Gothic cathedral behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 509 · `story/ort_boizenburg_ahnungslos.jpg` · 21:9
-Verwendung: Boizenburg, überrascht
-
-```
-Two living guards sit on the threshold of a small river customs tower and play dice on a barrel, their heads together, their spears leaning against the wall. Behind them on the river, unnoticed, a boat full of skeletons drifts toward the bank, the sail slack. Evening, viewpoint: in front of the guards at eye level, a wide river behind them, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 510 · `story/ort_bleckede_ahnungslos.jpg` · 21:9
-Verwendung: Bleckede, überrascht
-
-```
-A living toll keeper sits at a small table beside his barrier pole and counts coins into neat stacks, his nose close to the money. Directly behind him, unnoticed, skeletons step over the lowered barrier pole on the tips of their toes. Grey morning, viewpoint: in front of the table at eye level, a wide river and a small castle on the bank behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
 #### Nr. 511 · `story/ort_stade_ahnungslos.jpg` · 21:9
 Verwendung: Stade, überrascht
 
 ```
 Two living toll collectors in hats and cloaks bend over an open ledger on a barrel at a river quay and argue, one taps on the page with his finger. At the edge of the quay behind them, unnoticed, a row of skeletal hands and skulls comes up over the planks. Dusk, viewpoint: on the wooden quay at eye level, medieval warehouses and a church tower behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 512 · `story/ort_schwarmstedt_ahnungslos.jpg` · 21:9
-Verwendung: Schwarmstedt, überrascht
-
-```
-Living fishermen stand in two small boats on a flooded meadow and pull at a heavy net, laughing about the good catch, all eyes on the net. Around the boats, unnoticed, the backs of heads and shoulders of the dead rise a hand's breadth out of the calm water. Morning, viewpoint: at water level behind the dead, a small church on a low island behind the boats, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 513 · `story/ort_celle_ahnungslos.jpg` · 21:9
-Verwendung: Celle, überrascht
-
-```
-On the wall of a moated castle two living guards lean against the battlements and look bored at the sky, one drinks from a flask, the other scratches his head. Below them, unnoticed, skeletons stand up to the chest in the moat close to the wall and look up. Evening, viewpoint: from the water of the moat at the foot of the wall, looking steeply up at the guards, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 514 · `story/ort_achim_ahnungslos.jpg` · 21:9
-Verwendung: Achim, überrascht
-
-```
-Living farmers rake hay on a meadow below a river dike and sing, all with their backs to the dike. On top of the dike behind them, unnoticed, a row of skeletons kneels and digs with bare hands, the first thin jet of water already breaks through. Grey day, viewpoint: on the meadow in front of the farmers at eye level, the dike like a wall behind them, a village with a church on a slope at the side, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 515 · `story/ort_hoya_aufruhr.jpg` · 21:9
-Verwendung: Hoya, in Aufruhr
-
-```
-In a castle cellar living guards drop their mugs and jump up from a table in horror: the stone floor in front of them has broken open and skeletons with pickaxes climb out of the hole; one guard thrusts his spear down, one runs up the stairs shouting. Torchlight, viewpoint: in the vaulted cellar at eye level, barrels along the walls, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 516 · `story/ort_burgdorf_aufruhr.jpg` · 21:9
-Verwendung: Burgdorf, in Aufruhr
-
-```
-A living messenger gallops through a village street bent low over his horse, his letter bag open, letters whirling behind him; a skeleton clings to the saddle, villagers slam their doors and shutters, a guard blows a horn. Evening, viewpoint: in the village street at eye level, a gatehouse and a castle tower behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 517 · `story/ort_syke_aufruhr.jpg` · 21:9
@@ -315,13 +105,6 @@ Verwendung: Hitzacker, in Aufruhr
 
 ```
 Living grape pickers throw down their baskets and run down between the rows of vines, grapes trampled underfoot, a woman stabs with a pruning knife at a hand that holds her skirt; everywhere skeletons break out of the earth between the vines. Evening, viewpoint: in the vineyard on a slope at eye level, a wide river and a small town below, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
-```
-
-#### Nr. 519 · `story/ort_nienburg_ahnungslos.jpg` · 21:9
-Verwendung: Nienburg, überrascht
-
-```
-A living knight in armour without his helmet kneels on a wooden landing stage beside a river and washes his face with both hands, his eyes closed, his sword laid down beside him. In front of him, unnoticed, a skeletal hand comes slowly out of the water and reaches for the sword. Early morning, viewpoint: on the landing stage at eye level from the side, a castle with two round towers behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 520 · `story/ort_bremen_aufruhr.jpg` · 21:9
@@ -1361,6 +1144,225 @@ Kevin (19.11.2026): Bilder, die nicht ganz zum Prompt passen, bleiben vorerst dr
 **Lehre für Prompts:** Kommen Untote und Lebende im selben Bild vor, überträgt das Bildprogramm „skeleton/undead“ gern auf alle Figuren. Die Lebenden deshalb ausdrücklich als lebende Menschen mit Gesichtern beschreiben (z. B. „living human townsmen with bearded faces“), möglichst früh im Prompt. Am besten hat jedes Bild eine einzige klare Idee, passend zur Pointe des Erzähltextes, mit wenigen Figuren. „Room for subtitle text“ nicht mehr schreiben (erzeugt vermutlich chinesische Untertitel).
 
 ## Erledigt
+
+### Zweites Bild je Ort, erste Runde (eingebaut 25.12.2026, Nr. 483–519)
+
+#### Nr. 483 · `story/ort_undeloh_ahnungslos.jpg` · 21:9
+Verwendung: Undeloh, überrascht
+
+```
+A living shepherd sits on a boulder with his back to the viewer's right side, carves a stick with his knife and hums, his dog asleep at his feet; he looks down at his work. Far behind his back, unnoticed, skeletons rise silently out of the heather one after another. Dusk, viewpoint: on a sandy track in the heather at eye level, a tiny heath village with a small fieldstone church, a separate wooden bell tower and thatched farmhouses behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 484 · `story/ort_egestorf_ahnungslos.jpg` · 21:9
+Verwendung: Egestorf, überrascht
+
+```
+Living villagers in linen clothes carry baskets and firewood home and chat with each other under a wooden bell tower, their faces turned to each other; a man yawns in a doorway. Nobody looks toward the dark fence in the foreground, where three skeletons crouch and wait. Evening, viewpoint: behind the crouching skeletons at eye level, looking into a heath village with half-timbered houses, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 485 · `story/ort_schneverdingen_aufruhr.jpg` · 21:9
+Verwendung: Schneverdingen, in Aufruhr
+
+```
+A living beekeeper in a hooded smock hurls a burning straw beehive at skeletons that come at him along a sandy path; a dense swarm of bees whirls around the bones, a second beekeeper runs away with his arms over his head. Afternoon, viewpoint: beside the row of straw beehives at eye level, blooming heath to the horizon, a few farmhouses behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 486 · `story/ort_bispingen_aufruhr.jpg` · 21:9
+Verwendung: Bispingen, in Aufruhr
+
+```
+Living villagers flee screaming from a stone-strewn field, a stone cart is overturned, an old man swings a crowbar at skeletons that push up between the boulders and grab at ankles. Grey day, viewpoint: in the field at eye level, a small fieldstone church on a rise behind them, its door just being slammed shut by a priest, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 487 · `story/ort_hanstedt_ahnungslos.jpg` · 21:9
+Verwendung: Hanstedt, überrascht
+
+```
+Two living woodcutters sit side by side on a felled trunk with their backs to the forest, share bread and a jug and laugh, their axes stuck in the stump. Directly behind them, unnoticed, pale skulls look out from between the dark tree trunks. Dusk, viewpoint: in front of the two men at eye level in a clearing, a woodpile beside them, dense forest behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 488 · `story/ort_salzhausen_aufruhr.jpg` · 21:9
+Verwendung: Salzhausen, in Aufruhr
+
+```
+A living woman at a stone well throws her bucket at a skeleton and screams, water splashing, her headscarf flying; behind her other villagers run uphill toward a church, dragging children by the hand. More skeletons come out of the bushes around the well. Afternoon, viewpoint: beside the well at eye level, a village with a church in gently rolling land behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 489 · `story/ort_tostedt_aufruhr.jpg` · 21:9
+Verwendung: Tostedt, in Aufruhr
+
+```
+Living travellers and pilgrims scramble away from a table in front of a roadside inn, benches and jugs overturned, a pilgrim strikes out with his staff, the innkeeper drags her child through the door. A column of skeletons with the crowned lich at its head has reached the table. Evening, viewpoint: beside the inn at eye level, timber-framed houses, the setting sun behind the dead, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 491 · `story/ort_soltau_ahnungslos.jpg` · 21:9
+Verwendung: Soltau, überrascht
+
+```
+A living shepherd walks at the head of his flock of horned heath sheep toward a small town, tired, his eyes on the path in front of him, his crook over his shoulder. At the very end of the flock, unnoticed, skeletons walk on all fours among the last sheep with fleeces over their backs. Dusk, viewpoint: beside the end of the flock at eye level, a watermill and a church tower behind thatched roofs ahead, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 492 · `story/ort_munster_aufruhr.jpg` · 21:9
+Verwendung: Munster, in Aufruhr
+
+```
+Living townsfolk pile carts and barrels into a barricade across a sandy village street in a storm wind and shout to each other, cloaks torn by the wind; men with flails and bows stand ready behind it, one points outward with a stretched arm. Out of the blowing sand a line of ragged undead leans against the wind and comes toward them. Grey stormy day, viewpoint: behind the barricade at eye level among the defenders, a small town with a church behind the sand, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 493 · `story/ort_visselhoevede_aufruhr.jpg` · 21:9
+Verwendung: Visselhövede, in Aufruhr
+
+```
+A living gravedigger smashes his spade into a skeleton that climbs out of an open grave, his face twisted with fear; his companion has fallen backwards over the heap of earth and crawls away, a skeletal hand holds his boot. Around them more graves break open. Grey morning, viewpoint: at the edge of the open grave at eye level, a church with a pointed tower and bare trees behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 494 · `story/ort_ebstorf_ahnungslos.jpg` · 21:9
+Verwendung: Kloster Ebstorf, überrascht
+
+```
+Three living nuns kneel in prayer in a row with their eyes closed, facing an altar with candles on the left. Far behind their backs, unnoticed, the crowned lich with a bare skull face stands in a half-open door on the right and looks at a huge round medieval world map on the wall. Night, viewpoint: in a vaulted convent hall at eye level from the side, the map is a medieval circle map with tiny towers and beasts and the head of Christ at the top edge, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 495 · `story/ort_bergen_aufruhr.jpg` · 21:9
+Verwendung: Bergen, in Aufruhr
+
+```
+Living villagers defend a churchyard wall: men and women with scythes and torches strike at skeletons that climb over it from both sides, a boy rings a hand bell with all his strength. Stormy evening, viewpoint: inside the churchyard among the defenders at eye level, a windmill and a church tower behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 496 · `story/ort_fallingbostel_ahnungslos.jpg` · 21:9
+Verwendung: Fallingbostel, überrascht
+
+```
+A living miller stands in the open door of his watermill, wipes his hands on his apron and looks up at the sky to judge the weather, his wife beside him feeds chickens, her back turned to the river. Below them, unnoticed, only the tops of skulls stick out of the foaming water at the foot of a small weir. Morning, viewpoint: on the river bank below the weir at water level, the turning mill wheel, a village church behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 497 · `story/ort_bienenbuettel_ahnungslos.jpg` · 21:9
+Verwendung: Bienenbüttel, überrascht
+
+```
+A living carter sits half asleep on the seat of his loaded wagon, the reins slack in his hands, his chin on his chest; his horse trots over a small wooden bridge. Under the bridge, unnoticed, skeletons hang from the beams and look up between the planks. Afternoon, viewpoint: on the river bank beside the bridge at water level, a village with a church behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 498 · `story/ort_hermannsburg_ahnungslos.jpg` · 21:9
+Verwendung: Hermannsburg, überrascht
+
+```
+Living boys sit on a river bank with fishing rods, their feet in the water, and laugh at a joke, looking at each other. In the brown water right in front of their feet, unnoticed by them, pale skulls look up from below the surface. Summer afternoon, viewpoint: from the water at water level, looking up at the boys on the bank, a village with a church behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 500 · `story/ort_medingen_aufruhr.jpg` · 21:9
+Verwendung: Kloster Medingen, in Aufruhr
+
+```
+Living nuns run across a convent courtyard at night with torches and habits flying, two of them throw their weight against a wooden gate to hold it shut, an abbess holds up a crucifix toward the wall, over whose top skeletons climb. Viewpoint: inside the courtyard at eye level, a tall brick church with lit windows behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 501 · `story/ort_bergedorf_aufruhr.jpg` · 21:9
+Verwendung: Bergedorf, in Aufruhr
+
+```
+Living castle guards on a wooden drawbridge shoot crossbows and shout, one cranks the winch of the bridge in panic, farmers with bundles push past them into the gate. Along the causeway through the marsh a long line of undead comes toward them. Grey evening, viewpoint: on the drawbridge among the guards at eye level, looking along the causeway, a small moated castle at the side, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 502 · `story/ort_walsrode_ahnungslos.jpg` · 21:9
+Verwendung: Kloster Walsrode, überrascht
+
+```
+Living nuns with candles in their hands walk in a calm row through a dark cloister gate, heads bowed, singing. In the black shadow of the wall beside the path, unnoticed by them, skeletons stand pressed against the stones, motionless. Night, viewpoint: on the path opposite the wall at eye level, a Romanesque convent church with two towers behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 503 · `story/ort_lauenburg_ahnungslos.jpg` · 21:9
+Verwendung: Lauenburg, überrascht
+
+```
+Living ferrymen and washerwomen work on a river bank at the foot of a steep hill, bent over ropes and linen, all with their backs to the river. Behind them, unnoticed, flat boats full of skeletons glide toward the bank without a sound. Misty morning, viewpoint: from one of the boats at water level over the shoulders of the skeletons, a town on a steep slope with a castle on top, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 504 · `story/ort_uelzen_aufruhr.jpg` · 21:9
+Verwendung: Uelzen, in Aufruhr
+
+```
+Living merchants drive their covered wagons in a mad rush through a town gate, a wagon has tipped over, sacks and barrels roll, a guard waves them in with both arms and shouts, two spearmen brace themselves on the road. Skeletons run out of the mist along the road toward the wagons. Morning, viewpoint: beside the gate at eye level, a brick town wall and a tall church tower, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 505 · `story/ort_suderburg_aufruhr.jpg` · 21:9
+Verwendung: Suderburg, in Aufruhr
+
+```
+A living priest stands in the middle of a wooden bridge with a processional cross held out like a spear, his mouth open in a shout, while villagers behind him flee toward a small church. Two drowned dead have climbed over the railing and more pull themselves up from the stream. Evening, viewpoint: on the bridge at eye level, a large old oak and a small church with a wooden tower behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 507 · `story/ort_zeven_ahnungslos.jpg` · 21:9
+Verwendung: Zeven, überrascht
+
+```
+A living rider in a cloak dozes in the saddle of his slowly walking horse on a sandy road, his hood pulled deep over his face; only the horse has pricked up its ears. On both sides of the road, unnoticed by the rider, the undead lie flat in the heather and lift their skulls. Night, viewpoint: in the heather beside the road at ground level, a lonely convent church on the horizon, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 508 · `story/ort_verden_aufruhr.jpg` · 21:9
+Verwendung: Verden, in Aufruhr
+
+```
+Living farmers and monks flee from a plain full of old bones toward a town gate, looking back in terror, a monk stumbles; behind them thousands of skeletons with rusted swords and round shields stand up from the ground. Dawn, viewpoint: on the plain at eye level with the fleeing people running toward the viewer, a large unfinished Gothic cathedral behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 509 · `story/ort_boizenburg_ahnungslos.jpg` · 21:9
+Verwendung: Boizenburg, überrascht
+
+```
+Two living guards sit on the threshold of a small river customs tower and play dice on a barrel, their heads together, their spears leaning against the wall. Behind them on the river, unnoticed, a boat full of skeletons drifts toward the bank, the sail slack. Evening, viewpoint: in front of the guards at eye level, a wide river behind them, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 510 · `story/ort_bleckede_ahnungslos.jpg` · 21:9
+Verwendung: Bleckede, überrascht
+
+```
+A living toll keeper sits at a small table beside his barrier pole and counts coins into neat stacks, his nose close to the money. Directly behind him, unnoticed, skeletons step over the lowered barrier pole on the tips of their toes. Grey morning, viewpoint: in front of the table at eye level, a wide river and a small castle on the bank behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 512 · `story/ort_schwarmstedt_ahnungslos.jpg` · 21:9
+Verwendung: Schwarmstedt, überrascht
+
+```
+Living fishermen stand in two small boats on a flooded meadow and pull at a heavy net, laughing about the good catch, all eyes on the net. Around the boats, unnoticed, the backs of heads and shoulders of the dead rise a hand's breadth out of the calm water. Morning, viewpoint: at water level behind the dead, a small church on a low island behind the boats, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 513 · `story/ort_celle_ahnungslos.jpg` · 21:9
+Verwendung: Celle, überrascht
+
+```
+On the wall of a moated castle two living guards lean against the battlements and look bored at the sky, one drinks from a flask, the other scratches his head. Below them, unnoticed, skeletons stand up to the chest in the moat close to the wall and look up. Evening, viewpoint: from the water of the moat at the foot of the wall, looking steeply up at the guards, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 514 · `story/ort_achim_ahnungslos.jpg` · 21:9
+Verwendung: Achim, überrascht
+
+```
+Living farmers rake hay on a meadow below a river dike and sing, all with their backs to the dike. On top of the dike behind them, unnoticed, a row of skeletons kneels and digs with bare hands, the first thin jet of water already breaks through. Grey day, viewpoint: on the meadow in front of the farmers at eye level, the dike like a wall behind them, a village with a church on a slope at the side, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 515 · `story/ort_hoya_aufruhr.jpg` · 21:9
+Verwendung: Hoya, in Aufruhr
+
+```
+In a castle cellar living guards drop their mugs and jump up from a table in horror: the stone floor in front of them has broken open and skeletons with pickaxes climb out of the hole; one guard thrusts his spear down, one runs up the stairs shouting. Torchlight, viewpoint: in the vaulted cellar at eye level, barrels along the walls, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 516 · `story/ort_burgdorf_aufruhr.jpg` · 21:9
+Verwendung: Burgdorf, in Aufruhr
+
+```
+A living messenger gallops through a village street bent low over his horse, his letter bag open, letters whirling behind him; a skeleton clings to the saddle, villagers slam their doors and shutters, a guard blows a horn. Evening, viewpoint: in the village street at eye level, a gatehouse and a castle tower behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
+
+#### Nr. 519 · `story/ort_nienburg_ahnungslos.jpg` · 21:9
+Verwendung: Nienburg, überrascht
+
+```
+A living knight in armour without his helmet kneels on a wooden landing stage beside a river and washes his face with both hands, his eyes closed, his sword laid down beside him. In front of him, unnoticed, a skeletal hand comes slowly out of the water and reaches for the sword. Early morning, viewpoint: on the landing stage at eye level from the side, a castle with two round towers behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+```
 
 ### Lied der Sieben, Forschung, Pfade des Lichs (eingebaut 24.12.2026)
 
