@@ -365,13 +365,13 @@
 </style>
 <!-- Game data: classic scripts, loaded before the game module -->
 <!-- ?v=… forces browsers (GitHub Pages caches 10 min) to load data that matches this index.html.
-     Bump it whenever a data format changes. -->
-<script src="data/heightmap.js?v=7"></script>
-<script src="data/world_data.js?v=43"></script>
-<script src="data/ground_textures.js?v=7"></script>
-<script src="data/portraits.js?v=15"></script>
-<script src="data/ui_art.js?v=1"></script>
-<script src="data/figure_styles.js?v=1"></script>
+     tools/make_version.py sets it from the content of each file. -->
+<script src="data/heightmap.js?v=deba3fbd"></script>
+<script src="data/world_data.js?v=203d9518"></script>
+<script src="data/ground_textures.js?v=6b02bceb"></script>
+<script src="data/portraits.js?v=c1c36e4e"></script>
+<script src="data/ui_art.js?v=b981fc40"></script>
+<script src="data/figure_styles.js?v=58cc6d7c"></script>
 <script type="importmap">
 { "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -498,7 +498,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 215, "date": "2026-12-25", "changes": [{"date": "25.12. 01:05", "text": "Weiter herauszoomen, Zoom bleibt nach dem Kampf erhalten"}, {"date": "25.12. 00:57", "text": "Bremsender Boden im Kampf deutlich seltener"}, {"date": "25.12. 00:45", "text": "Pappfiguren bleiben beim Herauszoomen sichtbar"}, {"date": "25.12. 00:37", "text": "Farbiger Rand der Pappfiguren passgenau"}, {"date": "25.12. 00:32", "text": "Kamera per Maus am Rand: auch rechts und unten"}, {"date": "25.12. 00:15", "text": "42 Zinnfiguren eingebaut"}, {"date": "24.12. 22:34", "text": "Alle 69 Pappfiguren eingebaut"}, {"date": "24.12. 20:46", "text": "Figuren: Wahl zwischen Pappe und Zinn"}, {"date": "24.12. 20:43", "text": "Probe: Pappfiguren und Zinnfiguren (Taste F im Kampf)"}, {"date": "24.12. 19:58", "text": "Der Name des Lichs: fünf Bruchstücke, Fähigkeit und zweites Ende"}, {"date": "24.12. 17:44", "text": "Bilder zum Lied der Sieben, zu Forschung und Pfaden"}, {"date": "24.12. 16:50", "text": "Fensterbild ohne Lücke unter dem Schließen-Knopf"}]};
+const BUILD = {"version": 216, "date": "2026-12-25", "changes": [{"date": "25.12. 01:21", "text": "Graues Kampfbild durch alte Daten im Zwischenspeicher behoben"}, {"date": "25.12. 01:05", "text": "Weiter herauszoomen, Zoom bleibt nach dem Kampf erhalten"}, {"date": "25.12. 00:57", "text": "Bremsender Boden im Kampf deutlich seltener"}, {"date": "25.12. 00:45", "text": "Pappfiguren bleiben beim Herauszoomen sichtbar"}, {"date": "25.12. 00:37", "text": "Farbiger Rand der Pappfiguren passgenau"}, {"date": "25.12. 00:32", "text": "Kamera per Maus am Rand: auch rechts und unten"}, {"date": "25.12. 00:15", "text": "42 Zinnfiguren eingebaut"}, {"date": "24.12. 22:34", "text": "Alle 69 Pappfiguren eingebaut"}, {"date": "24.12. 20:46", "text": "Figuren: Wahl zwischen Pappe und Zinn"}, {"date": "24.12. 20:43", "text": "Probe: Pappfiguren und Zinnfiguren (Taste F im Kampf)"}, {"date": "24.12. 19:58", "text": "Der Name des Lichs: fünf Bruchstücke, Fähigkeit und zweites Ende"}, {"date": "24.12. 17:44", "text": "Bilder zum Lied der Sieben, zu Forschung und Pfaden"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -1454,6 +1454,7 @@ class CameraController {
   }
   pivotTile() { return worldToHex(this.pivot.x, this.pivot.z); }
   update(dt, keys) {
+    if (!Number.isFinite(this.distance)) this.distance = CAM.startZoom;      // an invalid value would leave the whole picture grey
     // Movement relative to the view direction, XZ only.
     let mx = 0, mz = 0;
     if (keys.has('KeyW') || keys.has('ArrowUp')) mz += 1;
@@ -1498,7 +1499,7 @@ class CameraController {
     const where = game.battle ? 'battle' : 'world';
     try { localStorage.setItem('hb_zoom', JSON.stringify({ ...JSON.parse(localStorage.getItem('hb_zoom') || '{}'), [where]: Math.round(this.distance) })); } catch (e) { /* storage blocked */ }
   }
-  get limit() { return game.battle ? CAM.maxZoomBattle : CAM.maxZoom; }
+  get limit() { return (game.battle ? CAM.maxZoomBattle : CAM.maxZoom) || 160; }
   zoom(deltaY) {
     this.distance *= Math.exp(deltaY * 0.0012);
     this.distance = Math.min(this.limit, Math.max(CAM.minZoom, this.distance));
@@ -4167,7 +4168,7 @@ const FigureStyle = {
     const st = this.get();
     if (st === 'card' && !(type in this.cards)) {
       this.cards[type] = null;
-      if (!(window.HARMBRINGER_CARD_LIST || []).includes(type) || !await this.script(`data/cards/${type}.js?v=1`)) return;
+      if (!(window.HARMBRINGER_CARD_LIST || []).includes(type) || !await this.script(`data/cards/${type}.js?v=${BUILD.version}`)) return;
       const d = window.HARMBRINGER_CARDS[type];
       const tex = url => new Promise(res => { const im = new Image(); im.onload = () => res(this.sheet(im)); im.onerror = () => res(null); im.src = url; });
       const [front, back] = await Promise.all([tex(d.front), tex(d.back)]);
@@ -4175,7 +4176,7 @@ const FigureStyle = {
     }
     if (st === 'pewter' && !(type in this.pewter)) {
       this.pewter[type] = null;
-      if (!(window.HARMBRINGER_PEWTER_LIST || []).includes(type) || !await this.script(`data/pewter/${type}.js?v=1`)) return;
+      if (!(window.HARMBRINGER_PEWTER_LIST || []).includes(type) || !await this.script(`data/pewter/${type}.js?v=${BUILD.version}`)) return;
       this.pewter[type] = await Promise.race([Figures.parse(window.HARMBRINGER_PEWTER[type]), new Promise(res => setTimeout(() => res(null), 15000))]);
     }
   },
@@ -5988,7 +5989,7 @@ const Battle = {
     const mr = Math.round((node.r + pl.reduce((s, u) => s + u.r, 0) / pl.length) / 2);
     cam.lookAtTile(mq, mr);
     cam.yaw = Math.atan2(dir.x, dir.z);
-    cam.distance = Math.min(CAM.maxZoomBattle, cam.wish('battle') || 25 + Math.min(field.size, node.size + 10) * 1.4);
+    cam.distance = Math.min(CAM.maxZoomBattle || 160, cam.wish('battle') || 25 + Math.min(field.size, node.size + 10) * 1.4);
     game.mode = 'battle';
     UI.enterBattle();
     this.log(`${node.encounter ? node.name + '!' : 'Angriff auf ' + node.name + '!'} (${b.units.filter(u => u.side === 'enemy').reduce((n, u) => n + stackCount(u), 0)} Verteidiger in ${b.units.filter(u => u.side === 'enemy').length} Gruppen)`, 'hit');

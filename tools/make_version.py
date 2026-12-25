@@ -5,7 +5,7 @@ Run before every commit with the commit message of the upcoming change:
 The version is the number of commits on main plus one; the tooltip in the debug panel (F3)
 lists this change and the previous ones from `git log`.
 """
-import datetime, json, os, subprocess, sys
+import datetime, hashlib, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 msg = " ".join(sys.argv[1:]).strip()
@@ -27,5 +27,11 @@ if b in s:
 else:
     anchor = "const ECON = DATA.economy;"
     s = s.replace(anchor, block + "\n" + anchor, 1)
+# Data files get a ?v= made from their content: a changed file is always loaded fresh (GitHub Pages lets
+# browsers keep files for 10 minutes; an old data file with a new index.html breaks the game).
+def stamp(m):
+    with open(os.path.join(ROOT, m.group(1)), "rb") as f:
+        return f'{m.group(1)}?v={hashlib.sha1(f.read()).hexdigest()[:8]}"'
+s = re.sub(r'(?<=<script src=")(data/[\w/]+\.js)\?v=\w+"', stamp, s)
 open(p, "w", encoding="utf-8").write(s)
 print(f"Version {count}: {msg or '(ohne Nachricht)'}")

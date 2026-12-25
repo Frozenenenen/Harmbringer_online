@@ -4,6 +4,7 @@ Gefundene Fehler im Spiel (`index.html`). Neueste oben. Status: offen, behoben (
 
 | Datum | Fehler | Status |
 |-|-|-|
+| 2026-12-25 | **Kampf nur grau, kein Boden, keine Figuren (Version 215, einmalig, nach F5 weg):** Der Browser hatte noch die alte `world_data.js`, dort fehlte `maxZoomBattle`, der Zoom wurde ungültig. **Behebung:** `make_version.py` stempelt jede Datendatei nach ihrem Inhalt; die Kamera fängt ungültige Werte ab. Test: `tools/test/zoom.js altedaten`. | behoben |
 | 2026-12-25 | **Nach jedem Kampf ganz hineingezoomt:** Das Spiel setzte den Zoom fest zurück. **Behebung:** Zoom, Drehung und Neigung der Karte bleiben erhalten; der zuletzt gewählte Zoom wird für Karte und Kampf getrennt gemerkt (`hb_zoom`). Test: `tools/test/zoom.js`. | behoben (ungetestet) |
 | 2026-12-25 | **Pappfiguren verschwinden beim Herauszoomen:** Der automatische Token-Modus ersetzte sie ab Entfernung 125 durch Scheiben. **Behebung:** Pappfiguren bleiben stehen und wachsen ab Entfernung 90 leicht (bis 1,7-fach); Scheiben nur noch, wenn mit K eingeschaltet. Zinn und alte Figuren wechseln weiter automatisch. | behoben (ungetestet) |
 | 2026-12-25 | **Farbiger Rand der Pappfiguren verrutscht:** Er war eine vergrößerte Kopie hinter der Figur, bei schrägem Blick nach oben versetzt und ungleich breit. **Behebung:** `FigureStyle.sheet` berechnet den Rand aus dem Umriss, gleich breit und in derselben Ebene wie die Zeichnung (Breite: `RIM`). | behoben (ungetestet) |

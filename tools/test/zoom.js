@@ -1,5 +1,5 @@
 // Zoom: bleibt nach dem Kampf erhalten, Grenzen, Aufwand je Zoomstufe, Gelände-Shader übersetzt.
-// Aufruf: NODE_PATH=$(npm root -g) node tools/test/zoom.js
+// Aufruf: NODE_PATH=$(npm root -g) node tools/test/zoom.js [altedaten = Datendatei ohne die neue Kampfgrenze]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
 const REPO = path.join(__dirname, '..', '..');
 (async () => {
@@ -7,6 +7,7 @@ const REPO = path.join(__dirname, '..', '..');
   await pg.route('https://cdn.jsdelivr.net/**', r => { const u = r.request().url(); r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(path.join(__dirname, u.includes('CSS2D') ? 'css2d.js' : u.includes('GLTFLoader') ? 'gltf.js' : 'three.js'), 'utf8') }); });
   await pg.route('**/index.html', r => { let h = fs.readFileSync(path.join(REPO, 'index.html'), 'utf8').replace(/,\s*"integrity": \{[^}]*\}/, ''); const i = h.lastIndexOf('</script>');
     r.fulfill({ contentType: 'text/html', body: h.slice(0, i) + '\nwindow.__T = { Battle, DATA, NODE_BY_ID, game, newGame, Figures, Narrator, UI, SaveGame, Sfx, Campaign, startGame, CAM };\n' + h.slice(i) }); });
+  if (process.argv[2] === 'altedaten') await pg.route('**/world_data.js*', r => r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(path.join(REPO, 'data/world_data.js'), 'utf8').replace(/maxZoomBattle: \d+,/, '') }));
   await pg.goto('file://' + REPO + '/index.html'); await pg.waitForTimeout(5000);
   console.log(JSON.stringify(await pg.evaluate(async () => {
     const T = window.__T, { game, Battle, NODE_BY_ID, DATA } = T, out = {}, w = ms => new Promise(r => setTimeout(r, ms));
