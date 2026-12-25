@@ -145,7 +145,8 @@
   #minimap .zoomLabel { position: absolute; left: 8px; top: 8px; font-size: 12px; padding: 0 5px; background: rgba(233,223,196,.85); border: 1px solid var(--ink); }
 
   /* Battle UI */
-  #initBar { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 3px 6px; z-index: 5; }
+  #initBar { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); display: flex; align-items: flex-start; gap: 8px; z-index: 5; }
+  #initBar { gap: 10px; } .initCur { padding: 3px; } .initNext { display: flex; align-items: center; gap: 2px; padding: 2px 5px; }     /* own frame for the unit on turn, a flat one for those to come */
   .initSlot { width: 42px; font-size: 10px; text-align: center; padding: 1px 2px; border: 1px solid transparent; position: relative; cursor: pointer; }
   .initSlot.current { width: 78px; font-size: 11px; line-height: 13px; border-color: var(--gold); background: #f4ecd6; }
   .initSlot .pic { width: 36px; height: 36px; margin: 0 auto 2px; background: #3a332a center/cover no-repeat; border: 2px solid; position: relative; }
@@ -153,9 +154,9 @@
   .initSlot:not(.current) .nm { display: none; }          /* names of the others: tooltip and card */
   .initSlot.enemy .pic { clip-path: polygon(50% 0, 61% 12%, 79% 7%, 82% 25%, 100% 32%, 90% 50%, 100% 68%, 82% 75%, 79% 93%, 61% 88%, 50% 100%, 39% 88%, 21% 93%, 18% 75%, 0 68%, 10% 50%, 0 32%, 18% 25%, 21% 7%, 39% 12%); }
   .initSlot.player .pic { clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
-  .initRound { align-self: stretch; display: flex; flex-direction: column; justify-content: center; text-align: center; font-size: 10px; padding: 0 5px;
+  .initRound { align-self: stretch; display: flex; flex-direction: column; justify-content: center; text-align: center; font-size: 9px; line-height: 1.1; padding: 0 4px;
     border-left: 2px solid #5a2d82; border-right: 2px solid #5a2d82; background: rgba(90,45,130,.12); color: #3a1e52; }
-  .initRound b { font-size: 16px; }
+  .initRound b { font-size: 14px; }
   #roundBanner { position: fixed; left: 50%; top: 38%; transform: translate(-50%, -50%); z-index: 32; pointer-events: none; font: 44px/1.1 "IM Fell English", Georgia, serif;
     color: #f2e6cf; text-shadow: 0 2px 12px #000, 0 0 4px #000; opacity: 0; transition: opacity .35s; text-align: center; }
   #roundBanner.on { opacity: 1; } #roundBanner .sub { font-size: 18px; }
@@ -274,7 +275,7 @@
   @keyframes todoPulse { 0%, 100% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(1.035); filter: brightness(1.15); } }
   #toast { position: absolute; top: 168px; left: 50%; transform: translateX(-50%); padding: 8px 18px; font-size: 17px; z-index: 15;
     transition: opacity .4s; text-align: center; max-width: 80%; }
-  #initBar:not(.hidden) ~ #toast { top: 112px; padding: 4px 14px; font-size: 15px; }     /* battle: keep the field free */
+  #initBar:not(.hidden) ~ #toast { top: 94px; padding: 4px 14px; font-size: 15px; }     /* battle: keep the field free */
 
   /* Debug overlay */
   #debugTools { position: absolute; left: 14px; top: 420px; padding: 6px 10px; font-size: 12px; z-index: 6; display: flex; gap: 4px; align-items: center; flex-wrap: wrap; max-width: 330px; }
@@ -448,7 +449,7 @@
 <div id="hint" class="panel hidden"></div>
 
 <!-- Battle UI -->
-<div id="initBar" class="panel hidden"></div>
+<div id="initBar" class="hidden"></div>
 <div id="roundInfo" class="panel hidden"></div>
 <div id="battleBar" class="panel hidden"></div>
 <div id="unitCard" class="panel hidden"></div>
@@ -509,7 +510,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 224, "date": "2026-12-25", "changes": [{"date": "25.12. 01:39", "text": "Alle 69 Zinnfiguren eingebaut"}, {"date": "25.12. 01:37", "text": "37 Bild-Prompts für das zweite Bild je Ort"}, {"date": "25.12. 01:37", "text": "Bild-Prompts Nr. 483–519: zweites Bild je Ort"}, {"date": "25.12. 01:36", "text": "Ankunft hängt von Lärm und Geruch ab, Forschung mit Preis"}, {"date": "25.12. 01:33", "text": "Story-Test an Titelseite angepasst"}, {"date": "25.12. 01:31", "text": "Hauptgeschichte des Lichs klar erkennbar"}, {"date": "25.12. 01:26", "text": "Kampf-Oberfläche kompakter, mehr Sicht aufs Schlachtfeld"}, {"date": "25.12. 01:23", "text": "Hünenkönig in passender Größe, 33 Ortsbilder neu beschrieben"}, {"date": "25.12. 01:21", "text": "Graues Kampfbild durch alte Daten im Zwischenspeicher behoben"}, {"date": "25.12. 01:05", "text": "Weiter herauszoomen, Zoom bleibt nach dem Kampf erhalten"}, {"date": "25.12. 00:57", "text": "Bremsender Boden im Kampf deutlich seltener"}, {"date": "25.12. 00:45", "text": "Pappfiguren bleiben beim Herauszoomen sichtbar"}]};
+const BUILD = {"version": 225, "date": "2026-12-25", "changes": [{"date": "25.12. 01:57", "text": "Zugleiste im Kampf: eigener Rahmen für die aktive Einheit, flacher für die Nachrücker"}, {"date": "25.12. 01:39", "text": "Alle 69 Zinnfiguren eingebaut"}, {"date": "25.12. 01:37", "text": "37 Bild-Prompts für das zweite Bild je Ort"}, {"date": "25.12. 01:37", "text": "Bild-Prompts Nr. 483–519: zweites Bild je Ort"}, {"date": "25.12. 01:36", "text": "Ankunft hängt von Lärm und Geruch ab, Forschung mit Preis"}, {"date": "25.12. 01:33", "text": "Story-Test an Titelseite angepasst"}, {"date": "25.12. 01:31", "text": "Hauptgeschichte des Lichs klar erkennbar"}, {"date": "25.12. 01:26", "text": "Kampf-Oberfläche kompakter, mehr Sicht aufs Schlachtfeld"}, {"date": "25.12. 01:23", "text": "Hünenkönig in passender Größe, 33 Ortsbilder neu beschrieben"}, {"date": "25.12. 01:21", "text": "Graues Kampfbild durch alte Daten im Zwischenspeicher behoben"}, {"date": "25.12. 01:05", "text": "Weiter herauszoomen, Zoom bleibt nach dem Kampf erhalten"}, {"date": "25.12. 00:57", "text": "Bremsender Boden im Kampf deutlich seltener"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -8106,8 +8107,8 @@ const UI = {
     const b = game.battle;
     if (!b) return;
     const fr = Battle.forecastRounds(12), list = fr.map(x => x.u);
-    $('initBar').innerHTML = fr.map(({ u, round }, i) => {
-      const sep = i > 0 && round !== fr[i - 1].round ? `<div class="initRound" title="Ab hier beginnt Runde ${round}">Runde<br><b>${round}</b></div>` : '';
+    const slots = fr.map(({ u, round }, i) => {
+      const sep = i > 0 && round !== fr[i - 1].round ? `<div class="initRound" title="Ab hier beginnt Runde ${round}">Runde<b>${round}</b></div>` : '';
       return sep + (() => {
       const border = u.side === 'player' ? DATA.factions.UNDEAD.color : DATA.factions[u.faction].color, pic = Art.unit(u.type);
       const st = Object.keys(u.status || {}).map(k => STATUS_ICONS[k] || '').join('');
@@ -8116,8 +8117,10 @@ const UI = {
         <div class="nm">${esc(u.def.name)}</div><div class="st">${st}</div><div class="hpbar ${u.side === 'player' ? 'player' : ''}"><div style="width:${100 * u.hp / u.maxHp}%"></div></div>
         ${i === 0 && u.def.energy ? `<div class="en" title="Energie ${u.energy}/${u.def.energy}"><div style="width:${100 * u.energy / u.def.energy}%"></div></div>` : ''}</div>`;
       })();
-    }).join('');
-    $('roundInfo').style.top = $('initBar').offsetTop + $('initBar').offsetHeight + 3 + 'px';
+    });
+    $('initBar').innerHTML = `<div class="initCur panel">${slots[0] || ''}</div><div class="initNext panel">${slots.slice(1).join('')}</div>`;
+    // The round line sits below the flat frame, beside the unit on turn.
+    { const n = $('initBar').lastElementChild.getBoundingClientRect(); $('roundInfo').style.top = Math.round(n.bottom + 5) + 'px'; $('roundInfo').style.left = Math.round(n.left + n.width / 2) + 'px'; }
     // Hover over a portrait highlights the unit on the field (ring) and shows its card.
     $('initBar').querySelectorAll('[data-uid]').forEach(el => {
       const u = b.units.find(x => x.id === +el.dataset.uid); if (!u) return;
