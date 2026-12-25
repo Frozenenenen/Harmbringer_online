@@ -1,0 +1,31 @@
+// Prüft für alle Orte mit Mauer, ob Gebäude in der Mauer stecken, und für alle Orte, ob Gebäude ineinander stehen.
+// Rechnet mit dem echten Grundriss der 3D-Modelle (Punkte unterhalb der Mauerkrone). Aufruf: THREE_DIR=... node tools/test/walls.js [-v] [--tot = alle Orte erobert]
+const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const REPO = path.join(__dirname, '..', '..'), TD = process.env.THREE_DIR || '/home/claude/mrdoob/three.js', V = process.argv.includes('-v');
+const models = {}; const load = key => models[key] || (models[key] = (() => { let d; global.window = { HARMBRINGER_MODEL_IN: x => { d = x; } }; new Function('window', fs.readFileSync(path.join(REPO, 'data/models', key + '.js'), 'utf8'))(global.window);
+  const b = Buffer.from(d.pos, 'base64'), p = []; for (let i = 0; i + 5 < b.length; i += 6) p.push([b.readInt16LE(i) / 32767, b.readInt16LE(i + 2) / 32767, b.readInt16LE(i + 4) / 32767]); return p; })());
+const hull = pts => { pts = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const x = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), half = l => { const h = []; for (const p of l) { while (h.length > 1 && x(h[h.length - 2], h[h.length - 1], p) <= 0) h.pop(); h.push(p); } h.pop(); return h; }; return [...half(pts), ...half(pts.reverse())]; };
+// Penetration depth of two convex outlines (0 = apart).
+const depth = (A, B) => { let best = Infinity; for (const [P, Q] of [[A, B], [B, A]]) for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; let nx = b[1] - a[1], nz = a[0] - b[0]; const l = Math.hypot(nx, nz); if (l < 1e-6) continue; nx /= l; nz /= l; const d = a[0] * nx + a[1] * nz, m = Math.min(...Q.map(q => q[0] * nx + q[1] * nz)); if (d - m <= 0) return 0; best = Math.min(best, d - m); } return best; };
+(async () => {
+  const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), pg = await br.newPage({ viewport: { width: 640, height: 360 } });
+  await pg.route(/^https:/, r => { const m = r.request().url().match(/three@0\.160\.0\/(.*)$/); if (!m) return r.abort(); r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(path.join(TD, m[1].split('?')[0]), 'utf8') }); });
+  await pg.route('**/index.html', r => { let h = fs.readFileSync(path.join(REPO, 'index.html'), 'utf8').replace(/,\s*"integrity": \{[^}]*\}/, ''); const i = h.lastIndexOf('</script>'); h = h.slice(0, i) + '\nwindow.__T = { DATA, game, SaveGame, Sfx, Campaign, startGame, Settlements };\n' + h.slice(i); h = h.replace(/function frame\(now\) \{\s*requestAnimationFrame\(frame\);/, 'window.__frame = n => frame(n); function frame(now) {'); r.fulfill({ contentType: 'text/html', body: h }); });
+  await pg.goto('file://' + REPO + '/index.html'); await pg.waitForFunction(() => window.__T && window.__T.game.view && window.__T.game.view.terrain, null, { timeout: 90000 });
+  const places = await pg.evaluate(DEAD => { const T = window.__T; T.SaveGame.save = () => {}; T.Sfx.muted = true; T.startGame(T.Campaign.create()); const t0 = performance.now(); T.Settlements.drawSprites(new Set(DEAD ? T.DATA.nodes.map(n => n.id) : [])); window.__ms = performance.now() - t0;
+    return T.DATA.nodes.map((n, i) => { const it = T.Settlements.items[i]; return { id: n.id, type: n.type, size: n.size || 16, list: it.list.filter(o => o.model).map(o => ({ key: o.model.key, x: o.x - it.x, z: o.z - it.z, s: o.size * o.fit, yaw: o.yaw })) }; }); }, process.argv.includes('--tot'));
+  console.log('Aufbau aller Orte (ms):', Math.round(await pg.evaluate(() => window.__ms)));
+  await br.close();
+  const lost = places.filter(p => p.type === 'WORLDLY' && p.size >= 32 && !p.list.some(o => /^stadtkirche/.test(o.key)) || p.type === 'CHRISTIAN' && !p.list.some(o => /^kloster/.test(o.key))).map(p => p.id); if (!process.argv.includes('--tot')) console.log('ohne Hauptkirche:', lost.length, lost.join(' '));
+  let walled = 0, wall = 0, pairs = 0, count = 0; const worst = [], byKind = {};
+  for (const p of places) {
+    const big = p.size >= 64, ring = p.size >= 32 && (p.type === 'CHRISTIAN' || p.type === 'WORLDLY') ? { r: p.type === 'CHRISTIAN' ? (big ? 17 : 12.5) : big ? 19.5 : 12.5, n: big ? 20 : 14 } : null; if (ring) walled++; count += p.list.length; if (ring && V) console.log('Dichte', p.id, p.list.length);
+    const foot = p.list.map(o => { const c = Math.cos(o.yaw), s = Math.sin(o.yaw); return hull(load(o.key).filter(v => v[1] * o.s < 1.6).map(v => [o.x + (c * v[0] + s * v[2]) * o.s, o.z + (-s * v[0] + c * v[2]) * o.s])); });
+    if (ring) { const seg = []; for (let i = 0; i < ring.n; i++) { const P = k => [Math.cos(k / ring.n * 6.28319), Math.sin(k / ring.n * 6.28319)], a = P(i), b = P(i + 1); seg.push([[a[0] * (ring.r - 0.25), a[1] * (ring.r - 0.25)], [a[0] * (ring.r + 0.25), a[1] * (ring.r + 0.25)], [b[0] * (ring.r + 0.25), b[1] * (ring.r + 0.25)], [b[0] * (ring.r - 0.25), b[1] * (ring.r - 0.25)]]);
+        if (i % 3 === 0) seg.push([0, 1, 2, 3, 4, 5].map(k => [a[0] * ring.r + Math.cos(k * 1.0472) * 0.8, a[1] * ring.r + Math.sin(k * 1.0472) * 0.8])); }
+      const cw = q => { let A = 0; for (let i = 0; i < q.length; i++) { const a = q[i], b = q[(i + 1) % q.length]; A += a[0] * b[1] - b[0] * a[1]; } return A < 0 ? q.slice().reverse() : q; };
+      p.list.forEach((o, i) => { if (/^stadttor/.test(o.key)) return; const d = Math.max(0, ...seg.map(q => depth(cw(q), foot[i]))); if (d > 0.05) { wall++; const k = o.key.replace(/_.$/, ''); byKind[k] = (byKind[k] || 0) + 1; worst.push([+d.toFixed(2), p.id, o.key, +Math.hypot(o.x, o.z).toFixed(1)]); } }); }
+    for (let i = 0; i < foot.length; i++) for (let j = 0; j < i; j++) { if (/^findling/.test(p.list[i].key + ' ' + p.list[j].key) || /^findling/.test(p.list[j].key)) continue; const d = depth(foot[i], foot[j]); if (d > 0.35) { pairs++; if (V) console.log('ineinander', p.id, p.list[i].key, p.list[j].key, d.toFixed(2)); } }
+  }
+  worst.sort((a, b) => b[0] - a[0]); console.log(`Orte mit Mauer: ${walled}, Gebäude: ${count}`); console.log(`in der Mauer: ${wall}`, byKind); for (const w of worst.slice(0, V ? 999 : 12)) console.log('  ', ...w); console.log(`ineinander (> 0,35): ${pairs}`);
+})();

@@ -32,6 +32,12 @@ def load(path):
     return acc(at["POSITION"]).astype(np.float64), acc(at["TEXCOORD_0"]).astype(np.float64), acc(q["indices"]).reshape(-1, 3).astype(np.int64), img
 
 
+def ground(b):
+    """Half width and half depth of a finished model file (its largest side is 1): the room it needs in a place."""
+    d = json.loads(b[b.index(b"(") + 1:b.rindex(b")")]); p = np.frombuffer(base64.b64decode(d["pos"]), "<i2").reshape(-1, 3) / 32767
+    return [round(float(np.abs(p[:, k]).max()), 3) for k in (0, 2)]
+
+
 def b64(a): return base64.b64encode(a.tobytes()).decode()
 
 
@@ -70,9 +76,9 @@ def main(src):
         print(key, "tris", len(tris), "verts", len(V), "size", np.round((hi - lo) / size, 2))
     out = {}
     for f in sorted(glob.glob(os.path.join(folder, "*.js"))):
-        b = open(f, "rb").read(); m = re.match(r"(\w+)_([a-z])\.js$", os.path.basename(f)); out.setdefault(m[1], []).append([m[2], hashlib.sha1(b).hexdigest()[:8]])
+        b = open(f, "rb").read(); m = re.match(r"(\w+)_([a-z])\.js$", os.path.basename(f)); out.setdefault(m[1], []).append([m[2], hashlib.sha1(b).hexdigest()[:8], *ground(b)])
     path = os.path.join(ROOT, "data", "world_models.js")
-    open(path, "w").write("// 3D models of the world map: kind -> [[look, content hash], ...], files in data/models/ (tools/build_world_models.py).\n" + f"window.HARMBRINGER_MODELS = {json.dumps(out)};\n")
+    open(path, "w").write("// 3D models of the world map: kind -> [[look, content hash, half width, half depth], ...], files in data/models/ (tools/build_world_models.py).\n" + f"window.HARMBRINGER_MODELS = {json.dumps(out)};\n")
     print(sum(len(v) for v in out.values()), "models,", sum(os.path.getsize(f) for f in glob.glob(os.path.join(folder, "*.js"))) // 1024, "KB")
 
 
