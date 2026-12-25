@@ -22,7 +22,7 @@ const REPO = path.join(__dirname, '..', '..'), SP = __dirname, MODE = process.ar
       newGame(); for (const t of Object.keys(DATA.units)) Figures.templates[t] = null;
       Narrator.hint = () => {}; Narrator.say = () => {}; T.said = []; Narrator.speak = (t, x, k) => T.said.push(k); UI.toast = () => {}; SaveGame.save = () => {}; Sfx.muted = true;
       T.w = ms => new Promise(r => setTimeout(r, ms));
-      T.drain = async () => { const seen = []; for (let k = 0, idle = 0; k < 200 && idle < 14; k++) { await T.w(60); const e = document.querySelector('#story:not(.out)'); if (e) { idle = 0; const t = e.querySelector('.stTitle').textContent; if (seen[seen.length - 1] !== t) seen.push(t); e.querySelector('[data-next]').click(); } else idle++; } return seen; };
+      T.drain = async () => { const seen = []; for (let k = 0, idle = 0; k < 200 && idle < 14; k++) { await T.w(60); const e = document.querySelector('#story:not(.out)'); if (e) { idle = 0; const t = e.querySelector('.stTitle, .pgTitle').textContent; if (seen[seen.length - 1] !== t) seen.push(t); e.querySelector('[data-next]').click(); } else idle++; } return seen; };
       T.fight = async id => { const c = game.campaign, node = T.NODE_BY_ID[id]; c.army = [{ type: 'lich', hp: 60 }, ...Array(10).fill(0).map(() => ({ type: 'todesritter', hp: DATA.units.todesritter.hp }))]; c.nodeId = id; const p = T.Battle.start(node); await T.drain(); await p; return game.battle; };
       T.win = async b => { for (let k = 0; k < 8 && !b.over; k++) for (const u of [...b.units]) if (u.side === 'enemy' && u.alive) T.Battle.applyDamage(u, u.hp + (u.shield || 0) + 1, null, 'BLUNT'); return T.drain(); };
       T.click = l => { const x = [...document.querySelectorAll('#modalBody .buttons button')].find(e => e.textContent.trim() === l); if (!x) throw new Error('kein Knopf ' + l); x.click(); };
@@ -57,7 +57,7 @@ const REPO = path.join(__dirname, '..', '..'), SP = __dirname, MODE = process.ar
     newGame(); for (const t of Object.keys(DATA.units)) Figures.templates[t] = null;
     const said = []; Narrator.hint = () => {}; Narrator.speak = (t, x, k) => said.push(k); Narrator.say = () => {}; UI.toast = () => {}; SaveGame.save = () => {}; Sfx.muted = true;
     const add = (t, n) => Array(n).fill(0).map(() => ({ type: t, hp: DATA.units[t].hp }));
-    const drain = async () => { const seen = []; for (let k = 0, idle = 0; k < 200 && idle < 14; k++) { await w(60); const e = document.querySelector('#story:not(.out)'); if (e) { idle = 0; const t = e.querySelector('.stTitle').textContent; if (seen[seen.length - 1] !== t) seen.push(t); e.querySelector('[data-next]').click(); } else idle++; } return seen; };
+    const drain = async () => { const seen = []; for (let k = 0, idle = 0; k < 200 && idle < 14; k++) { await w(60); const e = document.querySelector('#story:not(.out)'); if (e) { idle = 0; const t = e.querySelector('.stTitle, .pgTitle').textContent; if (seen[seen.length - 1] !== t) seen.push(t); e.querySelector('[data-next]').click(); } else idle++; } return seen; };
     if (MODE === 'flow') {
       await drain();
       const c = game.campaign;
