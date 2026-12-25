@@ -378,13 +378,13 @@ window.HARMBRINGER_DATA = {
     // whatever is still open plays before the final battle).
     erinnerung_1: { on: "memory", conquests: 4, title: "Erinnerung: Der Fürst der Heide", slides: [
       { img: "erinnerung_fuerst.jpg", title: "Der Fürst der Heide",
-        text: "Bilder kommen zurück. Er hat einmal geatmet. Er war der Fürst der Heide, als Bronze das härteste Metall war. Weil er nicht sterben wollte, trank er das Leben aus dem Land: erst das der Felder, dann das der Menschen." } ] },
+        text: "Der Lich erinnert sich. Er hat einmal geatmet. Er war der Fürst der Heide, als Bronze das härteste Metall war. Weil er nicht sterben wollte, trank er das Leben aus dem Land: erst das der Felder, dann das der Menschen." } ] },
     erinnerung_2: { on: "memory", conquests: 10, title: "Erinnerung: Die Sieben vom Brocken", slides: [
       { img: "erinnerung_sieben.jpg", title: "Die Sieben vom Brocken",
-        text: "Die Krieger, die gegen ihn zogen, lagen tot in der Heide. Da kamen sieben Frauen vom Brocken herab. Sie brachten Feuer, Salz und ein Lied, das nicht aufhörte. Wer noch einen Speer halten konnte, hielt ihn nieder, und die Sieben sangen." } ] },
+        text: "Der Lich erinnert sich. Die Krieger, die gegen ihn zogen, lagen tot in der Heide. Da kamen sieben Frauen vom Brocken herab. Sie brachten Feuer, Salz und ein Lied, das nicht aufhörte. Wer noch einen Speer halten konnte, hielt ihn nieder, und die Sieben sangen." } ] },
     erinnerung_3: { on: "memory", conquests: 18, title: "Erinnerung: Lebendig begraben", slides: [
       { img: "erinnerung_bann.jpg", title: "Lebendig begraben",
-        text: "Töten konnten sie ihn nicht. So nahmen sie ihm den Namen, schlossen seine Seele in ein Gefäß und legten ihn lebend unter den Stein. Das Gefäß sollte sein Kerker sein. Es wurde sein Phylakterium. Jetzt weiß er, wohin er geht." } ] },
+        text: "Der Lich erinnert sich. Töten konnten die Sieben ihn nicht. So nahmen sie ihm den Namen, schlossen seine Seele in ein Gefäß und legten ihn lebend unter den Stein. Das Gefäß sollte sein Kerker sein. Es wurde sein Phylakterium. Jetzt weiß er, wohin er geht." } ] },
     // Heiresses of the seven (after their place falls) and the heath queen as witness.
     erbin_teufelsmoor: { on: "heir", at: "teufelsmoor", title: "Die Strophe des Wassers", slides: [
       { img: "erbin_teufelsmoor.jpg", title: "Die Strophe des Wassers",

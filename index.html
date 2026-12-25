@@ -328,6 +328,14 @@
   #story .stShade { position: absolute; left: 0; right: 0; bottom: 0; height: 60%; background: linear-gradient(transparent, rgba(8,6,4,.55) 35%, rgba(8,6,4,.94) 80%); pointer-events: none; }
   #story .stText { position: absolute; left: 50%; bottom: 5vh; transform: translateX(-50%); width: min(920px, calc(100vw - 32px)); color: #efe6d2; }
   #story .stTitle { font: 600 14px/1.2 Georgia, serif; font-variant: small-caps; letter-spacing: .12em; opacity: .85; margin-bottom: 10px; border-left: 4px solid #7a1e2a; padding-left: 10px; }
+  /* Main plot: gold line and larger title, a title page before a memory. */
+  #story .stPart { font: 600 15px/1.2 Georgia, serif; letter-spacing: .06em; color: #e6c24e; margin-bottom: 8px; text-shadow: 0 1px 3px #000; }
+  #story.main .stTitle { font-size: 24px; opacity: 1; border-left-color: #e6c24e; } #story.main .stImg { box-shadow: 0 0 0 2px #a8862a; }
+  #story .stNote { font: 13px Georgia, serif; color: rgba(239,230,210,.7); }
+  #story .stPage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 0 24px; text-align: center; color: #efe6d2; background: radial-gradient(circle at 50% 45%, #2c1638, #0b0907 70%); animation: stIn 1.2s ease-out; }
+  #story .pgPart { font: 600 17px Georgia, serif; letter-spacing: .1em; color: #e6c24e; } #story .pgTitle { font: italic clamp(38px, 6vw, 76px)/1.1 "IM Fell English", Georgia, serif; }
+  #story .pgText { font: italic clamp(18px, 2vw, 25px)/1.4 "IM Fell English", Georgia, serif; opacity: .85; } #story .stPage button { margin-top: 14px; }
+  .storyList button.main { outline: 2px solid var(--gold); }
   #story .stBody { font: italic clamp(18px, 2.1vw, 27px)/1.45 "IM Fell English", Georgia, serif; text-shadow: 0 1px 3px #000; animation: stIn 1.4s ease-out; }
   @keyframes stIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   #story .stNav { display: flex; gap: 10px; align-items: center; justify-content: flex-end; margin-top: 18px; flex-wrap: wrap; }
@@ -369,7 +377,7 @@
 <!-- ?v=… forces browsers (GitHub Pages caches 10 min) to load data that matches this index.html.
      tools/make_version.py sets it from the content of each file. -->
 <script src="data/heightmap.js?v=deba3fbd"></script>
-<script src="data/world_data.js?v=417f6fba"></script>
+<script src="data/world_data.js?v=6cad62a6"></script>
 <script src="data/ground_textures.js?v=6b02bceb"></script>
 <script src="data/portraits.js?v=c1c36e4e"></script>
 <script src="data/ui_art.js?v=b981fc40"></script>
@@ -500,7 +508,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 218, "date": "2026-12-25", "changes": [{"date": "25.12. 01:26", "text": "Kampf-Oberfläche kompakter, mehr Sicht aufs Schlachtfeld"}, {"date": "25.12. 01:23", "text": "Hünenkönig in passender Größe, 33 Ortsbilder neu beschrieben"}, {"date": "25.12. 01:21", "text": "Graues Kampfbild durch alte Daten im Zwischenspeicher behoben"}, {"date": "25.12. 01:05", "text": "Weiter herauszoomen, Zoom bleibt nach dem Kampf erhalten"}, {"date": "25.12. 00:57", "text": "Bremsender Boden im Kampf deutlich seltener"}, {"date": "25.12. 00:45", "text": "Pappfiguren bleiben beim Herauszoomen sichtbar"}, {"date": "25.12. 00:37", "text": "Farbiger Rand der Pappfiguren passgenau"}, {"date": "25.12. 00:32", "text": "Kamera per Maus am Rand: auch rechts und unten"}, {"date": "25.12. 00:15", "text": "42 Zinnfiguren eingebaut"}, {"date": "24.12. 22:34", "text": "Alle 69 Pappfiguren eingebaut"}, {"date": "24.12. 20:46", "text": "Figuren: Wahl zwischen Pappe und Zinn"}, {"date": "24.12. 20:43", "text": "Probe: Pappfiguren und Zinnfiguren (Taste F im Kampf)"}]};
+const BUILD = {"version": 219, "date": "2026-12-25", "changes": [{"date": "25.12. 01:31", "text": "Hauptgeschichte des Lichs klar erkennbar"}, {"date": "25.12. 01:26", "text": "Kampf-Oberfläche kompakter, mehr Sicht aufs Schlachtfeld"}, {"date": "25.12. 01:23", "text": "Hünenkönig in passender Größe, 33 Ortsbilder neu beschrieben"}, {"date": "25.12. 01:21", "text": "Graues Kampfbild durch alte Daten im Zwischenspeicher behoben"}, {"date": "25.12. 01:05", "text": "Weiter herauszoomen, Zoom bleibt nach dem Kampf erhalten"}, {"date": "25.12. 00:57", "text": "Bremsender Boden im Kampf deutlich seltener"}, {"date": "25.12. 00:45", "text": "Pappfiguren bleiben beim Herauszoomen sichtbar"}, {"date": "25.12. 00:37", "text": "Farbiger Rand der Pappfiguren passgenau"}, {"date": "25.12. 00:32", "text": "Kamera per Maus am Rand: auch rechts und unten"}, {"date": "25.12. 00:15", "text": "42 Zinnfiguren eingebaut"}, {"date": "24.12. 22:34", "text": "Alle 69 Pappfiguren eingebaut"}, {"date": "24.12. 20:46", "text": "Figuren: Wahl zwischen Pappe und Zinn"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -3648,6 +3656,15 @@ const Narrator = {
 // shows a drawn placeholder with the title. Tweens (and so journeys) pause while a scene is shown.
 const Story = {
   active: false, chain: Promise.resolve(),
+  // The Lich's own story (main plot) is marked as such; pictures of places, finds and events are not.
+  MAIN: { start: 'Der Anfang', memory: 'Erinnerung', fragment: 'Sein Name', witness: 'Die Zeugin', heir: 'Das Lied der Sieben', finale: 'Das Ende', ending: 'Das Ende' },
+  part(id) {
+    const all = DATA.story || {}, S = all[id]; if (!S) return null;
+    if (id === 'brocken') return 'Das Lied der Sieben';
+    const name = this.MAIN[S.on]; if (!name) return null;
+    if (S.on === 'memory') { const l = Object.keys(all).filter(k => all[k].on === 'memory'); return `${name} ${l.indexOf(id) + 1} von ${l.length}`; }
+    return name;
+  },
   off() { try { return localStorage.getItem('hb_storyOff') === '1'; } catch (e) { return false; } },
   setOff(v) { try { localStorage.setItem('hb_storyOff', v ? '1' : '0'); } catch (e) { /* storage blocked */ } },
   // Automated tests (Playwright sets navigator.webdriver) skip the pictures unless they ask for them.
@@ -3659,7 +3676,7 @@ const Story = {
     const S = DATA.story && DATA.story[id];
     if (!S || (!replay && (this.seen(id) || this.skipped()))) return Promise.resolve();
     if (!replay) this.mark(id);
-    this.chain = this.chain.then(() => new Promise(done => this.show(S, done)));
+    this.chain = this.chain.then(() => new Promise(done => this.show(S, done, id, replay)));
     return this.chain;
   },
   // First scene for a campaign event (start, firstConquest, lichDeath, firstRaid, alliance, pantheonFall, finale).
@@ -3692,9 +3709,12 @@ const Story = {
     const hit = Object.entries(DATA.story || {}).find(([, S]) => S.on === event && S.at === key);
     return hit ? this.play(hit[0]) : Promise.resolve();
   },
-  show(S, done) {
+  show(S, done, id = null, replay = false) {
     this.active = true; let i = 0;
-    const el = document.createElement('div'); el.id = 'story'; document.body.appendChild(el);
+    const part = id && this.part(id);
+    // A memory opens with a title page, so it cannot be taken for a picture of the place just conquered.
+    if (part && S.on === 'memory' && !replay) S = { ...S, slides: [{ page: true, title: 'Die Geschichte des Lichs', text: 'Mit jedem Ort, der fällt, kehrt etwas in ihn zurück.' }, ...S.slides] };
+    const el = document.createElement('div'); el.id = 'story'; if (part) el.className = 'main'; document.body.appendChild(el);
     const close = () => { window.removeEventListener('keydown', keys, true); el.classList.add('out'); setTimeout(() => el.remove(), 650); this.active = false; done(); };
     const step = d => { const n = i + d; if (n < 0) return; if (n >= S.slides.length) return close(); i = n; render(); };
     const keys = e => {
@@ -3704,10 +3724,16 @@ const Story = {
     };
     const render = () => {
       const s = S.slides[i], last = i === S.slides.length - 1, title = s.title || S.title;
+      el.classList.toggle('page', !!s.page);
+      if (s.page) {
+        el.innerHTML = `<div class="stPage"><div class="pgPart">${esc(part)}</div><div class="pgTitle">${esc(title)}</div><div class="pgText">${esc(s.text)}</div><button data-next class="primary">Weiter ▸</button></div>`;
+        el.querySelector('[data-next]').onclick = e => { e.stopPropagation(); step(1); };
+        return;
+      }
       el.innerHTML = `<div class="stImg"><img src="assets/story/${s.img}" alt=""><div class="stFall"><div class="stFallT">${esc(title)}</div><div class="small">Bild folgt</div></div></div>
         <div class="stShade"></div>
-        <div class="stText"><div class="stTitle">${esc(title)}</div><div class="stBody">${esc(s.text)}</div>
-          <div class="stNav"><span class="stDots">${S.slides.length > 1 ? S.slides.map((x, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('') : ''}</span>
+        <div class="stText">${part ? `<div class="stPart">Die Geschichte des Lichs · ${esc(part)}</div>` : ''}<div class="stTitle">${esc(title)}</div><div class="stBody">${esc(s.text)}</div>
+          <div class="stNav"><span class="stDots">${S.slides.length > 1 ? S.slides.map((x, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('') : ''}${part && last ? '<span class="stNote">Nachlesen: Menü → Bilder der Chronik</span>' : ''}</span>
           ${last ? '' : '<button data-skip>Überspringen (Esc)</button>'}<button data-next class="primary">${last ? 'Weiter' : 'Weiter ▸'}</button></div></div>`;
       el.querySelector('img').onerror = () => el.querySelector('.stImg').classList.add('missing');
       el.querySelector('[data-next]').onclick = e => { e.stopPropagation(); step(1); };
@@ -3720,9 +3746,15 @@ const Story = {
   // Menu: scenes already seen in this campaign, to watch again; switch for the pictures.
   gallery() {
     const list = Object.entries(DATA.story || {}), seen = list.filter(([id]) => this.seen(id));
-    UI.modal(`<h2>Bilder der Chronik</h2><p class="small">Bilder, die in diesem Feldzug schon erschienen sind, lassen sich hier noch einmal ansehen: ${seen.length} von ${list.length}. Die übrigen zeigen sich an ihren Orten, bei Funden und neuen Kommandeuren.</p>
-      <div class="storyList">${seen.map(([id, S]) =>
-        `<button data-story="${id}"><div class="th" style="background-image:url(assets/story/thumb/${S.slides[0].img})"></div><span>${esc(S.title)}</span></button>`).join('')}</div>`,
+    const main = seen.filter(([id]) => this.part(id)), rest = seen.filter(([id]) => !this.part(id)), mem = list.filter(([, S]) => S.on === 'memory');
+    const card = ([id, S]) => `<button data-story="${id}" class="${this.part(id) ? 'main' : ''}"><div class="th" style="background-image:url(assets/story/thumb/${S.slides[0].img})"></div><span>${esc(S.title)}</span></button>`;
+    // What is still missing from the Lich's story, and when the next memory comes.
+    const c = game.campaign, own = c ? DATA.nodes.filter(n => c.owners[n.id] === 'UNDEAD' && n.faction !== 'UNDEAD').length : 0;
+    const next = mem.filter(([id]) => !this.seen(id)).map(([, S]) => S.conquests).sort((x, y) => x - y)[0], wait = Math.max(1, (next || 0) - own);
+    const state = `Erinnerungen: ${mem.filter(([id]) => this.seen(id)).length} von ${mem.length}${next ? ` (die nächste nach ${wait === 1 ? 'einem weiteren eroberten Ort' : `${wait} weiteren eroberten Orten`})` : ''} · Bruchstücke seines Namens: ${c ? TrueName.found().length : 0} von ${TrueName.ids().length}`;
+    UI.modal(`<h2>Bilder der Chronik</h2><h3>Die Geschichte des Lichs</h3><p class="small">${state}</p><div class="storyList">${main.map(card).join('')}</div>
+      <h3>Orte, Funde und Ereignisse</h3><p class="small">In diesem Feldzug schon erschienen: ${seen.length} von ${list.length} Bildern insgesamt. Die übrigen zeigen sich an ihren Orten, bei Funden und neuen Kommandeuren.</p>
+      <div class="storyList">${rest.map(card).join('')}</div>`,
       [{ label: this.off() ? 'Zwischenbilder: aus' : 'Zwischenbilder: an', keepOpen: true, action: () => { this.setOff(!this.off()); this.gallery(); } }, { label: 'Schließen', primary: true }]);
     $('modalBody').querySelectorAll('[data-story]').forEach(b => b.onclick = () => { UI.closeModal(); this.play(b.dataset.story, true); });
   }
