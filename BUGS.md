@@ -4,6 +4,7 @@ Gefundene Fehler im Spiel (`index.html`). Neueste oben. Status: offen, behoben (
 
 | Datum | Fehler | Status |
 |-|-|-|
+| 2026-12-25 | **Nach jedem Kampf ganz hineingezoomt:** Das Spiel setzte den Zoom fest zurück. **Behebung:** Zoom, Drehung und Neigung der Karte bleiben erhalten; der zuletzt gewählte Zoom wird für Karte und Kampf getrennt gemerkt (`hb_zoom`). Test: `tools/test/zoom.js`. | behoben (ungetestet) |
 | 2026-12-25 | **Pappfiguren verschwinden beim Herauszoomen:** Der automatische Token-Modus ersetzte sie ab Entfernung 125 durch Scheiben. **Behebung:** Pappfiguren bleiben stehen und wachsen ab Entfernung 90 leicht (bis 1,7-fach); Scheiben nur noch, wenn mit K eingeschaltet. Zinn und alte Figuren wechseln weiter automatisch. | behoben (ungetestet) |
 | 2026-12-25 | **Farbiger Rand der Pappfiguren verrutscht:** Er war eine vergrößerte Kopie hinter der Figur, bei schrägem Blick nach oben versetzt und ungleich breit. **Behebung:** `FigureStyle.sheet` berechnet den Rand aus dem Umriss, gleich breit und in derselben Ebene wie die Zeichnung (Breite: `RIM`). | behoben (ungetestet) |
 | 2026-12-25 | **Maus am Rand bewegt die Kamera nicht nach rechts und unten:** Dort liegen Seitenleiste und Fußleiste, die Randbewegung galt nur direkt über der Karte (im Kampf fehlte nur unten). **Behebung:** Die äußersten 10 Pixel zählen auch über den Leisten, dort nach 0,2 s, damit der Weg zu einem Knopf die Karte nicht verschiebt. Test: `tools/test/edges.js`. | behoben (ungetestet) |

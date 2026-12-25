@@ -498,7 +498,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 214, "date": "2026-12-25", "changes": [{"date": "25.12. 00:57", "text": "Bremsender Boden im Kampf deutlich seltener"}, {"date": "25.12. 00:45", "text": "Pappfiguren bleiben beim Herauszoomen sichtbar"}, {"date": "25.12. 00:37", "text": "Farbiger Rand der Pappfiguren passgenau"}, {"date": "25.12. 00:32", "text": "Kamera per Maus am Rand: auch rechts und unten"}, {"date": "25.12. 00:15", "text": "42 Zinnfiguren eingebaut"}, {"date": "24.12. 22:34", "text": "Alle 69 Pappfiguren eingebaut"}, {"date": "24.12. 20:46", "text": "Figuren: Wahl zwischen Pappe und Zinn"}, {"date": "24.12. 20:43", "text": "Probe: Pappfiguren und Zinnfiguren (Taste F im Kampf)"}, {"date": "24.12. 19:58", "text": "Der Name des Lichs: fünf Bruchstücke, Fähigkeit und zweites Ende"}, {"date": "24.12. 17:44", "text": "Bilder zum Lied der Sieben, zu Forschung und Pfaden"}, {"date": "24.12. 16:50", "text": "Fensterbild ohne Lücke unter dem Schließen-Knopf"}, {"date": "24.12. 16:49", "text": "Neue Bilder: Erinnerungen, Fensterbilder, neun Einheiten"}]};
+const BUILD = {"version": 215, "date": "2026-12-25", "changes": [{"date": "25.12. 01:05", "text": "Weiter herauszoomen, Zoom bleibt nach dem Kampf erhalten"}, {"date": "25.12. 00:57", "text": "Bremsender Boden im Kampf deutlich seltener"}, {"date": "25.12. 00:45", "text": "Pappfiguren bleiben beim Herauszoomen sichtbar"}, {"date": "25.12. 00:37", "text": "Farbiger Rand der Pappfiguren passgenau"}, {"date": "25.12. 00:32", "text": "Kamera per Maus am Rand: auch rechts und unten"}, {"date": "25.12. 00:15", "text": "42 Zinnfiguren eingebaut"}, {"date": "24.12. 22:34", "text": "Alle 69 Pappfiguren eingebaut"}, {"date": "24.12. 20:46", "text": "Figuren: Wahl zwischen Pappe und Zinn"}, {"date": "24.12. 20:43", "text": "Probe: Pappfiguren und Zinnfiguren (Taste F im Kampf)"}, {"date": "24.12. 19:58", "text": "Der Name des Lichs: fünf Bruchstücke, Fähigkeit und zweites Ende"}, {"date": "24.12. 17:44", "text": "Bilder zum Lied der Sieben, zu Forschung und Pfaden"}, {"date": "24.12. 16:50", "text": "Fensterbild ohne Lücke unter dem Schließen-Knopf"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -1034,6 +1034,7 @@ const Fow = {
 // neighbouring points with soft radial weights, so floor types fade into each other.
 // Battles still use the hex TileRenderer.
 // =============================================================================
+const ZOOM_NEAR = 160;             // up to this camera distance the ground is drawn with every height point
 const TERRAIN_HALF = 160;          // window = (2 * TERRAIN_HALF + 1)^2 vertices around the camera
 const TERRAIN_UV_SCALE = 1 / 36;   // texture repeats every 36 world units (about 8 points)
 // Floor type -> ground texture (index into HARMBRINGER_GROUND.textures). Borrowed textures are
@@ -1108,7 +1109,7 @@ class TerrainRenderer {
       wTex: (Fow.init(), Fow.uniforms.fowTex), fowOn: Fow.uniforms.fowOn,
       deadLayer: { value: ['DryEarth', 'Swamp', 'Mud'].map(n => Math.max(0, ground.names.indexOf(n))) },
       layer: { value: layer }, tint: { value: tint },
-      center: { value: new THREE.Vector2() }, mapSize: { value: new THREE.Vector2(WIDTH, HEIGHT) },
+      center: { value: new THREE.Vector2() }, stride: { value: 1 }, mapSize: { value: new THREE.Vector2(WIDTH, HEIGHT) },
       spacing: { value: new THREE.Vector3(COL_SPACING, ROW_SPACING, INRADIUS / 2) },
       uvScale: { value: TERRAIN_UV_SCALE },
       sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunColor: { value: new THREE.Color(0xffe2b8).multiplyScalar(1.9) },
@@ -1118,14 +1119,14 @@ class TerrainRenderer {
     const mat = new THREE.ShaderMaterial({
       glslVersion: THREE.GLSL3, uniforms: this.uniforms,
       vertexShader: `
-        uniform sampler2D hTex; uniform vec2 center, mapSize; uniform vec3 spacing;
+        uniform sampler2D hTex; uniform vec2 center, mapSize; uniform vec3 spacing; uniform int stride;
         out vec2 vTile; out vec3 vWorld; out vec3 vNormal; out float vDepth;
         float H(ivec2 t) { return texelFetch(hTex, clamp(t, ivec2(0), ivec2(mapSize) - 1), 0).r; }
         void main() {
-          ivec2 t = ivec2(center + position.xz);
+          ivec2 t = ivec2(center) + ivec2(position.xz) * stride;
           float h = H(t);
-          float hl = H(t + ivec2(-1, 0)), hr = H(t + ivec2(1, 0)), hd = H(t + ivec2(0, -1)), hu = H(t + ivec2(0, 1));
-          vNormal = normalize(vec3((hl - hr) / (2.0 * spacing.x), 1.0, (hd - hu) / (2.0 * spacing.y)));
+          float hl = H(t + ivec2(-stride, 0)), hr = H(t + ivec2(stride, 0)), hd = H(t + ivec2(0, -stride)), hu = H(t + ivec2(0, stride)), st = float(stride);
+          vNormal = normalize(vec3((hl - hr) / (2.0 * st * spacing.x), 1.0, (hd - hu) / (2.0 * st * spacing.y)));
           vTile = vec2(t);
           vWorld = vec3(vTile.x * spacing.x, h, vTile.y * spacing.y + spacing.z);
           vec4 mv = viewMatrix * vec4(vWorld, 1.0);
@@ -1209,9 +1210,11 @@ class TerrainRenderer {
   }
   set visible(on) { this.mesh.visible = on; }
   get visible() { return this.mesh.visible; }
-  // Moves the window to the camera pivot (integer steps, so vertices never swim).
-  update(pivot, sun, fog) {
-    const q = Math.round(pivot.x / COL_SPACING), r = Math.round((pivot.z - INRADIUS / 2) / ROW_SPACING);
+  // Moves the window to the camera pivot (steps of the grid, so vertices never swim). Zoomed out the grid
+  // takes every 2nd, 4th ... point: the window grows with the view while the number of vertices stays the same.
+  update(pivot, sun, fog, distance) {
+    const k = this.uniforms.stride.value = 2 ** Math.max(0, Math.ceil(Math.log2(distance / ZOOM_NEAR) - 1e-6));
+    const q = Math.round(pivot.x / COL_SPACING / k) * k, r = Math.round((pivot.z - INRADIUS / 2) / ROW_SPACING / k) * k;
     this.uniforms.center.value.set(q, r);
     this.uniforms.sunDir.value.copy(sun.position).sub(sun.target.position).normalize();
     this.uniforms.fogDensity.value = fog.density;
@@ -1221,8 +1224,8 @@ class TerrainRenderer {
     const ray = raycaster.ray, o = ray.origin, d = ray.direction, w = this.world;
     const above = t => o.y + d.y * t - Math.max(w.surfaceAt(o.x + d.x * t, o.z + d.z * t), HEX.waterLevel);
     let t0 = 0, t1 = 0;
-    const step = 1.5;
-    for (let t = step; t < 4000; t += step) { if (above(t) < 0) { t0 = t - step; t1 = t; break; } }
+    const step = 1.5 * Math.max(1, game.view.cam.distance / ZOOM_NEAR);
+    for (let t = step; t < 4000 * step / 1.5; t += step) { if (above(t) < 0) { t0 = t - step; t1 = t; break; } }
     if (!t1) return null;
     for (let i = 0; i < 12; i++) { const m = (t0 + t1) / 2; if (above(m) > 0) t0 = m; else t1 = m; }
     const point = new THREE.Vector3(o.x + d.x * t1, o.y + d.y * t1, o.z + d.z * t1);
@@ -1336,8 +1339,10 @@ class VegetationRenderer {
   // Rebuilds when the camera moved a few tiles or the zoom changed the radius noticeably.
   update(pivot, distance) {
     const q = Math.round(pivot.x / COL_SPACING), r = Math.round((pivot.z - INRADIUS / 2) / ROW_SPACING);
-    const radius = Math.round(Math.min(70, Math.max(30, distance * 0.55)));
-    if (Math.abs(q - this.center[0]) < 4 && Math.abs(r - this.center[1]) < 4 && Math.abs(radius - this.radius) < 8) return;
+    // Far out: a wider circle with fewer, slightly larger objects (their number stays about the same).
+    const wide = Math.max(1, distance / ZOOM_NEAR), radius = Math.round(Math.min(70, Math.max(30, distance * 0.55)) * wide), move = 4 * wide;
+    if (Math.abs(q - this.center[0]) < move && Math.abs(r - this.center[1]) < move && Math.abs(radius - this.radius) < Math.max(8, this.radius * 0.12)) return;
+    this.keep = 1 / (wide * wide); this.grow = Math.sqrt(wide);
     this.center = [q, r]; this.radius = radius;
     this.rebuild();
   }
@@ -1349,7 +1354,7 @@ class VegetationRenderer {
     const z = (r + (hash2(q, r, seed + 1) - 0.5) * 1.1) * ROW_SPACING + INRADIUS / 2;
     const y = w.surfaceAt(x, z);
     if (y < HEX.waterLevel + 0.15) return;              // nothing in the water
-    const s = this.size[kind] * (0.75 + hash2(q, r, seed + 2) * 0.5);
+    const s = this.size[kind] * (0.75 + hash2(q, r, seed + 2) * 0.5) * this.grow;
     quat.setFromAxisAngle(up, hash2(q, r, seed + 3) * Math.PI * 2);
     m4.compose(pos.set(x, y - 0.05 * s, z), quat, scl.set(s, s * (0.85 + hash2(q, r, seed + 2) * 0.3), s));
     const mesh = this.meshes[kind], k = counts[kind]++;
@@ -1364,7 +1369,7 @@ class VegetationRenderer {
     for (let r = Math.max(0, cr - rad); r <= Math.min(HEIGHT - 1, cr + rad); r++) {
       for (let q = Math.max(0, cq - rad); q <= Math.min(WIDTH - 1, cq + rad); q++) {
         const dq = q - cq, dr = r - cr;
-        if (dq * dq + dr * dr > rad * rad) continue;
+        if (dq * dq + dr * dr > rad * rad || (this.keep < 1 && hash2(q, r, 95) >= this.keep)) continue;
         const ti = r * WIDTH + q;
         if (this.blocked.has(ti)) continue;
         // Spill: a few tiles take the floor type of a nearby tile.
@@ -1429,7 +1434,7 @@ class CameraController {
     this.camera = camera;
     this.pivot = new THREE.Vector3();
     this.yaw = 0;                              // 0 = camera south of the pivot, looking north
-    this.distance = CAM.startZoom;
+    this.distance = this.wish('world') || CAM.startZoom;
     this.pitch = CAM.pitchDegrees * Math.PI / 180;
     this.bounds = null;                        // {minX, maxX, minZ, maxZ}
     this.follow = null;                        // optional THREE.Object3D to follow (travel)
@@ -1483,10 +1488,21 @@ class CameraController {
     // Do not dive into mountains with flat views.
     if (!game.battle) this.camera.position.y = Math.max(this.camera.position.y, game.world.groundAt(this.camera.position.x, this.camera.position.z) + 3);
     this.camera.lookAt(this.pivot);
+    // Depth precision: the near plane moves out with the zoom (no flickering coasts far out).
+    const near = Math.max(0.5, this.distance * 0.02);
+    if (Math.abs(near - this.camera.near) > 0.1 * near) { this.camera.near = near; this.camera.updateProjectionMatrix(); }
   }
+  // Zoom level the player chose last, separately for map and battle (kept across battles and visits).
+  wish(where) { try { return +(JSON.parse(localStorage.getItem('hb_zoom')) || {})[where] || 0; } catch (e) { return 0; } }
+  remember() {
+    const where = game.battle ? 'battle' : 'world';
+    try { localStorage.setItem('hb_zoom', JSON.stringify({ ...JSON.parse(localStorage.getItem('hb_zoom') || '{}'), [where]: Math.round(this.distance) })); } catch (e) { /* storage blocked */ }
+  }
+  get limit() { return game.battle ? CAM.maxZoomBattle : CAM.maxZoom; }
   zoom(deltaY) {
     this.distance *= Math.exp(deltaY * 0.0012);
-    this.distance = Math.min(CAM.maxZoom, Math.max(CAM.minZoom, this.distance));
+    this.distance = Math.min(this.limit, Math.max(CAM.minZoom, this.distance));
+    clearTimeout(this.saveTimer); this.saveTimer = setTimeout(() => this.remember(), 400);
   }
 }
 
@@ -4211,7 +4227,7 @@ const FigureStyle = {
     c.away = back; c.sheets[0].visible = !back; c.sheets[1].visible = back;
     if (Math.abs(side) > 0.15) c.pivot.scale.x = side < 0 ? -1 : 1;
     // Far out the figure grows a little so it stays readable.
-    const far = Math.min(1.7, Math.max(1, game.view.cam.distance / this.FAR));
+    const far = Math.min(2.2, Math.max(1, game.view.cam.distance / this.FAR));
     if (far !== c.far) { c.far = far; c.sheets.forEach(g => g.scale.setScalar(far)); u.view.label.position.y = u.view.body.userData.y0 + c.h * far + 0.4; }
     if (u.view.arrow) u.view.arrow.rotation.y = u.view.body.rotation.y;
   },
@@ -5965,13 +5981,14 @@ const Battle = {
     BattleView.init(field);
     b.units.forEach(u => BattleView.createUnit(u));
     const cam = game.view.cam;
+    cam.before = { distance: cam.distance, yaw: cam.yaw, pitch: cam.pitch };      // restored after the battle
     cam.setFieldBounds(field.q0, field.r0, field.size);
     const pl = b.units.filter(u => u.side === 'player');
     const mq = Math.round((node.q + pl.reduce((s, u) => s + u.q, 0) / pl.length) / 2);
     const mr = Math.round((node.r + pl.reduce((s, u) => s + u.r, 0) / pl.length) / 2);
     cam.lookAtTile(mq, mr);
     cam.yaw = Math.atan2(dir.x, dir.z);
-    cam.distance = Math.min(CAM.maxZoom, 25 + Math.min(field.size, node.size + 10) * 1.4);
+    cam.distance = Math.min(CAM.maxZoomBattle, cam.wish('battle') || 25 + Math.min(field.size, node.size + 10) * 1.4);
     game.mode = 'battle';
     UI.enterBattle();
     this.log(`${node.encounter ? node.name + '!' : 'Angriff auf ' + node.name + '!'} (${b.units.filter(u => u.side === 'enemy').reduce((n, u) => n + stackCount(u), 0)} Verteidiger in ${b.units.filter(u => u.side === 'enemy').length} Gruppen)`, 'hit');
@@ -6898,7 +6915,8 @@ const Battle = {
     game.view.cam.setMapBounds();
     const n = Campaign.armyNode();
     game.view.cam.lookAtTile(n.q, n.r);
-    game.view.cam.distance = CAM.startZoom;
+    const cam = game.view.cam, old = cam.before;
+    if (old) { cam.distance = old.distance; cam.yaw = old.yaw; cam.pitch = old.pitch; } else cam.distance = cam.wish('world') || CAM.startZoom;
     tr.update(n.q, n.r, true);
     WorldView.setVisible(true);
     WorldView.placeArmy();
@@ -8527,14 +8545,15 @@ function frame(now) {
   } else if (game.tokensShown) { game.tokensShown = false; document.body.classList.remove('tokens'); }
   updateTweens(dt);
   // Fog: dense enough that the edge of the tile window disappears.
-  v.scene.fog.density = 1.35 / (v.cam.distance + 160);
+  v.scene.fog.density = v.cam.distance <= ZOOM_NEAR ? 1.35 / (v.cam.distance + ZOOM_NEAR) : 0.675 / v.cam.distance;
   v.sun.position.set(v.cam.pivot.x - 60, v.cam.pivot.y + 90, v.cam.pivot.z + 60);
   v.sun.target.position.copy(v.cam.pivot);
   if (!inBattle) {
     if (Blight.refresh()) v.vegetation.center = [-9999, -9999];
-    v.terrain.update(v.cam.pivot, v.sun, v.scene.fog); v.vegetation.update(v.cam.pivot, v.cam.distance);
+    v.terrain.update(v.cam.pivot, v.sun, v.scene.fog, v.cam.distance); v.vegetation.update(v.cam.pivot, v.cam.distance);
   }
   v.waterNormal.offset.x = now * 0.00002; v.waterNormal.offset.y = now * 0.000013;
+  if (v.army) v.army.scale.setScalar(Math.min(3, Math.max(1, v.cam.distance / ZOOM_NEAR)));      // stays visible far out
   if (v.armyBody && game.mode !== 'battle') { v.armyBody.rotation.y = now * 0.0008; v.armyBody.position.y = 4.2 + Math.sin(now * 0.002) * 0.4; }
   if (game.battle && BattleView.ring && game.battle.current && game.battle.current.alive) {
     BattleView.ring.position.copy(game.battle.current.view.group.position).add(new THREE.Vector3(0, 0.45, 0));
@@ -8555,7 +8574,7 @@ function newGame() {
   UI.closeModal();
   WorldView.placeArmy();
   game.view.cam.lookAtTile(PHYLACTERY.q, PHYLACTERY.r);
-  game.view.cam.distance = CAM.startZoom;
+  game.view.cam.distance = game.view.cam.wish('world') || CAM.startZoom;
   game.view.cam.yaw = 0;
   UI.enterWorld();
   UI.selectNode(PHYLACTERY.id);

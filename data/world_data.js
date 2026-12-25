@@ -42,7 +42,8 @@ window.HARMBRINGER_DATA = {
   },
 
   camera: {
-    minZoom: 10, maxZoom: 160, startZoom: 60,
+    minZoom: 10, maxZoom: 640, startZoom: 110,   // camera distance; map up to maxZoom
+    maxZoomBattle: 220,
     pitchDegrees: 55,          // looking down at the board
     minPitchDegrees: 15, maxPitchDegrees: 85,   // tilt range for right mouse button dragging
     moveSpeed: 20,             // world units per second at minZoom, scales with zoom
