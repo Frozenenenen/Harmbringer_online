@@ -13,13 +13,13 @@ const REPO = path.join(__dirname, '..', '..'), TD = process.env.THREE_DIR || '/h
     // Draw only on demand: the software renderer is far too slow for a running loop.
     h = h.replace(/function frame\(now\) \{\s*requestAnimationFrame\(frame\);/, 'window.__frame = n => frame(n); function frame(now) {'); r.fulfill({ contentType: 'text/html', body: h }); });
   await pg.goto('file://' + REPO + '/index.html'); await pg.waitForFunction(() => window.__T && window.__T.game.view && window.__T.game.view.terrain, null, { timeout: 90000 }); await pg.waitForTimeout(1500);
-  await pg.evaluate(async ([MODE, AT]) => { const T = window.__T, { game, DATA } = T; T.Narrator.hint = T.Narrator.say = T.Narrator.speak = () => {}; T.SaveGame.save = () => {}; T.Sfx.muted = true; window.__forceArrival = 'SURPRISE'; window.__fillNow = true;
+  await pg.evaluate(async ([MODE, AT, OFF]) => { const T = window.__T, { game, DATA } = T; T.Narrator.hint = T.Narrator.say = T.Narrator.speak = () => {}; T.SaveGame.save = () => {}; T.Sfx.muted = true; window.__forceArrival = 'SURPRISE'; window.__fillNow = true; window.__off = OFF;
     T.startGame(T.Campaign.create()); T.UI.closeModal(); T.Fow.off = true; const c = game.campaign; document.getElementById('modal').classList.add('hidden');
     if (MODE === 'kampf') { const mk = (t, n) => Array(n).fill(0).map(() => ({ type: t, hp: DATA.units[t].hp })); c.army = [{ type: 'lich', hp: 60 }, ...mk('ghul', 12), ...mk('skelett', 8), ...mk('bogner', 6), ...mk('leichenhund', 4)]; c.nodeId = AT; await T.Battle.start(T.NODE_BY_ID[AT]); }
-    else { const n = T.NODE_BY_ID[AT]; game.view.cam.lookAtTile(n.q + 6, n.r + 3); }
-  }, [MODE, AT]);
+    else { const n = T.NODE_BY_ID[AT]; game.view.cam.lookAtTile(n.q + (window.__off || [6, 3])[0], n.r + (window.__off || [6, 3])[1]); }
+  }, [MODE, AT, process.env.OFF ? process.env.OFF.split(',').map(Number) : null]);
   for (const d of DS) {
-    const ms = await pg.evaluate(d => { const T = window.__T; T.game.view.cam.distance = d; let t = 0; for (let k = 0; k < 6; k++) { t = performance.now(); window.__frame(performance.now()); } const g = T.game.view.renderer.info.render; return { d, calls: g.calls, tris: g.triangles }; }, d);
+    const ms = await pg.evaluate(([d, YAW]) => { const T = window.__T; T.game.view.cam.distance = d; if (YAW != null) T.game.view.cam.yaw = YAW; let t = 0; for (let k = 0; k < 6; k++) { t = performance.now(); window.__frame(performance.now()); } const g = T.game.view.renderer.info.render; return { d, calls: g.calls, tris: g.triangles }; }, [d, process.env.YAW ? +process.env.YAW : null]);
     console.log(JSON.stringify(ms)); await pg.screenshot({ path: path.join(OUT, `${MODE}_${AT}_${d}.png`), timeout: 90000 });
   }
   console.log('errs', errs.slice(0, 6)); await br.close();
