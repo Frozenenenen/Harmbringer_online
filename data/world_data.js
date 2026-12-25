@@ -66,7 +66,7 @@ window.HARMBRINGER_DATA = {
     SWAMP:             { name: "Sumpf",            color: "#36442f", moveCost: 3 },
     GRASS_SHORT:       { name: "Kurzes Gras",      color: "#6f7f45", moveCost: 1 },
     GRASS_TALL:        { name: "Hohes Gras",       color: "#5d6e38", moveCost: 1 },
-    HEATHER:           { name: "Heide",            color: "#7a5a6e", moveCost: 1 },
+    HEATHER:           { name: "Heide",            color: "#74624f", moveCost: 1 },
     DRY_EARTH:         { name: "Trockene Erde",    color: "#8a7650", moveCost: 1 },
     GRAVEL:            { name: "Kies",             color: "#8c8679", moveCost: 1 },
     RAW_STONE:         { name: "Geröll",           color: "#77746c", moveCost: 2 },
