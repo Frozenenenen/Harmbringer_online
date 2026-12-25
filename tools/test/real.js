@@ -14,7 +14,7 @@ const REPO = path.join(__dirname, '..', '..'), TD = process.env.THREE_DIR || '/h
     h = h.replace(/function frame\(now\) \{\s*requestAnimationFrame\(frame\);/, 'window.__frame = n => frame(n); function frame(now) {'); r.fulfill({ contentType: 'text/html', body: h }); });
   await pg.goto('file://' + REPO + '/index.html'); await pg.waitForFunction(() => window.__T && window.__T.game.view && window.__T.game.view.terrain, null, { timeout: 90000 }); await pg.waitForTimeout(1500);
   await pg.evaluate(async ([MODE, AT, OFF]) => { const T = window.__T, { game, DATA } = T; T.Narrator.hint = T.Narrator.say = T.Narrator.speak = () => {}; T.SaveGame.save = () => {}; T.Sfx.muted = true; window.__forceArrival = 'SURPRISE'; window.__fillNow = true; window.__off = OFF;
-    T.startGame(T.Campaign.create()); T.UI.closeModal(); T.Fow.off = true; const c = game.campaign; document.getElementById('modal').classList.add('hidden');
+    T.startGame(T.Campaign.create()); T.UI.closeModal(); T.Fow.off = true; const c = game.campaign; c.debugNoFog = true; document.getElementById('modal').classList.add('hidden');
     if (MODE === 'kampf') { const mk = (t, n) => Array(n).fill(0).map(() => ({ type: t, hp: DATA.units[t].hp })); c.army = [{ type: 'lich', hp: 60 }, ...mk('ghul', 12), ...mk('skelett', 8), ...mk('bogner', 6), ...mk('leichenhund', 4)]; c.nodeId = AT; await T.Battle.start(T.NODE_BY_ID[AT]); }
     else { const n = T.NODE_BY_ID[AT]; game.view.cam.lookAtTile(n.q + (window.__off || [6, 3])[0], n.r + (window.__off || [6, 3])[1]); }
   }, [MODE, AT, process.env.OFF ? process.env.OFF.split(',').map(Number) : null]);

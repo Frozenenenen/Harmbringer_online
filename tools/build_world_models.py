@@ -14,9 +14,10 @@ TEX = 512
 TYPES = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 N = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
 # Models that are not good enough, and turns in degrees.
-SKIP = set(); TURN = {}
+SKIP = {"eiche_a", "steine_a"}      # leaves and loose heaps collapse in TRELLIS.2: trees stay pictures
+TURN = {}
 # Share of the own saturation that stays, and warmth of dark surfaces (thatch).
-SAT = {"stadthaus": .68, "stadtkirche": .8, "burg": .75}; WARM = {"hof": (1.2, 1.08, .9), "dorfkirche": (1.12, 1.04, .92)}
+SAT = {"stadthaus": .68, "stadtkirche": .8, "burg": .75, "huegelgrab": .55, "findling": .5, "grosssteingrab": .7}; WARM = {"hof": (1.2, 1.08, .9), "dorfkirche": (1.12, 1.04, .92), "kloster": (1.42, 1.27, 1.02), "huegelgrab": (1.0, 1.04, .86)}
 
 
 def load(path):
