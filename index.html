@@ -98,7 +98,7 @@
   .threat.dead { opacity: .45; text-decoration: line-through; }
   kbd { display: inline-block; margin-left: 6px; padding: 0 4px; font: 11px/14px Consolas, monospace; border: 1px solid var(--ink-soft); border-bottom-width: 2px; color: var(--ink-soft); vertical-align: 1px; }
   button.primary kbd { color: var(--parchment); border-color: var(--parchment); }
-  button.icon { width: 34px; padding: 4px 0; }
+  button.icon { width: 34px; padding: 4px 0; } button.icon .artIcon { width: 22px; height: 22px; display: block; margin: auto; }
   #sidebar { position: absolute; right: 0; top: 0; bottom: 0; width: var(--side); z-index: 6; display: flex; flex-direction: column; gap: 6px; padding: 8px;
     background: var(--parchment); border-left: 2px solid var(--ink); box-shadow: -3px 0 12px rgba(0,0,0,.4); }
   #sidebar #minimap { position: relative; left: auto; bottom: auto; padding: 0; border: 1px solid var(--ink); }
@@ -145,11 +145,12 @@
   #minimap .zoomLabel { position: absolute; left: 8px; top: 8px; font-size: 12px; padding: 0 5px; background: rgba(233,223,196,.85); border: 1px solid var(--ink); }
 
   /* Battle UI */
-  #initBar { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 6px 8px; z-index: 5; }
-  .initSlot { width: 62px; font-size: 10px; text-align: center; padding: 2px; border: 1px solid transparent; position: relative; cursor: pointer; }
-  .initSlot.current { width: 96px; font-size: 11px; border-color: var(--gold); background: #f4ecd6; }
-  .initSlot .pic { width: 44px; height: 44px; margin: 0 auto 2px; background: #3a332a center/cover no-repeat; border: 2px solid; position: relative; }
-  .initSlot.current .pic { width: 70px; height: 70px; }
+  #initBar { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 3px 6px; z-index: 5; }
+  .initSlot { width: 42px; font-size: 10px; text-align: center; padding: 1px 2px; border: 1px solid transparent; position: relative; cursor: pointer; }
+  .initSlot.current { width: 78px; font-size: 11px; line-height: 13px; border-color: var(--gold); background: #f4ecd6; }
+  .initSlot .pic { width: 36px; height: 36px; margin: 0 auto 2px; background: #3a332a center/cover no-repeat; border: 2px solid; position: relative; }
+  .initSlot.current .pic { width: 44px; height: 44px; margin-bottom: 0; } .initSlot .hpbar { height: 4px; }
+  .initSlot:not(.current) .nm { display: none; }          /* names of the others: tooltip and card */
   .initSlot.enemy .pic { clip-path: polygon(50% 0, 61% 12%, 79% 7%, 82% 25%, 100% 32%, 90% 50%, 100% 68%, 82% 75%, 79% 93%, 61% 88%, 50% 100%, 39% 88%, 21% 93%, 18% 75%, 0 68%, 10% 50%, 0 32%, 18% 25%, 21% 7%, 39% 12%); }
   .initSlot.player .pic { clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
   .initRound { align-self: stretch; display: flex; flex-direction: column; justify-content: center; text-align: center; font-size: 10px; padding: 0 5px;
@@ -159,34 +160,35 @@
     color: #f2e6cf; text-shadow: 0 2px 12px #000, 0 0 4px #000; opacity: 0; transition: opacity .35s; text-align: center; }
   #roundBanner.on { opacity: 1; } #roundBanner .sub { font-size: 18px; }
   .initSlot .cnt { position: absolute; right: 2px; top: 2px; font-size: 10px; background: rgba(0,0,0,.65); color: #fff; padding: 0 3px; }
-  .initSlot .st { font-size: 10px; height: 12px; line-height: 12px; }
+  .initSlot .st { position: absolute; left: 1px; top: 0; font-size: 11px; line-height: 12px; color: #fff; text-shadow: 0 0 3px #000, 0 0 2px #000; }
   .initSlot .en { height: 3px; background: #2a2a50; margin-top: 1px; } .initSlot .en div { height: 100%; background: #7a9aff; }
   .initSlot .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .hpbar { height: 5px; border: 1px solid var(--ink); background: #f4ecd6; }
   .hpbar div { height: 100%; background: var(--blood); }
   .hpbar.player div { background: var(--undead); }
   .songHud { color: #8a1a1a; font-weight: bold; }
-  #roundInfo { position: absolute; top: 124px; left: 50%; transform: translateX(-50%); padding: 2px 12px; font-size: 13px; z-index: 5; }
+  #roundInfo { position: absolute; top: 76px; left: 50%; transform: translateX(-50%); padding: 0 10px; font-size: 12px; z-index: 5; }
   /* Battle console at the bottom (reference: Heroes III): chronicle in the middle, actions on the right,
      the unit card above it on the left. */
-  #battleBar { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; z-index: 5; box-shadow: 0 -2px 10px rgba(0,0,0,.35); }
-  #unitCard { position: absolute; left: 10px; bottom: 74px; width: 280px; padding: 10px 12px; font-size: 14px; z-index: 5; }
-  #unitCard table { width: 100%; font-size: 13px; }
-  #hoverCard { position: absolute; left: 10px; width: 280px; padding: 10px 12px; font-size: 14px; z-index: 5; pointer-events: none; border-color: var(--gold); }
-  #hoverCard .portrait { float: right; width: 64px; height: 64px; margin: 0 0 4px 8px; }
-  #hoverCard .ucStats { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 13px; margin: 6px 0 4px; clear: both; } #hoverCard .st { white-space: nowrap; }
-  #hoverCard .ucRow { font-size: 12px; margin-top: 2px; } #hoverCard .ucRow > span:first-child { color: var(--ink-soft); display: inline-block; min-width: 72px; }
-  #hoverCard .hcTag { font-size: 11px; color: var(--ink-soft); margin-bottom: 2px; }
-  #unitCard .ucStats { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 13px; margin: 6px 0 4px; clear: both; } #unitCard .st { white-space: nowrap; cursor: help; }
-  #unitCard .ucRow { font-size: 12px; margin-top: 2px; } #unitCard .ucRow > span:first-child { color: var(--ink-soft); display: inline-block; min-width: 72px; }
-  #battleLog { position: absolute; left: 10px; bottom: 5px; height: 54px; right: var(--logRight, 480px); padding: 2px 10px; overflow: auto; font-size: 13px; z-index: 6; cursor: pointer;
+  #battleBar { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; z-index: 5; box-shadow: 0 -2px 10px rgba(0,0,0,.35); }
+  #unitCard, #hoverCard { position: absolute; left: 8px; width: 226px; padding: 5px 8px; font-size: 12px; line-height: 1.3; z-index: 5; }
+  #unitCard { bottom: 56px; } #hoverCard { pointer-events: none; border-color: var(--gold); }
+  #unitCard h3, #hoverCard h3 { font-size: 15px; line-height: 1.15; } #unitCard .small, #hoverCard .small { font-size: 11px; }
+  #unitCard .portrait, #hoverCard .portrait { float: right; width: 42px; height: 42px; margin: 0 0 2px 6px; }
+  #unitCard .hpbar, #hoverCard .hpbar { clear: both; }
+  .ucStats { display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 12px; margin: 2px 0 0; } .ucStats .st { white-space: nowrap; cursor: help; }
+  .ucStats .artIcon, .ucRow .artIcon { width: 15px; height: 15px; }
+  .ucRow { font-size: 11px; margin-top: 1px; } .ucRow > span:first-child { color: var(--ink-soft); margin-right: 3px; }
+  /* Senses, stealth and ground are details: shown while the mouse is over the card. */
+  .ucRow.more { display: none; } #unitCard:hover .ucRow.more { display: block; }
+  #battleLog { position: absolute; left: 8px; bottom: 4px; height: 38px; right: var(--logRight, 480px); padding: 1px 8px; overflow: auto; font-size: 12px; line-height: 1.3; z-index: 6; cursor: pointer;
     background: #f4ecd6; border: 1px solid var(--ink-soft); }
   #battleLog.open { height: min(340px, calc(100% - 240px)); box-shadow: 0 -4px 14px rgba(0,0,0,.35); }
   #battleLog p { margin: 0 0 3px; }
   #battleLog .hit { color: var(--blood); }
   #battleLog .good { color: var(--undead); }
   #modalBody .good { color: var(--undead); } #modalBody .bad { color: var(--blood); }
-  #battleButtons { position: absolute; right: 10px; bottom: 0; height: 64px; display: flex; gap: 6px; z-index: 6; align-items: center; max-width: 60%; }
+  #battleButtons { position: absolute; right: 8px; bottom: 0; height: 46px; display: flex; gap: 6px; z-index: 6; align-items: center; max-width: 60%; }
   #battleButtons #abilityBar { flex-wrap: nowrap; overflow-x: auto; }
   #battleButtons #abilityBar { margin: 0 6px 0 0; }
   #hint { display: none !important; }
@@ -223,7 +225,6 @@
   #dial img { display: block; width: 40px; height: 40px; border-radius: 50%; mix-blend-mode: multiply; }
   #worldButtons button .ic img { width: 26px; height: 26px; display: block; }
   #narrator .np.art { background-color: #efe4c8; }
-  #unitCard .portrait { float: right; width: 64px; height: 64px; margin: 0 0 4px 8px; }
   .recruitRow.locked { opacity: .5; }
   .modal .panel.wide { max-width: 900px; }
   .recLayout { display: grid; grid-template-columns: 170px 1fr; gap: 14px; align-items: start; }
@@ -273,6 +274,7 @@
   @keyframes todoPulse { 0%, 100% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(1.035); filter: brightness(1.15); } }
   #toast { position: absolute; top: 168px; left: 50%; transform: translateX(-50%); padding: 8px 18px; font-size: 17px; z-index: 15;
     transition: opacity .4s; text-align: center; max-width: 80%; }
+  #initBar:not(.hidden) ~ #toast { top: 112px; padding: 4px 14px; font-size: 15px; }     /* battle: keep the field free */
 
   /* Debug overlay */
   #debugTools { position: absolute; left: 14px; top: 420px; padding: 6px 10px; font-size: 12px; z-index: 6; display: flex; gap: 4px; align-items: center; flex-wrap: wrap; max-width: 330px; }
@@ -498,7 +500,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 217, "date": "2026-12-25", "changes": [{"date": "25.12. 01:23", "text": "Hünenkönig in passender Größe, 33 Ortsbilder neu beschrieben"}, {"date": "25.12. 01:21", "text": "Graues Kampfbild durch alte Daten im Zwischenspeicher behoben"}, {"date": "25.12. 01:05", "text": "Weiter herauszoomen, Zoom bleibt nach dem Kampf erhalten"}, {"date": "25.12. 00:57", "text": "Bremsender Boden im Kampf deutlich seltener"}, {"date": "25.12. 00:45", "text": "Pappfiguren bleiben beim Herauszoomen sichtbar"}, {"date": "25.12. 00:37", "text": "Farbiger Rand der Pappfiguren passgenau"}, {"date": "25.12. 00:32", "text": "Kamera per Maus am Rand: auch rechts und unten"}, {"date": "25.12. 00:15", "text": "42 Zinnfiguren eingebaut"}, {"date": "24.12. 22:34", "text": "Alle 69 Pappfiguren eingebaut"}, {"date": "24.12. 20:46", "text": "Figuren: Wahl zwischen Pappe und Zinn"}, {"date": "24.12. 20:43", "text": "Probe: Pappfiguren und Zinnfiguren (Taste F im Kampf)"}, {"date": "24.12. 19:58", "text": "Der Name des Lichs: fünf Bruchstücke, Fähigkeit und zweites Ende"}]};
+const BUILD = {"version": 218, "date": "2026-12-25", "changes": [{"date": "25.12. 01:26", "text": "Kampf-Oberfläche kompakter, mehr Sicht aufs Schlachtfeld"}, {"date": "25.12. 01:23", "text": "Hünenkönig in passender Größe, 33 Ortsbilder neu beschrieben"}, {"date": "25.12. 01:21", "text": "Graues Kampfbild durch alte Daten im Zwischenspeicher behoben"}, {"date": "25.12. 01:05", "text": "Weiter herauszoomen, Zoom bleibt nach dem Kampf erhalten"}, {"date": "25.12. 00:57", "text": "Bremsender Boden im Kampf deutlich seltener"}, {"date": "25.12. 00:45", "text": "Pappfiguren bleiben beim Herauszoomen sichtbar"}, {"date": "25.12. 00:37", "text": "Farbiger Rand der Pappfiguren passgenau"}, {"date": "25.12. 00:32", "text": "Kamera per Maus am Rand: auch rechts und unten"}, {"date": "25.12. 00:15", "text": "42 Zinnfiguren eingebaut"}, {"date": "24.12. 22:34", "text": "Alle 69 Pappfiguren eingebaut"}, {"date": "24.12. 20:46", "text": "Figuren: Wahl zwischen Pappe und Zinn"}, {"date": "24.12. 20:43", "text": "Probe: Pappfiguren und Zinnfiguren (Taste F im Kampf)"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -8018,12 +8020,13 @@ const UI = {
       return sep + (() => {
       const border = u.side === 'player' ? DATA.factions.UNDEAD.color : DATA.factions[u.faction].color, pic = Art.unit(u.type);
       const st = Object.keys(u.status || {}).map(k => STATUS_ICONS[k] || '').join('');
-      return `<div class="initSlot ${i === 0 ? 'current' : ''} ${u.side === 'player' ? 'player' : 'enemy'}" data-uid="${u.id}" style="opacity:${Math.max(0.45, 1 - i * 0.06)}">
+      return `<div class="initSlot ${i === 0 ? 'current' : ''} ${u.side === 'player' ? 'player' : 'enemy'}" data-uid="${u.id}" title="${i ? esc(`${stackCount(u) > 1 ? stackCount(u) + '× ' : ''}${u.def.name}`) : ''}" style="opacity:${Math.max(0.45, 1 - i * 0.06)}">
         <div class="pic" style="border-color:${border};background-color:${pic ? '#3a332a' : u.def.color};${pic ? Art.unitBg(u.type) : ''}">${stackCount(u) > 1 ? `<span class="cnt">${stackCount(u)}</span>` : ''}</div>
         <div class="nm">${esc(u.def.name)}</div><div class="st">${st}</div><div class="hpbar ${u.side === 'player' ? 'player' : ''}"><div style="width:${100 * u.hp / u.maxHp}%"></div></div>
         ${i === 0 && u.def.energy ? `<div class="en" title="Energie ${u.energy}/${u.def.energy}"><div style="width:${100 * u.energy / u.def.energy}%"></div></div>` : ''}</div>`;
       })();
     }).join('');
+    $('roundInfo').style.top = $('initBar').offsetTop + $('initBar').offsetHeight + 3 + 'px';
     // Hover over a portrait highlights the unit on the field (ring) and shows its card.
     $('initBar').querySelectorAll('[data-uid]').forEach(el => {
       const u = b.units.find(x => x.id === +el.dataset.uid); if (!u) return;
@@ -8066,9 +8069,8 @@ const UI = {
     if (this.hoverUnit === u && !el.classList.contains('hidden') && this.hoverHp === u.hp) return;
     this.hoverUnit = u; this.hoverHp = u.hp;
     this.renderUnitCard(u, 'hoverCard');
-    el.insertAdjacentHTML('afterbegin', '<div class="hcTag">Unter der Maus</div>');
     const uc = $('unitCard').getBoundingClientRect();
-    el.style.bottom = Math.round(window.innerHeight - uc.top + 8) + 'px';
+    el.style.bottom = Math.round(window.innerHeight - uc.top + 10) + 'px';
     el.classList.remove('hidden');
   },
   renderUnitCard(u, target = 'unitCard') {
@@ -8086,13 +8088,13 @@ const UI = {
       <div class="small">LP ${Math.max(0, u.hp)} / ${u.maxHp}${n > 1 ? ` · vorderste ${n ? topHp(u) : 0} / ${d.hp}` : ''}${d.energy ? ` · Energie ${u.energy} / ${d.energy}` : ''}</div>
       <div class="ucStats">${st(Art.stat('schaden', '⚔'), d.damage + (n > 1 ? ` ×${n}` : ''), `Schaden ${d.damage}${n > 1 ? ` × ${n} = ${d.damage * n}` : ''}, ${POWER_NAMES[d.power]}`)}${st(d.range > 1 ? Art.stat('reichweite', '➶') : Art.stat('nahkampf', '✊'), d.range, 'Reichweite')}${st(Art.stat('bewegung', '👣'), d.move, 'Bewegung')}${st(Art.stat('initiative', '⚡'), d.initiative, 'Initiative')}
         ${st(Art.stat('ruestung', '🛡'), DEFENSE_NAMES[d.defense], 'Rüstung')}${d.magicResist ? st(Art.stat('magieresistenz', '✧'), d.magicResist, 'Magieresistenz (5 % je Punkt)') : ''}${d.soulShield ? st(Art.stat('seelenschild', '⛨'), `${u.shield ?? d.soulShield}/${d.soulShield * u.startCount}`, 'Seelenschild') : ''}</div>
-      <div class="ucRow"><span>Sinne</span> ${Art.stat('auge', '👁')} ${d.sight} · ${Art.stat('ohr', '👂')} ${d.hear} · ${Art.stat('nase', '👃')} ${d.smell}${flags ? ' · ' + flags : ''}</div>
-      ${u.side === 'player' && b.arrival === 'SURPRISE' && b.state === 'stealth' ? `<div class="ucRow"><span>Schleichen</span> Lautstärke ${Stealth.loudness(u, 99)} (leise bis ${Stealth.sneakSteps(u)} Felder: ${Stealth.loudness(u, 1)}) · Geruch ${d.spectral ? 0 : d.scent}</div>` : ''}
+      <div class="ucRow more"><span>Sinne</span> ${Art.stat('auge', '👁')} ${d.sight} · ${Art.stat('ohr', '👂')} ${d.hear} · ${Art.stat('nase', '👃')} ${d.smell}${flags ? ' · ' + flags : ''}</div>
+      ${u.side === 'player' && b.arrival === 'SURPRISE' && b.state === 'stealth' ? `<div class="ucRow more"><span>Schleichen</span> Lautstärke ${Stealth.loudness(u, 99)} (leise bis ${Stealth.sneakSteps(u)} Felder: ${Stealth.loudness(u, 1)}) · Geruch ${d.spectral ? 0 : d.scent}</div>` : ''}
       ${traitHtml(d) ? `<div class="ucRow"><span>Merkmale</span> ${traitHtml(d)}</div>` : ''}
-      ${isLeaderUnit(u) ? `<div class="ucRow"><span>Anführer</span> nimmt ${Math.round(LEADER_GUARD * 100)} % weniger Schaden (Leibwache)</div>` : ''}
+      ${isLeaderUnit(u) ? `<div class="ucRow more"><span>Anführer</span> nimmt ${Math.round(LEADER_GUARD * 100)} % weniger Schaden (Leibwache)</div>` : ''}
       ${Abilities.statusHtml(u) ? `<div class="ucRow"><span>Zustand</span> ${Abilities.statusHtml(u)}</div>` : ''}
       ${(d.abilities || []).length ? `<div class="ucRow"><span>Fähigkeiten</span> ${d.abilities.filter(id => id !== 'LichTrueName' || TrueName.complete()).map(id => DATA.abilities[id]).filter(Boolean).map(a => `<span title="${esc(a.desc || '')}" style="border-bottom:1px dotted">${esc(a.name)}</span>`).join(', ')}</div>` : ''}
-      <div class="ucRow"><span>Feld</span> ${DATA.floorTypes[t.floor].name}, Stufe ${t.level}${t.building !== null ? ' · ' + b.field.buildings[t.building].name : ''}${(() => { const e = DATA.floorTypes[t.floor].effect || {};
+      <div class="ucRow more"><span>Feld</span> ${DATA.floorTypes[t.floor].name}, Stufe ${t.level}${t.building !== null ? ' · ' + b.field.buildings[t.building].name : ''}${(() => { const e = DATA.floorTypes[t.floor].effect || {};
         return u.def.flying ? '' : e.damageUndeadPerRound ? ` · Untote −${e.damageUndeadPerRound} LP/Runde` : e.healUndeadPerRound ? ` · Untote +${e.healUndeadPerRound} LP/Runde` : ''; })()}</div>`;
   }
 };
