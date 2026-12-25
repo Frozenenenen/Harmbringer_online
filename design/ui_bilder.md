@@ -5,7 +5,7 @@ Stand und Prompts für alle Bilder der Oberfläche. Kevin erzeugt die Bilder, Cl
 - **Offene Bilder stehen oben**, erledigte unten. Neue Bilder kommen in die offene Liste.
 - **Ablage:** Kevin gibt die Bilder an Claude; Claude legt sie als JPG unter `assets/ui/<Dateiname>` ab (Endung `.jpg`, auch wo unten `.png` steht), führt `python tools/build_ui_art.py` aus (Liste fürs Spiel, Papier der Strichzeichnungen wird weiß) – dann zeigt das Spiel sie automatisch.
 - **Format:** PNG oder JPG, so groß wie möglich. Auflösung egal, das Verhältnis zählt. Claude verkleinert.
-- **Nummern** (Kevin, 18.11.2026): Jedes Bild hat eine feste Nummer (Nr. 001 bis Nr. 691), zum Wiederfinden per Suche, z. B. „Nr. 042“. Die Nummer bleibt, auch wenn ein Bild nach „Erledigt“ wandert oder umsortiert wird. Neue Bilder bekommen die nächste freie Nummer – zuletzt vergeben: **Nr. 691**.
+- **Nummern** (Kevin, 18.11.2026): Jedes Bild hat eine feste Nummer (Nr. 001 bis Nr. 691), zum Wiederfinden per Suche, z. B. „Nr. 042“. Die Nummer bleibt, auch wenn ein Bild nach „Erledigt“ wandert oder umsortiert wird. Neue Bilder bekommen die nächste freie Nummer – zuletzt vergeben: **Nr. 1048**.
 - **Später überarbeiten:** Bilder, die nicht ganz passen, bleiben drin und stehen in der Liste „Später überarbeiten“ (vor „Erledigt“).
 - **Seitenverhältnis nie im Prompt** (Kevin, 18.11.2026): Das Verhältnis wird im Bildprogramm vor dem Erzeugen eingestellt, der Prompt kann es nicht mehr ändern. Es steht deshalb nur in der Überschrift hinter dem Dateinamen (z. B. „· 21:9“) – dort ablesen und im Programm einstellen. Prompts beschreiben nur Motiv, Standpunkt und Stil.
 - **Symbole:** schwarze Linien auf hellem Papier. Claude legt sie im Spiel per „Multiplizieren“ über den Papiergrund, ein freigestellter Hintergrund ist nicht nötig.
@@ -60,6 +60,10 @@ saturated colors, bright colors, photo, 3d render, glossy, modern, anime, cartoo
 **Größen im Spiel (24.12.2026):** `tools/build_ui_art.py` verkleinert UI-Bilder selbst auf rund das Dreifache der Anzeigegröße: Einheiten 300 × 400, Gebäude 320 × 240, Artefakte, Siegel, Forschung und Pfade 256 × 256, Wappen 160 × 160, Symbole 128 × 128. Banner und Story-Bilder bleiben groß; für die Bilder-Galerie entstehen Vorschaubilder in `assets/story/thumb/`. Große Originale: Git-Verlauf bis Version 201 und Kevins ComfyUI-Ordner.
 
 
+
+### 0 Neu am 25.12.2026 (abends): Tag und Nacht je Ort (Nr. 692–1048)
+
+357 Bilder, 21:9. Nummern, Dateinamen und Prompts stehen der Länge wegen in `design/data/ortsbilder_tageszeit.json` (erzeugt von `tools/place_times.py`). In ComfyUI eingereiht am 25.12. mit dem Turbo-Modell (`qwen_image_2.1_turbo_int8_convrot`, 8 Schritte).
 
 ### 0 Neu am 25.12.2026: Zweites Bild je Ort (überrascht / in Aufruhr)
 

@@ -2373,7 +2373,7 @@ Beispiel Startarmee gegen ein Dorf: nachts 17 %, tags 44 %. Schattenarmee nachts
 
 **Forschung mit Preis (25.12.2026).** Starke Kampfantworten haben einen Nachteil (`price` in `upgrades`), meist Lautstärke oder Geruch. Der Nutzen überwiegt; wer frontal angreift, dem ist der Lärm egal.
 
-**Zwei Bilder je Ort.** `ort_<name>_ahnungslos.jpg` (überrascht) und `ort_<name>_aufruhr.jpg` (Aufruhr oder gewarnt); fehlt eines, erscheint das normale Bild.
+**Vier Bilder je Ort (25.12.2026).** Überrascht (`_ahnungslos`) oder in Aufruhr bzw. gewarnt (`_aufruhr`), jeweils bei Ankunft am Tag (`_tag`, 6–18 Uhr) und bei Nacht (`_nacht`). Das ältere Bild eines Paares trägt keine Tageszeit; fehlt eines, erscheint das ältere, sonst das normale Bild. Szenen und Prompts: `design/data/ortsbilder_tageszeit.json` aus `tools/place_times.py`. Orte unter Tage oder unter Wasser (Eisleben, Iberg, Vineta, Hoya, Northeim, Einbeck) haben keine Tageszeit.
 
 **Überraschung und Stille.** Wer nicht alarmiert ist, bekommt einen Überraschungsschlag (+25 %, kein Konter). Fällt der Stapel in diesem einen Schlag, hört es niemand. Überlebt er, ist er alarmiert, und der Kampf macht Lärm.
 

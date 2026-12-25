@@ -386,7 +386,7 @@
 <script src="data/world_models.js?v=4a81175e"></script>
 <script src="data/ground_textures.js?v=13235cc0"></script>
 <script src="data/portraits.js?v=c1c36e4e"></script>
-<script src="data/ui_art.js?v=90bc44ca"></script>
+<script src="data/ui_art.js?v=63e33286"></script>
 <script src="data/figure_styles.js?v=14e88520"></script>
 <script type="importmap">
 { "imports": {
@@ -514,7 +514,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 241, "date": "2026-12-25", "changes": [{"date": "25.12. 21:21", "text": "Tag- und Nachtbilder je Ort: Szenen und Prompts (Nr. 692–1048)"}, {"date": "25.12. 20:00", "text": "31 Wahrzeichen, Bauten der Untoten in eroberten Orten, Tiere, echte Deckungen im Kampf, 21 Ortsbilder"}, {"date": "25.12. 18:13", "text": "Bilderliste: Nr. 664–691 für 14 mythische Orte eingereiht"}, {"date": "25.12. 16:26", "text": "Gebäude stecken nicht mehr in Stadtmauern oder ineinander, Klosterstädte mit Tor und Häusern"}, {"date": "25.12. 14:34", "text": "Neue 3D-Gebäude (Rathaus, Stadttor, Hallenhaus, Hafenkran …), Modelle laden einzeln, 11 Ortsbilder, Merkmals-Symbole"}, {"date": "25.12. 13:38", "text": "117 weitere zweite Ortsbilder (überrascht / in Aufruhr), Corvey und Amelinghausen neu"}, {"date": "25.12. 07:01", "text": "31 zweite Ortsbilder (überrascht / in Aufruhr), Corvey neu, Pferde, Boote und mehr Baumarten"}, {"date": "25.12. 06:33", "text": "Welt, zweite Fassung: Felder, Waldboden, Tiere, tote Bäume, Kampffeld mit Bodentexturen"}, {"date": "25.12. 05:18", "text": "32 Ortsbilder neu: Lebende fliehen, kämpfen oder erschrecken sichtbar"}, {"date": "25.12. 03:52", "text": "Alle Gebäude der Weltkarte in 3D: Kloster, Windmühle, Steingräber, Hügelgrab, Steinkreis, Ruine"}, {"date": "25.12. 03:08", "text": "Arbeitsstand"}, {"date": "25.12. 03:08", "text": "3D-Gebäude auf der Weltkarte, weiche LOD-Übergänge"}]};
+const BUILD = {"version": 242, "date": "2026-12-25", "changes": [{"date": "25.12. 21:28", "text": "Ortsbilder nach Tageszeit: Auswahl Tag/Nacht eingebaut, erste fünf Bilder"}, {"date": "25.12. 21:21", "text": "Tag- und Nachtbilder je Ort: Szenen und Prompts (Nr. 692–1048)"}, {"date": "25.12. 20:00", "text": "31 Wahrzeichen, Bauten der Untoten in eroberten Orten, Tiere, echte Deckungen im Kampf, 21 Ortsbilder"}, {"date": "25.12. 18:13", "text": "Bilderliste: Nr. 664–691 für 14 mythische Orte eingereiht"}, {"date": "25.12. 16:26", "text": "Gebäude stecken nicht mehr in Stadtmauern oder ineinander, Klosterstädte mit Tor und Häusern"}, {"date": "25.12. 14:34", "text": "Neue 3D-Gebäude (Rathaus, Stadttor, Hallenhaus, Hafenkran …), Modelle laden einzeln, 11 Ortsbilder, Merkmals-Symbole"}, {"date": "25.12. 13:38", "text": "117 weitere zweite Ortsbilder (überrascht / in Aufruhr), Corvey und Amelinghausen neu"}, {"date": "25.12. 07:01", "text": "31 zweite Ortsbilder (überrascht / in Aufruhr), Corvey neu, Pferde, Boote und mehr Baumarten"}, {"date": "25.12. 06:33", "text": "Welt, zweite Fassung: Felder, Waldboden, Tiere, tote Bäume, Kampffeld mit Bodentexturen"}, {"date": "25.12. 05:18", "text": "32 Ortsbilder neu: Lebende fliehen, kämpfen oder erschrecken sichtbar"}, {"date": "25.12. 03:52", "text": "Alle Gebäude der Weltkarte in 3D: Kloster, Windmühle, Steingräber, Hügelgrab, Steinkreis, Ruine"}, {"date": "25.12. 03:08", "text": "Arbeitsstand"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -4027,12 +4027,12 @@ const Story = {
     const hit = Object.entries(DATA.story || {}).find(([, S]) => S.on === event && S.at === key);
     return hit ? this.play(hit[0]) : Promise.resolve();
   },
-  // Places have up to two pictures: people taken by surprise or already in uproar (assets/story/<name>_ahnungslos.jpg,
-  // <name>_aufruhr.jpg, listed in data/ui_art.js). Missing ones fall back to the usual picture.
-  variant(S, state) {
+  // Places have up to four pictures: people taken by surprise (_ahnungslos) or in uproar (_aufruhr), each by day (_tag) and by
+  // night (_nacht). A picture without a time of day is the older one of the pair; missing ones fall back to it, then to the plain picture.
+  variant(S, state, hour = Campaign.hour()) {
     if (!state) return S;
-    const end = state === 'SURPRISE' ? '_ahnungslos' : '_aufruhr';
-    return { ...S, state, slides: S.slides.map(s => { const f = s.img.replace(/\.jpg$/, end); return (UI_ART.story || []).includes(f) ? { ...s, img: f + '.jpg' } : s; }) };
+    const end = state === 'SURPRISE' ? '_ahnungslos' : '_aufruhr', time = hour >= 18 || hour < 6 ? '_nacht' : '_tag';
+    return { ...S, state, slides: S.slides.map(s => { const base = s.img.replace(/\.jpg$/, ''), f = [base + end + time, base + end].find(n => (UI_ART.story || []).includes(n)); return f ? { ...s, img: f + '.jpg' } : s; }) };
   },
   show(S, done, id = null, replay = false) {
     this.active = true; let i = 0;
