@@ -12,7 +12,7 @@ const POLICY = process.argv[2] || 'sneak', HOUR = +(process.argv[3] || 0), N = +
     r.fulfill({ contentType: 'text/html', body: h }); });
   await pg.goto('file://' + REPO + '/index.html'); await pg.waitForTimeout(6000);
   const res = await pg.evaluate(async ([POLICY, HOUR, N, TYPES, ARMY, LEVEL]) => {
-    const { Difficulty, Skills, Battle, Stealth, Alarm, Pathfinding, Combat, Abilities, game, newGame, DATA, Figures, Narrator, UI, hexDistance, stackCount } = window.__T; newGame();
+    const { Difficulty, Skills, Battle, Stealth, Alarm, Pathfinding, Combat, Abilities, game, newGame, DATA, Figures, Narrator, UI, hexDistance, stackCount } = window.__T; window.__forceArrival = 'SURPRISE'; newGame();
     for (const t of Object.keys(DATA.units)) Figures.templates[t] = null;
     Narrator.hint = () => {}; Narrator.speak = () => {}; Narrator.say = () => {}; UI.toast = () => {};
     const H = (a, b) => hexDistance(a.q, a.r, b.q, b.r);

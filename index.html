@@ -331,6 +331,7 @@
   /* Main plot: gold line and larger title, a title page before a memory. */
   #story .stPart { font: 600 15px/1.2 Georgia, serif; letter-spacing: .06em; color: #e6c24e; margin-bottom: 8px; text-shadow: 0 1px 3px #000; }
   #story.main .stTitle { font-size: 24px; opacity: 1; border-left-color: #e6c24e; } #story.main .stImg { box-shadow: 0 0 0 2px #a8862a; }
+  #story .stState { margin-left: 14px; padding: 2px 9px; border: 1px solid #d86a5a; color: #ffb3a4; letter-spacing: .04em; font-variant: normal; font-size: 13px; } #story .stState.calm { border-color: #9a7ad0; color: #d8c4f8; }
   #story .stNote { font: 13px Georgia, serif; color: rgba(239,230,210,.7); }
   #story .stPage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 0 24px; text-align: center; color: #efe6d2; background: radial-gradient(circle at 50% 45%, #2c1638, #0b0907 70%); animation: stIn 1.2s ease-out; }
   #story .pgPart { font: 600 17px Georgia, serif; letter-spacing: .1em; color: #e6c24e; } #story .pgTitle { font: italic clamp(38px, 6vw, 76px)/1.1 "IM Fell English", Georgia, serif; }
@@ -377,10 +378,10 @@
 <!-- ?v=… forces browsers (GitHub Pages caches 10 min) to load data that matches this index.html.
      tools/make_version.py sets it from the content of each file. -->
 <script src="data/heightmap.js?v=deba3fbd"></script>
-<script src="data/world_data.js?v=6cad62a6"></script>
+<script src="data/world_data.js?v=f0578025"></script>
 <script src="data/ground_textures.js?v=6b02bceb"></script>
 <script src="data/portraits.js?v=c1c36e4e"></script>
-<script src="data/ui_art.js?v=b981fc40"></script>
+<script src="data/ui_art.js?v=f9078787"></script>
 <script src="data/figure_styles.js?v=58cc6d7c"></script>
 <script type="importmap">
 { "imports": {
@@ -508,7 +509,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 220, "date": "2026-12-25", "changes": [{"date": "25.12. 01:33", "text": "Story-Test an Titelseite angepasst"}, {"date": "25.12. 01:31", "text": "Hauptgeschichte des Lichs klar erkennbar"}, {"date": "25.12. 01:26", "text": "Kampf-Oberfläche kompakter, mehr Sicht aufs Schlachtfeld"}, {"date": "25.12. 01:23", "text": "Hünenkönig in passender Größe, 33 Ortsbilder neu beschrieben"}, {"date": "25.12. 01:21", "text": "Graues Kampfbild durch alte Daten im Zwischenspeicher behoben"}, {"date": "25.12. 01:05", "text": "Weiter herauszoomen, Zoom bleibt nach dem Kampf erhalten"}, {"date": "25.12. 00:57", "text": "Bremsender Boden im Kampf deutlich seltener"}, {"date": "25.12. 00:45", "text": "Pappfiguren bleiben beim Herauszoomen sichtbar"}, {"date": "25.12. 00:37", "text": "Farbiger Rand der Pappfiguren passgenau"}, {"date": "25.12. 00:32", "text": "Kamera per Maus am Rand: auch rechts und unten"}, {"date": "25.12. 00:15", "text": "42 Zinnfiguren eingebaut"}, {"date": "24.12. 22:34", "text": "Alle 69 Pappfiguren eingebaut"}]};
+const BUILD = {"version": 221, "date": "2026-12-25", "changes": [{"date": "25.12. 01:36", "text": "Ankunft hängt von Lärm und Geruch ab, Forschung mit Preis"}, {"date": "25.12. 01:33", "text": "Story-Test an Titelseite angepasst"}, {"date": "25.12. 01:31", "text": "Hauptgeschichte des Lichs klar erkennbar"}, {"date": "25.12. 01:26", "text": "Kampf-Oberfläche kompakter, mehr Sicht aufs Schlachtfeld"}, {"date": "25.12. 01:23", "text": "Hünenkönig in passender Größe, 33 Ortsbilder neu beschrieben"}, {"date": "25.12. 01:21", "text": "Graues Kampfbild durch alte Daten im Zwischenspeicher behoben"}, {"date": "25.12. 01:05", "text": "Weiter herauszoomen, Zoom bleibt nach dem Kampf erhalten"}, {"date": "25.12. 00:57", "text": "Bremsender Boden im Kampf deutlich seltener"}, {"date": "25.12. 00:45", "text": "Pappfiguren bleiben beim Herauszoomen sichtbar"}, {"date": "25.12. 00:37", "text": "Farbiger Rand der Pappfiguren passgenau"}, {"date": "25.12. 00:32", "text": "Kamera per Maus am Rand: auch rechts und unten"}, {"date": "25.12. 00:15", "text": "42 Zinnfiguren eingebaut"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -2355,7 +2356,7 @@ const Base = {
         const card = u => {
           const own = Upgrades.has(u.id), rv = Upgrades.rival(u), swap = rv && Upgrades.has(rv.id), run = r && r.id === u.id, b = Upgrades.blocker(u);
           return `<div class="rOpt ${own ? 'own' : ''} ${run ? 'run' : ''} ${swap && !run ? 'other' : ''}">${Art.has('forschung', u.id) ? `<div class="rPic" style="background-image:url(${Art.url('forschung', u.id)})"></div>` : ''}<b>${own ? '✔ ' : ''}${esc(u.name)}</b> <span class="small">· ${DATA.unitGroups[u.group] === '*' ? 'alle' : u.group === 'lich' ? 'Lich' : GROUP_NAMES[u.group] || u.group}</span>
-            <div class="small">${esc(u.text)}</div>
+            <div class="small">${esc(u.text)}${u.price ? ` <span class="bad">Dafür: ${esc(u.price)}</span>` : ''}</div>
             ${own ? '' : run ? `<div class="bBusy">Wird erforscht: noch ${r.daysLeft} ${r.daysLeft === 1 ? 'Tag' : 'Tage'}</div>`
               : `<div class="small">${cost(u.cost)} · ${Upgrades.days(u)} Tage</div><button data-upg="${u.id}" ${b ? 'disabled' : ''} title="${b || ''}">${swap ? 'Stattdessen erforschen' : 'Erforschen'}</button>${b && !locked && b !== 'Es wird schon geforscht' ? ` <span class="small bad">${esc(b)}</span>` : ''}`}</div>`;
         };
@@ -2364,7 +2365,7 @@ const Base = {
       }).join('');
       return `<h3>${B.name} <span class="small">Stufe ${this.level(k)}</span></h3>${rows}`;
     }).join('');
-    return `<p class="small">Jede Frage hat zwei Antworten, nur eine gilt – sie bestimmt, wie eure Toten kämpfen. Forschen dauert Tage (eine Frage zur Zeit) und läuft weiter, während die Armee unterwegs ist. Umentscheiden kostet erneut.</p>
+    return `<p class="small">Jede Frage hat zwei Antworten, nur eine gilt – sie bestimmt, wie eure Toten kämpfen. Forschen dauert Tage (eine Frage zur Zeit) und läuft weiter, während die Armee unterwegs ist. Umentscheiden kostet erneut. Starke Kampfvorteile haben oft einen Preis: Wer lauter wird oder mehr stinkt, findet Orte häufiger in Aufruhr. Eure Armee zurzeit: Lärm ${Arrival.army(c.army).noise.toFixed(1).replace('.', ',')}, Geruch ${Arrival.army(c.army).scent.toFixed(1).replace('.', ',')} je Untotem.</p>
       ${ru ? `<div class="bBusy">Forschung läuft: <b>${esc(ru.name)}</b>, noch ${r.daysLeft} ${r.daysLeft === 1 ? 'Tag' : 'Tage'}.</div>` : ''}${groups}`;
   },
   lichHtml() {
@@ -3672,24 +3673,24 @@ const Story = {
   seen(id) { const c = game.campaign; return !!(c && (c.told || []).includes('story_' + id)); },
   mark(id) { const c = game.campaign; if (!c) return; c.told = c.told || []; if (!c.told.includes('story_' + id)) c.told.push('story_' + id); },
   // Plays a scene (once per campaign); resolves when it is closed. replay: from the menu.
-  play(id, replay = false) {
+  play(id, replay = false, state = null) {
     const S = DATA.story && DATA.story[id];
     if (!S || (!replay && (this.seen(id) || this.skipped()))) return Promise.resolve();
     if (!replay) this.mark(id);
-    this.chain = this.chain.then(() => new Promise(done => this.show(S, done, id, replay)));
+    this.chain = this.chain.then(() => new Promise(done => this.show(this.variant(S, state), done, id, replay)));
     return this.chain;
   },
   // First scene for a campaign event (start, firstConquest, lichDeath, firstRaid, alliance, pantheonFall, finale).
   on(event) { const hit = Object.entries(DATA.story || {}).find(([, S]) => S.on === event); return hit ? this.play(hit[0]) : Promise.resolve(); },
   // Scenes before a fight: the picture of this place, then the first open rule that fits
   // (first monastery, first walled town). Both play once per campaign.
-  beforeBattle(node) {
+  beforeBattle(node, state = null) {
     if (!node || node.encounter || node.raidId) return Promise.resolve();
     if (node.finale) this.memory(0, true);
     const open = Object.entries(DATA.story || {}).filter(([id, S]) => S.on === 'battle' && !this.seen(id));
     const place = open.find(([, S]) => S.at === node.id);
     const rule = open.find(([, S]) => !S.at && (!S.type || S.type === node.type) && (!S.minSize || (node.size || 16) >= S.minSize) && (!S.faction || S.faction === node.faction));
-    if (place) this.play(place[0]);
+    if (place) this.play(place[0], false, state);
     return rule ? this.play(rule[0]) : this.chain;
   },
   // Memories of his mortal life: at most one per conquest once enough places are taken; 'all' before the
@@ -3708,6 +3709,13 @@ const Story = {
   gain(event, key) {
     const hit = Object.entries(DATA.story || {}).find(([, S]) => S.on === event && S.at === key);
     return hit ? this.play(hit[0]) : Promise.resolve();
+  },
+  // Places have up to two pictures: people taken by surprise or already in uproar (assets/story/<name>_ahnungslos.jpg,
+  // <name>_aufruhr.jpg, listed in data/ui_art.js). Missing ones fall back to the usual picture.
+  variant(S, state) {
+    if (!state) return S;
+    const end = state === 'SURPRISE' ? '_ahnungslos' : '_aufruhr';
+    return { ...S, state, slides: S.slides.map(s => { const f = s.img.replace(/\.jpg$/, end); return (UI_ART.story || []).includes(f) ? { ...s, img: f + '.jpg' } : s; }) };
   },
   show(S, done, id = null, replay = false) {
     this.active = true; let i = 0;
@@ -3732,7 +3740,7 @@ const Story = {
       }
       el.innerHTML = `<div class="stImg"><img src="assets/story/${s.img}" alt=""><div class="stFall"><div class="stFallT">${esc(title)}</div><div class="small">Bild folgt</div></div></div>
         <div class="stShade"></div>
-        <div class="stText">${part ? `<div class="stPart">Die Geschichte des Lichs · ${esc(part)}</div>` : ''}<div class="stTitle">${esc(title)}</div><div class="stBody">${esc(s.text)}</div>
+        <div class="stText">${part ? `<div class="stPart">Die Geschichte des Lichs · ${esc(part)}</div>` : ''}<div class="stTitle">${esc(title)}${S.state ? `<span class="stState ${S.state === 'SURPRISE' ? 'calm' : ''}">${S.state === 'SURPRISE' ? 'Niemand ahnt etwas' : S.state === 'WARNED' ? 'Sie sind gewarnt' : 'In Aufruhr'}</span>` : ''}</div><div class="stBody">${esc(s.text)}</div>
           <div class="stNav"><span class="stDots">${S.slides.length > 1 ? S.slides.map((x, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('') : ''}${part && last ? '<span class="stNote">Nachlesen: Menü → Bilder der Chronik</span>' : ''}</span>
           ${last ? '' : '<button data-skip>Überspringen (Esc)</button>'}<button data-next class="primary">${last ? 'Weiter' : 'Weiter ▸'}</button></div></div>`;
       el.querySelector('img').onerror = () => el.querySelector('.stImg').classList.add('missing');
@@ -5251,6 +5259,47 @@ const TIMES = [
 const ROUNDS_PER_TIME = 3;
 const BATTLE_HOURS_PER_ROUND = 2;       // 3 rounds = 6 hours = one time of day
 const DIR_NAMES = ['Norden', 'Nordosten', 'Südosten', 'Süden', 'Südwesten', 'Nordwesten'];   // vectorToDirection: 0 = north, clockwise
+// How conspicuous is the marching army? Its noise, smell and size, the time of day, the place and the
+// threat give the chance that a place is already in uproar when the dead arrive (percent points).
+const ARRIVAL = { base: 0, perNoise: 11, perScent: 4, perDoubling: 5, sizeFrom: 10, time: { NIGHT: -15, MORNING: -8, DAY: 12, EVENING: 0 },
+  village: -5, town: 8, watchDoctrine: 10, threat: 0.4, max: 95 };
+const Arrival = {
+  // Mean noise and smell per creature incl. research, skills, artifacts and auras.
+  army(list) {
+    const fx = Campaign.effects(); let noise = 0, scent = 0, n = 0; const auras = new Set();
+    let fn = fx.noise || 0, fs = fx.scentPct || 0;
+    for (const a of list) { const d = DATA.units[a.type]; if (d && d.aura && AURAS[d.aura] && !auras.has(d.aura)) { auras.add(d.aura); fn += AURAS[d.aura].fx.noise || 0; fs += AURAS[d.aura].fx.scentPct || 0; } }
+    for (const a of list) { const d = DATA.units[a.type]; if (!d) continue; const m = Upgrades.mods(a.type); n++;
+      if (!d.spectral) { noise += Math.max(0, (d.noise || 0) + m.noise + fn); scent += Math.max(0, (d.scent || 0) + m.scent) * Math.max(0, 1 + fs); } }
+    return { noise: n ? noise / n : 0, scent: n ? scent / n : 0, n };
+  },
+  warned(node) { const c = game.campaign; return (c.threat[node.faction] || 0) >= 50 || Raids.list().some(r => r.faction === node.faction); },
+  odds(node, list, hour = Campaign.hour()) {
+    if (this.warned(node)) return { pct: 100, warned: true, parts: [] };
+    const a = this.army(list), A = ARRIVAL, T = TIMES[Campaign.timeIndex(hour)], D = Doctrine.of(node.faction), parts = [];
+    const add = (t, v) => { v = Math.round(v); if (v) parts.push([t, v]); };
+    add('Lärm der Armee', A.perNoise * a.noise); add('Geruch der Armee', A.perScent * a.scent);
+    add(`Größe (${a.n} Untote)`, A.perDoubling * Math.max(0, Math.log2(Math.max(1, a.n) / A.sizeFrom)));
+    add(T.name, A.time[T.key]); add(node.type === 'VILLAGE' ? 'Dorf ohne Wachen' : 'Stadt mit Wachen', node.type === 'VILLAGE' ? A.village : (node.size || 16) >= 32 ? A.town : 0);
+    add('Wachsame Fraktion', D && D.watch && (D.watch.posts || D.watch.awake) ? A.watchDoctrine : 0); add('Bedrohung', A.threat * (game.campaign.threat[node.faction] || 0));
+    return { pct: Math.max(0, Math.min(A.max, A.base + parts.reduce((x, p) => x + p[1], 0))), parts, army: a };
+  },
+  // SURPRISE | UPROAR | WARNED. The same place at the same hour always answers the same (no reloading for luck).
+  // The very first attack always finds the living unaware.
+  state(node, list) {
+    if (!node || node.encounter) return null;
+    if (window.__forceArrival) return window.__forceArrival;
+    if (this.warned(node)) return 'WARNED';
+    const c = game.campaign; if (!DATA.nodes.some(n => n.type !== 'PHYLACTERY' && Campaign.isConquered(n))) return 'SURPRISE';
+    return makeRng(stringSeed(node.id) + c.dayCount * 31 + Campaign.hour())() * 100 < this.odds(node, list).pct ? 'UPROAR' : 'SURPRISE';
+  },
+  text(node, list, hour) {
+    const o = this.odds(node, list, hour);
+    if (o.warned) return '<b class="bad">Gewarnt: alle in Stellung</b>';
+    const tip = o.parts.map(([t, v]) => `${t}: ${v > 0 ? '+' : ''}${v}`).join('\n');
+    return `<span title="${esc(tip)}" style="cursor:help;border-bottom:1px dotted">Überraschung <b>${100 - o.pct} %</b>, in Aufruhr ${o.pct} %</span>`;
+  }
+};
 const Weather = {
   time(b) { return TIMES[b.time]; },
   sightOf(b, u) { return Math.max(1, u.def.sight + (u.side === 'enemy' ? TIMES[b.time].sight : 0)); },
@@ -5942,7 +5991,8 @@ const Battle = {
   // Safety net: if setting up a battle fails, go back to the world map instead of a half-built field.
   async start(node, exp = null, plan = null) {
     if (Coop.role === 'guest' && !(exp && exp.coopSelf)) return Coop.guestBattle(node, plan);
-    await Story.beforeBattle(node);
+    this.arrivalState = Arrival.state(node, exp ? exp.army : game.campaign.army);
+    await Story.beforeBattle(node, this.arrivalState);
     try { return await this.startBattle(node, exp, plan); }
     catch (e) {
       console.error(e);
@@ -5966,7 +6016,7 @@ const Battle = {
     await Figures.ensure([...c.army.map(a => a.type), ...Campaign.garrisonFor(node), ...Object.values(SUMMON_TYPE)]);
     this.starting = false;
     const thr0 = { ...c.threat };
-    const warned = !node.encounter && ((c.threat[node.faction] || 0) >= 50 || Raids.list().some(r => r.faction === node.faction));
+    const warned = !node.encounter && this.arrivalState === 'WARNED', uproar = !node.encounter && this.arrivalState === 'UPROAR';
     if (!node.encounter) Campaign.registerAttack(node);
     const field = new Battlefield(node);
     const origin = NODE_BY_ID[c.prevNodeId] && c.prevNodeId !== node.id ? NODE_BY_ID[c.prevNodeId] : PHYLACTERY;
@@ -5978,7 +6028,7 @@ const Battle = {
       node, field, dir, units: [], log: [], round: 1, lastTick: null, current: null,
       state: 'fight', busy: false, retreatPending: false, kills: [], reach: null, targets: [],
       selected: null, hover: null, over: false, corpses: new Map(), abilityMode: null,
-      time: Weather.startTime(node), wind: Battle.windAt(node), arrival: node.encounter ? 'STANDARD' : warned ? 'WARNED' : 'SURPRISE',
+      time: Weather.startTime(node), wind: Battle.windAt(node), arrival: node.encounter ? 'STANDARD' : warned ? 'WARNED' : uproar ? 'UPROAR' : 'SURPRISE',
       expedition: exp, leader: exp ? exp.leader : 'lich', fx: Campaign.effects(), bodies: new Set(), fog: new Map(), shouts: 0,
       threatAdded: Object.fromEntries(Object.keys(c.threat).map(f => [f, (c.threat[f] || 0) - (thr0[f] || 0)]))
     };
@@ -6053,6 +6103,14 @@ const Battle = {
       for (const u of enemies) { u.alert = 'alarmed'; u.aw = 100; u.shouted = true; u.nextTick -= roundFrac(2); Abilities.addStatus(u, 'SHIELDED', 1, 2 * stackCount(u), true); }
       UI.toast('Vorwarnung! Die Verteidiger sind gewarnt und stehen in Stellung.', 5);
       this.log('Vorwarnung: Gegner in Stellung, etwas geschützt und früher am Zug.', 'hit');
+    } else if (uproar) {
+      // Heard or smelled from afar: everyone is up, but there was no time to prepare (no shield, no head start).
+      b.state = 'fight';
+      for (const u of enemies) { u.alert = 'alarmed'; u.aw = 100; u.shouted = true; }
+      const o = Arrival.army(c.army), why = o.noise * ARRIVAL.perNoise >= o.scent * ARRIVAL.perScent ? 'gehört' : 'gerochen';
+      if (Sfx.bell) Sfx.bell();
+      UI.toast(`In Aufruhr! Sie haben euch schon von Weitem ${why}.`, 5);
+      this.log(`In Aufruhr: Die Verteidiger haben die Armee schon von Weitem ${why}. Alle sind wach, kein Anschleichen. Leisere und kleinere Heere kommen öfter unbemerkt an, am besten nachts.`, 'hit');
     } else {
       // Normal arrival: nobody knows yet. Roles and sleep were set in deploy (Alarm.assign).
       b.state = 'stealth';
@@ -7490,7 +7548,7 @@ const UI = {
     buttons.push({ label: 'Abbrechen' });
     this.modal(`<h2>Angriff auf ${esc(node.name)}</h2>
       ${warned ? '<p class="bad"><b>Die Verteidiger sind gewarnt</b> (Bedrohung ab 50 oder ein Trupp unterwegs): kein Anschleichen, sie stehen in Stellung.</p>'
-        : '<p class="small">Die Wachen wissen noch nichts. Wählt die Seite, von der die Toten kommen: <b>Gegen den Wind</b> (grün) riecht euch niemand, <b>mit dem Wind</b> (rot) trägt der Leichengeruch dreimal so weit. Den Ort zu umgehen kostet Zeit.</p>'}
+        : `<p>${Arrival.text(node, exp ? exp.army : c.army)}</p><p class="small">Noch weiß niemand, dass ihr kommt. Wählt die Seite, von der die Toten kommen: <b>Gegen den Wind</b> (grün) riecht euch niemand, <b>mit dem Wind</b> (rot) trägt der Leichengeruch dreimal so weit. Den Ort zu umgehen kostet Zeit.</p>`}
       <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
         <div style="position:relative;width:220px;height:220px;flex:none">
           <div title="Der Wind weht nach ${DIR_NAMES[wind]}" style="position:absolute;left:80px;top:80px;width:60px;height:60px;border-radius:50%;border:1px solid var(--line, #6a5a3a);display:flex;align-items:center;justify-content:center;flex-direction:column">
@@ -7859,6 +7917,7 @@ const UI = {
         <div class="buttons" id="nodeButtons"></div>
         <table class="facts">
           <tr><td>${atNode ? 'Armee' : 'Ankunft'}</td><td class="key">${atNode ? `steht hier` : Campaign.arrivalText(Campaign.travelHours(here, node))}</td></tr>
+          ${enemy ? `<tr><td>Eure Ankunft</td><td>${Arrival.text(node, c.army, atNode ? Campaign.hour() : (Campaign.hour() + Campaign.travelHours(here, node)) % 24)}</td></tr>` : ''}
           ${atNode ? '' : (() => { const risk = Campaign.travelRisk(here, node);
             return `<tr><td>Hinterhalt</td><td>${Math.round(risk.chance * 100)} % <span class="small">(${risk.places.length} unbesiegte Orte am Weg)</span></td></tr>`; })()}
           <tr><td>Besatzung</td><td>${garrison}${enemy && Campaign.recovery(node) < 1 ? `<br><span class="small">${(c.weakened || {})[node.id] && !(c.retaken || {})[node.id] ? 'Ein Trupp ist ausgezogen, die Besatzung füllt sich auf' : 'Zurückerobert, erholt sich'}: ${Math.round(Campaign.recovery(node) * 100)} % (voll in ${Math.ceil((1 - Campaign.recovery(node)) / (1 - DATA.recovery.startShare) * Campaign.recoveryDays(node))} Tagen)</span>` : ''}${enemy && (c.plundered || {})[node.id] && Object.keys(node.garrison).some(t => DATA.units[t].rank === 'UNIQUE') ? '<br><span class="small">Der Anführer ist gefallen und kehrt nicht zurück.</span>' : ''}</td></tr>

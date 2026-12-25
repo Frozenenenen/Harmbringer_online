@@ -2361,6 +2361,20 @@ Nachts und morgens sind etwa 30–40 % der Gruppen Posten, am Tag die Hälfte. A
 | Kampflärm | +40 | im Umkreis von mindestens 3 Feldern |
 | Krachen (Tor, Mauer, lauter Zauber) | 100 | |
 
+**Ankunft (25.12.2026).** Ob ein Ort überrascht wird, hängt von der Armee ab (`ARRIVAL`, `Arrival` in `index.html`). Chance auf „In Aufruhr“ in Prozentpunkten: Lärm je Untotem × 11, Geruch × 4, +5 je Verdopplung über 10 Untote, Nacht −15, Morgen −8, Tag +12, Dorf −5, große Stadt +8, wachsame Fraktion +10, Bedrohung × 0,4. Höchstens 95 %. Der allererste Angriff ist immer eine Überraschung.
+
+| Zustand | Wann | Wirkung |
+|-|-|-|
+| Überrascht | sonst | Schleichphase wie beschrieben |
+| In Aufruhr | Würfel nach obiger Chance | alle wach und alarmiert, kein Anschleichen, aber kein Schild und kein Vorsprung |
+| Gewarnt | Bedrohung ab 50 % oder Trupp unterwegs | alarmiert, dazu Schild und früher am Zug |
+
+Beispiel Startarmee gegen ein Dorf: nachts 17 %, tags 44 %. Schattenarmee nachts 0 %, laute Armee mit Kampf-Forschung tags 78 %. Die Ortsinfo zeigt die Chance vorher. Messung: `tools/test/arrival.js`.
+
+**Forschung mit Preis (25.12.2026).** Starke Kampfantworten haben einen Nachteil (`price` in `upgrades`), meist Lautstärke oder Geruch. Der Nutzen überwiegt; wer frontal angreift, dem ist der Lärm egal.
+
+**Zwei Bilder je Ort.** `ort_<name>_ahnungslos.jpg` (überrascht) und `ort_<name>_aufruhr.jpg` (Aufruhr oder gewarnt); fehlt eines, erscheint das normale Bild.
+
 **Überraschung und Stille.** Wer nicht alarmiert ist, bekommt einen Überraschungsschlag (+25 %, kein Konter). Fällt der Stapel in diesem einen Schlag, hört es niemand. Überlebt er, ist er alarmiert, und der Kampf macht Lärm.
 
 **Alarmkette.** Der Alarm breitet sich nicht mehr von selbst aus. Posten und Streifen rufen sofort; alle anderen rufen in ihrem nächsten Zug – wer vorher stirbt, hat niemanden geweckt. Ein Ruf weckt alle im doppelten Hörradius (mindestens 3 Felder). Der erste Rufer in der Nähe von Kirche, Kapelle oder Wachturm läuft zur Glocke (🔔); erreicht er sie, ist das ganze Feld wach.
