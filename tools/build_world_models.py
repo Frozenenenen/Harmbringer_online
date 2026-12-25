@@ -2,10 +2,11 @@
 
     python tools/build_world_models.py <folder with 3d_obj_<kind>_<v>_00001_.glb>
 
-Writes data/world_models.js: per model quantised positions, normals, texture coordinates, indices and one JPEG, all base64,
+Writes data/models/<kind>_<v>.js (loaded by the game when a place with it comes near) and the list data/world_models.js. Models of
+earlier runs stay. Per model: quantised positions, normals, texture coordinates, indices and one JPEG, all base64,
 so the game also runs from file://. Every model stands on y = 0, centred, with its largest side scaled to 1.
 """
-import base64, glob, io, json, os, re, struct, sys
+import base64, glob, hashlib, io, json, os, re, struct, sys
 import numpy as np
 from PIL import Image
 
@@ -14,10 +15,10 @@ TEX = 512
 TYPES = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 N = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
 # Models that are not good enough, and turns in degrees.
-SKIP = {"eiche_a", "steine_a"}      # leaves and loose heaps collapse in TRELLIS.2: trees stay pictures
+SKIP = {"eiche_a", "steine_a", "buche_a", "kiefer_a", "kogge_a", "karren_b", "holzstapel_b", "heuhaufen_b", "bienenkoerbe_b", "wegkreuz_b"}      # leaves and loose heaps collapse in TRELLIS.2: trees stay pictures
 TURN = {}
 # Share of the own saturation that stays, and warmth of dark surfaces (thatch).
-SAT = {"stadthaus": .68, "stadtkirche": .8, "burg": .75, "huegelgrab": .55, "findling": .5, "grosssteingrab": .7}; WARM = {"hof": (1.2, 1.08, .9), "dorfkirche": (1.12, 1.04, .92), "kloster": (1.42, 1.27, 1.02), "huegelgrab": (1.0, 1.04, .86)}
+SAT = {"stadthaus": .68, "stadtkirche": .8, "stadttor": .75, "rathaus": .6, "burg": .75, "huegelgrab": .55, "findling": .5, "grosssteingrab": .7}; WARM = {"hof": (1.2, 1.08, .9), "dorfkirche": (1.12, 1.04, .92), "rathaus": (1.2, 1.14, .84), "hallenhaus": (1.3, 1.17, .92), "salzhaus": (1.25, 1.14, .92), "scheune": (1.25, 1.14, .92), "blockhaus": (1.22, 1.1, .88), "fischerhuette": (1.2, 1.1, .92), "wassermuehle": (1.18, 1.08, .92), "hafenkran": (1.15, 1.06, .92), "fischerboot": (1.4, 1.2, 1.0), "kloster": (1.42, 1.27, 1.02), "huegelgrab": (1.0, 1.04, .86)}
 
 
 def load(path):
@@ -35,7 +36,7 @@ def b64(a): return base64.b64encode(a.tobytes()).decode()
 
 
 def main(src):
-    out = []
+    folder = os.path.join(ROOT, "data", "models"); os.makedirs(folder, exist_ok=True)
     for f in sorted(glob.glob(os.path.join(src, "3d_obj_*_[a-z]_*.glb"))):
         m = re.match(r"3d_obj_(\w+)_([a-z])_\d+_\.glb$", os.path.basename(f)); key = m[1] + "_" + m[2]
         if key in SKIP: continue
@@ -57,17 +58,22 @@ def main(src):
                 row.append(vid[q])
             tris.append(row)
         V = np.array(verts); assert len(V) < 65536, key
-        t = np.asarray(img.resize((TEX, TEX), Image.LANCZOS)).astype(np.float32); t[..., 2] = np.minimum(t[..., 2], (t[..., 0] + t[..., 1]) / 2 * 1.04)      # the blue picture ground colours what the model had to guess
+        t = np.asarray(img.resize((TEX, TEX), Image.LANCZOS)).astype(np.float32); t[..., 2] = np.minimum(t[..., 2], np.minimum((t[..., 0] + t[..., 1]) / 2 * 1.04, t[..., 1] * 1.03))      # the blue picture ground colours what the model had to guess
         g = t.mean(-1, keepdims=True); t = g + (t - g) * SAT.get(m[1], .95); t *= 1 + (np.array(WARM.get(m[1], (1, 1, 1))) - 1) * np.clip((165 - g) / 60, 0, 1)
         img = Image.fromarray(np.clip(t, 0, 255).astype(np.uint8)); o = io.BytesIO(); img.save(o, "JPEG", quality=84)
-        out.append({"kind": m[1], "v": m[2], "h": round(float(p[:, 1].max()), 3), "tris": len(tris),
+        small = len(tris) < 2000; img = img.resize((TEX // 2,) * 2, Image.LANCZOS) if small else img; o = io.BytesIO(); img.save(o, "JPEG", quality=82)
+        d = ({"kind": m[1], "v": m[2], "h": round(float(p[:, 1].max()), 3), "tris": len(tris),
                     "pos": b64(np.round(V[:, :3] * 32767).astype("<i2")), "nor": b64(np.round(V[:, 3:6] * 127).astype("i1")),
                     "uv": b64(np.round(np.clip(V[:, 6:8], 0, 1) * 65535).astype("<u2")), "idx": b64(np.array(tris).astype("<u2")),
                     "tex": "data:image/jpeg;base64," + base64.b64encode(o.getvalue()).decode()})
+        open(os.path.join(folder, key + ".js"), "w").write(f"window.HARMBRINGER_MODEL_IN({json.dumps(d)});\n")
         print(key, "tris", len(tris), "verts", len(V), "size", np.round((hi - lo) / size, 2))
+    out = {}
+    for f in sorted(glob.glob(os.path.join(folder, "*.js"))):
+        b = open(f, "rb").read(); m = re.match(r"(\w+)_([a-z])\.js$", os.path.basename(f)); out.setdefault(m[1], []).append([m[2], hashlib.sha1(b).hexdigest()[:8]])
     path = os.path.join(ROOT, "data", "world_models.js")
-    open(path, "w").write("// 3D buildings of the world map (tools/build_world_models.py).\n" + f"window.HARMBRINGER_MODELS = {{ tex: {TEX}, models: {json.dumps(out)} }};\n")
-    print(os.path.getsize(path) // 1024, "KB")
+    open(path, "w").write("// 3D models of the world map: kind -> [[look, content hash], ...], files in data/models/ (tools/build_world_models.py).\n" + f"window.HARMBRINGER_MODELS = {json.dumps(out)};\n")
+    print(sum(len(v) for v in out.values()), "models,", sum(os.path.getsize(f) for f in glob.glob(os.path.join(folder, "*.js"))) // 1024, "KB")
 
 
 if __name__ == "__main__": main(sys.argv[1])

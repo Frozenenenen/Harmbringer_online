@@ -364,6 +364,7 @@
   .nodeLabel.raidLabel { background: rgba(90,24,20,.88); color: #f2e6cf; font-size: 13px; }
   .unitLabel { width: 40px; pointer-events: none; transform: translateY(-6px); }
   .unitLabel .alertMark { display: block; text-align: center; font: bold 18px Georgia, serif; text-shadow: 0 0 4px #000; }
+  .trait .artIcon { width: 16px; height: 16px; vertical-align: -3px; margin-right: 3px; }
   .trait { display: inline-block; padding: 0 5px; margin: 1px 2px 1px 0; border: 1px solid #7a6a4a; border-radius: 8px; font-size: 11px; white-space: nowrap; cursor: help; } .trait.aura { border-color: #6a3a9a; color: #6a3a9a; }
   .alertMark.unaware { color: #e8e2c8; font-size: 15px; } .alertMark.unaware.asleep { color: #a8b4d8; font-size: 13px; font-style: italic; }
   .unitLabel .awbar { display: none; width: 34px; height: 4px; margin: 0 auto 1px; background: rgba(0,0,0,0.6); border: 1px solid #000; } .unitLabel .awbar > div { height: 100%; width: 0; } .alertMark.suspicious { color: #f0d040; } .alertMark.alarmed { color: #ff4030; }
@@ -382,10 +383,10 @@
 <script src="data/heightmap.js?v=deba3fbd"></script>
 <script src="data/world_data.js?v=681686b7"></script>
 <script src="data/world_objects.js?v=f28c883f"></script>
-<script src="data/world_models.js?v=8aa2cdca"></script>
+<script src="data/world_models.js?v=0741cf18"></script>
 <script src="data/ground_textures.js?v=13235cc0"></script>
 <script src="data/portraits.js?v=c1c36e4e"></script>
-<script src="data/ui_art.js?v=06c286bd"></script>
+<script src="data/ui_art.js?v=d6d5ecfa"></script>
 <script src="data/figure_styles.js?v=14e88520"></script>
 <script type="importmap">
 { "imports": {
@@ -513,7 +514,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 236, "date": "2026-12-25", "changes": [{"date": "25.12. 13:38", "text": "117 weitere zweite Ortsbilder (überrascht / in Aufruhr), Corvey und Amelinghausen neu"}, {"date": "25.12. 07:01", "text": "31 zweite Ortsbilder (überrascht / in Aufruhr), Corvey neu, Pferde, Boote und mehr Baumarten"}, {"date": "25.12. 06:33", "text": "Welt, zweite Fassung: Felder, Waldboden, Tiere, tote Bäume, Kampffeld mit Bodentexturen"}, {"date": "25.12. 05:18", "text": "32 Ortsbilder neu: Lebende fliehen, kämpfen oder erschrecken sichtbar"}, {"date": "25.12. 03:52", "text": "Alle Gebäude der Weltkarte in 3D: Kloster, Windmühle, Steingräber, Hügelgrab, Steinkreis, Ruine"}, {"date": "25.12. 03:08", "text": "Arbeitsstand"}, {"date": "25.12. 03:08", "text": "3D-Gebäude auf der Weltkarte, weiche LOD-Übergänge"}, {"date": "25.12. 02:28", "text": "Arbeitsstand"}, {"date": "25.12. 02:28", "text": "Testbild entfernt"}, {"date": "25.12. 02:28", "text": "Neue Welt, erste Fassung: Bodentexturen, Bäume, Häuser, natürliche Farben, Grafik-Menü"}, {"date": "25.12. 02:00", "text": "Bild-Prompts Nr. 520 ff.: zweites Bild für alle übrigen Orte"}, {"date": "25.12. 01:57", "text": "Zugleiste im Kampf: eigener Rahmen für die aktive Einheit, flacher für die Nachrücker"}]};
+const BUILD = {"version": 237, "date": "2026-12-25", "changes": [{"date": "25.12. 14:34", "text": "Neue 3D-Gebäude (Rathaus, Stadttor, Hallenhaus, Hafenkran …), Modelle laden einzeln, 11 Ortsbilder, Merkmals-Symbole"}, {"date": "25.12. 13:38", "text": "117 weitere zweite Ortsbilder (überrascht / in Aufruhr), Corvey und Amelinghausen neu"}, {"date": "25.12. 07:01", "text": "31 zweite Ortsbilder (überrascht / in Aufruhr), Corvey neu, Pferde, Boote und mehr Baumarten"}, {"date": "25.12. 06:33", "text": "Welt, zweite Fassung: Felder, Waldboden, Tiere, tote Bäume, Kampffeld mit Bodentexturen"}, {"date": "25.12. 05:18", "text": "32 Ortsbilder neu: Lebende fliehen, kämpfen oder erschrecken sichtbar"}, {"date": "25.12. 03:52", "text": "Alle Gebäude der Weltkarte in 3D: Kloster, Windmühle, Steingräber, Hügelgrab, Steinkreis, Ruine"}, {"date": "25.12. 03:08", "text": "Arbeitsstand"}, {"date": "25.12. 03:08", "text": "3D-Gebäude auf der Weltkarte, weiche LOD-Übergänge"}, {"date": "25.12. 02:28", "text": "Arbeitsstand"}, {"date": "25.12. 02:28", "text": "Testbild entfernt"}, {"date": "25.12. 02:28", "text": "Neue Welt, erste Fassung: Bodentexturen, Bäume, Häuser, natürliche Farben, Grafik-Menü"}, {"date": "25.12. 02:00", "text": "Bild-Prompts Nr. 520 ff.: zweites Bild für alle übrigen Orte"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -1346,7 +1347,9 @@ const OBJECT_KINDS = {
   findling: [2.6, 0.7, 1], steine: [1.9, 0.5, 0], stumpf: [1.7, 0.5, 0], stamm: [3.6, 0.5, 0], heuhaufen: [2.9, 0.7, 1], garben: [2.4, 0.5, 1],
   toteiche: [6.6, 0.7, 1], totbusch: [2.4, 0.4, 0], totgras: [1.7, 0.1, 0], grabstein: [2.2, 0.5, 1], totstamm: [3.4, 0.5, 0],
   schafe: [3, 0.6, 1], kuehe: [3.6, 0.6, 1], hirsche: [3.2, 0.5, 1], pferde: [3.6, 0.6, 1], hecke: [3.4, 0.7, 1], apfelbaum: [4.6, 0.8, 1], kopfweide: [4.6, 0.8, 1], moortuempel: [3.6, 0, 0],
-  karren: [2.8, 0.6, 1], holzstapel: [2.6, 0.6, 1], bienenkoerbe: [2.4, 0.5, 1], vogelscheuche: [2.6, 0.4, 1], meiler: [3.4, 0.7, 1], zaun: [3, 0.4, 1], kogge: [8, 0, 1], fischerboot: [3.2, 0, 1], wegkreuz: [2.8, 0.4, 1], galgen: [3.6, 0.5, 1], brunnen: [2.4, 0.6, 1]
+  karren: [2.8, 0.6, 1], holzstapel: [2.6, 0.6, 1], bienenkoerbe: [2.4, 0.5, 1], vogelscheuche: [2.6, 0.4, 1], meiler: [3.4, 0.7, 1], zaun: [3, 0.4, 1], kogge: [8, 0, 1], fischerboot: [3.2, 0, 1], wegkreuz: [2.8, 0.4, 1], galgen: [3.6, 0.5, 1], brunnen: [2.4, 0.6, 1],
+  // 3D only (no picture for far away)
+  hallenhaus: [6.4, 0.7, 1], scheune: [6.4, 0.7, 1], wassermuehle: [6, 0.7, 1], rathaus: [8.6, 0.8, 1], stadttor: [7.4, 0.8, 1], hafenkran: [6.4, 0.6, 1], salzhaus: [6.8, 0.7, 1], wachturm: [5.6, 0.5, 1], blockhaus: [5, 0.7, 1], fischerhuette: [4.4, 0.7, 1], kapelle: [5.4, 0.7, 1], hexenaltar: [6, 0.8, 1]
 };
 // Objects per tile (expected value) by floor type; `!wood` marks trees that follow the wood pattern (groves and clearings).
 const OBJECT_RULES = {
@@ -1471,17 +1474,22 @@ const WorldSprites = {
 const WorldModels = {
   FAR: 330,                   // camera distance up to which a place is shown in 3D
   kinds: {},                  // kind -> [model, ...]
-  async load() {
-    const M = window.HARMBRINGER_MODELS; if (!M) return;
-    const bytes = t => { const b = atob(t), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };
-    for (const m of M.models) {
-      const im = new Image(); im.src = m.tex; await im.decode();
-      const tex = new THREE.Texture(im); tex.flipY = false; tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 8; tex.needsUpdate = true;
-      (this.kinds[m.kind] = this.kinds[m.kind] || []).push({ tex, h: m.h, pos: new THREE.BufferAttribute(new Int16Array(bytes(m.pos)), 3, true), nor: new THREE.BufferAttribute(new Int8Array(bytes(m.nor)), 3, true),
-        uv: new THREE.BufferAttribute(new Uint16Array(bytes(m.uv)), 2, true), idx: new THREE.BufferAttribute(new Uint16Array(bytes(m.idx)), 1), mesh: null, n: 0 });
-      delete m.pos; delete m.nor; delete m.uv; delete m.idx; delete m.tex;
-    }
+  // Only the list is loaded at the start; a model comes in the first time a place with it is near (until then its picture stands there).
+  load() {
+    window.HARMBRINGER_MODEL_IN = m => this.arrive(m);
+    for (const [kind, looks] of Object.entries(window.HARMBRINGER_MODELS || {})) this.kinds[kind] = looks.map(([v, hash]) => ({ key: `${kind}_${v}`, hash, state: 0, mesh: null, n: 0 }));
   },
+  request(m) { m.state = 1; const el = document.createElement('script'); el.src = `data/models/${m.key}.js?v=${m.hash}`; el.onerror = () => { m.state = 3; }; document.head.appendChild(el); },
+  async arrive(d) {
+    const m = (this.kinds[d.kind] || []).find(x => x.key === `${d.kind}_${d.v}`); if (!m) return;
+    const bytes = t => { const b = atob(t), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };
+    const im = new Image(); im.src = d.tex; await im.decode();
+    const tex = new THREE.Texture(im); tex.flipY = false; tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 8; tex.needsUpdate = true;
+    Object.assign(m, { tex, pos: new THREE.BufferAttribute(new Int16Array(bytes(d.pos)), 3, true), nor: new THREE.BufferAttribute(new Int8Array(bytes(d.nor)), 3, true),
+      uv: new THREE.BufferAttribute(new Uint16Array(bytes(d.uv)), 2, true), idx: new THREE.BufferAttribute(new Uint16Array(bytes(d.idx)), 1), state: 2 });
+    this.fresh = true;
+  },
+  has(kind) { return !!this.kinds[kind]; },
   pick(kind, r) { const l = this.kinds[kind]; return l ? l[Math.min(l.length - 1, Math.floor(r * l.length))] : null; },
   begin() { for (const l of Object.values(this.kinds)) for (const m of l) m.n = 0; },
   add(m, x, y, z, size, yaw, shade) {
@@ -3300,25 +3308,38 @@ const Settlements = {
     return g;
   },
   // Pictures of a place: [kind, x, z, size]; conquered places burn down in part and lose their trees.
-  MODEL_SCALE: { hof: 0.82, kate: 0.85, stadthaus: 0.68, dorfkirche: 0.95 },      // models show their full depth and need more room than pictures
+  MODEL_SCALE: { hof: 0.82, kate: 0.85, stadthaus: 0.68, dorfkirche: 0.95, hallenhaus: 0.82, scheune: 0.8, rathaus: 0.9 },      // models show their full depth and need more room than pictures
   SPRITE_SIZE: { hof: 6, kate: 4.8, dorfkirche: 8.4, stadthaus: 7, stadtkirche: 14, burg: 14, kloster: 13, windmuehle: 7, grosssteingrab: 6.5, steinkreis: 10, huegelgrab: 15, ruine: 4.2 },
   sprites(node) {
-    const out = [], rnd = k => hash2(node.q, node.r, 300 + k), size = node.size || 16, add = (kind, x, z, k = 1) => out.push([kind, x, z, k]);
+    const out = [], rnd = k => hash2(node.q, node.r, 300 + k), size = node.size || 16, add = (kind, x, z, k = 1, yaw = null) => out.push([kind, x, z, k, yaw]);
     // Houses spread evenly on rings with some disorder, leaving the middle free.
     const spread = (n, r0, r1, kinds, k0) => { for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, rr = Math.sqrt(r0 * r0 + (r1 * r1 - r0 * r0) * t), a = i * 2.39996 + rnd(k0) * 6.28 + (rnd(k0 + i * 3 + 1) - 0.5) * 0.5; add(kinds[Math.floor(rnd(k0 + i * 3 + 2) * kinds.length)], Math.cos(a) * rr, Math.sin(a) * rr, 0.88 + rnd(k0 + i * 3 + 3) * 0.24); } };
     const trees = (n, r) => { for (let i = 0; i < n; i++) { const a = rnd(700 + i) * 6.28; add(['eiche', 'buche', 'birke', 'busch', 'heuhaufen'][Math.floor(rnd(730 + i) * 5)], Math.cos(a) * r * (0.9 + rnd(760 + i) * 0.35), Math.sin(a) * r * (0.9 + rnd(760 + i) * 0.35), 0.7); } };
     // Things standing around a place: carts, wood, bee hives, fences.
     const yard = (n, r) => { for (let i = 0; i < n; i++) { const a = rnd(800 + i) * 6.28; add(['karren', 'holzstapel', 'bienenkoerbe', 'zaun', 'heuhaufen'][Math.floor(rnd(830 + i) * 5)], Math.cos(a) * r, Math.sin(a) * r, 0.9); } };
+    // Nearest water around the place (offset), if there is any within reach.
+    const shore = () => { const w = game.world, c = hexToWorld(node.q, node.r); for (const d of [12, 16, 21, 27, 33]) for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283, x = Math.cos(a) * d, z = Math.sin(a) * d; if (w.groundAt(c.x + x, c.z + z) < HEX.waterLevel - 0.2) return [x, z]; } return null; };
     if (node.type === 'PHYLACTERY') { add('huegelgrab', 0, 0); add('findling', -7, 3); add('findling', 7, 2); add('wacholder', -6, -4); add('wacholder', 6, -5); }
-    else if (node.type === 'MYTHIC') { add('steinkreis', 0, 0, 0.8 + size / 80); add('grosssteingrab', 6 + size / 16, 2); if (size >= 32) add('grosssteingrab', -6 - size / 16, -2, 0.8); add('findling', -4, 6); add('findling', 5, -6); trees(4, 9 + size / 10); }
+    else if (node.type === 'MYTHIC') { add('steinkreis', 0, 0, 0.8 + size / 80); add('grosssteingrab', 6 + size / 16, 2); if (size >= 32) add('grosssteingrab', -6 - size / 16, -2, 0.8); add('findling', -4, 6); add('findling', 5, -6); if (['brocken', 'hexentanzplatz'].includes(node.id)) add('hexenaltar', 0, -9); trees(4, 9 + size / 10); }
     else if (node.type === 'CHRISTIAN') { add('kloster', 0, 0, size >= 64 ? 1.25 : 1); const n = size >= 64 ? 26 : size >= 32 ? 12 : 4; spread(n, 6, size >= 64 ? 15.5 : size >= 32 ? 9.8 : 7.5, size >= 32 ? ['stadthaus', 'hof', 'stadthaus'] : ['hof', 'kate'], 20); trees(5, size >= 64 ? 20 : size >= 32 ? 14 : 9); }
-    else if (node.type === 'VILLAGE') { if (rnd(1) < 0.75) add('dorfkirche', 0, -1); spread(6, 4.4, 8, ['hof', 'kate', 'hof'], 20); if (rnd(2) < 0.35) add('windmuehle', -9.5, -4.5); trees(4, 9.5); add('brunnen', 2.6, 3.4); yard(3, 10.5);; }
+    else if (node.type === 'VILLAGE') { if (rnd(1) < 0.75) add('dorfkirche', 0, -1); const slav = (node.faction === 'SPREEWALD' || ['luebben', 'luckau', 'cottbus'].includes(node.id)), coast = shore();
+      spread(9, 5, 9, slav ? ['blockhaus', 'blockhaus', 'kate'] : coast ? ['hof', 'kate', 'fischerhuette'] : ['hof', 'kate', 'hallenhaus', 'hof', 'scheune'], 20);
+      if (rnd(1) >= 0.75) add('kapelle', 0, -1); if (rnd(2) < 0.35) add('windmuehle', -9.5, -4.5); else if (rnd(2) > 0.75) add('wassermuehle', 9.5, -4); if (rnd(5) < 0.3) add('wachturm', -8.5, 7);
+      if (coast) { add('fischerhuette', coast[0] * 0.75, coast[1] * 0.75); add('fischerboot', coast[0] * 1.15, coast[1] * 1.15); } trees(4, 9.5); add('brunnen', 2.6, 3.4); yard(3, 10.5); }
     else { const n = size >= 64 ? 34 : size >= 32 ? 16 : 7;
-      if (size >= 32) { add('stadtkirche', 0, 0, size >= 64 ? 1.25 : 1); spread(n, 5, size >= 64 ? 18 : 11, ['stadthaus', 'stadthaus', 'hof'], 20); if (size >= 64) { add('dorfkirche', 9, 5, 1.2); add('burg', -11, -5, 0.8); } }
+      if (size >= 32) { add('stadtkirche', 0, 0, size >= 64 ? 1.25 : 1); spread(Math.round(n * 1.7), 5, size >= 64 ? 18 : 11.2, ['stadthaus', 'stadthaus', 'hof', 'kate'], 20); if (size >= 64) { add('dorfkirche', 9, 5, 1.2); add('burg', -11, -5, 0.8); }
+        const R = size >= 64 ? 19.5 : 12.5; add('rathaus', 1, size >= 64 ? 9.8 : 7.4, 0.9, 0.35); add('stadttor', 0, R, 1, 0); add('stadttor', Math.sin(2.3) * R, Math.cos(2.3) * R, 0.9, 2.3); }
       else { add('burg', 0, -2, 0.85); spread(n, 5.6, 9, ['hof', 'kate', 'stadthaus'], 20); }
+      const rim = (size >= 64 ? 23 : size >= 32 ? 16 : 11), coast = shore();
+      if (['lueneburg', 'halle', 'oldesloe', 'salzwedel', 'greifswald'].includes(node.id)) { add('salzhaus', -rim, 4); add('salzhaus', -rim - 1, -3.5, 0.9); }
+      if (coast) { add('hafenkran', coast[0] * 0.92, coast[1] * 0.92); add('fischerhuette', coast[0] * 0.8 + 4, coast[1] * 0.8 + 3); add('fischerboot', coast[0] * 1.2, coast[1] * 1.2); }
       yard(4, size >= 64 ? 22.5 : size >= 32 ? 15.5 : 11);
       add('windmuehle', size >= 64 ? 23 : size >= 32 ? 16 : 10.5, -4); trees(6, size >= 64 ? 23 : size >= 32 ? 16 : 10); }
-    return out;
+    // Buildings must not stand inside each other: large ones first, a smaller one without room is left out.
+    const room = o => (this.SPRITE_SIZE[o[0]] || (OBJECT_KINDS[o[0]] || [0])[0]) * (this.MODEL_SCALE[o[0]] || 1) * o[3] * 0.4, placed = [];
+    const solid = out.filter(o => WorldModels.has(o[0]) && o[0] !== 'findling').sort((a, b) => room(b) - room(a)), drop = new Set();
+    for (const o of solid) { if (placed.some(q => Math.hypot(q[1] - o[1], q[2] - o[2]) < (room(q) + room(o)) * 0.74)) drop.add(o); else placed.push(o); }
+    return out.filter(o => !drop.has(o));
   },
   // List of everything that stands in the places; select() then shows near places as models and far ones as pictures.
   drawSprites(dead) {
@@ -3326,13 +3347,13 @@ const Settlements = {
     const S = v.houseShade.data; let n = 0;
     this.items = DATA.nodes.map(node => {
       const c = hexToWorld(node.q, node.r), gone = dead.has(node.id), list = [];
-      this.sprites(node).forEach(([kind, x, z, k], i) => {
+      this.sprites(node).forEach(([kind, x, z, k, turn], i) => {
         const h = hash2(node.q + i, node.r, 41);
-        if (gone && ['hof', 'kate', 'stadthaus', 'windmuehle'].includes(kind) && h < 0.45) kind = 'ruine'; else if (gone) kind = DEAD_OBJECT[kind] || kind;
+        if (gone && ['hof', 'kate', 'stadthaus', 'windmuehle', 'hallenhaus', 'scheune', 'wassermuehle', 'blockhaus', 'fischerhuette'].includes(kind) && h < 0.45) kind = 'ruine'; else if (gone) kind = DEAD_OBJECT[kind] || kind;
         const layer = WorldSprites.layer(kind, hash2(node.q, node.r + i, 42)), model = WorldModels.pick(kind, hash2(node.q, node.r + i, 42)); if (layer < 0 && !model) return;
         const y = Math.max(w.groundAt(c.x + x, c.z + z), HEX.waterLevel), K = OBJECT_KINDS[kind], size = (this.SPRITE_SIZE[kind] || K[0]) * k;
         // Houses face the middle of the place, large buildings stand roughly east to west.
-        const yaw = Math.abs(x) + Math.abs(z) < 3 ? 0.35 + (h - 0.5) * 0.3 : Math.atan2(x, z) + Math.floor(h * 4) * Math.PI / 2 + (hash2(node.q, node.r + i, 43) - 0.5) * 0.5;
+        const yaw = turn != null ? turn : Math.abs(x) + Math.abs(z) < 3 ? 0.35 + (h - 0.5) * 0.3 : Math.atan2(x, z) + Math.floor(h * 4) * Math.PI / 2 + (hash2(node.q, node.r + i, 43) - 0.5) * 0.5;
         list.push({ model, layer, sink: kind === 'findling' ? 0.2 : 0, fit: this.MODEL_SCALE[kind] || 1, x: c.x + x, y, z: c.z + z, size, yaw, shade: gone ? 0.6 : 1, flip: h < 0.5 && !['stadtkirche', 'dorfkirche'].includes(kind) ? 1 : 0 });
         if (n < v.houseShade.capacity) S.set([c.x + x, y, c.z + z, size, 0, 1, 0, K ? K[1] : 1], n++ * 8);
       });
@@ -3343,10 +3364,12 @@ const Settlements = {
   select(force) {
     if (!this.items) return; const v = game.view, p = v.camera.position, on = GFX.v.models; let change = force; v.houseShade.shade.visible = GFX.v.shadows;
     for (const it of this.items) { const near = on && Math.hypot(it.x - p.x, it.z - p.z, p.y) < WorldModels.FAR * (it.near ? 1.06 : 1); if (near !== it.near) { it.near = near; change = true; } }
+    if (WorldModels.fresh) { WorldModels.fresh = false; change = true; }
     if (!change) return;
     const D = v.houses.data; let n = 0; WorldModels.begin();
     for (const it of this.items) for (const o of it.list) {
-      if (it.near && o.model) WorldModels.add(o.model, o.x, o.y - o.sink * o.size, o.z, o.size * o.fit, o.yaw, o.shade);
+      if (it.near && o.model && !o.model.state) WorldModels.request(o.model);
+      if (it.near && o.model && o.model.state === 2) WorldModels.add(o.model, o.x, o.y - o.sink * o.size, o.z, o.size * o.fit, o.yaw, o.shade);
       else if (o.layer >= 0 && n < v.houses.capacity) D.set([o.x, o.y, o.z, o.size, o.layer, o.shade, o.flip, 0], n++ * 8);
     }
     v.houses.show(n); WorldModels.end();
@@ -5795,8 +5818,9 @@ const hasTrait = (u, t) => !!(u && u.def && u.def.traits && u.def.traits.include
 const isFodder = d => d.rank === 'CANNON_FODDER';
 const isElite = d => d.rank === 'WARRIOR' || d.rank === 'MACHINE';
 // Traits and aura of a unit type as short HTML (recruit list, unit card).
+const TRAIT_ART = { ASSASSIN: 'meuchler', SWARM: 'schwarm', CHARGE: 'sturmangriff', HITRUN: 'zuschlagen', GUARD: 'schildwache', REGEN: 'zaeh', DRUM: 'trommler' };
 function traitHtml(d) {
-  const t = (d.traits || []).map(k => TRAIT_INFO[k] && `<span class="trait" title="${TRAIT_INFO[k].text}">${TRAIT_INFO[k].name}</span>`).filter(Boolean);
+  const t = (d.traits || []).map(k => TRAIT_INFO[k] && `<span class="trait" title="${TRAIT_INFO[k].text}">${Art.icon('merkmal_' + TRAIT_ART[k], '', 16)}${TRAIT_INFO[k].name}</span>`).filter(Boolean);
   if (d.aura && AURAS[d.aura]) t.push(`<span class="trait aura" title="${AURAS[d.aura].text}">Aura: ${AURAS[d.aura].name}</span>`);
   return t.join(' ');
 }
@@ -7757,7 +7781,7 @@ const UI = {
     } }];
     if (!['NIGHT', 'MORNING'].includes(T.key) && Coop.role !== 'guest' && !warned) buttons.push({ label: `Bis zur Nacht warten (${toNight} Std.)`, keepOpen: true, action: () => { Campaign.advanceHours(toNight); this.updateHeader(); SaveGame.save(); this.attackPlan(node, exp); } });
     buttons.push({ label: 'Abbrechen' });
-    this.modal(`<h2>Angriff auf ${esc(node.name)}</h2>
+    this.modal(`${Art.banner('angriffsplan')}<h2>Angriff auf ${esc(node.name)}</h2>
       ${warned ? '<p class="bad"><b>Die Verteidiger sind gewarnt</b> (Bedrohung ab 50 oder ein Trupp unterwegs): kein Anschleichen, sie stehen in Stellung.</p>'
         : `<p>${Arrival.text(node, exp ? exp.army : c.army)}</p><p class="small">Noch weiß niemand, dass ihr kommt. Wählt die Seite, von der die Toten kommen: <b>Gegen den Wind</b> (grün) riecht euch niemand, <b>mit dem Wind</b> (rot) trägt der Leichengeruch dreimal so weit. Den Ort zu umgehen kostet Zeit.</p>`}
       <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
@@ -8928,7 +8952,7 @@ async function boot() {
   text.textContent = 'Errichte die Welt …';
   await new Promise(r => setTimeout(r, 0));
   text.textContent = 'Lade Bodentexturen …';
-  const ground = await TerrainRenderer.loadTextures(); await WorldSprites.load(); await WorldModels.load();
+  const ground = await TerrainRenderer.loadTextures(); await WorldSprites.load(); WorldModels.load();
   initScene(ground);
   game.campaign = Campaign.create();      // placeholder until the intro choice
   WorldView.init();

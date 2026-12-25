@@ -9,7 +9,7 @@ const REPO = path.join(__dirname, '..', '..'), TD = process.env.THREE_DIR || '/h
   await pg.addInitScript(s => { localStorage.setItem('hb_figures', s); }, STYLE);
   await pg.route(/^https:/, r => { const u = r.request().url(), m = u.match(/three@0\.160\.0\/(.*)$/); if (!m) return r.abort(); r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(path.join(TD, m[1].split('?')[0]), 'utf8') }); });
   await pg.route('**/index.html', r => { let h = fs.readFileSync(path.join(REPO, 'index.html'), 'utf8').replace(/,\s*"integrity": \{[^}]*\}/, ''); const i = h.lastIndexOf('</script>');
-    h = h.slice(0, i) + '\nwindow.__T = { Battle, DATA, NODE_BY_ID, game, Narrator, UI, SaveGame, Sfx, Campaign, startGame, Fow };\n' + h.slice(i);
+    h = h.slice(0, i) + '\nwindow.__T = { Battle, DATA, NODE_BY_ID, game, Narrator, UI, SaveGame, Sfx, Campaign, startGame, Fow, Settlements, WorldModels, OBJECT_KINDS };\n' + h.slice(i);
     // Draw only on demand: the software renderer is far too slow for a running loop.
     h = h.replace(/function frame\(now\) \{\s*requestAnimationFrame\(frame\);/, 'window.__frame = n => frame(n); function frame(now) {'); r.fulfill({ contentType: 'text/html', body: h }); });
   await pg.goto('file://' + REPO + '/index.html'); await pg.waitForFunction(() => window.__T && window.__T.game.view && window.__T.game.view.terrain, null, { timeout: 90000 }); await pg.waitForTimeout(1500);
@@ -19,7 +19,7 @@ const REPO = path.join(__dirname, '..', '..'), TD = process.env.THREE_DIR || '/h
     else { const n = T.NODE_BY_ID[AT]; game.view.cam.lookAtTile(n.q + (window.__off || [6, 3])[0], n.r + (window.__off || [6, 3])[1]); }
   }, [MODE, AT, process.env.OFF ? process.env.OFF.split(',').map(Number) : null]);
   for (const d of DS) {
-    const ms = await pg.evaluate(([d, YAW]) => { const T = window.__T; T.game.view.cam.distance = d; if (YAW != null) T.game.view.cam.yaw = YAW; let t = 0; for (let k = 0; k < 6; k++) { t = performance.now(); window.__frame(performance.now()); } const g = T.game.view.renderer.info.render; return { d, calls: g.calls, tris: g.triangles }; }, [d, process.env.YAW ? +process.env.YAW : null]);
+    const ms = await pg.evaluate(async ([d, YAW]) => { const T = window.__T; T.game.view.cam.distance = d; if (YAW != null) T.game.view.cam.yaw = YAW; let t = 0; for (let k = 0; k < 6; k++) { t = performance.now(); window.__frame(performance.now()); if (k === 1) await new Promise(r => setTimeout(r, 2500)); } const g = T.game.view.renderer.info.render; return { d, calls: g.calls, tris: g.triangles }; }, [d, process.env.YAW ? +process.env.YAW : null]);
     console.log(JSON.stringify(ms)); await pg.screenshot({ path: path.join(OUT, `${MODE}_${AT}_${d}.png`), timeout: 90000 });
   }
   console.log('errs', errs.slice(0, 6)); await br.close();
