@@ -381,9 +381,9 @@
      tools/make_version.py sets it from the content of each file. -->
 <script src="data/heightmap.js?v=deba3fbd"></script>
 <script src="data/world_data.js?v=681686b7"></script>
-<script src="data/world_objects.js?v=bed7b7aa"></script>
+<script src="data/world_objects.js?v=a1e19d7d"></script>
 <script src="data/world_models.js?v=8aa2cdca"></script>
-<script src="data/ground_textures.js?v=eec3e1e8"></script>
+<script src="data/ground_textures.js?v=13235cc0"></script>
 <script src="data/portraits.js?v=c1c36e4e"></script>
 <script src="data/ui_art.js?v=f9078787"></script>
 <script src="data/figure_styles.js?v=14e88520"></script>
@@ -513,7 +513,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 233, "date": "2026-12-25", "changes": [{"date": "25.12. 05:17", "text": "32 Ortsbilder neu: Lebende fliehen, kämpfen oder erschrecken sichtbar"}, {"date": "25.12. 03:52", "text": "Alle Gebäude der Weltkarte in 3D: Kloster, Windmühle, Steingräber, Hügelgrab, Steinkreis, Ruine"}, {"date": "25.12. 03:08", "text": "Arbeitsstand"}, {"date": "25.12. 03:08", "text": "3D-Gebäude auf der Weltkarte, weiche LOD-Übergänge"}, {"date": "25.12. 02:28", "text": "Arbeitsstand"}, {"date": "25.12. 02:28", "text": "Testbild entfernt"}, {"date": "25.12. 02:28", "text": "Neue Welt, erste Fassung: Bodentexturen, Bäume, Häuser, natürliche Farben, Grafik-Menü"}, {"date": "25.12. 02:00", "text": "Bild-Prompts Nr. 520 ff.: zweites Bild für alle übrigen Orte"}, {"date": "25.12. 01:57", "text": "Zugleiste im Kampf: eigener Rahmen für die aktive Einheit, flacher für die Nachrücker"}, {"date": "25.12. 01:39", "text": "Alle 69 Zinnfiguren eingebaut"}, {"date": "25.12. 01:37", "text": "37 Bild-Prompts für das zweite Bild je Ort"}, {"date": "25.12. 01:37", "text": "Bild-Prompts Nr. 483–519: zweites Bild je Ort"}]};
+const BUILD = {"version": 234, "date": "2026-12-25", "changes": [{"date": "25.12. 06:33", "text": "Welt, zweite Fassung: Felder, Waldboden, Tiere, tote Bäume, Kampffeld mit Bodentexturen"}, {"date": "25.12. 05:18", "text": "32 Ortsbilder neu: Lebende fliehen, kämpfen oder erschrecken sichtbar"}, {"date": "25.12. 03:52", "text": "Alle Gebäude der Weltkarte in 3D: Kloster, Windmühle, Steingräber, Hügelgrab, Steinkreis, Ruine"}, {"date": "25.12. 03:08", "text": "Arbeitsstand"}, {"date": "25.12. 03:08", "text": "3D-Gebäude auf der Weltkarte, weiche LOD-Übergänge"}, {"date": "25.12. 02:28", "text": "Arbeitsstand"}, {"date": "25.12. 02:28", "text": "Testbild entfernt"}, {"date": "25.12. 02:28", "text": "Neue Welt, erste Fassung: Bodentexturen, Bäume, Häuser, natürliche Farben, Grafik-Menü"}, {"date": "25.12. 02:00", "text": "Bild-Prompts Nr. 520 ff.: zweites Bild für alle übrigen Orte"}, {"date": "25.12. 01:57", "text": "Zugleiste im Kampf: eigener Rahmen für die aktive Einheit, flacher für die Nachrücker"}, {"date": "25.12. 01:39", "text": "Alle 69 Zinnfiguren eingebaut"}, {"date": "25.12. 01:37", "text": "37 Bild-Prompts für das zweite Bild je Ort"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -765,7 +765,7 @@ class WorldData {
 // maps (mesh, instanceId) back to the tile index for picking.
 // =============================================================================
 class TileRenderer {
-  constructor(scene, world) {
+  constructor(scene, world, ground) {
     this.world = world;
     this.radius = DATA.streaming.radius;
     this.capacity = (2 * this.radius + 1) ** 2;
@@ -781,6 +781,7 @@ class TileRenderer {
     const white = new THREE.Color(1, 1, 1);
     FLOOR_KEYS.forEach((key, fi) => {
       const mat = new THREE.MeshStandardMaterial({ color: DATA.floorTypes[key].color, roughness: 0.95, metalness: 0, flatShading: true });
+      if (ground) this.texture(mat, key, ground);
       const mesh = new THREE.InstancedMesh(geo, mat, this.capacity);
       mesh.setColorAt(0, white);                     // allocates instanceColor
       mesh.count = 0;
@@ -790,6 +791,20 @@ class TileRenderer {
       this.meshes.push(mesh);
       this.slots.push(new Int32Array(this.capacity));
     });
+  }
+  // Same ground textures as the world map, laid over the tiles by world position (borrowed ones tinted to the floor colour).
+  texture(mat, key, ground) {
+    const li = groundLayer(key, ground), a = ground.avg[li], c = new THREE.Color(DATA.floorTypes[key].color), lin = v => Math.pow(v, 2.2);
+    const tint = NATIVE_TEXTURE.has(key) || ground.names[li] === GROUND_EXTRA[key] ? new THREE.Vector3(1, 1, 1) : new THREE.Vector3(c.r / lin(a[0]), c.g / lin(a[1]), c.b / lin(a[2]));
+    mat.onBeforeCompile = sh => {
+      Object.assign(sh.uniforms, { groundTex: { value: ground.tex }, groundLayer: { value: li }, groundTint: { value: tint } });
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vGround;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvGround = (modelMatrix * instanceMatrix * vec4(position, 1.0)).xyz;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vGround; uniform highp sampler2DArray groundTex; uniform float groundLayer; uniform vec3 groundTint;')
+        .replace('#include <color_fragment>', `#include <color_fragment>
+          vec3 gt = pow(texture(groundTex, vec3((vGround.xz + vGround.y * vec2(0.6, 0.3)) / 20.0, groundLayer)).rgb, vec3(2.2)) * groundTint * 1.3;
+          diffuseColor.rgb = gt * diffuseColor.rgb / max(diffuse, vec3(1e-3));`);      // keeps brightness per tile
+    };
+    mat.customProgramCacheKey = () => 'ground';
   }
   // Called each frame with the pivot tile; rebuilds when it changed.
   update(q, r, force = false) {
@@ -1060,6 +1075,9 @@ const GROUND_TEXTURE_FOR = {
   RAW_STONE: 'RawStone', COBBLESTONE: 'RawStone', STONE_FLOOR: 'RawStone', WOOD_FLOOR: 'DryEarth',
   HOLY_GROUND: 'GrassShort', GRAVEYARD_GROUND: 'DryEarth', PAGAN_GROUND: 'GrassTall'
 };
+// Textures of their own that may be missing in older data files (then the one above is used).
+const GROUND_EXTRA = { COBBLESTONE: 'Kopfstein', STONE_FLOOR: 'Steinboden', WOOD_FLOOR: 'Holzboden', GRAVEYARD_GROUND: 'Friedhof' };
+const groundLayer = (key, ground) => { const i = ground.names.indexOf(GROUND_EXTRA[key]); return i >= 0 ? i : Math.max(0, ground.names.indexOf(GROUND_TEXTURE_FOR[key] || 'GrassShort')); };
 const NATIVE_TEXTURE = new Set(['WATT', 'GRAVEL', 'SHALLOW_WATER', 'DEEP_WATER', 'SAND', 'WET_EARTH', 'MUD', 'BOG', 'SWAMP', 'GRASS_SHORT', 'GRASS_TALL', 'HEATHER', 'DRY_EARTH', 'RAW_STONE']);
 
 // World position of heightmap point (q, r). Odd hex columns are shifted by half a row;
@@ -1102,9 +1120,9 @@ class TerrainRenderer {
     const layer = [], tint = [];
     const lin = c => Math.pow(c, 2.2);
     FLOOR_KEYS.forEach(key => {
-      const li = ground.names.indexOf(GROUND_TEXTURE_FOR[key] || 'GrassShort');
+      const li = groundLayer(key, ground);
       layer.push(li);
-      if (NATIVE_TEXTURE.has(key)) { tint.push(new THREE.Vector3(1, 1, 1)); return; }
+      if (NATIVE_TEXTURE.has(key) || ground.names[li] === GROUND_EXTRA[key]) { tint.push(new THREE.Vector3(1, 1, 1)); return; }
       const fc = new THREE.Color(DATA.floorTypes[key].color), a = ground.avg[li];   // fc is linear already
       tint.push(new THREE.Vector3(fc.r / lin(a[0]), fc.g / lin(a[1]), fc.b / lin(a[2])));
     });
@@ -1122,7 +1140,9 @@ class TerrainRenderer {
     this.uniforms = {
       hTex: { value: hTex }, fTex: { value: fTex }, groundTex: { value: ground.tex }, bTex: { value: (Blight.init(), Blight.tex) },
       wTex: (Fow.init(), Fow.uniforms.fowTex), fowOn: Fow.uniforms.fowOn,
-      deadLayer: { value: ['DryEarth', 'Swamp', 'Mud'].map(n => Math.max(0, ground.names.indexOf(n))) },
+      deadLayer: { value: [ground.names.includes('Totland') ? 'Totland' : 'DryEarth', 'Swamp', 'Mud'].map(n => Math.max(0, ground.names.indexOf(n))) },
+      // Dry earth is farmland: parcels of fallow land, ploughed field and corn. Tall grass gets patches of forest floor.
+      fieldFloor: { value: FLOOR_KEYS.indexOf('DRY_EARTH') }, woodFloor: { value: FLOOR_KEYS.indexOf('GRASS_TALL') }, extra: { value: ['Acker', 'Kornfeld', 'Waldboden'].map(n => ground.names.indexOf(n)) },
       layer: { value: layer }, tint: { value: tint },
       center: { value: new THREE.Vector2() }, stride: { value: 1 }, morph: { value: 0 }, mapSize: { value: new THREE.Vector2(WIDTH, HEIGHT) },
       spacing: { value: new THREE.Vector3(COL_SPACING, ROW_SPACING, INRADIUS / 2) },
@@ -1161,7 +1181,7 @@ class TerrainRenderer {
         layout(location = 0) out vec4 pc_fragColor;
         #define gl_FragColor pc_fragColor
         uniform sampler2D fTex, bTex, wTex; uniform float fowOn; uniform sampler2DArray groundTex; uniform int deadLayer[3];
-        uniform int layer[${FLOOR_KEYS.length}]; uniform vec3 tint[${FLOOR_KEYS.length}];
+        uniform int fieldFloor, woodFloor, extra[3]; uniform int layer[${FLOOR_KEYS.length}]; uniform vec3 tint[${FLOOR_KEYS.length}];
         uniform vec2 mapSize; uniform float uvScale;
         uniform vec3 sunDir, sunColor, skyColor, groundColor, fogColor; uniform float fogDensity;
         in vec2 vTile; in vec3 vWorld; in vec3 vNormal; in float vDepth;
@@ -1182,6 +1202,10 @@ class TerrainRenderer {
             if (w <= 0.0) continue;
             int f = int(texelFetch(fTex, clamp(ivec2(n), ivec2(0), ivec2(mapSize) - 1), 0).r * 255.0 + 0.5);
             vec3 tc = pow(texture(groundTex, vec3(uv, float(layer[f]))).rgb, vec3(2.2)) * tint[f];
+            if (f == fieldFloor && extra[1] >= 0) {
+              vec2 lot = floor((vTile + vec2(vnoise(vTile * 0.12), vnoise(vTile * 0.12 + 5.0)) * 3.0) / vec2(9.0, 6.0)); float k = hash(lot + 3.3);
+              if (k > 0.45) tc = pow(texture(groundTex, vec3(k > 0.72 ? uv * 2.3 : uv.yx * 1.4, float(k > 0.72 ? extra[1] : extra[0]))).rgb, vec3(2.2));
+            } else if (f == woodFloor && extra[2] >= 0) tc = mix(tc, pow(texture(groundTex, vec3(uv, float(extra[2]))).rgb, vec3(2.2)), smoothstep(0.5, 0.75, vnoise(vTile * 0.16 + 21.0)));
             col += w * tc; wsum += w;
           }
           col /= max(wsum, 1e-4);
@@ -1322,26 +1346,27 @@ const OBJECT_KINDS = {
   findling: [2.6, 0.7, 1], steine: [1.9, 0.5, 0], stumpf: [1.7, 0.5, 0], stamm: [3.6, 0.5, 0], heuhaufen: [2.9, 0.7, 1], garben: [2.4, 0.5, 1],
   toteiche: [6.6, 0.7, 1], totbusch: [2.4, 0.4, 0], totgras: [1.7, 0.1, 0], grabstein: [2.2, 0.5, 1], totstamm: [3.4, 0.5, 0],
   schafe: [3, 0.6, 1], kuehe: [3.6, 0.6, 1], hirsche: [3.2, 0.5, 1], pferde: [3.6, 0.6, 1], hecke: [3.4, 0.7, 1], apfelbaum: [4.6, 0.8, 1], kopfweide: [4.6, 0.8, 1], moortuempel: [3.6, 0, 0],
-  karren: [2.8, 0.6, 1], holzstapel: [2.6, 0.6, 1], bienenkoerbe: [2.4, 0.5, 1], vogelscheuche: [2.6, 0.4, 1], meiler: [3.4, 0.7, 1], zaun: [3, 0.4, 1], wegkreuz: [2.8, 0.4, 1], galgen: [3.6, 0.5, 1], brunnen: [2.4, 0.6, 1]
+  karren: [2.8, 0.6, 1], holzstapel: [2.6, 0.6, 1], bienenkoerbe: [2.4, 0.5, 1], vogelscheuche: [2.6, 0.4, 1], meiler: [3.4, 0.7, 1], zaun: [3, 0.4, 1], kogge: [8, 0, 1], fischerboot: [3.2, 0, 1], wegkreuz: [2.8, 0.4, 1], galgen: [3.6, 0.5, 1], brunnen: [2.4, 0.6, 1]
 };
 // Objects per tile (expected value) by floor type; `!wood` marks trees that follow the wood pattern (groves and clearings).
 const OBJECT_RULES = {
   GRASS_TALL:   { kiefer: 0.9, fichte: 0.7, eiche: 0.7, buche: 0.9, birke: 0.25, busch: 0.35, farn: 0.8, gras: 0.6, stumpf: 0.05, stamm: 0.05, blumen: 0.1, hirsche: 0.012, holzstapel: 0.015, meiler: 0.004 },
-  GRASS_SHORT:  { gras: 1.5, blumen: 0.45, busch: 0.14, eiche: 0.05, birke: 0.05, buche: 0.03, weide: 0.02, heuhaufen: 0.03, steine: 0.03, hecke: 0.06, apfelbaum: 0.03, kuehe: 0.018, pferde: 0.008, zaun: 0.02, wegkreuz: 0.003 },
+  GRASS_SHORT:  { gras: 1.5, blumen: 0.45, busch: 0.14, eiche: 0.05, birke: 0.05, buche: 0.03, weide: 0.02, heuhaufen: 0.03, steine: 0.03, apfelbaum: 0.03, kuehe: 0.018, pferde: 0.008, wegkreuz: 0.003 },
   HEATHER:      { heidekraut: 2.4, wacholder: 0.3, gras: 0.35, ginster: 0.04, birke: 0.07, kiefer: 0.07, findling: 0.04, steine: 0.04, schafe: 0.022, bienenkoerbe: 0.008 },
   BOG:          { gras: 0.9, schilf: 0.45, birke: 0.1, busch: 0.1, toteiche: 0.02, stamm: 0.03, moortuempel: 0.12 },
   SWAMP:        { schilf: 1.0, gras: 0.6, erle: 0.4, weide: 0.08, busch: 0.1, stamm: 0.04 },
   WET_EARTH:    { gras: 1.4, schilf: 0.2, blumen: 0.25, busch: 0.12, erle: 0.07, weide: 0.07, kopfweide: 0.07, kuehe: 0.02 },
   MUD:          { schilf: 0.45, gras: 0.5 },
   SAND:         { gras: 0.5, heidekraut: 0.2, ginster: 0.07, kiefer: 0.06, steine: 0.05 },
-  DRY_EARTH:    { gras: 0.8, garben: 0.16, blumen: 0.2, busch: 0.08, heuhaufen: 0.04, eiche: 0.04, steine: 0.05, hecke: 0.06, vogelscheuche: 0.015, karren: 0.008, zaun: 0.02 },
+  DRY_EARTH:    { gras: 0.8, garben: 0.16, blumen: 0.2, busch: 0.08, heuhaufen: 0.04, eiche: 0.04, steine: 0.05, vogelscheuche: 0.015, karren: 0.008 },
   GRAVEL:       { gras: 0.5, steine: 0.3, fichte: 0.35, kiefer: 0.2, findling: 0.09, busch: 0.1 },
   RAW_STONE:    { fichte: 0.55, findling: 0.3, steine: 0.35, gras: 0.3, farn: 0.1, toteiche: 0.02 },
+  DEEP_WATER: { kogge: 0.0016, fischerboot: 0.002 }, SHALLOW_WATER: { fischerboot: 0.004, schilf: 0.02 },
   PAGAN_GROUND: { findling: 0.2, wacholder: 0.2, heidekraut: 0.6 }, GRAVEYARD_GROUND: { busch: 0.1, grabstein: 0.3 }
 };
 const CONIFER = new Set(['kiefer', 'fichte']), BROADLEAF = new Set(['eiche', 'buche']);
 // Blighted land: trees die first, small plants wither.
-const DEAD_OBJECT = { kiefer: 'toteiche', fichte: 'toteiche', eiche: 'toteiche', buche: 'toteiche', birke: 'toteiche', erle: 'toteiche', weide: 'toteiche', wacholder: 'totbusch', busch: 'totbusch', ginster: 'totbusch', heidekraut: 'totbusch', farn: 'totgras', gras: 'totgras', blumen: 'totgras', schilf: 'totgras', heuhaufen: 'totgras', garben: 'totgras', stamm: 'totstamm', stumpf: 'totstamm', apfelbaum: 'toteiche', kopfweide: 'toteiche', hecke: 'totbusch', schafe: 'totgras', kuehe: 'totgras', hirsche: 'totgras', pferde: 'totgras' };
+const DEAD_OBJECT = { kiefer: 'toteiche', fichte: 'toteiche', eiche: 'toteiche', buche: 'toteiche', birke: 'toteiche', erle: 'toteiche', weide: 'toteiche', wacholder: 'totbusch', busch: 'totbusch', ginster: 'totbusch', heidekraut: 'totbusch', farn: 'totgras', gras: 'totgras', blumen: 'totgras', schilf: 'totgras', heuhaufen: 'totgras', garben: 'totgras', stamm: 'totstamm', stumpf: 'totstamm', apfelbaum: 'toteiche', kopfweide: 'toteiche', hecke: 'totbusch', schafe: 'totgras', kuehe: 'totgras', hirsche: 'totgras', pferde: 'totgras', bienenkoerbe: 'totstamm', holzstapel: 'totstamm', karren: 'totstamm', meiler: 'totstamm', vogelscheuche: 'totbusch' };
 // Level of detail: up to LOD_NEAR every object is drawn, beyond that their share falls with (LOD_NEAR / distance) ^ LOD_POWER.
 const LOD_NEAR = 190, LOD_POWER = 1.15, LOD_RADIUS = 88;      // radius of the overgrown land in tiles (up to ZOOM_NEAR, then growing with the distance)
 const OBJECT_SPILL = 0.08, OBJECT_SPILL_RADIUS = 2;      // share of tiles that borrow a neighbour's floor type, so borders are ragged
@@ -1574,8 +1599,9 @@ class VegetationRenderer {
   }
   put(out, kind, q, r, s, seed, rank, bl) {
     const layer = WorldSprites.layer(kind, hash2(q, r, seed + 4)); if (layer < 0) return;
-    const x = (q + (hash2(q, r, seed + 1.3) - 0.5) * 1.1 * s) * COL_SPACING, z = (r + (hash2(q, r, seed + 2.3) - 0.5) * 1.1 * s) * ROW_SPACING + INRADIUS / 2, y = this.world.surfaceAt(x, z);
-    if (y < HEX.waterLevel + 0.12) return;              // nothing in the water
+    const x = (q + (hash2(q, r, seed + 1.3) - 0.5) * 1.1 * s) * COL_SPACING, z = (r + (hash2(q, r, seed + 2.3) - 0.5) * 1.1 * s) * ROW_SPACING + INRADIUS / 2, ship = kind === 'kogge' || kind === 'fischerboot'; let y = this.world.surfaceAt(x, z);
+    if (ship ? y > HEX.waterLevel - 0.25 : y < HEX.waterLevel + 0.12) return;      // boats on the water, everything else on land
+    if (ship) y = HEX.waterLevel;
     const K = OBJECT_KINDS[kind];
     out.push(x, y, z, K[0] * (0.6 + hash2(q, r, seed + 3.3) * 0.75), layer, (0.86 + hash2(q, r, seed + 4.3) * 0.28) * (1 - bl * 0.25) + 4 * Math.floor(rank * 255.9), hash2(q, r, seed + 5.3) < 0.5 ? 1 : 0, K[2] ? K[1] : -Math.max(0.01, K[1]));
   }
@@ -1718,7 +1744,7 @@ function initScene(ground) {
   v.scene.add(water);
   v.water = water;
 
-  v.tiles = new TileRenderer(v.scene, game.world);
+  v.tiles = new TileRenderer(v.scene, game.world, ground);
   v.terrain = new TerrainRenderer(v.scene, game.world, ground);
   { const u = v.terrain.uniforms; v.vegetation = new VegetationRenderer(v.scene, game.world, v.light = { sunDir: u.sunDir, sunColor: u.sunColor, skyColor: u.skyColor, groundColor: u.groundColor, fogColor: u.fogColor, fogDensity: u.fogDensity }); }
   v.cam = new CameraController(v.camera);
@@ -3281,13 +3307,16 @@ const Settlements = {
     // Houses spread evenly on rings with some disorder, leaving the middle free.
     const spread = (n, r0, r1, kinds, k0) => { for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, rr = Math.sqrt(r0 * r0 + (r1 * r1 - r0 * r0) * t), a = i * 2.39996 + rnd(k0) * 6.28 + (rnd(k0 + i * 3 + 1) - 0.5) * 0.5; add(kinds[Math.floor(rnd(k0 + i * 3 + 2) * kinds.length)], Math.cos(a) * rr, Math.sin(a) * rr, 0.88 + rnd(k0 + i * 3 + 3) * 0.24); } };
     const trees = (n, r) => { for (let i = 0; i < n; i++) { const a = rnd(700 + i) * 6.28; add(['eiche', 'buche', 'birke', 'busch', 'heuhaufen'][Math.floor(rnd(730 + i) * 5)], Math.cos(a) * r * (0.9 + rnd(760 + i) * 0.35), Math.sin(a) * r * (0.9 + rnd(760 + i) * 0.35), 0.7); } };
+    // Things standing around a place: carts, wood, bee hives, fences.
+    const yard = (n, r) => { for (let i = 0; i < n; i++) { const a = rnd(800 + i) * 6.28; add(['karren', 'holzstapel', 'bienenkoerbe', 'zaun', 'heuhaufen'][Math.floor(rnd(830 + i) * 5)], Math.cos(a) * r, Math.sin(a) * r, 0.9); } };
     if (node.type === 'PHYLACTERY') { add('huegelgrab', 0, 0); add('findling', -7, 3); add('findling', 7, 2); add('wacholder', -6, -4); add('wacholder', 6, -5); }
     else if (node.type === 'MYTHIC') { add('steinkreis', 0, 0, 0.8 + size / 80); add('grosssteingrab', 6 + size / 16, 2); if (size >= 32) add('grosssteingrab', -6 - size / 16, -2, 0.8); add('findling', -4, 6); add('findling', 5, -6); trees(4, 9 + size / 10); }
     else if (node.type === 'CHRISTIAN') { add('kloster', 0, 0, size >= 64 ? 1.25 : 1); const n = size >= 64 ? 26 : size >= 32 ? 12 : 4; spread(n, 6, size >= 64 ? 15.5 : size >= 32 ? 9.8 : 7.5, size >= 32 ? ['stadthaus', 'hof', 'stadthaus'] : ['hof', 'kate'], 20); trees(5, size >= 64 ? 20 : size >= 32 ? 14 : 9); }
-    else if (node.type === 'VILLAGE') { if (rnd(1) < 0.75) add('dorfkirche', 0, -1); spread(6, 4.4, 8, ['hof', 'kate', 'hof'], 20); if (rnd(2) < 0.35) add('windmuehle', -9.5, -4.5); trees(4, 9.5); }
+    else if (node.type === 'VILLAGE') { if (rnd(1) < 0.75) add('dorfkirche', 0, -1); spread(6, 4.4, 8, ['hof', 'kate', 'hof'], 20); if (rnd(2) < 0.35) add('windmuehle', -9.5, -4.5); trees(4, 9.5); add('brunnen', 2.6, 3.4); yard(3, 10.5);; }
     else { const n = size >= 64 ? 34 : size >= 32 ? 16 : 7;
       if (size >= 32) { add('stadtkirche', 0, 0, size >= 64 ? 1.25 : 1); spread(n, 5, size >= 64 ? 18 : 11, ['stadthaus', 'stadthaus', 'hof'], 20); if (size >= 64) { add('dorfkirche', 9, 5, 1.2); add('burg', -11, -5, 0.8); } }
       else { add('burg', 0, -2, 0.85); spread(n, 5.6, 9, ['hof', 'kate', 'stadthaus'], 20); }
+      yard(4, size >= 64 ? 22.5 : size >= 32 ? 15.5 : 11);
       add('windmuehle', size >= 64 ? 23 : size >= 32 ? 16 : 10.5, -4); trees(6, size >= 64 ? 23 : size >= 32 ? 16 : 10); }
     return out;
   },
@@ -4436,10 +4465,15 @@ const FigureStyle = {
   // Pewter: a light wash in the color of the side.
   tint(u, body) {
     if (this.get() !== 'pewter' || !this.pewter[u.type]) return;
-    body.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.color.lerp(new THREE.Color(this.sideColor(u)), 0.3); } });
+    body.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.color.lerp(new THREE.Color(this.sideColor(u)), 0.22).multiplyScalar(1.7); } });
   },
   turn(u, yaw) {
-    const c = u.view.body.userData.card; if (!c) return;
+    const c = u.view.body.userData.card;
+    if (!c) {      // pewter grows with the distance like cardboard
+      if (!u.view.styled) return; const b = u.view.body, f = Math.min(2.6, Math.max(1, game.view.cam.distance / (this.FAR * 0.55)));
+      if (b.userData.far !== f) { b.userData.top = b.userData.top || u.view.label.position.y - b.userData.y0; b.userData.far = f; b.scale.setScalar(b.userData.s0 * f); u.view.label.position.y = b.userData.y0 + b.userData.top * f; }
+      return;
+    }
     const a = u.view.body.rotation.y - yaw, side = Math.sin(a);
     c.pivot.rotation.y = -a;
     const back = Math.cos(a) < (c.away ? 0.05 : -0.15);      // small hysteresis against flicker
@@ -5296,7 +5330,7 @@ const BattleView = {
       const body = u.view.body, ph = u.id * 1.7, wounded = topHp(u) / u.def.hp < 0.35 || stackCount(u) <= u.startCount * 0.3;
       const speed = wounded ? 0.8 : 1.6, amp = u.def.flying ? 0.18 : 0.035;
       body.position.y = body.userData.y0 + Math.sin(t * speed + ph) * amp - (wounded ? 0.08 : 0);
-      body.scale.y = body.userData.s0 * (1 + 0.012 * Math.sin(t * speed * 1.3 + ph));
+      body.scale.y = body.userData.s0 * (body.userData.card ? 1 : body.userData.far || 1) * (1 + 0.012 * Math.sin(t * speed * 1.3 + ph));
       FigureStyle.turn(u, game.view.cam.yaw);
       body.rotation.z = wounded ? 0.1 * Math.sin(t * 0.7 + ph) : 0;
       // Stench: rising, drifting puffs over strongly smelling units (scent 3+), blown by the wind.

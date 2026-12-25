@@ -13,11 +13,13 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEX = ["Sand", "WetEarth", "GrassShort", "DryEarth", "Heather", "Bog", "Swamp", "GrassTall", "RawStone", "Mud", "Gravel", "Watt"]
+EXTRA = ["Acker", "Kornfeld", "Waldboden", "Kopfstein", "Steinboden", "Holzboden", "Friedhof", "Totland"]      # used when there
 PICK = json.load(open(os.path.join(ROOT, "tools", "world_art_pick.json"))) if os.path.exists(os.path.join(ROOT, "tools", "world_art_pick.json")) else {}
 SIZE, CELL = 512, 256
 # Average colour (sRGB) every ground texture is pulled to, and how much of its own colour contrast stays: natural, and fitting together.
 TONE = {"Sand": (188, 170, 132), "WetEarth": (112, 116, 70), "GrassShort": (116, 128, 70), "GrassTall": (82, 98, 52), "DryEarth": (158, 138, 96), "Heather": (118, 102, 88),
-        "Bog": (92, 90, 60), "Swamp": (78, 88, 56), "RawStone": (130, 128, 122), "Mud": (104, 88, 68), "Gravel": (142, 134, 118), "Watt": (138, 130, 114)}
+        "Bog": (92, 90, 60), "Swamp": (78, 88, 56), "RawStone": (130, 128, 122), "Mud": (104, 88, 68), "Gravel": (142, 134, 118), "Watt": (138, 130, 114),
+        "Acker": (116, 94, 68), "Kornfeld": (170, 150, 98), "Waldboden": (96, 82, 58), "Kopfstein": (122, 116, 108), "Steinboden": (148, 142, 130), "Holzboden": (128, 98, 66), "Friedhof": (92, 86, 68), "Totland": (98, 92, 84)}
 
 
 def tone(rgb, name):
@@ -101,13 +103,13 @@ def main(src, sheet=None):
         m = re.match(r"Nr_(tex|obj)_(\w+)_([a-z])\.jpg$", os.path.basename(f))
         if m: files.setdefault((m[1], m[2]), {})[m[3]] = f      # "eiche2" is a second look of "eiche"
     tex, tiles = [], []
-    for n in TEX:
+    for n in TEX + EXTRA:
         v = files.get(("tex", n))
-        if not v: print("missing texture", n); continue
+        if not v: print("missing texture", n) if n in TEX else None; continue
         im = seamless(cv2.resize(cv2.imread(v.get(PICK.get(n, "a"), sorted(v.values())[0])), (SIZE, SIZE), interpolation=cv2.INTER_AREA))[..., ::-1]
         im = tone(im, n)
         tex.append({"name": n, "src": uri(im, "JPEG", quality=82)}); tiles.append((n, im))
-    if len(tex) == len(TEX):
+    if len(tex) >= len(TEX) and all(files.get(("tex", n)) for n in TEX):
         open(os.path.join(ROOT, "data", "ground_textures.js"), "w").write("// Ground textures of the world map (tools/build_world_art.py), embedded so WebGL can use them from file://.\n"
             f"window.HARMBRINGER_GROUND = {{ size: {SIZE}, textures: {json.dumps(tex)} }};\n")
     cells, shown = [], []
