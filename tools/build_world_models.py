@@ -16,9 +16,11 @@ TYPES = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 N = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
 # Models that are not good enough, and turns in degrees.
 SKIP = {"eiche_a", "steine_a", "buche_a", "kiefer_a", "kogge_a", "karren_b", "holzstapel_b", "heuhaufen_b", "bienenkoerbe_b", "wegkreuz_b"}      # leaves and loose heaps collapse in TRELLIS.2: trees stay pictures
+SKIP |= {"w_brandenburg_a", "w_wernigerode_a", "w_stralsund_a", "k_flechtzaun_a", "k_barrikade_a", "ruine_b", "u_beinhaus_a", "u_totenkapelle_a", "klippe_a"}      # broken backs, open roofs, fused with the ground
+SKIP |= {"k_palisade_a", "k_katapult_a"}      # good, but not used in the game yet
 TURN = {}
 # Share of the own saturation that stays, and warmth of dark surfaces (thatch).
-SAT = {"stadthaus": .68, "stadtkirche": .8, "stadttor": .75, "rathaus": .6, "burg": .75, "huegelgrab": .55, "findling": .5, "grosssteingrab": .7}; WARM = {"hof": (1.2, 1.08, .9), "dorfkirche": (1.12, 1.04, .92), "rathaus": (1.2, 1.14, .84), "hallenhaus": (1.3, 1.17, .92), "salzhaus": (1.25, 1.14, .92), "scheune": (1.25, 1.14, .92), "blockhaus": (1.22, 1.1, .88), "fischerhuette": (1.2, 1.1, .92), "wassermuehle": (1.18, 1.08, .92), "hafenkran": (1.15, 1.06, .92), "fischerboot": (1.4, 1.2, 1.0), "kloster": (1.42, 1.27, 1.02), "huegelgrab": (1.0, 1.04, .86)}
+SAT = {"hof_c": .5, "w_schwerin": .7, "w_celle": .7, "u_knochenturm": .6, "stadthaus": .68, "stadtkirche": .8, "stadttor": .75, "rathaus": .6, "burg": .75, "huegelgrab": .55, "findling": .5, "grosssteingrab": .7}; WARM = {"hof": (1.2, 1.08, .9), "dorfkirche": (1.12, 1.04, .92), "rathaus": (1.2, 1.14, .84), "hallenhaus": (1.3, 1.17, .92), "salzhaus": (1.25, 1.14, .92), "scheune": (1.25, 1.14, .92), "blockhaus": (1.22, 1.1, .88), "fischerhuette": (1.2, 1.1, .92), "wassermuehle": (1.18, 1.08, .92), "hafenkran": (1.15, 1.06, .92), "fischerboot": (1.4, 1.2, 1.0), "kloster": (1.42, 1.27, 1.02), "huegelgrab": (1.0, 1.04, .86)}
 
 
 def load(path):
@@ -44,7 +46,8 @@ def b64(a): return base64.b64encode(a.tobytes()).decode()
 def main(src):
     folder = os.path.join(ROOT, "data", "models"); os.makedirs(folder, exist_ok=True)
     for f in sorted(glob.glob(os.path.join(src, "3d_obj_*_[a-z]_*.glb"))):
-        m = re.match(r"3d_obj_(\w+)_([a-z])_\d+_\.glb$", os.path.basename(f)); key = m[1] + "_" + m[2]
+        m = re.match(r"3d_obj_(\w+)_([a-z])_\d+_\.glb$", os.path.basename(f)); more = re.match(r"(\w+)_([a-z])\d?$", m[1])      # hof_c_a = third look of "hof"
+        m = [0, more[1], more[2]] if more else [0, m[1], m[2]]; key = m[1] + "_" + m[2]
         if key in SKIP: continue
         p, uv, idx, img = load(f)
         t = np.radians(TURN.get(key, 0)); p = p @ np.array([[np.cos(t), 0, -np.sin(t)], [0, 1, 0], [np.sin(t), 0, np.cos(t)]])
@@ -65,7 +68,7 @@ def main(src):
             tris.append(row)
         V = np.array(verts); assert len(V) < 65536, key
         t = np.asarray(img.resize((TEX, TEX), Image.LANCZOS)).astype(np.float32); t[..., 2] = np.minimum(t[..., 2], np.minimum((t[..., 0] + t[..., 1]) / 2 * 1.04, t[..., 1] * 1.03))      # the blue picture ground colours what the model had to guess
-        g = t.mean(-1, keepdims=True); t = g + (t - g) * SAT.get(m[1], .95); t *= 1 + (np.array(WARM.get(m[1], (1, 1, 1))) - 1) * np.clip((165 - g) / 60, 0, 1)
+        g = t.mean(-1, keepdims=True); t = g + (t - g) * SAT.get(key, SAT.get(m[1], .95)); t *= 1 + (np.array(WARM.get(m[1], (1, 1, 1))) - 1) * np.clip((165 - g) / 60, 0, 1)
         img = Image.fromarray(np.clip(t, 0, 255).astype(np.uint8)); o = io.BytesIO(); img.save(o, "JPEG", quality=84)
         small = len(tris) < 2000; img = img.resize((TEX // 2,) * 2, Image.LANCZOS) if small else img; o = io.BytesIO(); img.save(o, "JPEG", quality=82)
         d = ({"kind": m[1], "v": m[2], "h": round(float(p[:, 1].max()), 3), "tris": len(tris),

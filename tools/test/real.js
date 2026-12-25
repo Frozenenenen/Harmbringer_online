@@ -6,7 +6,7 @@ const REPO = path.join(__dirname, '..', '..'), TD = process.env.THREE_DIR || '/h
 (async () => {
   const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), pg = await br.newPage({ viewport: { width: 1280, height: 720 } }); const errs = [];
   pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 600)); });
-  await pg.addInitScript(s => { localStorage.setItem('hb_figures', s); }, STYLE);
+  await pg.addInitScript(s => { localStorage.setItem('hb_figures', s); }, STYLE); if (process.env.TOT) await pg.addInitScript(() => { window.__dead = true; });      // TOT=1: the place belongs to the undead
   await pg.route(/^https:/, r => { const u = r.request().url(), m = u.match(/three@0\.160\.0\/(.*)$/); if (!m) return r.abort(); r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(path.join(TD, m[1].split('?')[0]), 'utf8') }); });
   await pg.route('**/index.html', r => { let h = fs.readFileSync(path.join(REPO, 'index.html'), 'utf8').replace(/,\s*"integrity": \{[^}]*\}/, ''); const i = h.lastIndexOf('</script>');
     h = h.slice(0, i) + '\nwindow.__T = { Battle, DATA, NODE_BY_ID, game, Narrator, UI, SaveGame, Sfx, Campaign, startGame, Fow, Settlements, WorldModels, OBJECT_KINDS };\n' + h.slice(i);
@@ -16,7 +16,7 @@ const REPO = path.join(__dirname, '..', '..'), TD = process.env.THREE_DIR || '/h
   await pg.evaluate(async ([MODE, AT, OFF]) => { const T = window.__T, { game, DATA } = T; T.Narrator.hint = T.Narrator.say = T.Narrator.speak = () => {}; T.SaveGame.save = () => {}; T.Sfx.muted = true; window.__forceArrival = 'SURPRISE'; window.__fillNow = true; window.__off = OFF;
     T.startGame(T.Campaign.create()); T.UI.closeModal(); T.Fow.off = true; const c = game.campaign; c.debugNoFog = true; document.getElementById('modal').classList.add('hidden');
     if (MODE === 'kampf') { const mk = (t, n) => Array(n).fill(0).map(() => ({ type: t, hp: DATA.units[t].hp })); c.army = [{ type: 'lich', hp: 60 }, ...mk('ghul', 12), ...mk('skelett', 8), ...mk('bogner', 6), ...mk('leichenhund', 4)]; c.nodeId = AT; await T.Battle.start(T.NODE_BY_ID[AT]); }
-    else { const n = T.NODE_BY_ID[AT]; game.view.cam.lookAtTile(n.q + (window.__off || [6, 3])[0], n.r + (window.__off || [6, 3])[1]); }
+    else { const n = T.NODE_BY_ID[AT]; if (window.__dead) { c.owners[AT] = 'UNDEAD'; T.Settlements.sync(); } game.view.cam.lookAtTile(n.q + (window.__off || [6, 3])[0], n.r + (window.__off || [6, 3])[1]); }
   }, [MODE, AT, process.env.OFF ? process.env.OFF.split(',').map(Number) : null]);
   for (const d of DS) {
     const ms = await pg.evaluate(async ([d, YAW]) => { const T = window.__T; T.game.view.cam.distance = d; if (YAW != null) T.game.view.cam.yaw = YAW; let t = 0; for (let k = 0; k < 6; k++) { t = performance.now(); window.__frame(performance.now()); if (k === 1) await new Promise(r => setTimeout(r, 2500)); } const g = T.game.view.renderer.info.render; return { d, calls: g.calls, tris: g.triangles }; }, [d, process.env.YAW ? +process.env.YAW : null]);
