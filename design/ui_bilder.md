@@ -893,7 +893,7 @@ A crowd of skeletons with spears, seen from behind, gathers on a narrow strip of
 Verwendung: Erster Angriff auf Köthen (Dorf, 16×16)
 
 ```
-A row of skeletons walks through high wheat toward the viewer from the far side of a field. In the foreground three living reapers in linen shirts and straw hats stand still with their scythes, seen from behind. Summer evening, viewpoint: in the wheat field at eye level, a small castle and town on the flat plain behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+Three living reapers in linen shirts flee through high wheat toward the viewer, straw hats flying off, one still holds his scythe and swings it back at a skeleton that is grabbing his shirt. A long row of skeletons with scythes mows its way through the wheat right behind them. Summer evening, viewpoint: in the wheat field at eye level, a small castle and a town on the flat plain behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 165 · `story/ort_dessau.jpg` · 21:9
@@ -928,7 +928,7 @@ Skeletons stand in flat wooden punts and push them with long poles through the r
 Verwendung: Erster Angriff auf Eisleben (Dorf, 16×16)
 
 ```
-A living bearded miner in a hooded smock has just broken a hole through a rock wall with his pickaxe; through the hole skulls and bony hands reach out at him from the darkness. He starts back. On a ledge stands a small open clay oil lamp with a bare flame. Viewpoint: in a low mining tunnel with timber props at eye level, seen from the side, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+A living bearded miner in a hooded smock falls backwards in terror, his pickaxe dropped, one arm raised in front of his face; from a hole he has just broken into the rock wall skeletons force their way out, bony hands clutch his sleeve and his hood. On a ledge an open clay oil lamp with a bare flame throws long shadows. Viewpoint: in a low mining tunnel with timber props at eye level, seen from the side, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
 ```
 
 #### Nr. 170 · `story/ort_potsdam.jpg` · 21:9
@@ -991,7 +991,7 @@ Skeletons enter a medieval salt-works yard from the left and carry off sacks of 
 Verwendung: Erster Angriff auf Berlin (Stadt, 64×64)
 
 ```
-A column of skeletons with spears, seen from behind, marches over a wooden bridge toward a town gate. On the river beside the bridge two living fishermen in small boats look up in alarm. Dawn, viewpoint: on the bridge at eye level, two small medieval brick towns with church towers on either bank, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+In the foreground two living fishermen row away from a wooden bridge as fast as they can, bent hard over their oars, looking up over their shoulders with horror; a skeleton has fallen or jumped from the bridge and clings to the stern of their boat. Above them a column of skeletons with spears marches over the bridge toward a town gate where people run. Dawn, viewpoint: on the river at water level close to the boat, two small medieval brick towns with church towers on either bank, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 179 · `story/ort_delitzsch.jpg` · 21:9
@@ -1068,7 +1068,7 @@ Skeletons in hooded cloaks stand as passengers on a wooden river ferry raft, the
 Verwendung: Erster Angriff auf Leipzig (Stadt, 64×64)
 
 ```
-A dense column of skeletons with spears enters a crowded market square from a street at the far side. In the foreground living merchants and buyers among wooden stalls with cloth, furs and barrels turn toward them. Noon, viewpoint: in the middle of the square at eye level, medieval half-timbered houses around it, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+Panic on a crowded market square: living merchants and buyers flee toward the viewer, stalls topple, bolts of cloth and furs lie trampled on the ground, a woman pulls her child away, a merchant abandons his money chest, faces full of terror. Behind them a dense column of skeletons with spears pushes into the square from a street. Noon, viewpoint: in the middle of the square at eye level, medieval half-timbered houses around it, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 190 · `story/ort_naumburg.jpg` · 21:9
@@ -1096,7 +1096,7 @@ A sunken medieval city lies deep under water on the seabed: rooftops, walls and 
 Verwendung: Erster Angriff auf Prenzlau (Stadt, 16×16)
 
 ```
-Skeletons in ragged shrouds stand in the foreground on a market square, seen from behind. Facing them a small group of living townsfolk in hoods and gowns stares in fear. Dusk, viewpoint: on the square at eye level, behind the townsfolk a large Gothic brick church with a richly decorated gable of lacelike tracery, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+Living townsfolk in hoods and gowns recoil in horror on a market square: some run up the steps of a church and beat with their fists on its closed door, others press together with raised hands, one man holds up a torch against the dead. Skeletons in ragged shrouds, seen from behind in the foreground, close in on them in a half circle. Dusk, viewpoint: behind the skeletons at eye level, a large Gothic brick church with a richly decorated gable of lacelike tracery, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 194 · `story/ort_luckau.jpg` · 21:9
@@ -1110,7 +1110,7 @@ Skeletons hoist a torn black banner on top of a town gate tower. On the muddy gr
 Verwendung: Erster Angriff auf Eberswalde (Dorf, 16×16)
 
 ```
-Skeletons walk along a riverbank toward a forge. In the foreground one living bearded smith in a leather apron with a hammer stares at them. Beside him a row of wooden water mills, one mill wheel stands still, blocked by dead bodies. Morning, viewpoint: on the riverbank at eye level, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+A living bearded smith in a leather apron swings his heavy hammer with both hands and smashes the skull of the skeleton in front of him, his face grim, sparks and bone splinters fly; two more skeletons reach for him, his apprentice flees behind him. Beside them a row of wooden water mills, one mill wheel stands still, blocked by dead bodies. Morning, viewpoint: on the riverbank in front of the forge at eye level, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 196 · `story/ort_arkona.jpg` · 21:9
@@ -1124,7 +1124,7 @@ A line of skeletons with spears approaches along the edge of a white chalk cliff
 Verwendung: Erster Angriff auf Kloster Chorin (Kloster/Kirche, 16×16)
 
 ```
-Skeletons in ragged shrouds, seen from behind, walk along a forest path toward a church. At the church door one small living monk in a hooded robe raises a crucifix. Dusk, viewpoint: on the path at eye level, the tall red-brick west front of a Gothic abbey church rises above beech trees, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+At the open door of a church a living monk stands with his legs apart and holds a crucifix high in both hands, shouting, his robe blown back; behind him in the doorway other monks strain to push the heavy door shut, their faces desperate. Skeletons in ragged shrouds climb the steps toward him and are almost within reach. Dusk, viewpoint: at the foot of the steps close to the door at eye level, the tall red-brick west front of a Gothic abbey church above, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 198 · `story/ort_pasewalk.jpg` · 21:9
@@ -1145,7 +1145,7 @@ Skeletons stand motionless in a long row along a lake shore under dark trees, th
 Verwendung: Erster Angriff auf Angermünde (Dorf, 16×16)
 
 ```
-Skeletons come out of the reeds on a lake shore toward one living friar. The friar has a shaved bare head, a plain hooded robe with a rope belt and a begging bowl, and stops in fear. Dusk, viewpoint: on the edge of the lake at eye level, a small medieval town with a castle and a monastery church behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+A living friar with a shaved bare head and a plain hooded robe with a rope belt flees along a lake shore toward the viewer, his robe gathered up, his begging bowl falling and coins scattering, his mouth open in a cry. Skeletons break out of the reeds beside and behind him and grab at his robe. Dusk, viewpoint: on the edge of the lake at eye level, a small medieval town with a castle and a monastery church behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 201 · `story/ort_luebben.jpg` · 21:9
@@ -1220,7 +1220,7 @@ morning mist, viewpoint: on a wooden plank road across a bog, at eye level, look
 Verwendung: Erster Angriff auf Gardelegen (Dorf, 16×16)
 
 ```
-Skeletons in ragged shrouds walk through an open wooden gate into a medieval brewery yard at night. Viewpoint: inside the yard at eye level, looking toward the gate and the skeletons coming toward the viewer. In the yard, round open copper kettles hang over wood fires and steam; two living brewers in linen aprons run away with long wooden ladles. Timber-framed houses with thatched roofs, wooden barrels, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+Two living brewers in linen aprons run screaming straight toward the viewer, arms stretched out, a ladle flying through the air, beer spilling from an overturned barrel under their feet. Right behind them skeletons in ragged shrouds storm through the open wooden gate of the brewery yard. Night, viewpoint: inside the yard at eye level, round open copper kettles over wood fires with steam, timber-framed houses with thatched roofs, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 090 · `story/ort_vechta.jpg` · 21:9
@@ -1234,7 +1234,7 @@ dusk, viewpoint: on a moor road at eye level, looking toward a small castle. Pea
 Verwendung: Erster Angriff auf Plön (Dorf, 16×16)
 
 ```
-early morning, viewpoint: on a lake shore at water level, looking across a calm lake toward a small castle on a peninsula. Mist lies on the water; a fisherman in a rowing boat pulls in a net from which pale hands reach up, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+A living fisherman in a small rowing boat throws himself back in horror and lets go of his net, the boat tips dangerously; pale dead hands from the net have grabbed his sleeve and the side of the boat. Early morning, viewpoint: very close to the boat at water level on a calm misty lake, a small castle on a peninsula in the distance, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 092 · `story/ort_oldenburg.jpg` · 21:9
@@ -1269,7 +1269,7 @@ foggy morning, viewpoint: at the edge of a marsh at water level, looking toward 
 Verwendung: Erster Angriff auf Kiel (Stadt, 16×16)
 
 ```
-Out of thick white fog over the water comes a row of tall skeletons, wading toward the shore, the last ones only faint outlines in the fog. In the foreground on a wooden pier two living merchants in fur caps, seen from behind, stand among bales and barrels and stare into the fog. Morning, viewpoint: on the pier behind the merchants at eye level, the masts of single-masted cogs in the fog, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+Two living merchants in fur caps run away along a wooden pier toward the viewer, one drags the other by the arm, bales and barrels knocked over behind them, their faces full of fear. Behind them a row of tall skeletons steps out of thick white fog and climbs from the water onto the pier. Morning, viewpoint: on the pier at eye level, the masts of single-masted cogs in the fog, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
 ```
 
 #### Nr. 097 · `story/ort_koenigslutter.jpg` · 21:9
@@ -1290,7 +1290,7 @@ dusk, viewpoint: on the riverbank at eye level, looking at a stone bridge over t
 Verwendung: Erster Angriff auf Rendsburg (Dorf, 16×16)
 
 ```
-Two living human guards with bearded faces, kettle hats and padded coats stand in front of a castle gate on a river island and cross their spears; they are small in the distance. In the river in the foreground, a row of bare skulls sticks out of the water, skeletons wading along the river bottom toward the island. Grey day, viewpoint: on the river bank opposite the castle, at eye level, a wooden drawbridge leads to the island, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+Two living guards with kettle hats and padded coats brace themselves on a wooden drawbridge, spears thrust down with all their strength at skeletons that climb out of the river onto the planks; one guard shouts back toward the castle gate, where other men haul at the chains to raise the bridge. Grey day, viewpoint: close to the drawbridge at eye level, a castle on a river island behind, more skulls rising from the water, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 100 · `story/ort_hameln.jpg` · 21:9
@@ -1332,7 +1332,7 @@ dusk, viewpoint: in front of a Romanesque monastery church at eye level. Monks c
 Verwendung: Erster Angriff auf Kloster Doberan (Kloster/Kirche, 16×16)
 
 ```
-dusk, viewpoint: in a monastery herb garden at eye level, looking toward a tall brick abbey church. Monks in white habits hurry from the garden; through the open church door, tombs inside are visible, and undead walk among the herb beds in the foreground, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+Living Cistercian monks in white habits flee through a monastery herb garden toward the viewer, skirts gathered up, trampling the herb beds, one stumbles over a watering can, one looks back and crosses himself. Behind them skeletons in rotten princely robes and coronets step out of the open church door. Dusk, viewpoint: in the herb garden at eye level, a tall brick abbey church behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 134 · `story/ort_wernigerode.jpg` · 21:9
@@ -1381,21 +1381,21 @@ night, viewpoint: at the end of a steep village lane at the forest edge, at eye 
 Verwendung: Erster Angriff auf Aurich (Dorf, 16×16)
 
 ```
-grey day, viewpoint: on a heath plain at eye level, looking toward a fortified brick tower house of a Frisian chieftain. The chieftain stands in the doorway with a sword; undead approach across the heath, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+A living Frisian chieftain in a fur cloak stands in the doorway of his fortified brick tower house and strikes down the first skeleton with a long sword, bone splinters fly; behind him men hastily drag a heavy bar and a table to the door, a crossbowman shoots from the window above. More undead press toward the door from all sides. Grey day, viewpoint: close to the door at eye level, a flat heath plain around, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 141 · `story/ort_rathenow.jpg` · 21:9
 Verwendung: Erster Angriff auf Rathenow (Dorf, 16×16)
 
 ```
-morning, viewpoint: in a fishing boat on a river at water level, looking at two fishermen pulling up a fish trap. In the net hangs a skeletal arm that grasps the edge of the boat. A small town with a church on the far bank, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+A living fisherman hacks with an axe at a skeletal arm that has come up in his fishing net and claws into the edge of the boat; the second fisherman has fallen backwards over the bench and screams, his hat floats away. A skull rises out of the water behind the net. Morning, viewpoint: in the water close to the boat at water level, a small town with a church on the far bank, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 142 · `story/ort_rostock.jpg` · 21:9
 Verwendung: Erster Angriff auf Rostock (Stadt, 32×32)
 
 ```
-Skeletons step out of thick white smoke between wooden racks full of hanging herrings. In the foreground one living fisherman in a wool cap, seen from behind, drops his basket of fish. Evening, viewpoint: on a riverbank among low smoking huts at eye level, tall church towers of a medieval town above the smoke, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+A living fisherman in a wool cap runs straight toward the viewer with a scream, his basket flying from his hand, herrings scattered through the air. Behind him skeletons lunge out of thick white smoke between wooden racks full of hanging herrings, one bony hand grips his collar. Evening, viewpoint: on a riverbank among low smoking huts at eye level, tall church towers of a medieval town above the smoke, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
 ```
 
 #### Nr. 143 · `story/ort_teufelsmauer.jpg` · 21:9
@@ -1521,14 +1521,14 @@ dusk, viewpoint: on a cathedral square at eye level, looking at a large Gothic c
 Verwendung: Erster Angriff auf Nauen (Dorf, 16×16)
 
 ```
-grey day, viewpoint: on a field dike in a vast flat moorland, at eye level. Farmers in a field look toward the horizon, where a long line of undead approaches across the moor. A small town with a church tower in the background, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+Living farmers run across a field toward the viewer, hoes and baskets thrown away, a mother carries her child, an old man is pulled along by two others, all of them look terrified. Behind them, filling the whole width of the flat moor, a long line of undead comes closer. Grey day, viewpoint: on a field dike at eye level, a small town with a church tower at the side, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 161 · `story/ort_treuenbrietzen.jpg` · 21:9
 Verwendung: Erster Angriff auf Treuenbrietzen (Dorf, 16×16)
 
 ```
-dusk, viewpoint: on a market square at eye level, looking at townsfolk gathered in front of a church. A town elder in front holds out the key to the town gate toward the crowned lich, who stands in the foreground, seen from behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+A living town elder kneels in the dirt before the crowned lich, his head bowed, his trembling hands hold up a big iron key; behind him the townsfolk have fallen to their knees too, some hide their faces, a mother covers the eyes of her child. The lich, seen from behind in the foreground, stretches out a bony hand for the key. Dusk, viewpoint: on a market square behind the lich at eye level, a church and medieval houses around, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 ### Story-Bilder Orte Nr. 053–083 (eingebaut 23.12.2026)
@@ -1539,7 +1539,7 @@ Von Claude direkt in Kevins ComfyUI erzeugt (Qwen Image 2.1, 25 Schritte, 2160 �
 Verwendung: Erster Angriff auf Achim (Dorf, 16×16)
 
 ```
-grey day, viewpoint: standing on top of a river dike at eye level, looking along the dike toward a village with a church on a slope. Below, on the river side, high water; undead dig into the dike with their bare bones and pull out the earth. Farmers on the land side stare up at them, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+Living farmers on the top of a river dike fight desperately: they strike down with spades and pitchforks at skeletons that dig into the slope below them, one farmer is pulled down by the leg, a woman runs along the dike toward the village waving both arms to warn it. Water already bursts through a gap in the dike. Grey day, viewpoint: on top of the dike at eye level, looking along it, high water on one side, a village with a church on a slope on the other, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 054 · `story/ort_hoya.jpg` · 21:9
@@ -1644,14 +1644,14 @@ evening, viewpoint: outside the town wall on the Leine river meadows, at eye lev
 Verwendung: Erster Angriff auf Salzwedel (Dorf, 16×16)
 
 ```
-evening, viewpoint: inside a brick town hall at the end of a council table, looking down its length. Merchants in fur-trimmed robes sit along the table and turn toward the door at the far end, where the crowned lich enters with undead behind him, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+Living councillors in fur-trimmed robes have jumped up from a long council table in terror: chairs are overturned, one crawls under the table, two press themselves against the wall, an old man clutches his chest, goblets roll over the table top. In the open door at the far end stands the crowned lich with a bare skull face, skeletons behind him. Evening, viewpoint: inside a brick town hall at the near end of the table, looking down its length, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 069 · `story/ort_hagenow.jpg` · 21:9
 Verwendung: Erster Angriff auf Hagenow (Dorf, 16×16)
 
 ```
-evening, viewpoint: on a sandy road through a pine heath, looking toward a modest town with a church tower. Villagers stand together at the town gate with flails; undead walk toward them across the heath, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+Living villagers stand shoulder to shoulder in front of their town gate, their knees bent, flails and pitchforks raised to strike, teeth clenched and eyes wide with fear; behind them women pull children through the closing gate. Skeletons charge at them across the heath and are only a few steps away. Evening, viewpoint: beside the defenders at eye level, a sandy road through pine heath, a modest town with a church tower behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 070 · `story/ort_segeberg.jpg` · 21:9
@@ -1804,7 +1804,7 @@ dusk, viewpoint: on a road at eye level, looking at a tall ornate brick town gat
 Verwendung: Erster Angriff auf Seesen (Dorf, 16×16)
 
 ```
-evening, viewpoint: on a road at eye level, looking toward a small town with a castle. Merchants with packhorses hurry toward the town gate, looking back; undead follow them on the road in the foreground, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+Living merchants whip their packhorses into a gallop toward the viewer, bent low over the necks of the horses, looking back in panic, bales falling off and rolling on the road. Close behind them undead in rags run after them with stretched arms, one clings to the tail of the last horse. Evening, viewpoint: on the road at eye level, a small town with a castle on a hill behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 112 · `story/ort_haldensleben.jpg` · 21:9
@@ -1818,7 +1818,7 @@ dusk, viewpoint: in front of a town wall with a brick gate tower, at eye level. 
 Verwendung: Erster Angriff auf Jever (Dorf, 16×16)
 
 ```
-grey day, viewpoint: on a dike at eye level, looking inland toward a small castle in the marsh. Frisian peasants with spears stand on the dike; undead come from the seaward side across the mudflats behind the viewer, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+Living Frisian peasants on the top of a dike thrust long spears down the slope at a wave of undead that climbs up to them out of the mudflats, their mouths open in a battle cry, one is wrestling with a skeleton. Grey stormy day, viewpoint: on the dike among the fighters at eye level, looking along the dike, a small castle in the marsh on the land side, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 114 · `story/ort_goslar.jpg` · 21:9
@@ -1923,7 +1923,7 @@ winter, viewpoint: on a snowy riverbank at eye level, looking toward a small tow
 Verwendung: Erster Angriff auf Kloster Corvey (Kloster/Kirche, 16×16)
 
 ```
-evening, viewpoint: on the bank of the Weser at eye level, looking at a Carolingian abbey church with a massive westwork of two towers. Monks carry books out of the church into a boat; undead approach along the riverbank, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+Living monks run in panic down a river bank to a boat, habits flying, heavy books clutched to their chests, books falling into the mud; one monk already pushes the boat off with an oar while another stretches out his hand to the last runner. Undead with bare skulls are right behind them. Evening, viewpoint: beside the boat at eye level, looking up the bank to a Carolingian abbey church with a massive westwork of two towers, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 129 · `story/ort_ilsenburg.jpg` · 21:9
@@ -3027,7 +3027,7 @@ night, viewpoint: standing among low heather-covered burial mounds at eye level,
 Verwendung: Hünenkönig – Ahne erhebt sich nach dem Sieg in Sieben Steinhäuser
 
 ```
-dusk, viewpoint: crouching low in a pine forest clearing, looking at a megalithic dolmen of huge granite boulders. The massive capstone is being pushed up from below by enormous skeletal hands; between the support stones the skull of a giant king, twice the size of a man, with a crude stone crown, looks out. Pine trunks frame the scene, moss and roots on the stones. Small undead servants kneel in the foreground, seen from behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+A very tall crowned skeleton stands upright in full figure, from skull to feet, in the open entrance of a megalithic stone tomb, one bony hand holding up the edge of the tilted capstone above him. He wears a crude stone crown and a ragged fur cloak. Four ordinary human skeletons stand upright right beside him at the same distance from the viewer: the tops of their skulls reach only to his hip bones, he is exactly twice as tall as they are. Dusk, viewpoint: standing in a pine forest clearing at eye level, about twenty paces away, looking straight at the tomb of rough granite boulders with moss and roots; pine trunks frame the scene and tower far above everyone. In the left foreground the crowned lich in a long robe stands with his back to the viewer, one arm raised, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 003 · `story/kommandeur_widukind.jpg` · 21:9
@@ -3153,7 +3153,7 @@ dusk, viewpoint: kneeling in purple-flowering heather between long megalithic ba
 Verwendung: Erster Angriff auf Undeloh (Dorf, 16×16)
 
 ```
-dusk, viewpoint: on a sandy track in the heather at the edge of a tiny heath village, at eye level, looking toward a small fieldstone church with a separate wooden bell tower beside it and a few thatched farmhouses. On a hill far behind the village the dark shape of a burial mound. A shepherd and his dog stand still on the track and stare at undead coming out of the heather on the right, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+A living shepherd runs for his life toward the viewer, his mouth open in a scream, his crook dropped, his dog racing ahead of him with its tail between its legs. Behind him undead with bare skulls rise out of the heather and reach for him. Dusk, viewpoint: on a sandy track in the heather at eye level, behind them a tiny heath village with a small fieldstone church, a separate wooden bell tower and a few thatched farmhouses, far behind it the dark shape of a burial mound on a hill, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 021 · `story/ort_egestorf.jpg` · 21:9
@@ -3181,7 +3181,7 @@ grey day, viewpoint: in a field strewn with boulders at eye level, looking at a 
 Verwendung: Erster Angriff auf Hanstedt (Dorf, 16×16)
 
 ```
-dusk, viewpoint: in a dark forest at the edge of a clearing, at eye level, looking toward a village with a church tower beyond the trees. Woodcutters with axes stand at a woodpile and look into the forest, where undead move between the trunks right next to the viewer, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+Two living woodcutters fight for their lives in a forest clearing: one swings his axe at a skeleton that grabs his arm, the other has turned and flees between the trees, looking back in terror. More skeletons break out of the dark trunks around an overturned woodpile. Dusk, viewpoint: in a forest at the edge of the clearing at eye level, a village with a church tower beyond the trees, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 025 · `story/ort_salzhausen.jpg` · 21:9
@@ -3195,21 +3195,21 @@ early evening, viewpoint: on a hillside above a small river valley, looking down
 Verwendung: Erster Angriff auf Tostedt (Dorf, 16×16)
 
 ```
-evening, viewpoint: in front of a timber-framed roadside inn at eye level. Travellers and pilgrims with staffs sit at a bench outside; the innkeeper carries a jug. On the road behind them, coming toward the inn, a column of undead with the crowned lich at its head, lit by the evening sun from behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+Living travellers and pilgrims sit at a table in front of a roadside inn, drinking and laughing, all their faces turned to each other; the innkeeper with a jug faces the table and laughs too. None of them looks at the road. Far behind their backs, unnoticed, a column of skeletons with a crowned lich comes up the road out of the setting sun. Evening, viewpoint: beside the table in front of the timber-framed inn at eye level, looking past the merry company down the road, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 027 · `story/ort_amelinghausen.jpg` · 21:9
 Verwendung: Erster Angriff auf Amelinghausen (Dorf, 16×16)
 
 ```
-dusk, viewpoint: behind a farmer with a plough and oxen in a field, at eye level, looking past him toward a small heath village by a stream. In the middle of the field an ancient burial mound that the plough furrows go around; its top has opened and undead climb out. The oxen shy, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+A living farmer has let go of his plough and falls backwards onto the furrows, one arm raised to shield his face, his two oxen bolt sideways in panic with rolling eyes. Right in front of him an ancient burial mound in the field has burst open and skeletons climb out of it toward him. Dusk, viewpoint: in the ploughed field at eye level from the side, a small heath village by a stream behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 028 · `story/ort_soltau.jpg` · 21:9
 Verwendung: Erster Angriff auf Soltau (Stadt, 16×16)
 
 ```
-dusk, viewpoint: on a sandy heath track just outside a small market town, at eye level, looking toward a watermill on a small river and a church tower behind thatched roofs. A shepherd drives a flock of horned heath sheep toward the town, glancing back over his shoulder; behind him on the heath, among junipers, a line of skeletons and ghouls follows at a distance. Juniper bushes and heather in the foreground, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+A living shepherd runs along a heath track with a lamb clutched in his arms, his face twisted in fear as he looks back over his shoulder; around him his flock of horned heath sheep stampedes toward the viewer in panic. Close behind them skeletons and ghouls come running through the juniper bushes. Dusk, viewpoint: on the sandy track at eye level, a watermill on a small river and a church tower behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 029 · `story/ort_munster.jpg` · 21:9
@@ -3244,7 +3244,7 @@ dusk, viewpoint: in a pine forest at eye level, looking at several megalithic to
 Verwendung: Erster Angriff auf Kloster Ebstorf (Kloster/Kirche, 16×16)
 
 ```
-A lich, a skeletal king with a bare skull face, an iron crown and a long dark robe, seen from the side, stands before a huge round medieval world map on a wall and touches one small spot on it with a bony finger. The map is a medieval circle map: Jerusalem in the centre, tiny towers and beasts, the head of Christ at the top edge, his hands at the left and right edge, his feet at the bottom. On the right three living nuns with candles press themselves against the wall. Night, viewpoint: in a vaulted convent hall at eye level, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
+Three living nuns shrink back into a corner on the right in terror, one covers her face, one holds a crucifix out with a stretched arm, one has dropped her candle. On the left, paying them no attention, a lich, a skeletal king with a bare skull face, an iron crown and a long dark robe, touches a small spot on a huge round medieval world map on the wall with a bony finger. The map is a medieval circle map: Jerusalem in the centre, tiny towers and beasts, the head of Christ at the top edge, his hands at the left and right edge, his feet at the bottom. Night, viewpoint: in a vaulted convent hall at eye level, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, monochrome, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail, no text, no lettering
 ```
 
 #### Nr. 034 · `story/ort_bergen.jpg` · 21:9
@@ -3258,7 +3258,7 @@ night, viewpoint: standing at the low wall of a village churchyard, looking acro
 Verwendung: Erster Angriff auf Fallingbostel (Dorf, 16×16)
 
 ```
-morning, viewpoint: on the bank below a small weir where a river tumbles over stones, at eye level, looking up at a watermill and a village church behind it. The mill wheel turns; the miller stands in the doorway. In the river below the weir undead wade upstream toward the mill, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+A living miller throws his whole weight against the door of his watermill to push it shut, his face full of dread, while skeletal arms already reach through the gap. More undead climb dripping out of the river over the stones of a small weir toward the mill. His wife flees up the slope behind the mill with a child on her arm. Morning, viewpoint: on the river bank close to the mill door at eye level, the turning mill wheel beside it, a village church behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 036 · `story/ort_bienenbuettel.jpg` · 21:9
@@ -3356,14 +3356,14 @@ evening, viewpoint: on a riverbank landing with a toll post, at eye level, looki
 Verwendung: Erster Angriff auf Bleckede (Dorf, 16×16)
 
 ```
-grey morning, viewpoint: on the bank of a wide river beside a toll post, at eye level, looking toward a small castle on the bank. A toll keeper stands at a barrier pole and holds out his hand to a crowd of undead who simply walk past him, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+A living toll keeper has dropped his money box, coins roll over the ground, and he scrambles away backwards on hands and heels with his mouth open in horror. Skeletons walk straight through the broken barrier pole of his toll post, one steps over the coins without looking at them. Grey morning, viewpoint: on the bank of a wide river beside the toll post at eye level, a small castle on the bank behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 050 · `story/ort_stade.jpg` · 21:9
 Verwendung: Erster Angriff auf Stade (Stadt, 16×16)
 
 ```
-dusk, viewpoint: on a river quay with warehouses, at eye level, looking toward the town hall and church. Toll collectors stand at the quay; undead climb out of the water past them, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
+Living toll collectors in hats and cloaks flee along a river quay toward the viewer, stumbling over ropes and barrels, one has fallen and is dragged toward the water by the ankle. Behind them skeletons and drowned dead climb out of the water onto the planks. Dusk, viewpoint: on the wooden quay at eye level, medieval warehouses, a town hall and a church behind, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture darker and calm with little detail (room for subtitle text), no text
 ```
 
 #### Nr. 051 · `story/ort_schwarmstedt.jpg` · 21:9

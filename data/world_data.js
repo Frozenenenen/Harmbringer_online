@@ -430,7 +430,7 @@ window.HARMBRINGER_DATA = {
         text: "Unter dem größten Hügel des Pestruper Gräberfelds lag ein Fürst mit Pferd, Bronzeschwert und goldenem Armring. Dreitausend Jahre ist er mit der Wilden Jagd geritten. Nun hält sein Gerippe vor dem Lich und senkt das Schwert." } ] },
     cmd_huenenkoenig: { on: "commander", at: "huenenkoenig", title: "Der Hünenkönig", slides: [
       { img: "kommandeur_huenenkoenig.jpg", title: "Der Hünenkönig",
-        text: "Die Bauern sagen, Riesen hätten die Steine der Sieben Steinhäuser getragen. Sie hatten recht. Unter dem größten Deckstein liegt ein König der Hünen, doppelt so groß wie ein Mann. Der Lich ruft, und der Stein hebt sich." } ] },
+        text: "Die Bauern sagen, Riesen hätten die Steine der Sieben Steinhäuser getragen. Sie hatten recht. Unter dem größten Deckstein liegt ein König der Hünen, anderthalbmal so groß wie ein Mann. Der Lich ruft, und der Stein hebt sich." } ] },
     cmd_widukind: { on: "commander", at: "widukind", title: "Widukinds Schatten", slides: [
       { img: "kommandeur_widukind.jpg", title: "Widukinds Schatten",
         text: "Widukind trotzte Karl dem Großen dreißig Jahre lang, bevor er sich taufen ließ. Die Mönche haben das alte Heiligtum an den Externsteinen übermalt, aber nicht vergessen. Aus dem Felsen tritt der Schatten des Sachsenherzogs, und er hat seine Taufe bereut." } ] },
