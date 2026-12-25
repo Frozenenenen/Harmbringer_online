@@ -55,7 +55,7 @@ saturated colors, bright colors, photo, 3d render, glossy, modern, anime, cartoo
 
 ## Offen
 
-42 Bilder. Reihenfolge = Priorität (Abschnitt 1–4 machen das UI schon spürbar schöner). Abschnitt 0 sind die neuesten.
+14 Bilder. Reihenfolge = Priorität (Abschnitt 1–4 machen das UI schon spürbar schöner). Abschnitt 0 sind die neuesten.
 
 **Größen im Spiel (24.12.2026):** `tools/build_ui_art.py` verkleinert UI-Bilder selbst auf rund das Dreifache der Anzeigegröße: Einheiten 300 × 400, Gebäude 320 × 240, Artefakte, Siegel, Forschung und Pfade 256 × 256, Wappen 160 × 160, Symbole 128 × 128. Banner und Story-Bilder bleiben groß; für die Bilder-Galerie entstehen Vorschaubilder in `assets/story/thumb/`. Große Originale: Git-Verlauf bis Version 201 und Kevins ComfyUI-Ordner.
 
@@ -63,13 +63,157 @@ saturated colors, bright colors, photo, 3d render, glossy, modern, anime, cartoo
 
 ### 0 Neu am 25.12.2026 (abends): Tag und Nacht je Ort (Nr. 692–1048)
 
-357 Bilder, 21:9. Nummern, Dateinamen und Prompts stehen der Länge wegen in `design/data/ortsbilder_tageszeit.json` (erzeugt von `tools/place_times.py`). In ComfyUI eingereiht am 25.12. mit dem Turbo-Modell (`qwen_image_2.1_turbo_int8_convrot`, 8 Schritte).
+357 Bilder, 21:9. Nummern, Dateinamen und Prompts stehen der Länge wegen in `design/data/ortsbilder_tageszeit.json` (erzeugt von `tools/place_times.py`). **Alle eingebaut (26.12.2026).** Erzeugt mit dem Turbo-Modell (`qwen_image_2.1_turbo_int8_convrot`, 8 Schritte).
 
 ### 0 Neu am 25.12.2026: Zweites Bild je Ort (überrascht / in Aufruhr)
 
 Kevin, 25.12.2026: Jeder Ort bekommt zwei Bilder. `_ahnungslos`: Die Menschen merken nichts, schauen weg, die Toten sind schon da. `_aufruhr`: Flucht, Kampf, Entsetzen. Erste Runde: die Orte rund um das Hügelgrab. Fehlt ein Bild, zeigt das Spiel das normale.
 
 **Wichtig für neue Prompts:** Nie „room for subtitle text“ schreiben, das Modell malt dann Untertitel. Stattdessen „no lettering, no caption, no inscription“.
+
+### 0 Neu am 18.11.2026 (abends): Story-Bilder für jeden Ort, jedes Artefakt und jeden Kommandeur
+
+Kevins Wunsch: Jeder Ort, jedes Artefakt und jeder Kommandeur bekommt ein Story-Bild. 204 Bilder, alle **21:9** wie die fertigen Story-Bilder (unten bei „Erledigt“), Ablage `assets/story/<Dateiname>`. Fehlt ein Bild, zeigt das Spiel den gezeichneten Platzhalter mit dem Titel – man kann also nach und nach liefern. Texte und Auslöser: `story` in `data/world_data.js` (`on: "battle"` + `at: <Ort>` vor dem ersten Angriff, `on: "artifact"` beim Fund, `on: "commander"` beim Erwecken oder ersten Rekrutieren). Jeder Prompt nennt Standpunkt und Blickwinkel; das untere Drittel bleibt ruhig für den Text.
+
+**Alle 204 Story-Bilder (Nr. 001–204) sind fertig, siehe „Erledigt“. Was nicht ganz passt, steht unter „Später überarbeiten“.**
+
+### 0 Neu am 15.11.2026: Spielstile, Skillbaum, Schleichen
+
+#### Nr. 219 · `icons/merkmal_meuchler.png` · 1:1
+Verwendung: Merkmal Meuchler
+
+```
+a dagger held behind a back in a bony hand, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+```
+
+#### Nr. 220 · `icons/merkmal_schwarm.png` · 1:1
+Verwendung: Merkmal Schwarm
+
+```
+a tight cluster of many small skulls, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+```
+
+#### Nr. 222 · `icons/merkmal_schildwache.png` · 1:1
+Verwendung: Merkmal Schildwache
+
+```
+a tower shield planted in the ground, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+```
+
+#### Nr. 223 · `icons/merkmal_zaeh.png` · 1:1
+Verwendung: Merkmal Zäh
+
+```
+a cracked bone bound with a growing vine of stitches, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+```
+
+#### Nr. 224 · `icons/merkmal_trommler.png` · 1:1
+Verwendung: Merkmal Trommler
+
+```
+a drum with two crossed thigh bones, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+```
+
+#### Nr. 225 · `icons/wache_schlaeft.png` · 1:1
+Verwendung: Wache schläft (Marke über der Einheit)
+
+```
+a snuffed-out candle with a thin trail of smoke, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+```
+
+#### Nr. 226 · `icons/wache_posten.png` · 1:1
+Verwendung: Wache auf Posten
+
+```
+a wide-open human eye, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+```
+
+#### Nr. 228 · `icons/glocke.png` · 1:1
+Verwendung: Glöckner / Glocke läutet
+
+```
+a swinging church bell with its rope, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+```
+
+#### Nr. 229 · `banner/angriffsplan.jpg` · 3:1
+Verwendung: Kopfbild des Fensters „Angriff auf …“ (Seite wählen)
+
+```
+a small medieval village at night seen from a dark heath hill, a few watch fires, skeletal figures crouching in the tall grass in the foreground, wind bending the grass, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+```
+
+### 1 Grundlagen (Rahmen, Papier, Titel)
+
+#### Nr. 230 · `ui/papier.jpg` · 1:1
+Verwendung: Hintergrund aller Fenster und Leisten (wird gekachelt)
+
+```
+blank aged rag paper with faint fibres, foxing stains and a few tiny ink specks, seamless tileable texture, even lighting, no motif, no text, flat top-down view, like the paper of an Albrecht Dürer print from around 1500, realistic high-resolution scan
+```
+
+#### Nr. 231 · `ui/papier_dunkel.jpg` · 1:1
+Verwendung: Seitenleiste und untere Leiste (dunkler Grund, gekachelt)
+
+```
+dark smoke-stained parchment, almost black-brown, scorched and worn, with faint hatching, seamless tileable texture, even lighting, no motif, no text, flat top-down view, like the paper of an Albrecht Dürer print from around 1500, realistic high-resolution scan
+```
+
+#### Nr. 232 · `ui/rahmen.png` · 1:1
+Verwendung: Zierrahmen für Fenster (wird in 9 Teile zerschnitten)
+
+```
+ornamental rectangular frame border of twisted thorn branches, bones and small skulls in the four corners, completely empty plain paper in the middle, symmetric, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+```
+
+#### Nr. 233 · `ui/ecke.png` · 1:1
+Verwendung: Eckzier für Panels (oben links, wird gespiegelt)
+
+```
+corner ornament: a small skull with crossed bones entwined by a dry thorn vine, filling the top-left corner only, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+```
+
+#### Nr. 234 · `ui/trenner.png` · 21:9
+Verwendung: Trennlinie zwischen Abschnitten
+
+```
+horizontal ornament: a femur bone with a thorn vine wound around it, ending in tiny skulls at both ends, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
+```
+
+### 2 Ressourcen-Symbole
+
+### 3 Aktions-Symbole (Seitenleiste, Kampf)
+
+### 4 Werte- und Zustands-Symbole (Einheitenkarte)
+
+### 5 Tageszeiten (Uhr unten rechts)
+
+### 6 Fenster-Banner (Kopfbild der Fenster)
+
+### 7 Erzähler
+
+### 8 Fraktionswappen
+
+### 9 Pantheon-Siegel
+
+### 10 Gebäude des Hügelgrabs (Baumenü)
+
+### 11 Artefakte (Inventar)
+
+### 12 Einheitenbilder (Rekrutieren, Einheitenkarte, Initiativeleiste)
+
+## Später überarbeiten
+
+Kevin (19.11.2026): Bilder, die nicht ganz zum Prompt passen, bleiben vorerst drin – wichtiger ist, dass überhaupt ein Bild da ist. Hier gesammelt, damit sie später neu erzeugt werden können. Die Nummer bleibt dieselbe, die Datei wird einfach ersetzt.
+
+| Nr. | Bild | Was nicht passt | Hinweis für den neuen Prompt |
+|-|-|-|-|
+| – | – | zurzeit nichts offen | – |
+
+**Lehre für Prompts:** Kommen Untote und Lebende im selben Bild vor, überträgt das Bildprogramm „skeleton/undead“ gern auf alle Figuren. Die Lebenden deshalb ausdrücklich als lebende Menschen mit Gesichtern beschreiben (z. B. „living human townsmen with bearded faces“), möglichst früh im Prompt. Am besten hat jedes Bild eine einzige klare Idee, passend zur Pointe des Erzähltextes, mit wenigen Figuren. „Room for subtitle text“ nicht mehr schreiben (erzeugt vermutlich chinesische Untertitel).
+
+## Erledigt
+
+### Mythische Orte Nr. 664–691 (eingebaut 26.12.2026)
 
 #### Nr. 664 · `story/ort_arendsee_ahnungslos.jpg` · 21:9
 Verwendung: Arendsee, überrascht
@@ -266,148 +410,6 @@ Verwendung: Vineta, in Aufruhr
 ```
 Drowned men and pale mermaids with torn mouths rise up in the streets of a sunken town under the sea and throw themselves against marching skeletons, bubbles and mud swirl, a great bell swings in a broken tower. Under water, viewpoint: on the sunken street at eye level from the side, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern Germany around 1371, cinematic composition, the lower third of the picture dark and calm with little detail, no lettering, no caption, no inscription
 ```
-
-### 0 Neu am 18.11.2026 (abends): Story-Bilder für jeden Ort, jedes Artefakt und jeden Kommandeur
-
-Kevins Wunsch: Jeder Ort, jedes Artefakt und jeder Kommandeur bekommt ein Story-Bild. 204 Bilder, alle **21:9** wie die fertigen Story-Bilder (unten bei „Erledigt“), Ablage `assets/story/<Dateiname>`. Fehlt ein Bild, zeigt das Spiel den gezeichneten Platzhalter mit dem Titel – man kann also nach und nach liefern. Texte und Auslöser: `story` in `data/world_data.js` (`on: "battle"` + `at: <Ort>` vor dem ersten Angriff, `on: "artifact"` beim Fund, `on: "commander"` beim Erwecken oder ersten Rekrutieren). Jeder Prompt nennt Standpunkt und Blickwinkel; das untere Drittel bleibt ruhig für den Text.
-
-**Alle 204 Story-Bilder (Nr. 001–204) sind fertig, siehe „Erledigt“. Was nicht ganz passt, steht unter „Später überarbeiten“.**
-
-### 0 Neu am 15.11.2026: Spielstile, Skillbaum, Schleichen
-
-#### Nr. 219 · `icons/merkmal_meuchler.png` · 1:1
-Verwendung: Merkmal Meuchler
-
-```
-a dagger held behind a back in a bony hand, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
-```
-
-#### Nr. 220 · `icons/merkmal_schwarm.png` · 1:1
-Verwendung: Merkmal Schwarm
-
-```
-a tight cluster of many small skulls, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
-```
-
-#### Nr. 222 · `icons/merkmal_schildwache.png` · 1:1
-Verwendung: Merkmal Schildwache
-
-```
-a tower shield planted in the ground, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
-```
-
-#### Nr. 223 · `icons/merkmal_zaeh.png` · 1:1
-Verwendung: Merkmal Zäh
-
-```
-a cracked bone bound with a growing vine of stitches, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
-```
-
-#### Nr. 224 · `icons/merkmal_trommler.png` · 1:1
-Verwendung: Merkmal Trommler
-
-```
-a drum with two crossed thigh bones, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
-```
-
-#### Nr. 225 · `icons/wache_schlaeft.png` · 1:1
-Verwendung: Wache schläft (Marke über der Einheit)
-
-```
-a snuffed-out candle with a thin trail of smoke, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
-```
-
-#### Nr. 226 · `icons/wache_posten.png` · 1:1
-Verwendung: Wache auf Posten
-
-```
-a wide-open human eye, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
-```
-
-#### Nr. 228 · `icons/glocke.png` · 1:1
-Verwendung: Glöckner / Glocke läutet
-
-```
-a swinging church bell with its rope, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
-```
-
-#### Nr. 229 · `banner/angriffsplan.jpg` · 3:1
-Verwendung: Kopfbild des Fensters „Angriff auf …“ (Seite wählen)
-
-```
-a small medieval village at night seen from a dark heath hill, a few watch fires, skeletal figures crouching in the tall grass in the foreground, wind bending the grass, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
-```
-
-### 1 Grundlagen (Rahmen, Papier, Titel)
-
-#### Nr. 230 · `ui/papier.jpg` · 1:1
-Verwendung: Hintergrund aller Fenster und Leisten (wird gekachelt)
-
-```
-blank aged rag paper with faint fibres, foxing stains and a few tiny ink specks, seamless tileable texture, even lighting, no motif, no text, flat top-down view, like the paper of an Albrecht Dürer print from around 1500, realistic high-resolution scan
-```
-
-#### Nr. 231 · `ui/papier_dunkel.jpg` · 1:1
-Verwendung: Seitenleiste und untere Leiste (dunkler Grund, gekachelt)
-
-```
-dark smoke-stained parchment, almost black-brown, scorched and worn, with faint hatching, seamless tileable texture, even lighting, no motif, no text, flat top-down view, like the paper of an Albrecht Dürer print from around 1500, realistic high-resolution scan
-```
-
-#### Nr. 232 · `ui/rahmen.png` · 1:1
-Verwendung: Zierrahmen für Fenster (wird in 9 Teile zerschnitten)
-
-```
-ornamental rectangular frame border of twisted thorn branches, bones and small skulls in the four corners, completely empty plain paper in the middle, symmetric, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
-```
-
-#### Nr. 233 · `ui/ecke.png` · 1:1
-Verwendung: Eckzier für Panels (oben links, wird gespiegelt)
-
-```
-corner ornament: a small skull with crossed bones entwined by a dry thorn vine, filling the top-left corner only, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
-```
-
-#### Nr. 234 · `ui/trenner.png` · 21:9
-Verwendung: Trennlinie zwischen Abschnitten
-
-```
-horizontal ornament: a femur bone with a thorn vine wound around it, ending in tiny skulls at both ends, single isolated motif centered with a wide empty margin, plain off-white paper background, no frame, no text, no letters, in the style of Albrecht Dürer, early 16th-century German Renaissance woodcut and copper engraving, dense fine cross-hatching and parallel-line shading, black ink on aged yellowed laid paper, high contrast, grim, macabre, memento mori, Danse Macabre mood, northern German heathland around 1371
-```
-
-### 2 Ressourcen-Symbole
-
-### 3 Aktions-Symbole (Seitenleiste, Kampf)
-
-### 4 Werte- und Zustands-Symbole (Einheitenkarte)
-
-### 5 Tageszeiten (Uhr unten rechts)
-
-### 6 Fenster-Banner (Kopfbild der Fenster)
-
-### 7 Erzähler
-
-### 8 Fraktionswappen
-
-### 9 Pantheon-Siegel
-
-### 10 Gebäude des Hügelgrabs (Baumenü)
-
-### 11 Artefakte (Inventar)
-
-### 12 Einheitenbilder (Rekrutieren, Einheitenkarte, Initiativeleiste)
-
-## Später überarbeiten
-
-Kevin (19.11.2026): Bilder, die nicht ganz zum Prompt passen, bleiben vorerst drin – wichtiger ist, dass überhaupt ein Bild da ist. Hier gesammelt, damit sie später neu erzeugt werden können. Die Nummer bleibt dieselbe, die Datei wird einfach ersetzt.
-
-| Nr. | Bild | Was nicht passt | Hinweis für den neuen Prompt |
-|-|-|-|-|
-| – | – | zurzeit nichts offen | – |
-
-**Lehre für Prompts:** Kommen Untote und Lebende im selben Bild vor, überträgt das Bildprogramm „skeleton/undead“ gern auf alle Figuren. Die Lebenden deshalb ausdrücklich als lebende Menschen mit Gesichtern beschreiben (z. B. „living human townsmen with bearded faces“), möglichst früh im Prompt. Am besten hat jedes Bild eine einzige klare Idee, passend zur Pointe des Erzähltextes, mit wenigen Figuren. „Room for subtitle text“ nicht mehr schreiben (erzeugt vermutlich chinesische Untertitel).
-
-## Erledigt
 
 ### Ortsbilder Nr. 586 und 644–663, Symbole Nr. 221, 227, 250, 257 (eingebaut 25.12.2026, abends)
 

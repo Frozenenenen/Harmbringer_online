@@ -278,10 +278,10 @@
   #initBar:not(.hidden) ~ #toast { top: 94px; padding: 4px 14px; font-size: 15px; }     /* battle: keep the field free */
 
   /* Debug overlay */
-  #debugTools { position: absolute; left: 14px; top: 420px; padding: 6px 10px; font-size: 12px; z-index: 6; display: flex; gap: 4px; align-items: center; flex-wrap: wrap; max-width: 330px; }
+  #debugTools { position: absolute; left: 14px; top: 420px; padding: 6px 10px; font-size: 12px; z-index: 8; overflow-y: auto; box-sizing: border-box; display: flex; gap: 4px; align-items: center; flex-wrap: wrap; max-width: 330px; }
   #debugTools input { width: 56px; } #debugTools button { font-size: 11px; padding: 1px 6px; }
   #debug { pointer-events: auto; cursor: help; position: absolute; left: 14px; top: 120px; padding: 6px 10px; font: 12px/1.45 Consolas, monospace; background: rgba(233,223,196,.92);
-    border: 1px solid var(--ink); z-index: 6; white-space: pre; }
+    border: 1px solid var(--ink); z-index: 8; white-space: pre; overflow: auto; box-sizing: border-box; }
 
   /* 3D labels (CSS2DRenderer) */
   .nodeLabel { pointer-events: auto; cursor: pointer; font-size: 14px; color: var(--ink); background: rgba(233,223,196,.88);
@@ -383,10 +383,10 @@
 <script src="data/heightmap.js?v=deba3fbd"></script>
 <script src="data/world_data.js?v=681686b7"></script>
 <script src="data/world_objects.js?v=f28c883f"></script>
-<script src="data/world_models.js?v=4a81175e"></script>
+<script src="data/world_models.js?v=3dfbd538"></script>
 <script src="data/ground_textures.js?v=13235cc0"></script>
 <script src="data/portraits.js?v=c1c36e4e"></script>
-<script src="data/ui_art.js?v=63e33286"></script>
+<script src="data/ui_art.js?v=5ca1ac32"></script>
 <script src="data/figure_styles.js?v=14e88520"></script>
 <script type="importmap">
 { "imports": {
@@ -514,7 +514,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 242, "date": "2026-12-25", "changes": [{"date": "25.12. 21:28", "text": "Ortsbilder nach Tageszeit: Auswahl Tag/Nacht eingebaut, erste fünf Bilder"}, {"date": "25.12. 21:21", "text": "Tag- und Nachtbilder je Ort: Szenen und Prompts (Nr. 692–1048)"}, {"date": "25.12. 20:00", "text": "31 Wahrzeichen, Bauten der Untoten in eroberten Orten, Tiere, echte Deckungen im Kampf, 21 Ortsbilder"}, {"date": "25.12. 18:13", "text": "Bilderliste: Nr. 664–691 für 14 mythische Orte eingereiht"}, {"date": "25.12. 16:26", "text": "Gebäude stecken nicht mehr in Stadtmauern oder ineinander, Klosterstädte mit Tor und Häusern"}, {"date": "25.12. 14:34", "text": "Neue 3D-Gebäude (Rathaus, Stadttor, Hallenhaus, Hafenkran …), Modelle laden einzeln, 11 Ortsbilder, Merkmals-Symbole"}, {"date": "25.12. 13:38", "text": "117 weitere zweite Ortsbilder (überrascht / in Aufruhr), Corvey und Amelinghausen neu"}, {"date": "25.12. 07:01", "text": "31 zweite Ortsbilder (überrascht / in Aufruhr), Corvey neu, Pferde, Boote und mehr Baumarten"}, {"date": "25.12. 06:33", "text": "Welt, zweite Fassung: Felder, Waldboden, Tiere, tote Bäume, Kampffeld mit Bodentexturen"}, {"date": "25.12. 05:18", "text": "32 Ortsbilder neu: Lebende fliehen, kämpfen oder erschrecken sichtbar"}, {"date": "25.12. 03:52", "text": "Alle Gebäude der Weltkarte in 3D: Kloster, Windmühle, Steingräber, Hügelgrab, Steinkreis, Ruine"}, {"date": "25.12. 03:08", "text": "Arbeitsstand"}]};
+const BUILD = {"version": 243, "date": "2026-12-26", "changes": [{"date": "26.12. 00:31", "text": "Tag- und Nachtbilder für alle Orte, Mauertürme und neue Gebäude, Debug-Menü bei jeder Fenstergröße ganz sichtbar"}, {"date": "25.12. 21:28", "text": "Ortsbilder nach Tageszeit: Auswahl Tag/Nacht eingebaut, erste fünf Bilder"}, {"date": "25.12. 21:21", "text": "Tag- und Nachtbilder je Ort: Szenen und Prompts (Nr. 692–1048)"}, {"date": "25.12. 20:00", "text": "31 Wahrzeichen, Bauten der Untoten in eroberten Orten, Tiere, echte Deckungen im Kampf, 21 Ortsbilder"}, {"date": "25.12. 18:13", "text": "Bilderliste: Nr. 664–691 für 14 mythische Orte eingereiht"}, {"date": "25.12. 16:26", "text": "Gebäude stecken nicht mehr in Stadtmauern oder ineinander, Klosterstädte mit Tor und Häusern"}, {"date": "25.12. 14:34", "text": "Neue 3D-Gebäude (Rathaus, Stadttor, Hallenhaus, Hafenkran …), Modelle laden einzeln, 11 Ortsbilder, Merkmals-Symbole"}, {"date": "25.12. 13:38", "text": "117 weitere zweite Ortsbilder (überrascht / in Aufruhr), Corvey und Amelinghausen neu"}, {"date": "25.12. 07:01", "text": "31 zweite Ortsbilder (überrascht / in Aufruhr), Corvey neu, Pferde, Boote und mehr Baumarten"}, {"date": "25.12. 06:33", "text": "Welt, zweite Fassung: Felder, Waldboden, Tiere, tote Bäume, Kampffeld mit Bodentexturen"}, {"date": "25.12. 05:18", "text": "32 Ortsbilder neu: Lebende fliehen, kämpfen oder erschrecken sichtbar"}, {"date": "25.12. 03:52", "text": "Alle Gebäude der Weltkarte in 3D: Kloster, Windmühle, Steingräber, Hügelgrab, Steinkreis, Ruine"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -1350,7 +1350,8 @@ const OBJECT_KINDS = {
   karren: [2.8, 0.6, 1], holzstapel: [2.6, 0.6, 1], bienenkoerbe: [2.4, 0.5, 1], vogelscheuche: [2.6, 0.4, 1], meiler: [3.4, 0.7, 1], zaun: [3, 0.4, 1], kogge: [8, 0, 1], fischerboot: [3.2, 0, 1], wegkreuz: [2.8, 0.4, 1], galgen: [3.6, 0.5, 1], brunnen: [2.4, 0.6, 1],
   // 3D only (no picture for far away)
   hallenhaus: [6.4, 0.7, 1], scheune: [6.4, 0.7, 1], wassermuehle: [6, 0.7, 1], rathaus: [8.6, 0.8, 1], stadttor: [7.4, 0.8, 1], hafenkran: [6.4, 0.6, 1], salzhaus: [6.8, 0.7, 1], wachturm: [5.6, 0.5, 1], blockhaus: [5, 0.7, 1], fischerhuette: [4.4, 0.7, 1], kapelle: [5.4, 0.7, 1], hexenaltar: [6, 0.8, 1],
-  k_heiligenbild: [2.4, 0.5, 1], k_zelt: [3.6, 0.6, 1], k_lagerfeuer: [1.9, 0.5, 1], fels: [4, 0.7, 1]
+  k_heiligenbild: [2.4, 0.5, 1], k_zelt: [3.6, 0.6, 1], k_lagerfeuer: [1.9, 0.5, 1], fels: [4, 0.7, 1], klippe: [6.5, 0.8, 1],
+  mauerturm: [5.3, 0.6, 1], speicher: [7.2, 0.6, 1], badehaus: [3.6, 0.6, 1], schmiede: [4.4, 0.7, 1], backhaus: [3.6, 0.7, 1]
 };
 // Landmarks: place -> [model, size, what it replaces (null = stands additionally), x, z]. A missing model leaves the ordinary building.
 const LANDMARKS = {
@@ -3319,13 +3320,14 @@ const Settlements = {
     const T = (g, x, y, z) => g.translate(x, y, z), parts = [], w = game.world, c0 = hexToWorld(node.q, node.r);
     const gy = (x, z) => Math.max(w.groundAt(c0.x + x, c0.z + z), HEX.waterLevel) - Math.max(w.groundAt(c0.x, c0.z), HEX.waterLevel);
     // Only town walls are geometry; houses, churches and stones are pictures (see sprites).
+    // The plain towers stay below the roofs of the tower models that stand over them; far away and on low settings they are the towers.
     const gates = this.layout(node).filter(o => o.kind === 'stadttor');      // no wall tower inside a gate
     const wallRing = (r, n) => {
       for (let i = 0; i < n; i++) {
         const a0 = i / n * Math.PI * 2, a1 = (i + 1) / n * Math.PI * 2, x0 = Math.cos(a0) * r, z0 = Math.sin(a0) * r, x1 = Math.cos(a1) * r, z1 = Math.sin(a1) * r;
         const len = Math.hypot(x1 - x0, z1 - z0), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, rot = -Math.atan2(z1 - z0, x1 - x0), y = gy(mx, mz);
         parts.push([T(new THREE.BoxGeometry(len, 1.9, 0.5).rotateY(rot), mx, y + 0.6, mz), '#9a6a50'], [T(new THREE.BoxGeometry(len, 0.16, 0.66).rotateY(rot), mx, y + 1.6, mz), '#b08a70']);
-        if (i % 3 === 0 && !gates.some(o => Math.hypot(o.x - x0, o.z - z0) < 3.9)) { const ty = gy(x0, z0); parts.push([T(new THREE.CylinderGeometry(0.75, 0.8, 3.6, 10), x0, ty + 1.4, z0), '#a37258'], [T(new THREE.ConeGeometry(0.98, 1.5, 10), x0, ty + 3.9, z0), '#8a3f2c']); }
+        if (i % 3 === 0 && !gates.some(o => Math.hypot(o.x - x0, o.z - z0) < 3.9)) { const ty = gy(x0, z0); parts.push([T(new THREE.CylinderGeometry(0.75, 0.8, 2.6, 10), x0, ty + 0.9, z0), '#a37258'], [T(new THREE.ConeGeometry(0.98, 1.1, 10), x0, ty + 2.7, z0), '#8a3f2c']); }
       }
     };
     const ring = this.wall(node); if (ring) wallRing(ring.r, ring.n);
@@ -3351,21 +3353,23 @@ const Settlements = {
     // Nearest water around the place (offset), if there is any within reach.
     const shore = () => { const w = game.world, c = hexToWorld(node.q, node.r); for (const d of [12, 16, 21, 27, 33]) for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283, x = Math.cos(a) * d, z = Math.sin(a) * d; if (w.groundAt(c.x + x, c.z + z) < HEX.waterLevel - 0.2) return [x, z]; } return null; };
     if (node.type === 'PHYLACTERY') { add('huegelgrab', 0, 0); add('findling', -7, 3); add('findling', 7, 2); add('wacholder', -6, -4); add('wacholder', 6, -5); }
-    else if (node.type === 'MYTHIC') { add('steinkreis', 0, 0, 0.8 + size / 80); add('grosssteingrab', 6 + size / 16, 2); if (size >= 32) add('grosssteingrab', -6 - size / 16, -2, 0.8); add('findling', -4, 6); add('findling', 5, -6); if (['brocken', 'hexentanzplatz'].includes(node.id)) add('hexenaltar', 0, -9); trees(4, 9 + size / 10); add('fels', -9 - size / 12, 4, 0.8 + rnd(9) * 0.5); add('fels', 8 + size / 12, -7, 0.7 + rnd(10) * 0.5); wild(3, 13 + size / 10); if (node.faction === 'WODAN') { add('k_lagerfeuer', 3, 9 + size / 12); add('k_zelt', 0, 12 + size / 12); add('k_zelt', 6.5, 11 + size / 12); } }
+    else if (node.type === 'MYTHIC') { add('steinkreis', 0, 0, 0.8 + size / 80); add('grosssteingrab', 6 + size / 16, 2); if (size >= 32) add('grosssteingrab', -6 - size / 16, -2, 0.8); add('findling', -4, 6); add('findling', 5, -6); if (['brocken', 'hexentanzplatz'].includes(node.id)) add('hexenaltar', 0, -9); trees(4, 9 + size / 10); add('fels', -9 - size / 12, 4, 0.8 + rnd(9) * 0.5); add(rnd(10) < 0.4 ? 'klippe' : 'fels', 8 + size / 12, -7, 0.7 + rnd(10) * 0.5); wild(3, 13 + size / 10); if (node.faction === 'WODAN') { add('k_lagerfeuer', 3, 9 + size / 12); add('k_zelt', 0, 12 + size / 12); add('k_zelt', 6.5, 11 + size / 12); } }
     else if (node.type === 'CHRISTIAN') { add('kloster', 0, 0, size >= 64 ? 1.25 : size >= 32 ? 0.8 : 1); if (size >= 32) add('stadttor', 0, this.wall(node).r, 0.9, 0); const n = size >= 64 ? 26 : size >= 32 ? 12 : 4; spread(n, 6, size >= 64 ? 15.5 : size >= 32 ? 11 : 7.5, size >= 32 ? ['stadthaus', 'hof', 'stadthaus'] : ['hof', 'kate'], 20); trees(5, size >= 64 ? 20 : size >= 32 ? 16 : 9); }
     else if (node.type === 'VILLAGE') { if (rnd(1) < 0.75) add('dorfkirche', 0, -1); const slav = (node.faction === 'SPREEWALD' || ['luebben', 'luckau', 'cottbus'].includes(node.id)), coast = shore();
       spread(9, 5, 9, slav ? ['blockhaus', 'blockhaus', 'kate'] : coast ? ['hof', 'kate', 'fischerhuette'] : ['hof', 'kate', 'hallenhaus', 'hof', 'scheune'], 20);
       if (rnd(1) >= 0.75) add('kapelle', 0, -1); if (rnd(2) < 0.35) add('windmuehle', -9.5, -4.5); else if (rnd(2) > 0.75) add('wassermuehle', 9.5, -4); if (rnd(5) < 0.3) add('wachturm', -8.5, 7);
-      if (coast) { add('fischerhuette', coast[0] * 0.75, coast[1] * 0.75); add('fischerboot', coast[0] * 1.15, coast[1] * 1.15); } trees(4, 9.5); add('brunnen', 2.6, 3.4); yard(3, 10.5); herd(4, 12.5); if (rnd(6) < 0.4) add('k_heiligenbild', 11.5, 5); }
+      if (coast) { add('fischerhuette', coast[0] * 0.75, coast[1] * 0.75); add('fischerboot', coast[0] * 1.15, coast[1] * 1.15); } trees(4, 9.5); add('brunnen', 2.6, 3.4); yard(3, 10.5); herd(4, 12.5); if (rnd(6) < 0.4) add('k_heiligenbild', 11.5, 5); if (rnd(7) < 0.55) add('schmiede', 5.5, -6.5); if (rnd(8) < 0.6) add('backhaus', -5, 6); }
     else { const n = size >= 64 ? 34 : size >= 32 ? 16 : 7;
       if (size >= 32) { add('stadtkirche', 0, 0, size >= 64 ? 1.25 : 1); spread(Math.round(n * 2.2), 5, size >= 64 ? 18 : 11.2, ['stadthaus', 'stadthaus', 'hof', 'kate'], 20); if (size >= 64) { add('dorfkirche', 9, 5, 1.2); add('burg', -11, -5, 0.8); }
-        const R = size >= 64 ? 19.5 : 12.5; add('rathaus', 1, size >= 64 ? 9.8 : 7.4, 0.9, 0.35); add('stadttor', 0, R, 1, 0); add('stadttor', Math.sin(2.3) * R, Math.cos(2.3) * R, 0.9, 2.3); }
+        const R = size >= 64 ? 19.5 : 12.5; add('rathaus', 1, size >= 64 ? 9.8 : 7.4, 0.9, 0.35); add('stadttor', 0, R, 1, 0); add('stadttor', Math.sin(2.3) * R, Math.cos(2.3) * R, 0.9, 2.3); add('badehaus', -7, 4); add('schmiede', 6, -5); if (node.faction === 'HANSE' || shore()) { add('speicher', -5, 8); if (size >= 64) add('speicher', -9, 7); } }
       else { add('burg', 0, -2, 0.85); spread(n, 5.6, 9, ['hof', 'kate', 'stadthaus'], 20); }
       const rim = (size >= 64 ? 23 : size >= 32 ? 16 : 11), coast = shore();
       if (['lueneburg', 'halle', 'oldesloe', 'salzwedel', 'greifswald'].includes(node.id)) { add('salzhaus', -rim, 4); add('salzhaus', -rim - 1, -3.5, 0.9); }
       if (coast) { add('hafenkran', coast[0] * 0.92, coast[1] * 0.92); add('fischerhuette', coast[0] * 0.8 + 4, coast[1] * 0.8 + 3); add('fischerboot', coast[0] * 1.2, coast[1] * 1.2); }
       herd(3, size >= 64 ? 25 : size >= 32 ? 18 : 13); yard(4, size >= 64 ? 22.5 : size >= 32 ? 15.5 : 11);
       add('windmuehle', size >= 64 ? 23 : size >= 32 ? 16 : 10.5, -4); trees(6, size >= 64 ? 23 : size >= 32 ? 16 : 10); }
+    // Towers at every third corner of the town wall, none beside a gate.
+    const ring = this.wall(node); if (ring) for (let i = 0; i < ring.n; i += 3) { const a = i / ring.n * Math.PI * 2, x = Math.cos(a) * ring.r, z = Math.sin(a) * ring.r; if (!out.some(o => o[0] === 'stadttor' && Math.hypot(o[1] - x, o[2] - z) < 4.6)) add('mauerturm', x, z, hash2(node.q, node.r, 45) < 0.5 ? 1 : 0.76, Math.atan2(x, z)); }
     for (const [kind, , old, x, z] of LANDMARKS[node.id] || []) {
       if (!WorldModels.has(kind)) continue; const i = old ? out.findIndex(o => o[0] === old) : -1;
       if (i >= 0) out[i] = [kind, out[i][1], out[i][2], 1, out[i][4], old]; else if (old) out.unshift([kind, 0, 0, 1, null, old]); else add(kind, x, z);
@@ -3379,7 +3383,7 @@ const Settlements = {
   layout(node) {
     this.plans = this.plans || {}; if (this.plans[node.id]) return this.plans[node.id];
     const ring = this.wall(node), done = [], list = this.sprites(node).map(([kind, x, z, k, turn, far], i) => {
-      const h = hash2(node.q + i, node.r, 41), look = hash2(node.q, node.r + i, 42), model = WorldModels.pick(kind, look), size = this.sizeOf(kind) * k, f = size * (this.MODEL_SCALE[kind] || 1);
+      const h = hash2(node.q + i, node.r, 41), look = kind === 'mauerturm' ? hash2(node.q, node.r, 45) : hash2(node.q, node.r + i, 42), model = WorldModels.pick(kind, look), size = this.sizeOf(kind) * k, f = size * (this.MODEL_SCALE[kind] || 1);
       // Houses face the middle of the place, large buildings stand roughly east to west.
       const yawAt = (x, z) => turn != null ? turn : Math.abs(x) + Math.abs(z) < 3 ? 0.35 + (h - 0.5) * 0.3 : Math.atan2(x, z) + Math.floor(h * 4) * Math.PI / 2 + (hash2(node.q, node.r + i, 43) - 0.5) * 0.5;
       return { i, kind, far, x, z, k, size, h, look, yaw: yawAt(x, z), yawAt, box: model && kind !== 'findling' ? [model.hx * f, model.hz * f] : null };
@@ -3388,14 +3392,14 @@ const Settlements = {
     const apart = (A, B) => { for (const [P, Q] of [[A, B], [B, A]]) for (let i = 0; i < 2; i++) { const nx = P[i + 1][0] - P[i][0], nz = P[i + 1][1] - P[i][1], p = P.map(v => v[0] * nx + v[1] * nz), q = Q.map(v => v[0] * nx + v[1] * nz); if (Math.max(...p) <= Math.min(...q) || Math.max(...q) <= Math.min(...p)) return true; } return false; };
     const fits = (o, x, z, yaw) => {
       const K = corners(o, x, z, yaw, 0.12);
-      if (ring && o.kind !== 'stadttor') {
+      if (ring && o.kind !== 'stadttor' && o.kind !== 'mauerturm') {
         const inside = Math.hypot(o.x, o.z) < ring.r;
         if (inside) { if (K.some(v => Math.hypot(v[0], v[1]) > ring.r - 0.95)) return null; }
         else for (let i = 0; i < 4; i++) { const a = K[i], b = K[(i + 1) % 4], dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, -(a[0] * dx + a[1] * dz) / (dx * dx + dz * dz))); if (Math.hypot(a[0] + dx * t, a[1] + dz * t) < ring.r + 1) return null; }
       }
       return done.every(d => apart(d, K)) ? K : null;
     };
-    const rank = o => o.kind === 'stadttor' ? 0 : Math.hypot(o.x, o.z) < 1 ? 1 : ['stadthaus', 'hof', 'kate'].includes(o.kind) ? 3 : 2;      // gates, middle, landmarks, houses
+    const rank = o => o.kind === 'stadttor' || o.kind === 'mauerturm' ? 0 : Math.hypot(o.x, o.z) < 1 ? 1 : ['stadthaus', 'hof', 'kate'].includes(o.kind) ? 3 : 2;      // gates, middle, landmarks, houses
     const order = list.filter(o => o.box).sort((a, b) => rank(a) - rank(b) || b.box[0] * b.box[1] - a.box[0] * a.box[1]), gone = new Set();
     const settle = o => {
       const r0 = Math.hypot(o.x, o.z), a0 = Math.atan2(o.z, o.x), big = o.box[0] * o.box[1] > 9; let ok = null;
@@ -3406,6 +3410,7 @@ const Settlements = {
       if (!ok) gone.add(o);
     };
     order.filter(o => o.kind === 'stadttor').forEach(o => { settle(o); const d = Math.hypot(o.x, o.z); done.push(corners({ box: [1.1, 2] }, o.x * (1 - 3 / d), o.z * (1 - 3 / d), o.yaw, 0)); });      // keep the way through the gate free
+    order.filter(o => o.kind === 'mauerturm').forEach(o => done.push(corners(o, o.x, o.z, o.yaw, 0.05)));
     order.filter(o => rank(o) > 0 && rank(o) < 3).forEach(settle);
     // Walled towns: rows of houses along the wall, then further in; scattered houses take what is left.
     if (ring) for (let row = 0, i = 500; row < 6; row++) for (let a = 0; a < 6.28; a += 0.06) {
@@ -5245,7 +5250,7 @@ const BattleView = {
         (alwaysShown ? game.view.battleRoot : this.optionalEdges).add(mesh);
         this.edgeMeshes.push(mesh);
         if (type === 'COVER' && !alwaysShown) {
-          const h = hash2(t.q, t.r, 910 + d), kind = h < 0.62 ? 'k_steinmauer' : h < 0.76 ? 'k_faesser' : h < 0.9 ? 'k_kisten' : 'k_karren2', size = { k_steinmauer: R * 1.02, k_faesser: R * 0.5, k_kisten: R * 0.42, k_karren2: R * 0.8 }[kind];
+          const h = hash2(t.q, t.r, 910 + d), kind = h < 0.34 ? 'k_steinmauer' : h < 0.62 ? 'k_flechtzaun' : h < 0.76 ? 'k_faesser' : h < 0.9 ? 'k_kisten' : 'k_karren2', size = { k_steinmauer: R * 1.02, k_flechtzaun: R * 1.02, k_faesser: R * 0.5, k_kisten: R * 0.42, k_karren2: R * 0.8 }[kind];
           WorldModels.prop(kind, h, o => { o.scale.setScalar(size); if (kind === 'k_steinmauer') o.scale.y *= 1.6; o.position.set(p.x + ed.x * INRADIUS, lo - 0.05, p.z + ed.z * INRADIUS); o.rotation.y = -d * Math.PI / 3 + (kind === 'k_steinmauer' ? Math.PI / 2 : 0); props.add(o); });
         }
       }
@@ -8851,8 +8856,6 @@ const Debug = {
   // Cheats for testing (F3): change the command limit directly.
   tools(on) {
     const el = $('debugTools'); el.classList.toggle('hidden', !on); if (!on || !game.campaign) return;
-    // In battle the panel sits on the right (the unit card takes the left).
-    Object.assign(el.style, game.battle ? { left: 'auto', right: '10px', top: '150px' } : { left: '', right: '', top: '' });
     if (game.battle) return this.battleTools(el);
     const c = game.campaign, extra = c.debugCommand || 0;
     el.innerHTML = `<b>Debug</b> Kommandolimit ${Campaign.commandLimit()} (Zusatz <input type="number" id="dbgCmd" value="${extra}">)
@@ -8875,6 +8878,20 @@ const Debug = {
       const k = b.dataset.dc;
       apply(k === 'set' ? Math.floor(+$('dbgCmd').value || 0) : k === '0' ? 0 : (c.debugCommand || 0) + +k);
     });
+  },
+  // Keeps both windows on the screen at every size: the tools stand below the values if there is room above the bar (and the
+  // reminders in the corner), otherwise beside them; what is still too tall scrolls. In battle the tools sit on the right
+  // (the unit card takes the left).
+  place() {
+    const a = $('debug'), b = $('debugTools'), bar = $('bottomBar').offsetHeight || 40, todo = $('todoBar'), H = innerHeight - bar - 8, side = game.battle ? 0 : $('sidebar').offsetWidth || 0, W = innerWidth - side - 10;
+    const topA = Math.max(8, Math.min(120, H - a.scrollHeight - 4)), put = (el, o) => { for (const k in o) if (el.style[k] !== o[k]) el.style[k] = o[k]; };
+    put(a, { top: topA + 'px', maxHeight: H - topA + 'px', maxWidth: W - 14 + 'px' });
+    if (b.classList.contains('hidden')) return;
+    const h = b.scrollHeight + 4, floor = H - (todo.classList.contains('hidden') ? 0 : todo.offsetHeight + 8), below = topA + a.offsetHeight + 8;
+    if (game.battle) { const top = Math.max(8, Math.min(150, H - h)); return put(b, { left: 'auto', right: '10px', top: top + 'px', maxHeight: H - top + 'px' }); }
+    if (below + h <= floor) return put(b, { left: '14px', right: 'auto', top: below + 'px', maxHeight: h + 'px' });
+    const left = Math.max(14, Math.min(14 + a.offsetWidth + 8, W - b.offsetWidth)), top = Math.max(8, Math.min(topA, H - h));
+    put(b, { left: left + 'px', right: 'auto', top: top + 'px', maxHeight: H - top + 'px' });
   },
   // In battle: edit the values of the unit whose turn it is, and a kill tool (button, then click a unit).
   battleTools(el) {
@@ -8923,6 +8940,7 @@ const Debug = {
       `Zoom       ${cam.distance.toFixed(0)}\n` +
       `Modus      ${game.mode}\n` +
       `Ort        ${this.nodeLine()}`;
+    this.place();
   }
 };
 
