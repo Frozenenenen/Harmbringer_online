@@ -207,7 +207,7 @@ Kevin (19.11.2026): Bilder, die nicht ganz zum Prompt passen, bleiben vorerst dr
 
 | Nr. | Bild | Was nicht passt | Hinweis für den neuen Prompt |
 |-|-|-|-|
-| – | – | zurzeit nichts offen | – |
+| – | – | 163 Bilder, siehe `design/bilder_ueberarbeitung.md` (26.12.2026) | – |
 
 **Lehre für Prompts:** Kommen Untote und Lebende im selben Bild vor, überträgt das Bildprogramm „skeleton/undead“ gern auf alle Figuren. Die Lebenden deshalb ausdrücklich als lebende Menschen mit Gesichtern beschreiben (z. B. „living human townsmen with bearded faces“), möglichst früh im Prompt. Am besten hat jedes Bild eine einzige klare Idee, passend zur Pointe des Erzähltextes, mit wenigen Figuren. „Room for subtitle text“ nicht mehr schreiben (erzeugt vermutlich chinesische Untertitel).
 
