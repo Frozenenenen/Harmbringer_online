@@ -12,6 +12,17 @@ Durchsicht aller 806 Story-Bilder auf Sinn (26.12.2026, Auftrag von Kevin). **53
 
 **Abarbeiten:** von oben nach unten. Neues Bild unter derselben Nummer und demselben Namen mit `tools/add_picture.py` einbauen (WebP), Prompt in `design/ui_bilder.md` bzw. `design/data/ortsbilder_tageszeit.json` anpassen, Zeile hier löschen. Jedes neue Bild in voller Größe prüfen, bevor es ins Spiel kommt.
 
+**Vorgaben von Kevin (26.12.2026):**
+
+- Am meisten stört, wenn Untote zwischen Lebenden stehen und das niemanden kümmert. Falsche Technik stört wenig.
+- Neu gemacht wird nur, was Kevin in `bilder_auswahl.html` auswählt („Neu machen“ oder „Ändern“ mit Text).
+- Es muss kein Untoter zu sehen sein. Überrascht: dann hat sie eben niemand bemerkt. Aufruhr: Es reicht, dass die Menschen fliehen, Angst haben oder sich wappnen.
+- Gruppen im Prompt örtlich trennen (links/rechts, oben/unten, leerer Raum dazwischen).
+- Wenige Menschen, immer mit Zahl. Kein Volksfest: 171 von 549 alten Prompts nennen eine Gruppe ohne Zahl.
+- Aufruhr bei Nacht: Fackeln und Feuerkörbe als Zeichen der Verteidigung. Zahl nennen, „a long line of torches“ macht daraus eine Menschenmenge.
+
+**Test Qwen gegen Flux 3 (26.12.2026, 10 Orte):** Qwen 2.1 Turbo mit kurzem Prompt 7 von 10 brauchbar (22 s), mit dem Prompt-Ausbau von Flux 3 9 von 10 (46 s), Flux 3 Klein Base 7 von 10 (150 s). Entscheidung offen, Vorschlag: Qwen mit ausgebautem Prompt.
+
 **Regeln für die neuen Prompts** (daraus kommen die meisten Fehler):
 
 - „undead“ nie allein, sondern „skeletons with bare skulls and ribs, in rags“. Allein ergibt es nackte alte Männer.
