@@ -383,7 +383,7 @@
 <script src="data/heightmap.js?v=deba3fbd"></script>
 <script src="data/world_data.js?v=681686b7"></script>
 <script src="data/world_objects.js?v=f28c883f"></script>
-<script src="data/world_models.js?v=3dfbd538"></script>
+<script src="data/world_models.js?v=e61cbe7c"></script>
 <script src="data/ground_textures.js?v=13235cc0"></script>
 <script src="data/portraits.js?v=c1c36e4e"></script>
 <script src="data/ui_art.js?v=7d1bd49b"></script>
@@ -514,7 +514,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 244, "date": "2026-12-26", "changes": [{"date": "26.12. 00:37", "text": "Neue Bilder als WebP: Spiel und Werkzeuge verstehen beide Formate"}, {"date": "26.12. 00:31", "text": "Tag- und Nachtbilder für alle Orte, Mauertürme und neue Gebäude, Debug-Menü bei jeder Fenstergröße ganz sichtbar"}, {"date": "25.12. 21:28", "text": "Ortsbilder nach Tageszeit: Auswahl Tag/Nacht eingebaut, erste fünf Bilder"}, {"date": "25.12. 21:21", "text": "Tag- und Nachtbilder je Ort: Szenen und Prompts (Nr. 692–1048)"}, {"date": "25.12. 20:00", "text": "31 Wahrzeichen, Bauten der Untoten in eroberten Orten, Tiere, echte Deckungen im Kampf, 21 Ortsbilder"}, {"date": "25.12. 18:13", "text": "Bilderliste: Nr. 664–691 für 14 mythische Orte eingereiht"}, {"date": "25.12. 16:26", "text": "Gebäude stecken nicht mehr in Stadtmauern oder ineinander, Klosterstädte mit Tor und Häusern"}, {"date": "25.12. 14:34", "text": "Neue 3D-Gebäude (Rathaus, Stadttor, Hallenhaus, Hafenkran …), Modelle laden einzeln, 11 Ortsbilder, Merkmals-Symbole"}, {"date": "25.12. 13:38", "text": "117 weitere zweite Ortsbilder (überrascht / in Aufruhr), Corvey und Amelinghausen neu"}, {"date": "25.12. 07:01", "text": "31 zweite Ortsbilder (überrascht / in Aufruhr), Corvey neu, Pferde, Boote und mehr Baumarten"}, {"date": "25.12. 06:33", "text": "Welt, zweite Fassung: Felder, Waldboden, Tiere, tote Bäume, Kampffeld mit Bodentexturen"}, {"date": "25.12. 05:18", "text": "32 Ortsbilder neu: Lebende fliehen, kämpfen oder erschrecken sichtbar"}]};
+const BUILD = {"version": 245, "date": "2026-12-26", "changes": [{"date": "26.12. 01:59", "text": "Letzte 3D-Modelle, Mauern folgen dem Hang, Schloss Schwerin wieder da"}, {"date": "26.12. 00:37", "text": "Neue Bilder als WebP: Spiel und Werkzeuge verstehen beide Formate"}, {"date": "26.12. 00:31", "text": "Tag- und Nachtbilder für alle Orte, Mauertürme und neue Gebäude, Debug-Menü bei jeder Fenstergröße ganz sichtbar"}, {"date": "25.12. 21:28", "text": "Ortsbilder nach Tageszeit: Auswahl Tag/Nacht eingebaut, erste fünf Bilder"}, {"date": "25.12. 21:21", "text": "Tag- und Nachtbilder je Ort: Szenen und Prompts (Nr. 692–1048)"}, {"date": "25.12. 20:00", "text": "31 Wahrzeichen, Bauten der Untoten in eroberten Orten, Tiere, echte Deckungen im Kampf, 21 Ortsbilder"}, {"date": "25.12. 18:13", "text": "Bilderliste: Nr. 664–691 für 14 mythische Orte eingereiht"}, {"date": "25.12. 16:26", "text": "Gebäude stecken nicht mehr in Stadtmauern oder ineinander, Klosterstädte mit Tor und Häusern"}, {"date": "25.12. 14:34", "text": "Neue 3D-Gebäude (Rathaus, Stadttor, Hallenhaus, Hafenkran …), Modelle laden einzeln, 11 Ortsbilder, Merkmals-Symbole"}, {"date": "25.12. 13:38", "text": "117 weitere zweite Ortsbilder (überrascht / in Aufruhr), Corvey und Amelinghausen neu"}, {"date": "25.12. 07:01", "text": "31 zweite Ortsbilder (überrascht / in Aufruhr), Corvey neu, Pferde, Boote und mehr Baumarten"}, {"date": "25.12. 06:33", "text": "Welt, zweite Fassung: Felder, Waldboden, Tiere, tote Bäume, Kampffeld mit Bodentexturen"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -1351,21 +1351,21 @@ const OBJECT_KINDS = {
   // 3D only (no picture for far away)
   hallenhaus: [6.4, 0.7, 1], scheune: [6.4, 0.7, 1], wassermuehle: [6, 0.7, 1], rathaus: [8.6, 0.8, 1], stadttor: [7.4, 0.8, 1], hafenkran: [6.4, 0.6, 1], salzhaus: [6.8, 0.7, 1], wachturm: [5.6, 0.5, 1], blockhaus: [5, 0.7, 1], fischerhuette: [4.4, 0.7, 1], kapelle: [5.4, 0.7, 1], hexenaltar: [6, 0.8, 1],
   k_heiligenbild: [2.4, 0.5, 1], k_zelt: [3.6, 0.6, 1], k_lagerfeuer: [1.9, 0.5, 1], fels: [4, 0.7, 1], klippe: [6.5, 0.8, 1],
-  mauerturm: [5.3, 0.6, 1], speicher: [7.2, 0.6, 1], badehaus: [3.6, 0.6, 1], schmiede: [4.4, 0.7, 1], backhaus: [3.6, 0.7, 1]
+  mauerturm: [5.3, 0.6, 1], speicher: [7.2, 0.6, 1], badehaus: [3.6, 0.6, 1], taubenturm: [4, 0.6, 1], bergwerk: [6.5, 0.7, 1], k_saeule: [4.5, 0.4, 1], schmiede: [4.4, 0.7, 1], backhaus: [3.6, 0.7, 1]
 };
 // Landmarks: place -> [model, size, what it replaces (null = stands additionally), x, z]. A missing model leaves the ordinary building.
 const LANDMARKS = {
   luebeck: [['w_luebeck', 18, 'stadtkirche']], hamburg: [['w_hamburg', 17, 'stadtkirche']], bremen: [['w_bremen', 13, 'stadtkirche'], ['w_roland', 3.6, null, 5, 6]], magdeburg: [['w_magdeburg', 17, 'kloster']],
   braunschweig: [['w_braunschweig', 14, 'stadtkirche'], ['w_loewe', 3.2, null, 6, 7]], goslar: [['w_goslar', 7.5, 'rathaus']], hildesheim: [['w_hildesheim', 12, 'kloster']], lueneburg: [['w_lueneburg', 14, null, -15, -17]],
-  schwerin: [['w_schwerin', 13, 'burg']], quedlinburg: [['w_quedlinburg', 12, 'kloster']], corvey: [['w_corvey', 11, 'kloster']], ratzeburg: [['w_ratzeburg', 10.5, 'kloster']], halberstadt: [['w_halberstadt', 13, 'kloster']],
+  schwerin: [['w_schwerin', 10, 'burg']], quedlinburg: [['w_quedlinburg', 12, 'kloster']], corvey: [['w_corvey', 11, 'kloster']], ratzeburg: [['w_ratzeburg', 10.5, 'kloster']], halberstadt: [['w_halberstadt', 13, 'kloster']],
   doberan: [['w_doberan', 12, 'kloster']], chorin: [['w_chorin', 11, 'kloster']], meissen: [['w_meissen', 13, 'stadtkirche']], wernigerode: [['w_wernigerode', 13, null, -14, -9]], tangermuende: [['w_tangermuende', 9, 'dorfkirche']],
   havelberg: [['w_havelberg', 11, 'kloster']], brandenburg: [['w_brandenburg', 13, 'stadtkirche']], hannover: [['w_hannover', 13.5, 'stadtkirche']], celle: [['w_celle', 11, 'stadtkirche']], berlin: [['w_berlin', 15, 'stadtkirche']],
   wismar: [['w_wismar', 13, 'stadtkirche']], rostock: [['w_rostock', 13, 'stadtkirche']], halle: [['w_halle', 13, 'stadtkirche']], leipzig: [['w_leipzig', 15, 'stadtkirche']], goettingen: [['w_goettingen', 12.5, 'stadtkirche']],
   kassel: [['w_kassel', 9, 'rathaus']], minden: [['w_minden', 12.5, 'kloster']], osnabrueck: [['w_osnabrueck', 13, 'kloster']], paderborn: [['w_paderborn', 13, 'kloster']], muenster: [['w_muenster', 13, 'kloster']],
-  oldenburg: [['w_oldenburg', 13, 'burg']], schleswig: [['w_schleswig', 13, 'kloster']], stade: [['w_stade', 7, null, 7, 5]], verden: [['w_verden', 11, 'kloster']]
+  oldenburg: [['w_oldenburg', 13, 'stadtkirche']], schleswig: [['w_schleswig', 13, 'kloster']], stade: [['w_stade', 7, null, 7, 5]], verden: [['w_verden', 11, 'kloster']]
 };
 // What the undead put up where they rule: ordinary object -> [model, largest size].
-const UNDEAD_OBJECT = { dorfkirche: ['u_gruft', 6.5], kapelle: ['u_opferstein', 4], rathaus: ['u_knochenturm', 9.5], wachturm: ['u_knochenturm', 8], burg: ['u_nekropole', 13], stadttor: ['u_schaedeltor', 7], brunnen: ['u_seelenbrunnen', 3], scheune: ['u_beinhaus', 6], eiche: ['u_galgenbaum', 6], buche: ['u_galgenbaum', 6] };
+const UNDEAD_OBJECT = { dorfkirche: ['u_gruft', 6.5], kapelle: ['u_opferstein', 4], rathaus: ['u_knochenturm', 9.5], wachturm: ['u_knochenturm', 8], burg: ['u_nekropole', 13], stadttor: ['u_schaedeltor', 7], brunnen: ['u_seelenbrunnen', 3], scheune: ['u_beinhaus', 6], eiche: ['u_galgenbaum', 6], buche: ['u_galgenbaum', 6], ochsenkarren: ['k_belagerungsturm', 6] };
 const ANIMALS = { kuh: 2.3, schaf: 1.5, pferd: 2.5, ochsenkarren: 3.8, hirsch: 2.2, wolf: 1.8, wildschwein: 1.7 };
 // Objects per tile (expected value) by floor type; `!wood` marks trees that follow the wood pattern (groves and clearings).
 const OBJECT_RULES = {
@@ -3322,11 +3322,13 @@ const Settlements = {
     // Only town walls are geometry; houses, churches and stones are pictures (see sprites).
     // The plain towers stay below the roofs of the tower models that stand over them; far away and on low settings they are the towers.
     const gates = this.layout(node).filter(o => o.kind === 'stadttor');      // no wall tower inside a gate
+    // A wall piece follows the slope: its ends stand at the height of the two corners, so pieces meet without gaps.
+    const slope = (g, len, d) => { const p = g.attributes && g.attributes.position; if (p && p.getX && p.setY) for (let k = 0; k < p.count; k++) p.setY(k, p.getY(k) + p.getX(k) / len * d); return g; };
     const wallRing = (r, n) => {
       for (let i = 0; i < n; i++) {
         const a0 = i / n * Math.PI * 2, a1 = (i + 1) / n * Math.PI * 2, x0 = Math.cos(a0) * r, z0 = Math.sin(a0) * r, x1 = Math.cos(a1) * r, z1 = Math.sin(a1) * r;
-        const len = Math.hypot(x1 - x0, z1 - z0), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, rot = -Math.atan2(z1 - z0, x1 - x0), y = gy(mx, mz);
-        parts.push([T(new THREE.BoxGeometry(len, 1.9, 0.5).rotateY(rot), mx, y + 0.6, mz), '#9a6a50'], [T(new THREE.BoxGeometry(len, 0.16, 0.66).rotateY(rot), mx, y + 1.6, mz), '#b08a70']);
+        const len = Math.hypot(x1 - x0, z1 - z0), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, rot = -Math.atan2(z1 - z0, x1 - x0), y0 = gy(x0, z0), y1 = gy(x1, z1), y = (y0 + y1) / 2, d = y1 - y0;
+        parts.push([T(slope(new THREE.BoxGeometry(len, 3.1, 0.5), len, d).rotateY(rot), mx, y, mz), '#9a6a50'], [T(slope(new THREE.BoxGeometry(len, 0.16, 0.66), len, d).rotateY(rot), mx, y + 1.6, mz), '#b08a70']);
         if (i % 3 === 0 && !gates.some(o => Math.hypot(o.x - x0, o.z - z0) < 3.9)) { const ty = gy(x0, z0); parts.push([T(new THREE.CylinderGeometry(0.75, 0.8, 2.6, 10), x0, ty + 0.9, z0), '#a37258'], [T(new THREE.ConeGeometry(0.98, 1.1, 10), x0, ty + 2.7, z0), '#8a3f2c']); }
       }
     };
@@ -3358,7 +3360,7 @@ const Settlements = {
     else if (node.type === 'VILLAGE') { if (rnd(1) < 0.75) add('dorfkirche', 0, -1); const slav = (node.faction === 'SPREEWALD' || ['luebben', 'luckau', 'cottbus'].includes(node.id)), coast = shore();
       spread(9, 5, 9, slav ? ['blockhaus', 'blockhaus', 'kate'] : coast ? ['hof', 'kate', 'fischerhuette'] : ['hof', 'kate', 'hallenhaus', 'hof', 'scheune'], 20);
       if (rnd(1) >= 0.75) add('kapelle', 0, -1); if (rnd(2) < 0.35) add('windmuehle', -9.5, -4.5); else if (rnd(2) > 0.75) add('wassermuehle', 9.5, -4); if (rnd(5) < 0.3) add('wachturm', -8.5, 7);
-      if (coast) { add('fischerhuette', coast[0] * 0.75, coast[1] * 0.75); add('fischerboot', coast[0] * 1.15, coast[1] * 1.15); } trees(4, 9.5); add('brunnen', 2.6, 3.4); yard(3, 10.5); herd(4, 12.5); if (rnd(6) < 0.4) add('k_heiligenbild', 11.5, 5); if (rnd(7) < 0.55) add('schmiede', 5.5, -6.5); if (rnd(8) < 0.6) add('backhaus', -5, 6); }
+      if (coast) { add('fischerhuette', coast[0] * 0.75, coast[1] * 0.75); add('fischerboot', coast[0] * 1.15, coast[1] * 1.15); } trees(4, 9.5); add('brunnen', 2.6, 3.4); yard(3, 10.5); herd(4, 12.5); if (rnd(6) < 0.4) add('k_heiligenbild', 11.5, 5); if (rnd(7) < 0.55) add('schmiede', 5.5, -6.5); if (rnd(8) < 0.6) add('backhaus', -5, 6); if (rnd(11) < 0.3) add('taubenturm', 7, 6); if (slav) add('k_saeule', -3, -11); }
     else { const n = size >= 64 ? 34 : size >= 32 ? 16 : 7;
       if (size >= 32) { add('stadtkirche', 0, 0, size >= 64 ? 1.25 : 1); spread(Math.round(n * 2.2), 5, size >= 64 ? 18 : 11.2, ['stadthaus', 'stadthaus', 'hof', 'kate'], 20); if (size >= 64) { add('dorfkirche', 9, 5, 1.2); add('burg', -11, -5, 0.8); }
         const R = size >= 64 ? 19.5 : 12.5; add('rathaus', 1, size >= 64 ? 9.8 : 7.4, 0.9, 0.35); add('stadttor', 0, R, 1, 0); add('stadttor', Math.sin(2.3) * R, Math.cos(2.3) * R, 0.9, 2.3); add('badehaus', -7, 4); add('schmiede', 6, -5); if (node.faction === 'HANSE' || shore()) { add('speicher', -5, 8); if (size >= 64) add('speicher', -9, 7); } }
@@ -3368,6 +3370,8 @@ const Settlements = {
       if (coast) { add('hafenkran', coast[0] * 0.92, coast[1] * 0.92); add('fischerhuette', coast[0] * 0.8 + 4, coast[1] * 0.8 + 3); add('fischerboot', coast[0] * 1.2, coast[1] * 1.2); }
       herd(3, size >= 64 ? 25 : size >= 32 ? 18 : 13); yard(4, size >= 64 ? 22.5 : size >= 32 ? 15.5 : 11);
       add('windmuehle', size >= 64 ? 23 : size >= 32 ? 16 : 10.5, -4); trees(6, size >= 64 ? 23 : size >= 32 ? 16 : 10); }
+    if (['goslar', 'mansfeld', 'eisleben', 'harzburg', 'iberg'].includes(node.id)) add('bergwerk', size >= 32 ? -17 : -12, 7);      // ore and copper country
+    if (node.id === 'arkona') add('k_saeule', 0, 11, 1.4);
     // Towers at every third corner of the town wall, none beside a gate.
     const ring = this.wall(node); if (ring) for (let i = 0; i < ring.n; i += 3) { const a = i / ring.n * Math.PI * 2, x = Math.cos(a) * ring.r, z = Math.sin(a) * ring.r; if (!out.some(o => o[0] === 'stadttor' && Math.hypot(o[1] - x, o[2] - z) < 4.6)) add('mauerturm', x, z, hash2(node.q, node.r, 45) < 0.5 ? 1 : 0.76, Math.atan2(x, z)); }
     for (const [kind, , old, x, z] of LANDMARKS[node.id] || []) {
@@ -3399,7 +3403,7 @@ const Settlements = {
       }
       return done.every(d => apart(d, K)) ? K : null;
     };
-    const rank = o => o.kind === 'stadttor' || o.kind === 'mauerturm' ? 0 : Math.hypot(o.x, o.z) < 1 ? 1 : ['stadthaus', 'hof', 'kate'].includes(o.kind) ? 3 : 2;      // gates, middle, landmarks, houses
+    const rank = o => o.kind === 'stadttor' || o.kind === 'mauerturm' ? 0 : Math.hypot(o.x, o.z) < 1 ? 1 : o.kind.startsWith('w_') ? 1.5 : ['stadthaus', 'hof', 'kate'].includes(o.kind) ? 3 : 2;      // gates and towers, middle, landmarks, large buildings, houses
     const order = list.filter(o => o.box).sort((a, b) => rank(a) - rank(b) || b.box[0] * b.box[1] - a.box[0] * a.box[1]), gone = new Set();
     const settle = o => {
       const r0 = Math.hypot(o.x, o.z), a0 = Math.atan2(o.z, o.x), big = o.box[0] * o.box[1] > 9; let ok = null;
@@ -3433,7 +3437,7 @@ const Settlements = {
       const c = hexToWorld(node.q, node.r), gone = dead.has(node.id), list = [];
       this.layout(node).forEach(o => {
         const { x, z, h } = o; let kind = o.kind, yaw = o.yaw; const und = gone && UNDEAD_OBJECT[kind];
-        if (gone && ANIMALS[kind]) return;
+        if (gone && ANIMALS[kind] && !(und && WorldModels.has(und[0]))) return;
         // A new object on the ground of an old building must fit its floor plan.
         const swap = (kind2, max) => {
           const m = WorldModels.pick(kind2, o.look), [a, b] = o.box, room = a * b < 2 ? 1.5 : 1, fit = (u, w) => Math.min(u / m.hx, w / m.hz) * room, f0 = fit(a, b), f1 = kind === 'stadttor' ? 0 : fit(b, a);
@@ -5253,7 +5257,7 @@ const BattleView = {
         (alwaysShown ? game.view.battleRoot : this.optionalEdges).add(mesh);
         this.edgeMeshes.push(mesh);
         if (type === 'COVER' && !alwaysShown) {
-          const h = hash2(t.q, t.r, 910 + d), kind = h < 0.34 ? 'k_steinmauer' : h < 0.62 ? 'k_flechtzaun' : h < 0.76 ? 'k_faesser' : h < 0.9 ? 'k_kisten' : 'k_karren2', size = { k_steinmauer: R * 1.02, k_flechtzaun: R * 1.02, k_faesser: R * 0.5, k_kisten: R * 0.42, k_karren2: R * 0.8 }[kind];
+          const h = hash2(t.q, t.r, 910 + d), kind = h < 0.34 ? 'k_steinmauer' : h < 0.62 ? 'k_flechtzaun' : h < 0.72 ? 'k_faesser' : h < 0.82 ? 'k_kisten' : h < 0.9 ? 'k_karren2' : ((game.battle || {}).node || {}).type === 'CHRISTIAN' ? 'k_sarkophag' : 'k_scheiterhaufen', size = { k_sarkophag: R * 0.6, k_scheiterhaufen: R * 0.62, k_steinmauer: R * 1.02, k_flechtzaun: R * 1.02, k_faesser: R * 0.5, k_kisten: R * 0.42, k_karren2: R * 0.8 }[kind];
           WorldModels.prop(kind, h, o => { o.scale.setScalar(size); if (kind === 'k_steinmauer') o.scale.y *= 1.6; o.position.set(p.x + ed.x * INRADIUS, lo - 0.05, p.z + ed.z * INRADIUS); o.rotation.y = -d * Math.PI / 3 + (kind === 'k_steinmauer' ? Math.PI / 2 : 0); props.add(o); });
         }
       }
