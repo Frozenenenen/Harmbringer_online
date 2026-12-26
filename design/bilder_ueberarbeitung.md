@@ -10,18 +10,20 @@ Durchsicht aller 806 Story-Bilder auf Sinn (26.12.2026, Auftrag von Kevin). **53
 | 4. Untote sehen aus wie Lebende | 46 | 17 min |
 | 5. Klein, nur bei Gelegenheit | 215 | 79 min |
 
+**Stand:** 26 von 535 Bildern sind neu im Spiel (Zeilen gelöscht), der Rest wird gerade gerechnet. Neue Prompts: `design/data/bilder_neu.json`.
+
 **Abarbeiten:** von oben nach unten. Neues Bild unter derselben Nummer und demselben Namen mit `tools/add_picture.py` einbauen (WebP), Prompt in `design/ui_bilder.md` bzw. `design/data/ortsbilder_tageszeit.json` anpassen, Zeile hier löschen. Jedes neue Bild in voller Größe prüfen, bevor es ins Spiel kommt.
 
 **Vorgaben von Kevin (26.12.2026):**
 
 - Am meisten stört, wenn Untote zwischen Lebenden stehen und das niemanden kümmert. Falsche Technik stört wenig.
-- Neu gemacht wird nur, was Kevin in `bilder_auswahl.html` auswählt („Neu machen“ oder „Ändern“ mit Text).
+- Alle 535 Bilder der Prüfdatei werden neu gemacht, Qwen mit ausgebautem Prompt (Kevin, 20:16 Uhr).
 - Es muss kein Untoter zu sehen sein. Überrascht: dann hat sie eben niemand bemerkt. Aufruhr: Es reicht, dass die Menschen fliehen, Angst haben oder sich wappnen.
 - Gruppen im Prompt örtlich trennen (links/rechts, oben/unten, leerer Raum dazwischen).
 - Wenige Menschen, immer mit Zahl. Kein Volksfest: 171 von 549 alten Prompts nennen eine Gruppe ohne Zahl.
 - Aufruhr bei Nacht: Fackeln und Feuerkörbe als Zeichen der Verteidigung. Zahl nennen, „a long line of torches“ macht daraus eine Menschenmenge.
 
-**Test Qwen gegen Flux 3 (26.12.2026, 10 Orte):** Qwen 2.1 Turbo mit kurzem Prompt 7 von 10 brauchbar (22 s), mit dem Prompt-Ausbau von Flux 3 9 von 10 (46 s), Flux 3 Klein Base 7 von 10 (150 s). Entscheidung offen, Vorschlag: Qwen mit ausgebautem Prompt.
+**Test Qwen gegen Flux 3 (26.12.2026, 10 Orte):** Qwen 2.1 Turbo mit kurzem Prompt 7 von 10 brauchbar (22 s), mit dem Prompt-Ausbau von Flux 3 9 von 10 (46 s), Flux 3 Klein Base 7 von 10 (150 s). Entschieden: Qwen mit ausgebautem Prompt.
 
 **Regeln für die neuen Prompts** (daraus kommen die meisten Fehler):
 
@@ -42,8 +44,6 @@ Die Szene stimmt nicht: Lebende sind Skelette, wichtige Figuren fehlen oder schw
 
 | Nr. | Datei | Problem | Soll zeigen |
 |-|-|-|-|
-| 16 | `artefakt_jagdhorn.jpg` | Der Lich hat drei Arme | Zwei Arme, beide am Horn |
-| 25 | `ort_salzhausen.jpg` | Untote wirken wie Affen, am Brunnen steht eine moderne Pumpe | Skelette am Hang, Ziehbrunnen mit Eimer |
 | 406 | `brocken_sabbat.jpg` | Hauptgeschichte: Der Lich ist ein lebender König, die Untoten sind nackte Männer, manche Hexen sind Skelette | Lich und Heer als Skelette von hinten, Hexen als lebende Frauen |
 | 531 | `ort_itzehoe_aufruhr.jpg` | Nur eine Rinderherde | wie Nr. 789, Tag |
 | 538 | `ort_schwerin_aufruhr.jpg` | Skelette und Lebende rudern gemeinsam | wie Nr. 831, Abend |
@@ -115,7 +115,6 @@ Das Bild passt nicht zum Zustand des Orts: „überrascht“, obwohl jemand die 
 
 | Nr. | Datei | Problem | Soll zeigen |
 |-|-|-|-|
-| 43 | `ort_uelzen.jpg` | Karren halten, ein Pferd scheut: der Ort hat uns bemerkt | Wächter plaudern, Karren rollen arglos ein |
 | 60 | `ort_hitzacker.jpg` | Winzer fliehen laut Szene; im Bild nur Skelette | Winzer lesen Trauben, Skelette zwischen den hinteren Reben |
 | 63 | `ort_oldesloe.jpg` | Die Siedehütte ist menschenleer | Salzsieder arbeiten mit dem Rücken zur Tür |
 | 75 | `ort_gadebusch.jpg` | Aufruhr: die Bauern stehen brav Schlange | Bauern weichen zurück, einer flieht |
@@ -171,15 +170,7 @@ Das Bild passt nicht zum Zustand des Orts: „überrascht“, obwohl jemand die 
 
 | Nr. | Datei | Problem | Soll zeigen |
 |-|-|-|-|
-| 9 | `artefakt_glocken_rungholt.jpg` | Am Horizont ein Dreimaster | Leerer Horizont |
-| 26 | `ort_tostedt.jpg` | Glasflaschen und Trinkgläser, der Lich schwebt riesig neben dem Haus | Tonkrüge, Lich klein in der Ferne auf der Straße |
-| 28 | `ort_soltau.jpg` | Amerikanisches Windrad auf dem Dach | Wassermühle mit Mühlrad am Fluss |
 | 35 | `ort_fallingbostel.jpg` | Müller drückt die Tür von außen zu, die Skelette sind bei ihm | Blick von innen: Müller stemmt sich gegen die Tür |
-| 38 | `ort_buxtehude.jpg` | Straßenlaterne am Kai, Untote wie alte Männer | Ohne Laterne, Knochen deutlich |
-| 49 | `ort_bleckede.jpg` | Zöllner trägt einen modernen Stahlhelm | Breitkrempiger Eisenhut oder Gugel |
-| 53 | `ort_achim.jpg` | Bauern tragen Zauberhüte | Strohhüte und Gugeln |
-| 56 | `ort_wittingen.jpg` | Spitze Hüte, und Skelette stehen schon auf der Stadtmauer | Breitkrempige Eisenhüte, Heer nur im Hintergrund |
-| 58 | `ort_burgdorf.jpg` | Moderner Briefumschlag | Gefaltetes Pergament mit Wachssiegel |
 | 65 | `ort_ratzeburg.jpg` | Harter dunkler Balken über dem unteren Viertel, Untote wie Bürger | Bild bis zum Rand, Skelette |
 | 78 | `ort_kloetze.jpg` | Würfel so groß wie Köpfe liegen auf dem Weg | Wächter hocken und würfeln mit kleinen Würfeln |
 | 80 | `ort_schwerin.jpg` | Boot wirkt wie eine moderne Barkasse mit Reifen | Ruderboot mit Banner |
@@ -334,10 +325,6 @@ Immer derselbe Fehler, meist bei Prompts mit „undead“. Lässt sich in einem 
 
 | Nr. | Datei | Problem | Soll zeigen |
 |-|-|-|-|
-| 37 | `ort_hermannsburg.jpg` | Untote wie nackte Menschen | Knochen und Lumpen deutlich |
-| 40 | `ort_bergedorf.jpg` | Untote wie alte Bauern | Knochen und Lumpen deutlich |
-| 51 | `ort_schwarmstedt.jpg` | Untote wie nackte Männer | Knochen und Lumpen deutlich |
-| 52 | `ort_celle.jpg` | Untote wie lebende Belagerer, unten ein leerer brauner Streifen | Skelette von hinten, Bild bis zum Rand |
 | 62 | `ort_bremen.jpg` | Untote wie Bettler, der Roland steht auf einem Steg | Knochen deutlich, Roland auf dem Markt |
 | 64 | `ort_dannenberg.jpg` | Untote wie nackte Menschen, die Kühe laufen auf sie zu | Knochen deutlich, Kühe fliehen |
 | 66 | `ort_neustadt.jpg` | Untote wie muskulöse nackte Männer | Knochen und Lumpen deutlich |
@@ -385,18 +372,7 @@ Immer derselbe Fehler, meist bei Prompts mit „undead“. Lässt sich in einem 
 
 | Nr. | Datei | Problem | Soll zeigen |
 |-|-|-|-|
-| 13 | `artefakt_merseburger_sprueche.jpg` | Der Arm hat zu viele Knochen und Gelenke | Ein Oberarm, zwei Unterarmknochen, eine Hand |
 | 14 | `artefakt_reliquienkasten.jpg` | Knochenfinger haben Fingernägel | Blanke Fingerknochen |
-| 17 | `artefakt_codex_corvey.jpg` | Der Lich hat ein lebendes, bärtiges Gesicht | Totenschädel im Profil |
-| 22 | `ort_schneverdingen.jpg` | Fußspuren sind nierenförmige Flecken | Knochenfußspuren mit Zehen |
-| 31 | `ort_visselhoevede.jpg` | Torfstecher wirken wie moderne Arbeiter mit Schirmmützen | Gugeln und Kittel |
-| 39 | `ort_medingen.jpg` | Skelette sind ein Knochengewirr, eins ohne Kopf | Wenige klare Skelette, Schädel an der Mauer |
-| 45 | `ort_unterluess.jpg` | Der Meiler ist ein Ziegelbau mit Tür | Mit Erde bedeckter Holzhaufen ohne Tür |
-| 46 | `ort_zeven.jpg` | Der Ritter reitet vom Kloster weg | Ritter von hinten, auf das Kloster zu |
-| 50 | `ort_stade.jpg` | Hüte und Haltung wie 17. Jahrhundert | Gugeln und Kittel |
-| 54 | `ort_hoya.jpg` | Ein Skelett ohne Kopf, eins verdreht | Klare Skelette |
-| 55 | `ort_teufelsmoor.jpg` | Moorleiche wie ein badender Mann mit Haken im Mund | Ledrige, eingefallene Leiche mit Strick |
-| 57 | `ort_moelln.jpg` | Der Narr lebt, sollte ein Skelett sein | Skelettnarr oder Text anpassen |
 | 69 | `ort_hagenow.jpg` | Helme wie Tropenhelme | Breitkrempige Eisenhüte, Gugeln |
 | 72 | `ort_delmenhorst.jpg` | Wächter mit Rock und Hut des 17. Jahrhunderts, die Untoten laufen von ihm weg | Wächter mit Spieß und Hornlaterne, Untote gehen auf ihn zu |
 | 85 | `ort_arendsee.jpg` | Ritter wirken lebendig, Waffen wie Hockeyschläger | Schädel unter den Helmen, rostige Schwerter |
