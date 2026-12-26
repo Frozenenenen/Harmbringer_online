@@ -10,7 +10,7 @@ Durchsicht aller 806 Story-Bilder auf Sinn (26.12.2026, Auftrag von Kevin). **53
 | 4. Untote sehen aus wie Lebende | 46 | 17 min |
 | 5. Klein, nur bei Gelegenheit | 215 | 79 min |
 
-**Stand:** 26 von 535 Bildern sind neu im Spiel (Zeilen gelöscht), der Rest wird gerade gerechnet. Neue Prompts: `design/data/bilder_neu.json`.
+**Stand:** 110 von 535 Bildern sind neu im Spiel (Zeilen gelöscht), der Rest wird gerade gerechnet. Neue Prompts: `design/data/bilder_neu.json`.
 
 **Abarbeiten:** von oben nach unten. Neues Bild unter derselben Nummer und demselben Namen mit `tools/add_picture.py` einbauen (WebP), Prompt in `design/ui_bilder.md` bzw. `design/data/ortsbilder_tageszeit.json` anpassen, Zeile hier löschen. Jedes neue Bild in voller Größe prüfen, bevor es ins Spiel kommt.
 
@@ -44,7 +44,6 @@ Die Szene stimmt nicht: Lebende sind Skelette, wichtige Figuren fehlen oder schw
 
 | Nr. | Datei | Problem | Soll zeigen |
 |-|-|-|-|
-| 406 | `brocken_sabbat.jpg` | Hauptgeschichte: Der Lich ist ein lebender König, die Untoten sind nackte Männer, manche Hexen sind Skelette | Lich und Heer als Skelette von hinten, Hexen als lebende Frauen |
 | 531 | `ort_itzehoe_aufruhr.jpg` | Nur eine Rinderherde | wie Nr. 789, Tag |
 | 538 | `ort_schwerin_aufruhr.jpg` | Skelette und Lebende rudern gemeinsam | wie Nr. 831, Abend |
 | 546 | `ort_vechta_aufruhr.jpg` | Keine Untoten zu erkennen | wie Nr. 853, Abend |
@@ -115,18 +114,7 @@ Das Bild passt nicht zum Zustand des Orts: „überrascht“, obwohl jemand die 
 
 | Nr. | Datei | Problem | Soll zeigen |
 |-|-|-|-|
-| 60 | `ort_hitzacker.jpg` | Winzer fliehen laut Szene; im Bild nur Skelette | Winzer lesen Trauben, Skelette zwischen den hinteren Reben |
-| 63 | `ort_oldesloe.jpg` | Die Siedehütte ist menschenleer | Salzsieder arbeiten mit dem Rücken zur Tür |
-| 75 | `ort_gadebusch.jpg` | Aufruhr: die Bauern stehen brav Schlange | Bauern weichen zurück, einer flieht |
-| 107 | `ort_gandersheim.jpg` | Die Nonne liest den Skeletten vor, weiß also Bescheid | Zuhörer sind Stiftsdamen, nur die letzte Bankreihe ist tot |
-| 108 | `ort_perleberg.jpg` | Die Bürger sind in die Häuser geflohen | Marktleben, Untote erst hinter der Rolandstatue |
-| 115 | `ort_tangermuende.jpg` | Der Bootsmann flieht in Panik | Bootsmann angelt mit dem Rücken zu den Watenden |
 | 121 | `ort_havelberg.jpg` | Laut Szene läuten die Glocken Sturm | Domherren im Gespräch vor dem Tor, Untote am Hang |
-| 147 | `ort_muenden.jpg` | Der Kaufmann protestiert bei den Skeletten | Kaufmann zählt Ballen und merkt nicht, wer sie trägt |
-| 158 | `ort_neuruppin.jpg` | Die Gemeinde hört weiter der Predigt zu, dazu ein Teufelsbild an der Kirchenwand | Alle drehen sich entsetzt zum Lich um, Kruzifix an der Wand |
-| 174 | `ort_neubrandenburg.jpg` | Offenes Heer vor dem Tor, Wachen schauen zu | Heer noch im Nebel, Wächter spielen Karten |
-| 175 | `ort_spandau.jpg` | Wachen liegen erschlagen da, die Burg wird schon geplündert | Wachen schlafen, Skelette schleichen vorbei |
-| 489 | `ort_tostedt_aufruhr.jpg` | Aufruhr: Die Gäste sitzen ruhig am Tisch, mehrere Skelette tragen Kronen | Gäste springen auf, Bänke kippen, nur ein gekrönter Lich |
 | 516 | `ort_burgdorf_aufruhr.jpg` | Aufruhr: Die Leute schauen gelassen zu, dazu eine Straßenlaterne | Türen und Läden schlagen zu, ein Wächter bläst ins Horn, ohne Laterne |
 | 517 | `ort_syke_aufruhr.jpg` | Aufruhr: Die Jäger zielen auf den Boden, die Skelette stehen reglos daneben | Jäger zielen auf die Skelette, die von vorn kommen |
 | 566 | `ort_jever_ahnungslos.jpg` | Die Bauern winken den Untoten zu, sie sehen aus wie Lebende | Bauern mit dem Rücken zum Watt, Blick auf die Widder, Skelette dahinter |
@@ -170,33 +158,7 @@ Das Bild passt nicht zum Zustand des Orts: „überrascht“, obwohl jemand die 
 
 | Nr. | Datei | Problem | Soll zeigen |
 |-|-|-|-|
-| 35 | `ort_fallingbostel.jpg` | Müller drückt die Tür von außen zu, die Skelette sind bei ihm | Blick von innen: Müller stemmt sich gegen die Tür |
-| 65 | `ort_ratzeburg.jpg` | Harter dunkler Balken über dem unteren Viertel, Untote wie Bürger | Bild bis zum Rand, Skelette |
-| 78 | `ort_kloetze.jpg` | Würfel so groß wie Köpfe liegen auf dem Weg | Wächter hocken und würfeln mit kleinen Würfeln |
-| 80 | `ort_schwerin.jpg` | Boot wirkt wie eine moderne Barkasse mit Reifen | Ruderboot mit Banner |
-| 89 | `ort_gardelegen.jpg` | Braukessel mit Kupferhauben wie im 19. Jahrhundert | Offene runde Kessel über Holzfeuer |
-| 98 | `ort_minden.jpg` | Untote schweben riesig über der Menge auf der Brücke | Untote zu Fuß auf der Brücke, Verteidiger am anderen Ende |
-| 100 | `ort_hameln.jpg` | Der Pfeifer geht vom Berg weg, die Kinder gehen ohne ihn hinein | Pfeifer vorn am Eingang, Kinder folgen ihm |
-| 105 | `ort_parchim.jpg` | Skelette laufen mitten unter den Bürgern mit | Skelette vorn von hinten, Bürger ihnen gegenüber |
 | 110 | `ort_stendal.jpg` | Eiserne Laternen am Tor, ein Schiff steht an Land | Fackeln, kein Schiff |
-| 114 | `ort_goslar.jpg` | Schienen vor dem Stollen | Karrenweg ohne Schienen |
-| 123 | `ort_iberg.jpg` | Zwerge tragen Grubenhelme, dazu eine Petroleumlaterne | Gugeln, offene Öllampen |
-| 133 | `ort_doberan.jpg` | Mönche tragen moderne Gießkannen und schauen kaum erschrocken | Holzeimer, entsetzte Gesichter |
-| 136 | `ort_goettingen.jpg` | Bürger sind so groß wie die Türme, einer hockt darauf | Bürger in passender Größe auf dem Wehrgang |
-| 140 | `ort_aurich.jpg` | Krummsäbel, fehlerhafte Armbrust, rechts Untote wie nackte Männer | Gerades Schwert, saubere Armbrust, Skelette |
-| 144 | `ort_wittstock.jpg` | Der Bischof trägt einen Totenschädel, seine Begleiter sind Skelette | Bischof und lebende Begleiter, Skelette dahinter |
-| 153 | `ort_zerbst.jpg` | Die Lebenden haben Skelettbeine | Lebende mit ganzen Körpern |
-| 166 | `ort_muehlhausen.jpg` | Verteidiger tragen Hexenhüte, Skelette schweben vor der Mauer | Breitkrempige Eisenhüte, Skelette klettern oder fallen |
-| 169 | `ort_eisleben.jpg` | Lampe wie eine Petroleumlampe | Offene Tonlampe |
-| 172 | `ort_jueterbog.jpg` | Hexenhüte, die Männer sind halb so hoch wie das Tor | Breitkrempige Eisenhüte, passende Größen |
-| 176 | `ort_greifswald.jpg` | Kahn mit moderner Kajüte und Reifen | Flacher offener Holzkahn |
-| 180 | `ort_templin.jpg` | Skelette sitzen gemütlich auf der Mauer statt zu klettern | Skelette klettern außen hoch, Wächter beugen sich entsetzt heraus |
-| 183 | `ort_anklam.jpg` | Moderne Laterne im Fenster | Hornlaterne in der Hand des Wächters |
-| 184 | `ort_bernau.jpg` | Schilde sitzen wie Sonnenhüte auf den Schädeln, Bürger mit Spitzhüten | Schilde mit beiden Händen über dem Kopf, Eisenhüte |
-| 400 | `hamburg_hafen.jpg` | Moderne Laterne, die Untoten wirken teils wie Lebende | Hornlaterne, Skelette mit Tang |
-| 401 | `lueneburg_saline.jpg` | Unten ein leerer brauner Balken, Untote wie Mönche | Bild bis zum Rand, Knochen deutlich |
-| 405 | `spreewald.jpg` | Knallgrüner Wassermann passt nicht zum Stich | Schwarze Tinte auf Papier |
-| 485 | `ort_schneverdingen_aufruhr.jpg` | Moderne Bienenkästen | Geflochtene Strohkörbe |
 | 493 | `ort_visselhoevede_aufruhr.jpg` | Der Totengräber hat ein Skelettbein | Lebender mit zwei ganzen Beinen, eine Knochenhand am Stiefel |
 | 498 | `ort_hermannsburg_ahnungslos.jpg` | Moderne Angelruten mit Rollen | Einfache Haselruten mit Schnur |
 | 501 | `ort_bergedorf_aufruhr.jpg` | Der Wächter hält die Armbrust wie eine Pistole, Untote wie lebende Bauern | Armbrust an der Schulter, Skelettreihe auf dem Damm |
@@ -325,22 +287,7 @@ Immer derselbe Fehler, meist bei Prompts mit „undead“. Lässt sich in einem 
 
 | Nr. | Datei | Problem | Soll zeigen |
 |-|-|-|-|
-| 62 | `ort_bremen.jpg` | Untote wie Bettler, der Roland steht auf einem Steg | Knochen deutlich, Roland auf dem Markt |
-| 64 | `ort_dannenberg.jpg` | Untote wie nackte Menschen, die Kühe laufen auf sie zu | Knochen deutlich, Kühe fliehen |
-| 66 | `ort_neustadt.jpg` | Untote wie muskulöse nackte Männer | Knochen und Lumpen deutlich |
-| 67 | `ort_hannover.jpg` | Untote wie Spaziergänger | Knochen und Lumpen deutlich |
-| 77 | `ort_luebeck.jpg` | Untote wie nackte Männer | Knochen und Lumpen deutlich |
-| 84 | `ort_wildeshausen.jpg` | Untote wie nackte, springende Männer | Knochen und Lumpen deutlich |
-| 88 | `ort_diepholz.jpg` | Untote wie gehäutete Muskelmänner | Knochen und Lumpen deutlich |
-| 93 | `ort_alfeld.jpg` | Untote wie nackte Männer | Knochen und Lumpen deutlich |
-| 103 | `ort_osterburg.jpg` | Untote wie nackte Männer | Knochen und Lumpen deutlich |
-| 104 | `ort_helmstedt.jpg` | Untote wie nackte Männer, Mönche bleiben ungerührt | Skelette, erschrockene Mönche |
-| 135 | `ort_bielefeld.jpg` | Untote wie nackte Männer | Knochen und Lumpen deutlich |
-| 138 | `ort_halberstadt.jpg` | Untote wie nackte Männer | Knochen und Lumpen deutlich |
-| 139 | `ort_schierke.jpg` | Untote wie nackte Männer, klein im Hintergrund | Skelette näher am Betrachter |
-| 156 | `ort_bernburg.jpg` | Untote wie Wanderer und viel zu groß neben der Burg | Skelette in passender Größe |
 | 159 | `ort_muenster.jpg` | Untote nur dunkle Umrisse wie Bürger | Skelette deutlich im Vordergrund |
-| 160 | `ort_nauen.jpg` | Untote wie nackte Menschen | Knochen und Lumpen deutlich |
 | 492 | `ort_munster_aufruhr.jpg` | Untote wie lebende Bauern im Sandsturm | Knochen und Lumpen deutlich |
 | 604 | `ort_nauen_ahnungslos.jpg` | Untote am Horizont wie Mönche in Kutten | Dichte Reihe von Skeletten mit Speeren |
 | 697 | `ort_egestorf_aufruhr_tag.jpg` | Die Untoten wirken wie zwei barfüßige Frauen | Skelette in Lumpen |
@@ -373,41 +320,10 @@ Immer derselbe Fehler, meist bei Prompts mit „undead“. Lässt sich in einem 
 | Nr. | Datei | Problem | Soll zeigen |
 |-|-|-|-|
 | 14 | `artefakt_reliquienkasten.jpg` | Knochenfinger haben Fingernägel | Blanke Fingerknochen |
-| 69 | `ort_hagenow.jpg` | Helme wie Tropenhelme | Breitkrempige Eisenhüte, Gugeln |
-| 72 | `ort_delmenhorst.jpg` | Wächter mit Rock und Hut des 17. Jahrhunderts, die Untoten laufen von ihm weg | Wächter mit Spieß und Hornlaterne, Untote gehen auf ihn zu |
 | 85 | `ort_arendsee.jpg` | Ritter wirken lebendig, Waffen wie Hockeyschläger | Schädel unter den Helmen, rostige Schwerter |
-| 86 | `ort_stadthagen.jpg` | Jäger und Untote kaum zu unterscheiden | Skelette zwischen den Bäumen |
-| 90 | `ort_vechta.jpg` | Untote als schwarze Läufer mit Umhang | Knochen und Lumpen deutlich |
-| 91 | `ort_ploen.jpg` | Ein Unterarm hat an beiden Enden eine Hand | Einzelne klare Hände aus dem Netz |
-| 97 | `ort_koenigslutter.jpg` | Kaiser liegt mit lebendem Gesicht im Grab | Gekröntes Skelett setzt sich auf |
-| 109 | `ort_einbeck.jpg` | Skelett ohne Kopf, unteres Drittel schwarz | Klare Skelette, Bild bis zum Rand |
-| 111 | `ort_seesen.jpg` | Kaufleute und Untote kaum zu unterscheiden, ein Ballen schwebt | Skelette als Verfolger, Ballen am Boden |
-| 112 | `ort_haldensleben.jpg` | Die Untoten sind behelmte Soldaten von hinten | Skelette von hinten |
-| 116 | `ort_hackelberg.jpg` | Der Reiter hält das Horn verkehrt herum weit weg vom Mund | Horn am Mund |
-| 120 | `ort_lemgo.jpg` | Eine Gestalt in Kutte steht ruhig zwischen den Skeletten | Nur Skelette auf der Straße |
 | 125 | `ort_osnabrueck.jpg` | Unteres Fünftel ganz schwarz | Bild bis zum Rand |
-| 126 | `ort_burg.jpg` | Der fliehende Tuchmacher hat eine Knochenhand | Menschliche Hand |
-| 128 | `ort_corvey.jpg` | Mönche stecken bis zur Brust im Schlamm, Skelette ragen riesig über dem Ufer | Mönche laufen zum Boot, Skelette stehen auf dem Boden |
-| 134 | `ort_wernigerode.jpg` | Untote fleckig und kaum zu erkennen | Knochen und Lumpen deutlich |
-| 137 | `ort_externsteine.jpg` | Druiden, Geister und Untote sehen gleich aus | Geister durchscheinend, Untote als Skelette |
-| 141 | `ort_rathenow.jpg` | Der Knochenarm wächst aus einem Netzkescher, ein Hut schwebt | Knochenarm greift über den Bootsrand |
-| 143 | `ort_teufelsmauer.jpg` | Die Untoten am Fuß der Felsen fehlen, unten leer | Skelette vorn am Fuß der Felsen |
-| 149 | `ort_paderborn.jpg` | Die Frau blickt ruhig auf ihren Krug | Erschrockenes Gesicht, zerbrochener Krug |
-| 155 | `ort_kassel.jpg` | Der Löwenschild hängt am Lich statt am Ritter | Schild am Arm des Ritters |
-| 178 | `ort_berlin.jpg` | Fischer tragen moderne Südwester | Gugeln oder Wollkappen |
-| 185 | `ort_wolgast.jpg` | Die Skelette gehen von der Burg weg | Skelette von hinten, auf die Burg zu |
-| 193 | `ort_prenzlau.jpg` | Einer der fliehenden Bürger hat ein Skelettbein | Lebende mit ganzen Körpern |
-| 195 | `ort_eberswalde.jpg` | Der fliehende Lehrling ist selbst ein Skelett | Lebender Junge mit erschrockenem Gesicht |
-| 198 | `ort_pasewalk.jpg` | Köpfe und Knochen schweben lose, Speere wie Wattestäbchen | Ganze Skelette in rostiger Rüstung |
-| 204 | `ort_dresden.jpg` | Das Zollhäuschen steht auf dem Geländer, der Weg teilt sich | Häuschen am Brückenende, ein gerader Weg |
 | 396 | `intro_erwachen.jpg` | Knochenfinger haben Fingernägel | Blanke Fingerknochen |
-| 413 | `erinnerung_fuerst.jpg` | Hauptgeschichte: Nichts verdorrt, das Volk kriecht auf allen vieren | Welkes Korn und kahle Bäume rings um den Fürsten, das Volk sinkt entkräftet auf die Knie |
 | 414 | `erinnerung_sieben.jpg` | Eine der sieben Frauen hält selbst den Speer, statt zu singen | Zwei Krieger halten ihn, sieben Frauen singen |
-| 419 | `erbin_hameln.jpg` | Die Skelette stehen hinter der Frau und spüren ihren Atem nicht | Skelette vor ihr, vom Wind zurückgedrängt |
-| 427 | `name_steinhaeuser.jpg` | Der Lich haucht selbst, statt am Stein zu lauschen | Nebel kommt aus dem Grab, das Ohr liegt am Stein |
-| 429 | `name_merseburg.jpg` | Kerzen stehen mitten auf dem aufgeschlagenen Buch | Kerzen auf dem Boden |
-| 486 | `ort_bispingen_aufruhr.jpg` | Zwei der fliehenden Dorfleute haben Totenschädel und Skelettbeine | Lebende mit ganzen Körpern, Skelette nur zwischen den Steinen |
-| 488 | `ort_salzhausen_aufruhr.jpg` | Das Kind an der Hand hat einen Totenschädel | Lebendes Kind |
 | 497 | `ort_bienenbuettel_ahnungslos.jpg` | Skelette schweben unter der Brücke in der Luft | Skelette klammern sich an die Balken |
 | 499 | `ort_buxtehude_aufruhr.jpg` | Gewimmel, Skelette fliegen vor den Häusern, Lebende kaum zu finden | Wenige Skelette auf dem Kai, Fischfrau und Hafenleute groß im Vordergrund |
 | 505 | `ort_suderburg_aufruhr.jpg` | Die Ertrunkenen sehen aus wie lebende, halbnackte Männer | Knochen, Tang und Lumpen deutlich |

@@ -12,7 +12,7 @@
 {
 "n": 14,
 "f": "artefakt_reliquienkasten",
-"p": "One skeletal hand with bare finger bones in a ragged sleeve lifts a small yellowed bone out of an open golden casket shaped like a little house, set with gems, silk cloth inside. The casket stands on a stone ledge in a dim treasury, a crozier and a jewelled cross on a dark shelf behind. Close view at eye level."
+"p": "Close view of the bony hand of a skeleton, only bare bones, holding one small finger bone between thumb and forefinger above a small precious jewel box shaped like a tiny church, no bigger than a loaf of bread, its lid open, silk inside. The box stands on a stone ledge in a dim treasury, a bishop's staff and a cross behind."
 },
 {
 "n": 16,
@@ -52,7 +52,7 @@
 {
 "n": 35,
 "f": "ort_fallingbostel",
-"p": "Inside a watermill the miller throws his whole weight against the wooden door to keep it shut, his face full of dread; three skeletal arms reach through the gap of the door. On the far side of the room his wife presses a child to herself beside the millstone. Eye level inside the room."
+"p": "Inside a watermill the miller throws his whole weight against a wooden door on the left that is almost closed, his face full of dread. A skeleton outside squeezes its skull and one arm through the narrow gap of the door. On the far right his wife presses a child to herself beside the millstone. Eye level inside the room."
 },
 {
 "n": 37,
@@ -212,7 +212,7 @@
 {
 "n": 85,
 "f": "ort_arendsee",
-"p": "Two drowned knights with bare skulls under rusty open helmets rise slowly from a round lake, water runs from their armour, rusty swords in their bony hands. Bubbles on the water, empty shore, dusk. Eye level at water level."
+"p": "Two skeletons in rusty knight armour, bare skulls with empty eye sockets under open helmets, rise slowly from a round lake, water runs from their armour, rusty swords in their bony hands. Bubbles on the water, empty shore, dusk. Eye level at water level."
 },
 {
 "n": 86,
@@ -292,7 +292,7 @@
 {
 "n": 110,
 "f": "ort_stendal",
-"p": "Three merchants high up on a tall ornate brick town gate throw stones down and shout in terror, the gate is closed. Below on the ground, only outside, a crowd of skeletons with spears, seen from behind, pushes against the gate. Eye level behind the skeletons. Dusk, low evening light, long shadows."
+"p": "Three living merchants with round bearded human faces and felt hats stand high up on a tall ornate brick town gate, throw stones down and shout, the gate is closed. Below on the ground, only outside, a crowd of skeletons with spears, seen from behind, pushes against the gate. Eye level behind the skeletons. Dusk, low evening light."
 },
 {
 "n": 111,
@@ -327,7 +327,7 @@
 {
 "n": 121,
 "f": "ort_havelberg",
-"p": "Two canons stand talking at a small landing stage on a river below a hill with a large cathedral. Far behind them on the slope four skeletons climb up toward the cathedral, seen from behind, unnoticed. Eye level at the river. Dusk, low evening light, long shadows."
+"p": "Two priests in white choir robes with friendly human faces stand talking at a small landing stage on a river below a hill with a large cathedral. Far behind them on the slope four skeletons climb up toward the cathedral, seen from behind, unnoticed. Eye level at the river. Dusk, low evening light, long shadows."
 },
 {
 "n": 123,
@@ -337,7 +337,7 @@
 {
 "n": 125,
 "f": "ort_osnabrueck",
-"p": "Three skeletons rise from open graves in the floor of a cathedral crypt around a golden house-shaped shrine on an altar and kneel before it with folded bony hands. Nobody else. Two candles, round vaults, night. Eye level in the crypt."
+"p": "Three skeletons rise from open graves in the floor of a cathedral crypt and kneel with folded bony hands before an altar, on it stands a richly carved shrine shaped like a small church. Nobody else. Two candles, round vaults, night. Eye level in the crypt."
 },
 {
 "n": 126,
@@ -437,7 +437,7 @@
 {
 "n": 159,
 "f": "ort_muenster",
-"p": "Four mounted knights with crosses on their shields hold their nervous horses in a row in front of a large Gothic cathedral with two towers and lower their lances. In the foreground a row of skeletons, seen from behind; the empty square lies between them. Eye level behind the skeletons. Dusk, low evening light, long shadows."
+"p": "Four living mounted knights with bearded human faces under open helmets and crosses on their shields hold their nervous horses in a row in front of a large Gothic cathedral with two towers and lower their lances, faces tense. In the foreground a row of skeletons on foot, seen from behind; the empty square lies between them. Eye level behind the skeletons. Dusk, low evening light."
 },
 {
 "n": 160,
@@ -522,7 +522,7 @@
 {
 "n": 396,
 "f": "intro_erwachen",
-"p": "One skeletal hand with bare finger bones, bronze rings and a corroded bronze arm ring pushes up through earth and split stone slabs of a grave chamber; behind it rises a skull with an iron crown, faint light in its eye sockets. Soil and roots fall away, moon and night sky above. Very low view, looking slightly upward."
+"p": "The hand of a skeleton, only bare bones without any skin or flesh, with bronze rings and a corroded bronze arm ring on the forearm bones, pushes up through earth and split stone slabs of a grave chamber; behind it rises a skull with an iron crown, faint light in its eye sockets. Soil and roots fall away, moon and night sky above. Very low view, looking slightly upward."
 },
 {
 "n": 400,
@@ -552,7 +552,7 @@
 {
 "n": 414,
 "f": "erinnerung_sieben",
-"p": "Seven women in long hooded cloaks stand in a wide ring and sing with open mouths, their hands empty. In the middle beside a great fire a bearded Bronze Age prince in a fur cloak kneels, held down by two warriors with crossed bronze spears. A line of white salt on the ground. Far on the horizon a broad bare mountain with a tiny fire. Night. Eye level outside the ring."
+"p": "Seven women in long hooded cloaks stand in a wide ring around a great fire and sing with wide open mouths: three on the left, one in the middle behind the fire, three on the right. In front of the fire a bearded Bronze Age prince in a fur cloak kneels, held down by two warriors with crossed bronze spears. A line of white salt on the ground. Far on the horizon a broad bare mountain with a tiny fire. Night. Eye level outside the ring."
 },
 {
 "n": 419,
@@ -672,7 +672,7 @@
 {
 "n": 523,
 "f": "ort_ratzeburg_ahnungslos",
-"p": "Two canons in white habits stroll along a causeway over a lake, deep in conversation, faces turned to each other. In the foreground under the clear surface of the water two skeletons walk on the lake bottom, unnoticed. A Romanesque brick cathedral on an island. Eye level beside the causeway. Dusk, low evening light, long shadows."
+"p": "Two priests in white choir robes in white habits stroll along a causeway over a lake, deep in conversation, faces turned to each other. In the foreground under the clear surface of the water two skeletons walk on the lake bottom, unnoticed. A Romanesque brick cathedral on an island. Eye level beside the causeway. Dusk, low evening light, long shadows."
 },
 {
 "n": 524,
@@ -732,7 +732,7 @@
 {
 "n": 540,
 "f": "ort_hildesheim_aufruhr",
-"p": "Four canons run toward the viewer through a Romanesque cloister garden, robes flying, faces full of horror, one presses a golden chalice to his chest. Far behind them three skeletons break through the thorns of a huge rose bush on the wall of a round apse. Eye level in the cloister. Dusk, low evening light, long shadows."
+"p": "Four priests in white choir robes run toward the viewer through a Romanesque cloister garden, robes flying, faces full of horror, one presses a richly carved chalice to his chest. Far behind them three skeletons break through the thorns of a huge rose bush on the wall of a round apse. Eye level in the cloister. Dusk, low evening light, long shadows."
 },
 {
 "n": 541,
@@ -852,7 +852,7 @@
 {
 "n": 571,
 "f": "ort_herford_ahnungslos",
-"p": "Three canonesses embroider a large plain cloth in a courtyard, heads bent over their needles, smiling. Far behind them behind an iron gate two skeletons stand, fingers on the bars, unnoticed. A Romanesque church. Eye level in front of the women. Dusk, low evening light, long shadows."
+"p": "Three nuns in veils embroider a large plain cloth in a courtyard, heads bent over their needles, smiling. Far behind them behind an iron gate two skeletons stand, fingers on the bars, unnoticed. A Romanesque church. Eye level in front of the women. Dusk, low evening light, long shadows."
 },
 {
 "n": 572,
@@ -862,12 +862,12 @@
 {
 "n": 573,
 "f": "ort_havelberg_aufruhr",
-"p": "Two canons hang on a bell rope and pull with all their strength in a tower hall; on the right two others push benches against a closed wooden door that bends under blows, faces full of fear. Eye level inside the hall."
+"p": "Two priests in white choir robes hang on a bell rope and pull with all their strength in a tower hall; on the right two others push benches against a closed wooden door that bends under blows, faces full of fear. Eye level inside the hall."
 },
 {
 "n": 575,
 "f": "ort_osnabrueck_aufruhr",
-"p": "Three pilgrims stand protectively before a golden house-shaped shrine, one prays loudly with outstretched arms, one holds his staff ready, terrified. On the left at the far end three skeletons creep out of the low arches of the crypt. Eye level beside the shrine."
+"p": "Three pilgrims stand protectively before a richly carved house-shaped shrine, one prays loudly with outstretched arms, one holds his staff ready, terrified. On the left at the far end three skeletons creep out of the low arches of the crypt. Eye level beside the shrine."
 },
 {
 "n": 577,
@@ -922,7 +922,7 @@
 {
 "n": 592,
 "f": "ort_quedlinburg_aufruhr",
-"p": "Five canonesses in veils run up a long stone stairway with gathered skirts, mouths open in terror, looking back. At the top an abbess stretches out her hand. Far below at the bottom of the stairs three skeletons start to climb. Eye level beside the stairway. Dusk, low evening light, long shadows."
+"p": "Five nuns in veils run up a long stone stairway with gathered skirts, mouths open in terror, looking back. At the top an abbess stretches out her hand. Far below at the bottom of the stairs three skeletons start to climb. Eye level beside the stairway. Dusk, low evening light, long shadows."
 },
 {
 "n": 593,
@@ -1077,7 +1077,7 @@
 {
 "n": 625,
 "f": "ort_merseburg_aufruhr",
-"p": "Three canons with tonsures and choir robes run down a stone stairway from a cathedral with four towers in fear, one turns and reads loudly from an old book with a raised hand. Far below at the foot of the stairway three skeletons cover their skulls. Seen from the side at eye level. Dusk, low evening light, long shadows."
+"p": "Three priests in white choir robes with tonsures and choir robes run down a stone stairway from a cathedral with four towers in fear, one turns and reads loudly from an old book with a raised hand. Far below at the foot of the stairway three skeletons cover their skulls. Seen from the side at eye level. Dusk, low evening light, long shadows."
 },
 {
 "n": 626,
@@ -1132,7 +1132,7 @@
 {
 "n": 641,
 "f": "ort_fuerstenwalde_ahnungslos",
-"p": "One old bishop with a white beard and a mitre sits asleep on golden chests in a plain open box wagon, his mouth open. On the driver's bench far in front of him sits a hooded driver with a skull face, unnoticed. A town with a cathedral. Eye level beside the wagon. Dusk, low evening light, long shadows."
+"p": "One old bishop with a white beard and a mitre sits asleep on iron-bound chests in a plain open box wagon, his mouth open. On the driver's bench far in front of him sits a hooded driver with a skull face, unnoticed. A town with a cathedral. Eye level beside the wagon. Dusk, low evening light, long shadows."
 },
 {
 "n": 642,
@@ -1187,7 +1187,7 @@
 {
 "n": 655,
 "f": "ort_naumburg_aufruhr",
-"p": "Three canons in long robes with tonsures push against a heavy church door, one drags a bench, one holds a candlestick like a club, faces full of terror. Far behind on the right two skeletons climb through a broken church window. Eye level inside a Gothic cathedral."
+"p": "Three priests in white choir robes in long robes with tonsures push against a heavy church door, one drags a bench, one holds a candlestick like a club, faces full of terror. Far behind on the right two skeletons climb through a broken church window. Eye level inside a Gothic cathedral."
 },
 {
 "n": 656,
@@ -1652,7 +1652,7 @@
 {
 "n": 776,
 "f": "ort_ratzeburg_ahnungslos_tag",
-"p": "Two canons in white habits stroll along a causeway over a lake, deep in conversation, faces turned to each other. In the foreground under the clear surface of the water two skeletons walk on the lake bottom, unnoticed. A Romanesque brick cathedral on an island. Eye level beside the causeway. Bright day, pale open sky with drifting clouds."
+"p": "Two priests in white choir robes in white habits stroll along a causeway over a lake, deep in conversation, faces turned to each other. In the foreground under the clear surface of the water two skeletons walk on the lake bottom, unnoticed. A Romanesque brick cathedral on an island. Eye level beside the causeway. Bright day, pale open sky with drifting clouds."
 },
 {
 "n": 777,
@@ -1812,7 +1812,7 @@
 {
 "n": 815,
 "f": "ort_hildesheim_aufruhr_tag",
-"p": "Four canons run toward the viewer through a Romanesque cloister garden, robes flying, faces full of horror, one presses a golden chalice to his chest. Far behind them three skeletons break through the thorns of a huge rose bush on the wall of a round apse. Eye level in the cloister. Bright day, pale open sky with drifting clouds."
+"p": "Four priests in white choir robes run toward the viewer through a Romanesque cloister garden, robes flying, faces full of horror, one presses a richly carved chalice to his chest. Far behind them three skeletons break through the thorns of a huge rose bush on the wall of a round apse. Eye level in the cloister. Bright day, pale open sky with drifting clouds."
 },
 {
 "n": 816,
@@ -1932,7 +1932,7 @@
 {
 "n": 847,
 "f": "ort_helmstedt_aufruhr_tag",
-"p": "Four monks shrink back in horror toward the door of a Romanesque monastery church, carrying a golden house-shaped reliquary on poles, one stumbles. Far opposite them on the left four skeletons block the way, empty paving between them. Eye level in front of the church. Bright day, pale open sky with drifting clouds."
+"p": "Four monks shrink back in horror toward the door of a Romanesque monastery church, carrying a richly carved house-shaped reliquary on poles, one stumbles. Far opposite them on the left four skeletons block the way, empty paving between them. Eye level in front of the church. Bright day, pale open sky with drifting clouds."
 },
 {
 "n": 848,
@@ -1982,7 +1982,7 @@
 {
 "n": 860,
 "f": "ort_gandersheim_ahnungslos_tag",
-"p": "One young nun stands on a small wooden stage and reads aloud from an open book. On three benches sit canonesses in veils and listen, seen from behind; only on the last bench nearest to the viewer sit two skeletons in rags. Vaulted Romanesque hall, candlelight. Eye level behind the benches."
+"p": "One young nun stands on a small wooden stage and reads aloud from an open book. On three benches sit nuns in veils and listen, seen from behind; only on the last bench nearest to the viewer sit two skeletons in rags. Vaulted Romanesque hall, candlelight. Eye level behind the benches."
 },
 {
 "n": 861,
@@ -2077,7 +2077,7 @@
 {
 "n": 883,
 "f": "ort_herford_aufruhr_tag",
-"p": "Four canonesses in fine robes flee across a convent courtyard toward the door of a Romanesque church on the right, faces full of terror. On the far left through the open gate step three skeletons in rags, the courtyard between them is empty. Eye level in the courtyard. Bright day, pale open sky with drifting clouds."
+"p": "Four nuns in veils in fine robes flee across a convent courtyard toward the door of a Romanesque church on the right, faces full of terror. On the far left through the open gate step three skeletons in rags, the courtyard between them is empty. Eye level in the courtyard. Bright day, pale open sky with drifting clouds."
 },
 {
 "n": 884,
@@ -2177,12 +2177,12 @@
 {
 "n": 908,
 "f": "ort_havelberg_ahnungslos_tag",
-"p": "Two canons stand talking at a small landing stage on a river below a hill with a large cathedral. Far behind them on the slope four skeletons climb up toward the cathedral, seen from behind, unnoticed. Eye level at the river. Bright day, pale open sky with drifting clouds."
+"p": "Two priests in white choir robes stand talking at a small landing stage on a river below a hill with a large cathedral. Far behind them on the slope four skeletons climb up toward the cathedral, seen from behind, unnoticed. Eye level at the river. Bright day, pale open sky with drifting clouds."
 },
 {
 "n": 909,
 "f": "ort_havelberg_aufruhr_tag",
-"p": "Two canons hang on a bell rope and pull with all their strength in a tower hall; on the right two others push benches against a closed wooden door that bends under blows, faces full of fear. Eye level inside the hall."
+"p": "Two priests in white choir robes hang on a bell rope and pull with all their strength in a tower hall; on the right two others push benches against a closed wooden door that bends under blows, faces full of fear. Eye level inside the hall."
 },
 {
 "n": 910,
@@ -2207,7 +2207,7 @@
 {
 "n": 914,
 "f": "ort_osnabrueck_aufruhr_tag",
-"p": "Three pilgrims stand protectively before a golden house-shaped shrine, one prays loudly with outstretched arms, one holds his staff ready, terrified. On the left at the far end three skeletons creep out of the low arches of the crypt. Eye level beside the shrine."
+"p": "Three pilgrims stand protectively before a richly carved house-shaped shrine, one prays loudly with outstretched arms, one holds his staff ready, terrified. On the left at the far end three skeletons creep out of the low arches of the crypt. Eye level beside the shrine."
 },
 {
 "n": 915,
@@ -2222,7 +2222,7 @@
 {
 "n": 918,
 "f": "ort_quedlinburg_aufruhr_tag",
-"p": "Five canonesses in veils run up a long stone stairway with gathered skirts, mouths open in terror, looking back. At the top an abbess stretches out her hand. Far below at the bottom of the stairs three skeletons start to climb. Eye level beside the stairway. Bright day, pale open sky with drifting clouds."
+"p": "Five nuns in veils run up a long stone stairway with gathered skirts, mouths open in terror, looking back. At the top an abbess stretches out her hand. Far below at the bottom of the stairs three skeletons start to climb. Eye level beside the stairway. Bright day, pale open sky with drifting clouds."
 },
 {
 "n": 919,
@@ -2487,7 +2487,7 @@
 {
 "n": 990,
 "f": "ort_merseburg_aufruhr_tag",
-"p": "Three canons with tonsures and choir robes run down a stone stairway from a cathedral with four towers in fear, one turns and reads loudly from an old book with a raised hand. Far below at the foot of the stairway three skeletons cover their skulls. Seen from the side at eye level. Bright day, pale open sky with drifting clouds."
+"p": "Three priests in white choir robes with tonsures and choir robes run down a stone stairway from a cathedral with four towers in fear, one turns and reads loudly from an old book with a raised hand. Far below at the foot of the stairway three skeletons cover their skulls. Seen from the side at eye level. Bright day, pale open sky with drifting clouds."
 },
 {
 "n": 991,
@@ -2657,7 +2657,7 @@
 {
 "n": 1041,
 "f": "ort_fuerstenwalde_ahnungslos_nacht",
-"p": "One old bishop with a white beard and a mitre sits asleep on golden chests in a plain open box wagon, his mouth open. On the driver's bench far in front of him sits a hooded driver with a skull face, unnoticed. A town with a cathedral. Eye level beside the wagon. Deep night, black starry sky with a pale moon, all figures clearly readable."
+"p": "One old bishop with a white beard and a mitre sits asleep on iron-bound chests in a plain open box wagon, his mouth open. On the driver's bench far in front of him sits a hooded driver with a skull face, unnoticed. A town with a cathedral. Eye level beside the wagon. Deep night, black starry sky with a pale moon, all figures clearly readable."
 },
 {
 "n": 1044,
