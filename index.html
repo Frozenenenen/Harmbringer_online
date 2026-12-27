@@ -484,6 +484,7 @@
 </div></div>
 <div id="modal" class="modal hidden"><div class="panel" id="modalBody"></div></div>
 <script type="module">
+// ##### src/core/config.js #####
 import * as THREE from 'three';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -511,6 +512,7 @@ if (HM.format !== 'u16' || !DATA.map.metersPerStep) {
     'Bitte mit <b>Strg + F5</b> (Mac: Cmd + Shift + R) neu laden.';
   throw new Error('Harmbringer data version mismatch');
 }
+// ##### src/core/era.js #####
 // =============================================================================
 // Era: New Game+. Every round is set a hundred years later (data/era_<year>.js). The layer is put over
 // HARMBRINGER_DATA once, before anything reads it; changing the epoch (new round, loading a save of another
@@ -599,11 +601,12 @@ const Era = {
   markFinished() { try { localStorage.setItem('hb_finished', 'true'); } catch (e) { /* storage blocked */ } }
 };
 Era.init();
+// ##### src/core/constants.js #####
 const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 259, "date": "2026-12-27", "changes": [{"date": "27.12. 13:30", "text": "1471: 219 Ortsbilder, Einheiten- und Gebäudebilder, acht Zinnfiguren"}, {"date": "27.12. 10:52", "text": "Arbeitsstand nachgeführt"}, {"date": "27.12. 10:52", "text": "1471: Symbole, Wappen, Artefakte und Pappfiguren der neuen Einheiten"}, {"date": "27.12. 10:46", "text": "New Game+ 1471 spielbar: 15 neue Orte, Orden vom Grabe, Büchsen und Spieße, neue Forschung, Gebäude und Pfade"}, {"date": "27.12. 07:11", "text": "66 weitere Ortsbilder neu, 32 Bilder zur Geschichte von 1471 (New Game+)"}, {"date": "27.12. 05:24", "text": "Alle 535 Story-Bilder neu"}, {"date": "27.12. 05:19", "text": "326 weitere neue Story-Bilder"}, {"date": "27.12. 02:54", "text": "86 weitere neue Story-Bilder"}, {"date": "27.12. 00:50", "text": "84 weitere neue Story-Bilder"}, {"date": "26.12. 21:45", "text": "26 neue Story-Bilder: klar getrennte Gruppen, wenige Menschen"}, {"date": "26.12. 20:21", "text": "Neue Bildbeschreibungen für 535 Story-Bilder"}, {"date": "26.12. 16:41", "text": "Vorgaben für neue Bilder, Test Qwen gegen Flux 3"}]};
+const BUILD = {"version": 260, "date": "2026-12-27", "changes": [{"date": "27.12. 14:52", "text": "Umbau: Quellcode in src/ aufgeteilt, gemeinsamer Testlauf, Ortsfenster nach dem Start sofort bekannt"}, {"date": "27.12. 13:30", "text": "1471: 219 Ortsbilder, Einheiten- und Gebäudebilder, acht Zinnfiguren"}, {"date": "27.12. 10:52", "text": "Arbeitsstand nachgeführt"}, {"date": "27.12. 10:52", "text": "1471: Symbole, Wappen, Artefakte und Pappfiguren der neuen Einheiten"}, {"date": "27.12. 10:46", "text": "New Game+ 1471 spielbar: 15 neue Orte, Orden vom Grabe, Büchsen und Spieße, neue Forschung, Gebäude und Pfade"}, {"date": "27.12. 07:11", "text": "66 weitere Ortsbilder neu, 32 Bilder zur Geschichte von 1471 (New Game+)"}, {"date": "27.12. 05:24", "text": "Alle 535 Story-Bilder neu"}, {"date": "27.12. 05:19", "text": "326 weitere neue Story-Bilder"}, {"date": "27.12. 02:54", "text": "86 weitere neue Story-Bilder"}, {"date": "27.12. 00:50", "text": "84 weitere neue Story-Bilder"}, {"date": "26.12. 21:45", "text": "26 neue Story-Bilder: klar getrennte Gruppen, wenige Menschen"}, {"date": "26.12. 20:21", "text": "Neue Bildbeschreibungen für 535 Story-Bilder"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -654,7 +657,7 @@ const game = window.game = {
   showEdges: true,
   fps: 0
 };
-
+// ##### src/core/hex.js #####
 // =============================================================================
 // HexMath
 // Tested reference code from PROMPT.md section 4, taken over unchanged.
@@ -722,7 +725,7 @@ function vectorToDirection(x, z) {
   const a = Math.atan2(x, -z);                      // 0 = north, clockwise positive
   return ((Math.round(a / (Math.PI / 3)) % 6) + 6) % 6;
 }
-
+// ##### src/core/random.js #####
 // =============================================================================
 // Deterministic noise (PROMPT section 5.1, exact functions)
 // =============================================================================
@@ -749,7 +752,7 @@ function makeRng(seed) {
   let i = 0;
   return () => { i++; return hash2(i * 1.37, seed * 0.71 + i * 0.13, seed); };
 }
-
+// ##### src/world/world_data.js #####
 // =============================================================================
 // WorldData
 // Decodes the heightmap once and precomputes height (Float32Array) and floor type
@@ -847,7 +850,7 @@ class WorldData {
   levelAt(q, r) { return Math.round(this.heightAt(q, r)); }
   floorKeyAt(q, r) { return inMap(q, r) ? FLOOR_KEYS[this.floor[r * WIDTH + q]] : 'DEEP_WATER'; }
 }
-
+// ##### src/world/tile_renderer.js #####
 // =============================================================================
 // TileRenderer
 // One InstancedMesh per floor type, all sharing one hex prism geometry. Only a
@@ -951,7 +954,7 @@ class TileRenderer {
     return { q: ti % WIDTH, r: Math.floor(ti / WIDTH), point: h.point };
   }
 }
-
+// ##### src/world/blight.js #####
 // =============================================================================
 // Blight (world map): the land around the barrow and around every conquered place dies.
 // One byte per tile (0 = alive, 255 = dead). Each source grows with the days since its
@@ -1028,7 +1031,7 @@ const Blight = {
     return true;
   }
 };
-
+// ##### src/world/fog_of_war.js #####
 // =============================================================================
 // Fog of war (world map). Every tile is never seen (shroud), seen before (dim memory: the land
 // and its places are known, but nothing that moves and no garrisons) or in sight. Sight comes
@@ -1145,7 +1148,7 @@ const Fow = {
     return mat;
   }
 };
-
+// ##### src/world/terrain.js #####
 // =============================================================================
 // TerrainRenderer (world map)
 // Continuous landscape instead of hex prisms: one vertex per heightmap point in a
@@ -1387,7 +1390,7 @@ function mergeColored(parts) {
   g.computeVertexNormals();
   return g;
 }
-
+// ##### src/world/graphics.js #####
 // =============================================================================
 // Graphics options (menu "Grafik"), kept in the browser.
 // =============================================================================
@@ -1424,7 +1427,7 @@ const GFX = {
   }
 };
 GFX.init();
-
+// ##### src/world/objects.js #####
 // =============================================================================
 // World objects (world map): trees, shrubs, stones, houses as upright pictures that turn to the camera
 // (data/world_objects.js, built by tools/build_world_art.py). Two triangles each, one draw call for all.
@@ -1647,7 +1650,7 @@ const WorldModels = {
     m.mesh = new THREE.Mesh(g, mat); m.mesh.frustumCulled = false; v.worldRoot.add(m.mesh);
   }
 };
-
+// ##### src/world/vegetation.js #####
 class VegetationRenderer {
   constructor(scene, world, light) {
     this.world = world; this.on = true; this.cache = new Map(); this.queue = []; this.sig = ''; this.drawn = 0;
@@ -1747,7 +1750,7 @@ function makeWaterNormalMap() {
   tex.needsUpdate = true;
   return tex;
 }
-
+// ##### src/world/camera.js #####
 // =============================================================================
 // CameraController
 // Orbit camera around an invisible pivot on the terrain. WASD/arrows move the
@@ -1830,7 +1833,7 @@ class CameraController {
     clearTimeout(this.saveTimer); this.saveTimer = setTimeout(() => this.remember(), 400);
   }
 }
-
+// ##### src/world/scene.js #####
 // =============================================================================
 // Scene setup (view only)
 // =============================================================================
@@ -1903,7 +1906,7 @@ function updateTweens(dt) {
   }
 }
 const wait = s => tween(s, () => {});
-
+// ##### src/campaign/campaign.js #####
 // =============================================================================
 // Campaign
 // World-map state: places, travel, time, threat, resources. Pure data plus a few
@@ -2037,6 +2040,10 @@ const Campaign = {
   // Command load: only units that cost command. Leaders (negative points) raise the limit instead,
   // so they never push the load below zero (which drained the Lich's army bonus).
   commandUsed() { return game.campaign.army.reduce((s, u) => s + Math.max(0, DATA.units[u.type].commandPoints || 0), 0); },
+};
+// ##### src/campaign/campaign_army.js #####
+// Campaign: army, strength, travel times, the clock.
+Object.assign(Campaign, {
   leaderCommand(army = game.campaign.army) { return army.reduce((s, u) => s + Math.max(0, -(DATA.units[u.type].commandPoints || 0)), 0); },
   // A place is known once its land has been seen (fog of war); what happens there is only known while it is in sight.
   isRevealed(node) { return Fow.explored(node.q, node.r); },
@@ -2114,6 +2121,10 @@ const Campaign = {
     const dur = hours >= 24 ? `${Math.floor(hours / 24)} ${Math.floor(hours / 24) === 1 ? 'Tag' : 'Tage'}${hours % 24 ? ' ' + (hours % 24) + ' Std.' : ''}` : `${hours} Std.`;
     return `${dur} · Ankunft ${this.clockString(c.dayCount + d, h)}`;
   },
+});
+// ##### src/campaign/campaign_places.js #####
+// Campaign: garrisons, recovery, attacks on places.
+Object.assign(Campaign, {
   // Garrison incl. threat reinforcements: +1 of the most common unit per full reinforcementPer %.
   garrisonFor(node) {
     const list = [];
@@ -2171,9 +2182,9 @@ const Campaign = {
   addResources(res) {
     for (const [k, v] of Object.entries(res)) game.campaign.resources[k] = (game.campaign.resources[k] || 0) + v;
     if (res.knowledge) Knowledge.discover();
-  }
-};
-
+  },
+});
+// ##### src/campaign/pantheons.js #####
 // =============================================================================
 // Pantheons and ley lines (DATA.pantheons, DATA.ley)
 // =============================================================================
@@ -2254,7 +2265,7 @@ const Pantheons = {
     return `<tr><td>Pantheon</td><td>${Art.has('pantheon', pid) ? `<img class="sealPic" src="${Art.url('pantheon', pid)}" alt="">` : ''}${esc(P.name)}${extra}<br><span class="small">${state}</span></td></tr>`;
   }
 };
-
+// ##### src/campaign/raids.js #####
 // =============================================================================
 // Raids: enemy war parties on the world map (DATA.raids). They march from their cities to
 // a conquered place and take it back unless the Lich is near; then they wait and can be
@@ -2435,7 +2446,7 @@ const Raids = {
     return { group, label, el };
   }
 };
-
+// ##### src/campaign/hunter.js #####
 // The Order of the Grave (1471, data: hunter): one party that follows the Lich's army over the map instead of retaking
 // places. It grows with every hunt and ends when the order's castle falls.
 const Hunter = {
@@ -2485,7 +2496,7 @@ const Hunter = {
     UI.toast(`${gone.size} Untote halten den Orden auf. Das Heer entkommt.`, 5, 'world');
   }
 };
-
+// ##### src/campaign/garrisons.js #####
 // =============================================================================
 // Garrisons: undead left behind at a conquered place defend it against war parties.
 // They do not count against the Lich's command. A party that reaches a guarded place fights
@@ -2552,7 +2563,7 @@ const Garrisons = {
     return `<tr><td>Untote Besatzung</td><td>${g.length ? Object.entries(counts).map(([t, n]) => `${n}× ${esc(DATA.units[t].name)}`).join('<br>') : '<span class="small">keine – ein Trupp nimmt den Ort kampflos</span>'}<br><span class="small">Platz ${g.length} / ${this.cap(node)}</span></td></tr>`;
   }
 };
-
+// ##### src/campaign/base.js #####
 // =============================================================================
 // Recruitment (Hügelgrab / phylactery)
 // =============================================================================
@@ -2774,7 +2785,7 @@ const Base = {
   }
 };
 const GROUP_NAMES = { bone: 'Knochen-Untote', flesh: 'Fleisch-Untote', spirit: 'Geister', leaders: 'Anführer und Elite', ranged: 'Fernkämpfer', ...(Era.data ? Era.data.groupNames : {}) };
-
+// ##### src/campaign/difficulty.js #####
 // Difficulty (data: difficulty). "normal" is the reference; "easy" switches mechanics off and lets
 // the living fight carelessly, "hard" adds mechanics (relief after the bell, focus fire, archers
 // who fall back, guards who all shout at once). Read through DIFF() everywhere.
@@ -2817,7 +2828,7 @@ const Difficulty = {
     Battle.log(`Entsatz! ${k}× ${st.def.name} erreichen das Feld.`, 'hit'); UI.toast('Entsatz trifft ein!', 4, false); Sfx.horn(); UI.updateBattle();
   }
 };
-
+// ##### src/campaign/doctrine.js #####
 // Doctrines: how a faction tends to fight (data: factions[*].doctrine). Garrisons, the watch,
 // unit values and traits, war parties and the choice of targets follow it, so every faction
 // asks for a different answer – as the undead choose between mass, speed or stealth.
@@ -2885,7 +2896,7 @@ const Doctrine = {
     Sfx.horn(); UI.updateBattle();
   }
 };
-
+// ##### src/campaign/skills.js #####
 // Skill tree of the Lich (data: skills). Six paths, four steps each, learned in order.
 // Points: 1 at the start, more with every conquest (1 + floor(sqrt(2 x conquered places))).
 const Skills = {
@@ -2912,7 +2923,7 @@ const Skills = {
     return true;
   }
 };
-
+// ##### src/campaign/recruitment.js #####
 const Recruitment = {
   canRecruitAt(node) { return node && node.type in RECRUIT_AT && (node.type === 'PHYLACTERY' || Campaign.isConquered(node)); },
   candidates(node = this.site()) {
@@ -2960,7 +2971,7 @@ const Recruitment = {
     return true;
   }
 };
-
+// ##### src/coop/coop.js #####
 // =============================================================================
 // SaveGame (localStorage, key harmbringer_save_v1). All access in try/catch.
 // =============================================================================
@@ -3064,6 +3075,11 @@ const Coop = {
     this.status('wartet auf Zustimmung');
   },
   opened() { if (this.role === 'guest') this.link.send(this.hello()); },
+};
+window.addEventListener('pagehide', () => { if (Coop.role) Coop.send({ t: 'bye' }); });
+// ##### src/coop/play.js #####
+// Coop: two players on one map, orders of the guest, battles of the guest, merging results.
+Object.assign(Coop, {
   // The guest's army: an expedition 'coop' led by a necromancer, with its own stores (c.coop.res).
   // The guest's army: his chosen commander with the same start as the Lich (army and stores).
   hasGuestArmy() { const c = game.campaign; return !!(c.coop && Expeditions.get('coop')); },
@@ -3196,7 +3212,11 @@ const Coop = {
   },
   // Guest: send a command; returns true when the guest is in a coop game (the caller then stops).
   cmd(m) { if (this.role !== 'guest') return false; this.send({ t: 'cmd', ...m }); return true; },
-  isGuestArmy(id) { return this.role !== 'guest' && id === 'coop'; },   // also while the guest is away
+  isGuestArmy(id) { return this.role !== 'guest' && id === 'coop'; },   // also while the guest is away,
+});
+// ##### src/coop/messages.js #####
+// Coop: chat, messages between the two games, snapshots, status and window.
+Object.assign(Coop, {
   closed() {
     if (!this.role) return;
     // The guest tries to come back by himself (5 tries, every 6 s) before giving up.
@@ -3330,10 +3350,9 @@ const Coop = {
     if ($('coopLeave')) $('coopLeave').onclick = () => { this.leaving = true; this.send({ t: 'bye' }); this.leave(); this.leaving = false; this.open(); };
     try { const last = localStorage.getItem('harmbringer_coopCode'); if (last && !$('coopCode').value) $('coopCode').value = last; } catch (e) {}
     if ($('coopChatIn')) { $('coopChatIn').onkeydown = ev => { if (ev.key === 'Enter') { this.chat($('coopChatIn').value); this.open(); setTimeout(() => $('coopChatIn') && $('coopChatIn').focus(), 0); } }; }
-  }
-};
-window.addEventListener('pagehide', () => { if (Coop.role) Coop.send({ t: 'bye' }); });
-
+  },
+});
+// ##### src/campaign/save_game.js #####
 const SaveGame = {
   save() {
     if (Coop.role === 'guest') return;   // a guest never overwrites his own save with the host's world
@@ -3461,7 +3480,7 @@ const SaveGame = {
     });
   }
 };
-
+// ##### src/world/settlements.js #####
 // =============================================================================
 // Settlements on the world map: small low-poly houses instead of light pillars, so the size
 // of a place can be judged at a glance (village: a few houses, big city: walls, towers, church).
@@ -3679,7 +3698,7 @@ const Settlements = {
   // Footprint radius (clicking, label height).
   radius(node) { const s = node.size || 16; return node.type === 'VILLAGE' ? 6 : node.type === 'PHYLACTERY' ? 8 : s >= 64 ? 20 : s >= 32 ? 13 : 8; }
 };
-
+// ##### src/world/world_view.js #####
 // =============================================================================
 // World view: node pillars, labels, army figure, selection
 // =============================================================================
@@ -3785,7 +3804,7 @@ const WorldView = {
     }
   }
 };
-
+// ##### src/campaign/travel.js #####
 // Journey: the figure glides along the road, the camera follows. Every travel day may bring a
 // random encounter (DATA.encounters); the battle happens on the road and the journey goes on afterwards.
 async function startTravel(target, resume = null) {
@@ -3846,6 +3865,7 @@ async function startTravel(target, resume = null) {
   if (target.id === PHYLACTERY.id) UI.toast('Im Hügelgrab: Die Untoten sind geheilt.');
   if (Campaign.isEnemy(target)) Narrator.hint('Angekommen. Mit „Angreifen“ in der Ortsinfo beginnt der Kampf. Die Besatzung siehst du dort vorher.', 'arrive');
 }
+// ##### src/campaign/expeditions.js #####
 // =============================================================================
 // Expeditions: commanders (necromancer, death knight) lead their own armies. Orders are given
 // first (each army gets a target), then "Los" lets the time run for all of them at once.
@@ -4060,7 +4080,7 @@ const Expeditions = {
     return { group, label, el };
   }
 };
-
+// ##### src/story/narrator.js #####
 // Story bar at the bottom: the chronicler (book icon, italic serif, bordeaux line) or a character
 // (portrait in a faction frame, name in small caps). Lines queue up; each story beat only once.
 const BOSS_LINES = {
@@ -4134,6 +4154,7 @@ const Narrator = {
     this.timer = setTimeout(() => this.next(), Math.max(6000, m.text.length * 75));
   }
 };
+// ##### src/story/story.js #####
 // Full-screen story pictures with narrated text (data: story). Each scene plays once per campaign;
 // switch off and replay in the menu ("Bilder der Chronik"). Images: assets/story/, a missing image
 // shows a drawn placeholder with the title. Tweens (and so journeys) pause while a scene is shown.
@@ -4262,6 +4283,7 @@ const Story = {
     $('modalBody').querySelectorAll('[data-story]').forEach(b => b.onclick = () => { UI.closeModal(); this.play(b.dataset.story, true); });
   }
 };
+// ##### src/campaign/travel_clock.js #####
 // Big date in the middle of the screen while the army marches.
 const TravelClock = {
   el() {
@@ -4288,7 +4310,7 @@ function resumeTravel() {
   game.view.army.position.set(a.x + (b.x - a.x) * c.travel.at, 0, a.z + (b.z - a.z) * c.travel.at);
   startTravel(t, c.travel);
 }
-
+// ##### src/ui/minimap.js #####
 // Minimap: full map drawn once from the precomputed floor colors (pixels are only
 // written, never read), plus an overlay with places, army and view window.
 const Minimap = {
@@ -4436,6 +4458,7 @@ const Minimap = {
     if (!this.symbols) this.initSymbols();
     const ctx = this.ctx, cv = this.canvas, v = this.view();
     const sx = q => (q - v.x0) / v.scale, sy = r => (r - v.y0) / v.scale;
+    const m = { ctx, cv, v, sx, sy };
     ctx.fillStyle = '#22364f'; ctx.fillRect(0, 0, cv.width, cv.height);
     // Base map: averaged overview when far out, crisp tiles when close.
     const useFull = v.z >= 4, src = useFull ? this.full : this.small, k = useFull ? 1 : 4;
@@ -4443,6 +4466,11 @@ const Minimap = {
     ctx.drawImage(src, 0, 0, src.width, src.height, sx(0), sy(0), src.width * k / v.scale, src.height * k / v.scale);
     if (Blight.sig) { ctx.imageSmoothingEnabled = true; const o = Blight.overlay; ctx.drawImage(o, 0, 0, o.width, o.height, sx(0), sy(0), o.width * 4 / v.scale, o.height * 4 / v.scale); }
     if (Fow.sig && !Fow.off) { ctx.imageSmoothingEnabled = true; const o = Fow.overlay; ctx.drawImage(o, 0, 0, o.width, o.height, sx(0), sy(0), o.width * FOW.K / v.scale, o.height * FOW.K / v.scale); }
+    this.drawRoutes(m); this.drawPlaces(m); this.drawArmies(m); this.drawCamera(m);
+  },
+  // Ley lines, orders of the expeditions, war parties.
+  drawRoutes(m) {
+    const { ctx, sx, sy } = m;
     // Ley lines between active ley nodes (barrow to every open seat).
     const ley = Pantheons.leyNodes();
     ctx.strokeStyle = 'rgba(170,110,230,0.85)'; ctx.lineWidth = 3;
@@ -4462,6 +4490,9 @@ const Minimap = {
       ctx.beginPath(); ctx.moveTo(x, y - 11); ctx.lineTo(x + 10, y + 7); ctx.lineTo(x - 10, y + 7); ctx.closePath(); ctx.fill(); ctx.stroke();
       if (this.highlight === p.faction) { const k = 0.5 + 0.5 * Math.sin(performance.now() / 160); ctx.strokeStyle = `rgba(255,236,150,${0.35 + 0.65 * k})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, 16 + 6 * k, 0, Math.PI * 2); ctx.stroke(); }
     }
+  },
+  drawPlaces(m) {
+    const { ctx, cv, v, sx, sy } = m;
     // Places: dots, names when zoomed in.
     ctx.font = '22px "IM Fell English", Georgia, serif';
     ctx.textAlign = 'center';
@@ -4486,6 +4517,9 @@ const Minimap = {
       }
       ctx.globalAlpha = 1;
     }
+  },
+  drawArmies(m) {
+    const { ctx, sx, sy } = m;
     // Own armies, drawn last so they stay on top: the Lich as a crowned shield, expeditions as
     // shields with a skull, all in undead violet with a gold rim and a short name; garrisons as small shields.
     const shieldAt = (x, y, r, fill, rim, glyph, label, active) => {
@@ -4512,6 +4546,9 @@ const Minimap = {
     }
     const [aq, ar] = worldToHex(game.view.army.position.x, game.view.army.position.z);
     shieldAt(sx(aq), sy(ar), 18, '#5a2d82', '#f0c840', '♛', Expeditions.list().length ? 'Lich' : '', (UI.activeArmy || 'lich') === 'lich');
+  },
+  drawCamera(m) {
+    const { ctx, sx, sy } = m;
     // Camera: an open view cone from the camera position toward the pivot, opening by the
     // horizontal field of view, so the viewing direction is visible at any zoom.
     const cam = game.view.cam, camera = game.view.camera;
@@ -4532,7 +4569,7 @@ const Minimap = {
     ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   }
 };
-
+// ##### src/battle/rules.js #####
 // =============================================================================
 // Battlefield
 // Builds the size x size battle area from the real world tiles around a node
@@ -4605,6 +4642,7 @@ function splitStacks(groups, whole = null) {      // whole(type): this type stay
   });
   return out;
 }
+// ##### src/ui/art.js #####
 // Unit portrait (rendered from the Godot figures, data/portraits.js); colored placeholder otherwise.
 const PORTRAITS = window.HARMBRINGER_PORTRAITS || {};
 // Drawn UI pictures (assets/ui; folder list in data/ui_art.js, written by tools/build_ui_art.py).
@@ -4648,6 +4686,7 @@ function portraitHtml(type, def) {
   return src ? `<img class="portrait${Art.drawnUnit(type) ? ' drawn' : ''}" src="${src}" alt="${def.name}">`
     : `<span class="portrait none" style="background:${def.color}" title="${def.name}"></span>`;
 }
+// ##### src/battle/figures.js #####
 // Height at which figures and overlays sit on a battle tile: water tiles lie below the water
 // plane, so everything there is shown on the water surface (otherwise reach and flyers vanish).
 const surfaceY = t => Math.max(t.y, HEX.waterLevel + 0.02);
@@ -4797,6 +4836,7 @@ const FigureStyle = {
     game.tokensShown = null;
   }
 };
+// ##### src/battle/battlefield.js #####
 // Groups individual units [{type, hp}] by type in order of first appearance -> [{type, hps: [...]}].
 function groupByType(list) {
   const out = new Map();
@@ -5142,7 +5182,7 @@ class Battlefield {
     }
   }
 }
-
+// ##### src/battle/pathfinding.js #####
 // =============================================================================
 // Pathfinding
 // Dijkstra over the battlefield with the movement rules of PROMPT 8.4.
@@ -5231,7 +5271,7 @@ const Pathfinding = {
     return out.reverse();
   }
 };
-
+// ##### src/battle/combat.js #####
 // =============================================================================
 // Combat rules (pure functions on data objects)
 // =============================================================================
@@ -5317,7 +5357,7 @@ const Combat = {
     return this.damage(prof, target.def, from.level, field.get(target.q, target.r).level, cover);
   }
 };
-
+// ##### src/battle/battle_view.js #####
 // =============================================================================
 // Battle view helpers (three.js objects for units, overlays and edges)
 // =============================================================================
@@ -5657,7 +5697,7 @@ function removeWithLabels(obj) {
   for (const l of labels) { if (l.element.parentNode) l.element.parentNode.removeChild(l.element); }
   if (obj.parent) obj.parent.remove(obj);
 }
-
+// ##### src/battle/stealth.js #####
 // =============================================================================
 // Stealth 2.0: awareness instead of a switch.
 // Every defender has an awareness value 0..100 (`aw`). Stimuli raise it: seeing an undead
@@ -5754,7 +5794,7 @@ const Stealth = {
     return [...set.values()];
   }
 };
-
+// ##### src/battle/arrival.js #####
 // =============================================================================
 // Time of day, weather and arrival (design: Tageszeit-System, Gebietseffekte, Schlachtfeld-Ankunft)
 // Four times of day, each lasting 3 rounds. Night favours the undead, day the living, morning
@@ -5847,7 +5887,7 @@ const Weather = {
     return Math.max(...pl.map(u => u.def.size + (u.def.spectral ? -2 : 0)));
   }
 };
-
+// ##### src/core/sound.js #####
 // =============================================================================
 // Sound: everything synthesized with WebAudio (no files, works under file://).
 // Short effects per power type, deaths, UI clicks, and a quiet wind / drone ambience.
@@ -6055,7 +6095,7 @@ const Sfx = {
     A.until = t;
   }
 };
-
+// ##### src/battle/traits.js #####
 // =============================================================================
 // Alarm: defenders are unaware (asleep z, awake •, patrol ↻), suspicious (?) or alarmed (!).
 // Unaware stacks do not act (patrols walk their round). A suspicious guard walks to what he
@@ -6105,6 +6145,7 @@ function traitHtml(d) {
   if (d.aura && AURAS[d.aura]) t.push(`<span class="trait aura" title="${AURAS[d.aura].text}">Aura: ${AURAS[d.aura].name}</span>`);
   return t.join(' ');
 }
+// ##### src/battle/alarm.js #####
 const BELL_BUILDINGS = ['church', 'chapel', 'tower'];
 const ROLE_NAMES = { post: 'Posten', patrol: 'Streife', rest: 'ruht' };
 const Alarm = {
@@ -6369,7 +6410,7 @@ const Alarm = {
     Battle.refreshCones();
   }
 };
-
+// ##### src/story/song.js #####
 // =============================================================================
 // Song of the seven (DATA.song): six heiresses on the map each keep one verse, the witch queen on
 // the Brocken the seventh. In the final battle the song rises once per round up to the number of
@@ -6496,7 +6537,7 @@ const TrueName = {
     UI.toast('Der wahre Name bricht das Lied.', 4);
   }
 };
-
+// ##### src/battle/battle.js #####
 // =============================================================================
 // Battle
 // Initiative, turns, movement, attacks, round effects, victory and defeat.
@@ -6657,6 +6698,10 @@ const Battle = {
   },
   // Wind direction (where it blows to) at a place on the current day.
   windAt(node) { return Math.floor(hash2(node.q, node.r, game.campaign.dayCount * 7 + 3) * 6); },
+};
+// ##### src/battle/battle_setup.js #####
+// Battle, part 2: building the armies and putting them on the field.
+Object.assign(Battle, {
   // Damage factor of a hit on a target that does not expect it.
   surpriseMul(att) { const fx = (game.battle && game.battle.fx) || {}; return ALARM.surpriseBonus + (fx.surprisePct || 0) + (att && att.def.traits && att.def.traits.includes('ASSASSIN') ? TRAITS.assassin : 0); },
   // A stack of `hps.length` creatures. Wounds are pooled so only the top creature is wounded
@@ -6802,6 +6847,10 @@ const Battle = {
     }
     u.q = t.q; u.r = t.r; t.unit = u;
   },
+});
+// ##### src/battle/battle_turns.js #####
+// Battle, part 3: turn order, rounds, what the acting unit can do.
+Object.assign(Battle, {
   alive(side) { return game.battle.units.filter(u => u.alive && (!side || u.side === side)); },
   log(text, cls) {
     const b = game.battle;
@@ -6965,6 +7014,10 @@ const Battle = {
     const b = game.battle;
     BattleView.setOverlay(BattleView.coneOverlay, [...Stealth.coneTiles(b).map(t => ({ t, color: t._near ? '#ff8a2a' : '#ffd23a' })), ...[...(b.fog || new Map()).keys()].map(i => ({ t: b.field.tiles[i], color: '#dfe8f0', lift: 0.05 })).filter(x => x.t)]);
   },
+});
+// ##### src/battle/battle_actions.js #####
+// Battle, part 4: moving, attacking, damage, death, abilities.
+Object.assign(Battle, {
   // Animated movement along a path of tiles.
   async moveAlong(u, path) {
     const b = game.battle;
@@ -7231,6 +7284,10 @@ const Battle = {
     }
     this.endTurn();
   },
+});
+// ##### src/battle/battle_end.js #####
+// Battle, part 5: fallen leaders, withdrawal, retreat and the result of a battle.
+Object.assign(Battle, {
   // A commander fell: stacks over the command budget lose their leadership (the last ones first).
   checkLeaderless(fallen) {
     const b = game.battle, alive = this.alive('player');
@@ -7340,138 +7397,223 @@ const Battle = {
     // Time scale: a round lasts BATTLE_HOURS_PER_ROUND hours (time of day turns every 3 rounds = 6 h).
     const hours = b.round * BATTLE_HOURS_PER_ROUND, battleDays = Math.floor(hours / 24);
     if (result === 'victory') {
-      const fx = Campaign.effects();
-      const lootK = DIFF().loot || 1;
-      const corpses = Math.floor(b.kills.reduce((s, k) => s + ECON.corpsesPerKill * k.quality, 0) * (1 + (fx.lootCorpsesPct || 0)) * lootK);
-      const bones = Math.floor(b.kills.length * ECON.bonesPerKill * (1 + (fx.lootBonesPct || 0)) * lootK);
-      const souls = b.kills.filter(k => k.soul).length * ECON.soulsPerSoulKill + (fx.soulsPerVictory || 0);
-      const knowledgeBonus = fx.knowledgePerVictory || 0;
-      // Burnt earth: a place plundered before yields only half of its fixed reward each time.
-      const plundered = (c.plundered = c.plundered || {})[node.id] || 0;
-      const reward0 = (ECON.nodeRewards[node.type] || {})[node.size] || {}, reward = {};
-      for (const [k, v] of Object.entries(reward0)) reward[k] = Math.floor(v * Math.pow(0.5, plundered));
-      if (!node.encounter) c.plundered[node.id] = plundered + 1;
-      const loot = { corpses, bones, souls };
-      // Nobody called for help: the village simply falls silent. No news spreads, nothing is carried off or hidden.
-      const silent = !node.encounter && b.arrival === 'SURPRISE' && !b.shouts && !b.bell;
-      if (silent) {
-        loot.corpses = Math.floor(loot.corpses * (1 + STEALTH.silentLoot)); loot.bones = Math.floor(loot.bones * (1 + STEALTH.silentLoot));
-        for (const [f, v] of Object.entries(b.threatAdded || {})) if (v > 0) c.threat[f] = Math.max(0, (c.threat[f] || 0) - v);
-        c.silent = (c.silent || 0) + 1;
-      }
-      b.silent = silent;
-      if (knowledgeBonus) loot.knowledge = knowledgeBonus;
-      for (const [k, v] of Object.entries(reward)) loot[k] = (loot[k] || 0) + v;
-      // A Lich wastes nothing: own fallen (not ghosts, machines or summoned) return half their corpses and bones.
-      const recycled = {};
-      for (const u of b.units) {
-        if (u.side !== 'player' || u.summoned || u.def.spectral || u.def.rank === 'MACHINE' || u.type === 'lich') continue;
-        const lostN = u.startCount - (u.alive ? stackCount(u) : 0);
-        if (lostN <= 0) continue;
-        const cost = DATA.units[u.type].cost || {};
-        for (const k of ['corpses', 'bones']) if (cost[k]) { const v = Math.floor(cost[k] * lostN * 0.5); loot[k] = (loot[k] || 0) + v; recycled[k] = (recycled[k] || 0) + v; }
-      }
-      Campaign.addResources(loot);
-      if (node.raidId) Raids.remove(node.raidId);
-      const pidWon = !node.encounter && Pantheons.memberOf(node), wasLiving = pidWon && Pantheons.living(pidWon).length;
-      const nameFound = !node.encounter && !!DATA.trueName.fragments[node.id] && !plundered;
-      const heirWas = !node.encounter && !!Song.heir(node) && !plundered;
-      const factionWasLiving = !node.encounter && Campaign.isLiving(Campaign.owner(node)) ? Campaign.owner(node) : null;
-      if (!node.encounter) { c.owners[node.id] = 'UNDEAD'; (c.conqueredDay = c.conqueredDay || {})[node.id] = c.dayCount; }
-      setTimeout(() => Narrator.hint('Nach dem Sieg: Im Hügelgrab (Taste H) kannst du neue Untote rekrutieren und Gebäude bauen. Eroberte Orte wie Städte und Klöster sind auch Rekrutierungsorte.', 'victory'), 3200);
-      if (!node.encounter) Story.on('firstConquest');
-      if (!node.encounter && !node.finale) {
-        if (heirWas) Story.gain('heir', node.id);
-        // The heath queen tells what she guarded: the next memory comes at once, the heiresses are shown.
-        const witness = node.id === DATA.song.witness && !Story.seen('zeugin');
-        if (witness) { Story.gain('witness', 'heidekoenigin'); Story.mark('zeugin'); Song.reveal(); }
-        if (nameFound) Story.gain('fragment', node.id);
-        Story.memory(witness ? Infinity : DATA.nodes.filter(n => c.owners[n.id] === 'UNDEAD' && n.faction !== 'UNDEAD').length);
-      }
-      if (!node.encounter) setTimeout(() => Narrator.say(`Wo die Toten gehen, welkt die Heide. Um ${node.name} wird das Land grau, und es wird nicht wieder grün.`, 'firstConquest'), 2500);
-      let pantheonText = Song.victoryText(node, heirWas);
-      if (node.id === DATA.song.witness && !plundered && Song.living().length) pantheonText += `<h3>Die Zeugin</h3><p>Die Heidekönigin hat verraten, wo die Erbinnen der Sieben leben: ${Song.living().map(id => esc(NODE_BY_ID[id].name)).join(', ')}. Sie sind auf der Karte mit ♪ markiert.</p>`;
-      if (nameFound) pantheonText += TrueName.victory(node);
-      // A faction that just lost its last place is wiped out: chronicle line and a reward (once).
-      if (factionWasLiving && factionWasLiving !== 'UNDEAD' && !Campaign.isLiving(factionWasLiving) && !(c.extinct = c.extinct || []).includes(factionWasLiving)) {
-        c.extinct.push(factionWasLiving);
-        const F = DATA.factions[factionWasLiving], had = DATA.nodes.filter(n => n.faction === factionWasLiving).length;
-        const prize = { knowledge: 2 + Math.floor(had / 5), souls: 5 + had, corpses: 5 * had };
-        Campaign.addResources(prize);
-        c.threat[factionWasLiving] = 0;
-        UI.news(`${F.name} ausgelöscht: Kein Ort gehört ihnen mehr.`, 'world');
-        pantheonText += `<h3>${esc(F.name)} ausgelöscht</h3><p>Kein Ort gehört mehr ${esc(F.name)}. Was von ihnen blieb, nimmt der Lich: ${costHtml(prize)}</p>`;
-        setTimeout(() => Narrator.say(FACTION_END[factionWasLiving] || `Von ${F.name} ist nichts geblieben als Namen auf Grabsteinen. Der Lich hat sie alle gezählt.`), 2000);
-        Sfx.ensure() && Sfx.tone(110, 1.6, 'sine', 0.3, 0.5);
-      }
-      if (pidWon && wasLiving && Pantheons.assimilated(pidWon)) {
-        const P = DATA.pantheons[pidWon];
-        UI.news(`${P.name} ist gefallen: Die Region ist assimiliert, in ${NODE_BY_ID[P.seat].name} ist ein Portal möglich.`, 'world');
-        pantheonText += `<p><b>${esc(P.name)} ist gefallen.</b> Die Region ist assimiliert: Trupps erobern hier nichts mehr zurück, in ${esc(NODE_BY_ID[P.seat].name)} kann der Lich ein Portal errichten (danach Ley-Sprung), die Orte von ${P.factions.map(f => DATA.factions[f].name).join(', ')} sind geschwächt.</p>`;
-        c.raids = Raids.list().filter(r => !P.factions.includes(r.faction));
-        setTimeout(() => Knowledge.discover(), 1500);
-        Story.on('pantheonFall');
-        setTimeout(() => Narrator.say(`${P.name} ist gefallen. Die alten Mächte dieser Gegend schweigen, und die Ley-Linien singen nun für den Lich.`), 2500);
-      } else if (pidWon) {
-        const live = Pantheons.living(pidWon).length;
-        pantheonText += `<p class="small">${esc(DATA.pantheons[pidWon].name)}: noch ${live} ${live === 1 ? 'Mitglied' : 'Mitglieder'}. Solange sie leben, schicken sie Trupps in ihre Region.</p>`;
-      }
-      // Ancestor grave: a unique undead leader rises and joins the army (once).
-      let ancestorText = '';
-      const anc = !node.encounter && (DATA.ancestors || {})[node.id];
-      if (anc && !(c.ancestorsRaised = c.ancestorsRaised || []).includes(anc)) {
-        c.ancestorsRaised.push(anc);
-        b.ancestorJoin = anc;
-        Story.gain('commander', anc);
-        const A = DATA.units[anc];
-        ancestorText = `<h3>Ahnengrab</h3><p><b>${esc(A.name)}</b> erhebt sich und schließt sich an. <span class="small">${esc(A.desc || '')} Kann einen eigenen Zug führen (Expedition).</span></p>`;
-        setTimeout(() => Narrator.say(`Unter ${node.name} regt sich etwas, das älter ist als jede Kirche: ${A.name} folgt nun dem Lich.`), 3000);
-      }
-      // Special place: artifact into the inventory (auto-equipped while a slot is free).
-      const sp = node.special && DATA.specials[node.special];
-      let found = '';
-      if (sp && sp.artifact && !c.inventory.includes(sp.artifact)) {
-        c.inventory.push(sp.artifact);
-        if (c.equipped.length < DATA.artifactSlots) c.equipped.push(sp.artifact);
-        const a = DATA.artifacts[sp.artifact];
-        Story.gain('artifact', sp.artifact);
-        found = `<h3>Artefakt gefunden</h3><p><b>${a.name}</b> – ${a.text}${c.equipped.includes(sp.artifact) ? ' <span class="small">(angelegt)</span>' : ' <span class="small">(im Inventar)</span>'}</p>`;
-      } else if (sp) found = `<h3>${sp.name}</h3><p>${sp.text}</p>`;
-      // Survivors recover part of their strength after a won battle.
-      let healed = 0;
-      const healShare = ECON.postBattleHealShare + (fx.healPct || 0);
-      c.army = this.alive('player').flatMap(u => {
-        if (u.type === 'lich') {
-          const hp = Math.min(DATA.units.lich.hp, this.lichCampaignHp(u) + Math.ceil(DATA.units.lich.hp * healShare));
-          healed += hp - this.lichCampaignHp(u);
-          return [{ type: 'lich', hp }];
-        }
-        const n = stackCount(u), cap = n * u.def.hp;
-        const total = Math.min(cap, u.hp + n * Math.ceil(u.def.hp * healShare));
-        healed += total - u.hp;
-        // Back to individual creatures: all full except the top one.
-        // Back in campaign units: artifact HP bonuses only exist in battle.
-        const baseHp = DATA.units[u.type].hp, back = x => Math.max(1, Math.round(x / u.def.hp * baseHp));
-        return Array.from({ length: n }, (_, i) => ({ type: u.type, hp: back(i < n - 1 ? u.def.hp : total - (n - 1) * u.def.hp) }));
-      });
-      if (b.ancestorJoin) c.army.push({ type: b.ancestorJoin, hp: DATA.units[b.ancestorJoin].hp });
-      const lines = Object.entries(loot).filter(([, v]) => v > 0).map(([k, v]) => `<li>${resIcon(k)}${v} ${RESOURCE_NAMES[k]}</li>`).join('');
-      html = node.raidId
-        ? `<h2>${node.name} zerschlagen</h2><p>${b.kills.length} Feinde gefallen. Die Armee kehrt nach ${esc(Campaign.armyNode().name)} zurück.</p>`
-        : node.encounter
-        ? `<h2>${node.name} abgewehrt</h2><p>${b.kills.length} Feinde gefallen. Der Weg ist frei, die Reise geht weiter.</p>`
-        : `<h2>Sieg bei ${node.name}</h2><p>${node.name} gehört nun den Untoten. ${b.kills.length} Feinde gefallen.</p>`;
-      if (b.silent) html += `<p class="good"><b>Lautlos.</b> Niemand hat Alarm geschlagen: Die Bedrohung steigt durch diesen Angriff nicht, und es bleibt mehr zu holen (+${Math.round(STEALTH.silentLoot * 100)} % Leichen und Knochen).</p>`;
-      else if (b.bell) html += `<p class="small">Die Glocke hat geläutet – das Umland weiß Bescheid (Bedrohung +${STEALTH.bellThreat}).</p>`;
-      html += `
-<h3>Beute</h3><p class="loot">${Object.entries(loot).filter(([, v]) => v > 0).map(([k, v]) => `<span class="cost">${resIcon(k, 20)}<b>${v}</b> ${RESOURCE_NAMES[k]}</span>`).join(' ') || 'nichts'}</p>${Object.values(recycled).some(v => v > 0) ? `<p class="small">Davon aus den eigenen Gefallenen zurückgewonnen: ${costHtml(recycled)}</p>` : ''}
-        <p class="small">Die Überlebenden sammeln neue Kraft: +${Math.round(healShare * 100)} % ihrer Lebenspunkte (${healed} LP insgesamt).</p>${found}${ancestorText}${pantheonText}`;
+      const fx = Campaign.effects(), { loot, plundered } = this.victoryLoot(b, c, node, fx), recycled = this.recycleFallen(b, loot);
+      const won = this.conquer(b, c, node, loot, plundered), pantheonText = this.regionHtml(c, node, plundered, won), ancestorText = this.ancestorHtml(b, c, node), found = this.specialHtml(c, node);
+      const { healed, healShare } = this.healSurvivors(b, c, fx);
+      html = this.victoryHtml(b, node, { loot, recycled, healed, healShare, found, ancestorText, pantheonText });
       // Show the end screen only once (the campaign may go on afterwards).
       if (node.finale && !c.won) { c.won = true; c.endingOpen = true; endNow = true; }
       // Fallen leaders stand up again (at least one undead is left after a victory).
       const risen = this.risen(c.army);
       if (risen.length) { c.army = [...risen, ...c.army]; html += this.risenText(risen); }
-    } else if (result === 'withdraw') {
+    } else html = this.leaveField(result, b, c, node);
+    if (c.march && result !== 'victory' && result !== 'withdraw') c.march.legs = c.march.legs.filter(l => l.id !== (b.expedition ? b.expedition.id : 'lich'));
+    if (b.expedition) {
+      // Write the result back to the expedition and restore the Lich army.
+      const e = b.expedition, sv = this.saved;
+      e.army = c.army;
+      if ((result === 'victory' || result === 'withdraw') && !node.encounter) e.nodeId = node.id;
+      c.army = sv.army; c.nodeId = sv.nodeId; c.prevNodeId = sv.prevNodeId; c.travel = sv.travel;
+      if (!e.army.length) { c.expeditions = Expeditions.list().filter(x => x !== e); if (UI.activeArmy === e.id) UI.activeArmy = 'lich'; }
+      this.saved = null;
+    }
+    html += this.lossesHtml(b, result);
+    swapRes();
+    Campaign.advanceHours(hours);
+    html += `<p class="small">Der Kampf dauerte ${b.round} ${b.round === 1 ? 'Runde' : 'Runden'} (etwa ${hours} Stunden). Jetzt: ${Campaign.clockString(c.dayCount, Campaign.hour())}.</p>`;
+    Campaign.healAtPhylactery();
+    SaveGame.save();
+    setTimeout(() => {
+      UI.modal((html.startsWith('<div class="mPic"') ? '' : Art.banner(result === 'victory' ? 'sieg' : result === 'defeat' && !b.expedition ? 'niederlage' : 'rueckzug')) + html, [{ label: 'Weiter', primary: true, action: () => { this.exit(); if (endNow) UI.showEnd(); else if (c.travel) resumeTravel(); else if (c.march) Expeditions.go(true); } }]);
+    }, 700);
+  },
+  // Back to the world map.
+  exit() {
+    const coopRounds = Coop.inBattle && game.battle ? game.battle.round : null;
+    const tr = game.view.tiles;
+    const root = game.view.battleRoot;
+    while (root.children.length) removeWithLabels(root.children[0]);
+    game.battle = null;
+    Weather.reset();
+    tr.floorOverride = null; tr.heightOverride = null; tr.dimOutside = null; tr.locked = false;
+    game.view.cam.setMapBounds();
+    const n = Campaign.armyNode();
+    game.view.cam.lookAtTile(n.q, n.r);
+    const cam = game.view.cam, old = cam.before;
+    if (old) { cam.distance = old.distance; cam.yaw = old.yaw; cam.pitch = old.pitch; } else cam.distance = cam.wish('world') || CAM.startZoom;
+    tr.update(n.q, n.r, true);
+    WorldView.setVisible(true);
+    WorldView.placeArmy();
+    WorldView.refresh();
+    game.mode = 'world';
+    UI.enterWorld();
+    UI.selectNode(n.id);
+    if (coopRounds !== null) Coop.battleDone(coopRounds);
+  },
+});
+// ##### src/battle/battle_result.js #####
+// Battle, part 6: spoils, consequences and texts after a battle (called by Battle.finish).
+Object.assign(Battle, {
+  // Corpses, bones, souls and the fixed reward of the place; a silent victory brings more.
+  victoryLoot(b, c, node, fx) {
+    const lootK = DIFF().loot || 1;
+    const corpses = Math.floor(b.kills.reduce((s, k) => s + ECON.corpsesPerKill * k.quality, 0) * (1 + (fx.lootCorpsesPct || 0)) * lootK);
+    const bones = Math.floor(b.kills.length * ECON.bonesPerKill * (1 + (fx.lootBonesPct || 0)) * lootK);
+    const souls = b.kills.filter(k => k.soul).length * ECON.soulsPerSoulKill + (fx.soulsPerVictory || 0);
+    const knowledgeBonus = fx.knowledgePerVictory || 0;
+    // Burnt earth: a place plundered before yields only half of its fixed reward each time.
+    const plundered = (c.plundered = c.plundered || {})[node.id] || 0;
+    const reward0 = (ECON.nodeRewards[node.type] || {})[node.size] || {}, reward = {};
+    for (const [k, v] of Object.entries(reward0)) reward[k] = Math.floor(v * Math.pow(0.5, plundered));
+    if (!node.encounter) c.plundered[node.id] = plundered + 1;
+    const loot = { corpses, bones, souls };
+    // Nobody called for help: the village simply falls silent. No news spreads, nothing is carried off or hidden.
+    const silent = !node.encounter && b.arrival === 'SURPRISE' && !b.shouts && !b.bell;
+    if (silent) {
+      loot.corpses = Math.floor(loot.corpses * (1 + STEALTH.silentLoot)); loot.bones = Math.floor(loot.bones * (1 + STEALTH.silentLoot));
+      for (const [f, v] of Object.entries(b.threatAdded || {})) if (v > 0) c.threat[f] = Math.max(0, (c.threat[f] || 0) - v);
+      c.silent = (c.silent || 0) + 1;
+    }
+    b.silent = silent;
+    if (knowledgeBonus) loot.knowledge = knowledgeBonus;
+    for (const [k, v] of Object.entries(reward)) loot[k] = (loot[k] || 0) + v;
+    return { loot, plundered };
+  },
+  // Part of the own fallen comes back.
+  recycleFallen(b, loot) {
+    // A Lich wastes nothing: own fallen (not ghosts, machines or summoned) return half their corpses and bones.
+    const recycled = {};
+    for (const u of b.units) {
+      if (u.side !== 'player' || u.summoned || u.def.spectral || u.def.rank === 'MACHINE' || u.type === 'lich') continue;
+      const lostN = u.startCount - (u.alive ? stackCount(u) : 0);
+      if (lostN <= 0) continue;
+      const cost = DATA.units[u.type].cost || {};
+      for (const k of ['corpses', 'bones']) if (cost[k]) { const v = Math.floor(cost[k] * lostN * 0.5); loot[k] = (loot[k] || 0) + v; recycled[k] = (recycled[k] || 0) + v; }
+    }
+    return recycled;
+  },
+  // The place changes hands; the scenes and lines that belong to it.
+  conquer(b, c, node, loot, plundered) {
+    Campaign.addResources(loot);
+    if (node.raidId) Raids.remove(node.raidId);
+    const pidWon = !node.encounter && Pantheons.memberOf(node), wasLiving = pidWon && Pantheons.living(pidWon).length;
+    const nameFound = !node.encounter && !!DATA.trueName.fragments[node.id] && !plundered;
+    const heirWas = !node.encounter && !!Song.heir(node) && !plundered;
+    const factionWasLiving = !node.encounter && Campaign.isLiving(Campaign.owner(node)) ? Campaign.owner(node) : null;
+    if (!node.encounter) { c.owners[node.id] = 'UNDEAD'; (c.conqueredDay = c.conqueredDay || {})[node.id] = c.dayCount; }
+    setTimeout(() => Narrator.hint('Nach dem Sieg: Im Hügelgrab (Taste H) kannst du neue Untote rekrutieren und Gebäude bauen. Eroberte Orte wie Städte und Klöster sind auch Rekrutierungsorte.', 'victory'), 3200);
+    if (!node.encounter) Story.on('firstConquest');
+    if (!node.encounter && !node.finale) {
+      if (heirWas) Story.gain('heir', node.id);
+      // The heath queen tells what she guarded: the next memory comes at once, the heiresses are shown.
+      const witness = node.id === DATA.song.witness && !Story.seen('zeugin');
+      if (witness) { Story.gain('witness', 'heidekoenigin'); Story.mark('zeugin'); Song.reveal(); }
+      if (nameFound) Story.gain('fragment', node.id);
+      Story.memory(witness ? Infinity : DATA.nodes.filter(n => c.owners[n.id] === 'UNDEAD' && n.faction !== 'UNDEAD').length);
+    }
+    if (!node.encounter) setTimeout(() => Narrator.say(`Wo die Toten gehen, welkt die Heide. Um ${node.name} wird das Land grau, und es wird nicht wieder grün.`, 'firstConquest'), 2500);
+    return { pidWon, wasLiving, nameFound, heirWas, factionWasLiving };
+  },
+  // What the victory means beyond the place: song, name, fallen factions and pantheons.
+  regionHtml(c, node, plundered, { pidWon, wasLiving, nameFound, heirWas, factionWasLiving }) {
+    let pantheonText = Song.victoryText(node, heirWas);
+    if (node.id === DATA.song.witness && !plundered && Song.living().length) pantheonText += `<h3>Die Zeugin</h3><p>Die Heidekönigin hat verraten, wo die Erbinnen der Sieben leben: ${Song.living().map(id => esc(NODE_BY_ID[id].name)).join(', ')}. Sie sind auf der Karte mit ♪ markiert.</p>`;
+    if (nameFound) pantheonText += TrueName.victory(node);
+    // A faction that just lost its last place is wiped out: chronicle line and a reward (once).
+    if (factionWasLiving && factionWasLiving !== 'UNDEAD' && !Campaign.isLiving(factionWasLiving) && !(c.extinct = c.extinct || []).includes(factionWasLiving)) {
+      c.extinct.push(factionWasLiving);
+      const F = DATA.factions[factionWasLiving], had = DATA.nodes.filter(n => n.faction === factionWasLiving).length;
+      const prize = { knowledge: 2 + Math.floor(had / 5), souls: 5 + had, corpses: 5 * had };
+      Campaign.addResources(prize);
+      c.threat[factionWasLiving] = 0;
+      UI.news(`${F.name} ausgelöscht: Kein Ort gehört ihnen mehr.`, 'world');
+      pantheonText += `<h3>${esc(F.name)} ausgelöscht</h3><p>Kein Ort gehört mehr ${esc(F.name)}. Was von ihnen blieb, nimmt der Lich: ${costHtml(prize)}</p>`;
+      setTimeout(() => Narrator.say(FACTION_END[factionWasLiving] || `Von ${F.name} ist nichts geblieben als Namen auf Grabsteinen. Der Lich hat sie alle gezählt.`), 2000);
+      Sfx.ensure() && Sfx.tone(110, 1.6, 'sine', 0.3, 0.5);
+    }
+    if (pidWon && wasLiving && Pantheons.assimilated(pidWon)) {
+      const P = DATA.pantheons[pidWon];
+      UI.news(`${P.name} ist gefallen: Die Region ist assimiliert, in ${NODE_BY_ID[P.seat].name} ist ein Portal möglich.`, 'world');
+      pantheonText += `<p><b>${esc(P.name)} ist gefallen.</b> Die Region ist assimiliert: Trupps erobern hier nichts mehr zurück, in ${esc(NODE_BY_ID[P.seat].name)} kann der Lich ein Portal errichten (danach Ley-Sprung), die Orte von ${P.factions.map(f => DATA.factions[f].name).join(', ')} sind geschwächt.</p>`;
+      c.raids = Raids.list().filter(r => !P.factions.includes(r.faction));
+      setTimeout(() => Knowledge.discover(), 1500);
+      Story.on('pantheonFall');
+      setTimeout(() => Narrator.say(`${P.name} ist gefallen. Die alten Mächte dieser Gegend schweigen, und die Ley-Linien singen nun für den Lich.`), 2500);
+    } else if (pidWon) {
+      const live = Pantheons.living(pidWon).length;
+      pantheonText += `<p class="small">${esc(DATA.pantheons[pidWon].name)}: noch ${live} ${live === 1 ? 'Mitglied' : 'Mitglieder'}. Solange sie leben, schicken sie Trupps in ihre Region.</p>`;
+    }
+    return pantheonText;
+  },
+  // An ancestor grave.
+  ancestorHtml(b, c, node) {
+    // Ancestor grave: a unique undead leader rises and joins the army (once).
+    let ancestorText = '';
+    const anc = !node.encounter && (DATA.ancestors || {})[node.id];
+    if (anc && !(c.ancestorsRaised = c.ancestorsRaised || []).includes(anc)) {
+      c.ancestorsRaised.push(anc);
+      b.ancestorJoin = anc;
+      Story.gain('commander', anc);
+      const A = DATA.units[anc];
+      ancestorText = `<h3>Ahnengrab</h3><p><b>${esc(A.name)}</b> erhebt sich und schließt sich an. <span class="small">${esc(A.desc || '')} Kann einen eigenen Zug führen (Expedition).</span></p>`;
+      setTimeout(() => Narrator.say(`Unter ${node.name} regt sich etwas, das älter ist als jede Kirche: ${A.name} folgt nun dem Lich.`), 3000);
+    }
+    return ancestorText;
+  },
+  // A special place or an artifact.
+  specialHtml(c, node) {
+    // Special place: artifact into the inventory (auto-equipped while a slot is free).
+    const sp = node.special && DATA.specials[node.special];
+    let found = '';
+    if (sp && sp.artifact && !c.inventory.includes(sp.artifact)) {
+      c.inventory.push(sp.artifact);
+      if (c.equipped.length < DATA.artifactSlots) c.equipped.push(sp.artifact);
+      const a = DATA.artifacts[sp.artifact];
+      Story.gain('artifact', sp.artifact);
+      found = `<h3>Artefakt gefunden</h3><p><b>${a.name}</b> – ${a.text}${c.equipped.includes(sp.artifact) ? ' <span class="small">(angelegt)</span>' : ' <span class="small">(im Inventar)</span>'}</p>`;
+    } else if (sp) found = `<h3>${sp.name}</h3><p>${sp.text}</p>`;
+    return found;
+  },
+  // The survivors go back to the campaign army, partly healed.
+  healSurvivors(b, c, fx) {
+    // Survivors recover part of their strength after a won battle.
+    let healed = 0;
+    const healShare = ECON.postBattleHealShare + (fx.healPct || 0);
+    c.army = this.alive('player').flatMap(u => {
+      if (u.type === 'lich') {
+        const hp = Math.min(DATA.units.lich.hp, this.lichCampaignHp(u) + Math.ceil(DATA.units.lich.hp * healShare));
+        healed += hp - this.lichCampaignHp(u);
+        return [{ type: 'lich', hp }];
+      }
+      const n = stackCount(u), cap = n * u.def.hp;
+      const total = Math.min(cap, u.hp + n * Math.ceil(u.def.hp * healShare));
+      healed += total - u.hp;
+      // Back to individual creatures: all full except the top one.
+      // Back in campaign units: artifact HP bonuses only exist in battle.
+      const baseHp = DATA.units[u.type].hp, back = x => Math.max(1, Math.round(x / u.def.hp * baseHp));
+      return Array.from({ length: n }, (_, i) => ({ type: u.type, hp: back(i < n - 1 ? u.def.hp : total - (n - 1) * u.def.hp) }));
+    });
+    if (b.ancestorJoin) c.army.push({ type: b.ancestorJoin, hp: DATA.units[b.ancestorJoin].hp });
+    return { healed, healShare };
+  },
+  // Text of the victory window.
+  victoryHtml(b, node, { loot, recycled, healed, healShare, found, ancestorText, pantheonText }) {
+    let html = node.raidId
+      ? `<h2>${node.name} zerschlagen</h2><p>${b.kills.length} Feinde gefallen. Die Armee kehrt nach ${esc(Campaign.armyNode().name)} zurück.</p>`
+      : node.encounter
+      ? `<h2>${node.name} abgewehrt</h2><p>${b.kills.length} Feinde gefallen. Der Weg ist frei, die Reise geht weiter.</p>`
+      : `<h2>Sieg bei ${node.name}</h2><p>${node.name} gehört nun den Untoten. ${b.kills.length} Feinde gefallen.</p>`;
+    if (b.silent) html += `<p class="good"><b>Lautlos.</b> Niemand hat Alarm geschlagen: Die Bedrohung steigt durch diesen Angriff nicht, und es bleibt mehr zu holen (+${Math.round(STEALTH.silentLoot * 100)} % Leichen und Knochen).</p>`;
+    else if (b.bell) html += `<p class="small">Die Glocke hat geläutet – das Umland weiß Bescheid (Bedrohung +${STEALTH.bellThreat}).</p>`;
+    html += `
+<h3>Beute</h3><p class="loot">${Object.entries(loot).filter(([, v]) => v > 0).map(([k, v]) => `<span class="cost">${resIcon(k, 20)}<b>${v}</b> ${RESOURCE_NAMES[k]}</span>`).join(' ') || 'nichts'}</p>${Object.values(recycled).some(v => v > 0) ? `<p class="small">Davon aus den eigenen Gefallenen zurückgewonnen: ${costHtml(recycled)}</p>` : ''}
+      <p class="small">Die Überlebenden sammeln neue Kraft: +${Math.round(healShare * 100)} % ihrer Lebenspunkte (${healed} LP insgesamt).</p>${found}${ancestorText}${pantheonText}`;
+    return html;
+  },
+  // Withdrawal, defeat or retreat: who gets away, what the window says.
+  leaveField(result, b, c, node) {
+    let html = '';
+    if (result === 'withdraw') {
       // Everybody leaves the field as they are (no healing, no loot); the army stays at the place.
       c.army = this.survivors(0);
       { const r = this.risen(c.army); c.army = [...r, ...c.army]; }
@@ -7505,58 +7647,20 @@ const Battle = {
         html += `<p class="small">Niemand ist entkommen. ${deathDays} ${deathDays === 1 ? 'Tag' : 'Tage'} später erwacht der Lich im Hügelgrab.</p>`;
       }
     }
-    if (c.march && result !== 'victory' && result !== 'withdraw') c.march.legs = c.march.legs.filter(l => l.id !== (b.expedition ? b.expedition.id : 'lich'));
-    if (b.expedition) {
-      // Write the result back to the expedition and restore the Lich army.
-      const e = b.expedition, sv = this.saved;
-      e.army = c.army;
-      if ((result === 'victory' || result === 'withdraw') && !node.encounter) e.nodeId = node.id;
-      c.army = sv.army; c.nodeId = sv.nodeId; c.prevNodeId = sv.prevNodeId; c.travel = sv.travel;
-      if (!e.army.length) { c.expeditions = Expeditions.list().filter(x => x !== e); if (UI.activeArmy === e.id) UI.activeArmy = 'lich'; }
-      this.saved = null;
-    }
-    // Losses with portraits (own stacks; summoned ones do not count). After a defeat or retreat all stay behind.
+    return html;
+  },
+  // Losses with portraits (own stacks; summoned ones do not count). After a defeat or retreat all stay behind.
+  lossesHtml(b, result) {
     const losses = [];
     for (const u of b.units) {
       if (u.side !== 'player' || u.summoned || u.type === 'lich') continue;   // the Lich always returns
       const left = !u.alive || result === 'defeat' ? 0 : b.kept && b.kept.has(u) ? b.kept.get(u) : stackCount(u);
       if (u.startCount - left > 0) losses.push({ type: u.type, n: u.startCount - left, of: u.startCount });
     }
-    html += `<h3>Verluste</h3>${losses.length ? `<div class="losses">${losses.map(l => `<div class="lossRow" title="${esc(DATA.units[l.type].name)}: ${l.n} von ${l.of} verloren">${portraitHtml(l.type, DATA.units[l.type])}<span><b>−${l.n}</b> ${esc(DATA.units[l.type].name)}<br><span class="small">${l.of - l.n} von ${l.of} übrig</span></span></div>`).join('')}</div>` : '<p class="small">Keine – alle Untoten haben den Kampf überstanden.</p>'}`;
-    swapRes();
-    Campaign.advanceHours(hours);
-    html += `<p class="small">Der Kampf dauerte ${b.round} ${b.round === 1 ? 'Runde' : 'Runden'} (etwa ${hours} Stunden). Jetzt: ${Campaign.clockString(c.dayCount, Campaign.hour())}.</p>`;
-    Campaign.healAtPhylactery();
-    SaveGame.save();
-    setTimeout(() => {
-      UI.modal((html.startsWith('<div class="mPic"') ? '' : Art.banner(result === 'victory' ? 'sieg' : result === 'defeat' && !b.expedition ? 'niederlage' : 'rueckzug')) + html, [{ label: 'Weiter', primary: true, action: () => { this.exit(); if (endNow) UI.showEnd(); else if (c.travel) resumeTravel(); else if (c.march) Expeditions.go(true); } }]);
-    }, 700);
+    return `<h3>Verluste</h3>${losses.length ? `<div class="losses">${losses.map(l => `<div class="lossRow" title="${esc(DATA.units[l.type].name)}: ${l.n} von ${l.of} verloren">${portraitHtml(l.type, DATA.units[l.type])}<span><b>−${l.n}</b> ${esc(DATA.units[l.type].name)}<br><span class="small">${l.of - l.n} von ${l.of} übrig</span></span></div>`).join('')}</div>` : '<p class="small">Keine – alle Untoten haben den Kampf überstanden.</p>'}`;
   },
-  // Back to the world map.
-  exit() {
-    const coopRounds = Coop.inBattle && game.battle ? game.battle.round : null;
-    const tr = game.view.tiles;
-    const root = game.view.battleRoot;
-    while (root.children.length) removeWithLabels(root.children[0]);
-    game.battle = null;
-    Weather.reset();
-    tr.floorOverride = null; tr.heightOverride = null; tr.dimOutside = null; tr.locked = false;
-    game.view.cam.setMapBounds();
-    const n = Campaign.armyNode();
-    game.view.cam.lookAtTile(n.q, n.r);
-    const cam = game.view.cam, old = cam.before;
-    if (old) { cam.distance = old.distance; cam.yaw = old.yaw; cam.pitch = old.pitch; } else cam.distance = cam.wish('world') || CAM.startZoom;
-    tr.update(n.q, n.r, true);
-    WorldView.setVisible(true);
-    WorldView.placeArmy();
-    WorldView.refresh();
-    game.mode = 'world';
-    UI.enterWorld();
-    UI.selectNode(n.id);
-    if (coopRounds !== null) Coop.battleDone(coopRounds);
-  }
-};
-
+});
+// ##### src/battle/abilities.js #####
 // =============================================================================
 // EnemyAI (PROMPT 8.5)
 // =============================================================================
@@ -7861,7 +7965,7 @@ const Abilities = {
     return s.length ? s.map(([k, v]) => `<span title="${STATUS_TIPS[k]}">${STATUS_NAMES[k]} (${v.turns})</span>`).join(', ') : '';
   }
 };
-
+// ##### src/battle/enemy_ai.js #####
 const EnemyAI = {
   async takeTurn(u) {
     const b = game.battle, f = b.field;
@@ -7989,7 +8093,7 @@ const EnemyAI = {
     return best;
   }
 };
-
+// ##### src/ui/ui.js #####
 // =============================================================================
 // UI (DOM panels; reads game state, sends player intents to Campaign/Battle)
 // =============================================================================
@@ -8056,6 +8160,10 @@ const UI = {
     this.show('modal', true);
   },
   closeModal() { this.show('modal', false); },
+};
+// ##### src/ui/attack_plan.js #####
+// UI: attacking a place, the attack plan with the choice of the side.
+Object.assign(UI, {
   // Attack a place. Reading the wind and choosing the side is learned (Lich path "Schatten" or
   // research "Windkunde", effect attackPlan); without it the dead simply come the way they marched.
   attack(node, exp = null) {
@@ -8111,7 +8219,10 @@ const UI = {
     document.querySelectorAll('#modalBody [data-dir]').forEach(el => el.onclick = () => { sel = +el.dataset.dir; paint(); });
     paint();
   },
-
+});
+// ##### src/ui/header.js #####
+// UI: header of the world map, threats, prompts, help.
+Object.assign(UI, {
   // ---- World map ----------------------------------------------------------
   enterWorld() {
     Sfx.ambience('world');
@@ -8261,6 +8372,10 @@ const UI = {
       + (open ? 'Es gibt etwas zu bauen, zu erforschen oder zu lernen. ' : '')
       + 'Hügelgrab: Gebäude, Forschung, Pfade des Lichs – geht von überall (B)';
   },
+});
+// ##### src/ui/place_info.js #####
+// UI: selection on the map, inventory, armies and the panel of a place.
+Object.assign(UI, {
   layoutInfo() {},
   clearSelection() {
     this.selectedRaid = null; this.selectedNode = null; this.selectedTile = null;
@@ -8426,66 +8541,13 @@ const UI = {
     let html = '';
     const node = this.selectedNode && NODE_BY_ID[this.selectedNode];
     const raid = this.selectedRaid && Raids.get(this.selectedRaid);
-    if (raid) {
-      const days = Raids.interceptDays(raid), t = NODE_BY_ID[raid.targetId];
-      const units = Object.entries(raid.garrison).map(([u, n]) => `${n}× ${DATA.units[u].name}`).join('<br>');
-      html += `<h2>⚔ ${esc(Raids.name(raid))}</h2><table>
-        <tr><td>Fraktion</td><td>${Art.crest(raid.faction)}${DATA.factions[raid.faction].name}</td></tr>
-        <tr><td>Ziel</td><td>${esc(t.name)} (${Math.ceil(hexDistance(Math.round(raid.q), Math.round(raid.r), t.q, t.r) / Raids.speed(raid))} Tage)</td></tr>
-        <tr><td>Lage</td><td>${raid.holding ? 'Wartet – der Lich ist zu nah' : 'Auf dem Marsch'}</td></tr>
-        <tr><td>Abfangen</td><td>${days} ${days === 1 ? 'Tag' : 'Tage'}, danach zurück nach ${esc(here.name)}</td></tr>
-        <tr><td>Stärke</td><td>${units}</td></tr></table>
-        <p class="small">Erreicht der Trupp sein Ziel, fällt der Ort an die Lebenden zurück und das tote Land dort hört auf zu wachsen. Ist der Lich in der Nähe (${RAIDS.safeRadius} Felder), wagt sich der Trupp nicht weiter.</p>
-        <div class="buttons" id="raidButtons"></div>`;
-    } else if (node && Campaign.isRevealed(node)) {
-      const owner = Campaign.owner(node), atNode = here.id === node.id;
-      const days = Campaign.travelDays(here, node);
-      const enemy = Campaign.isEnemy(node);
-      let garrison;
-      if (!enemy) garrison = '—';
-      else if (!Campaign.inSight(node)) garrison = '<i>Außer Sicht – was dort steht, weiß niemand</i>';
-      else if (node.type === 'CHRISTIAN' && !atNode && !Campaign.seesThroughVeil()) garrison = '<i>Verhüllt – nur Geister und Totenlichter sehen hindurch</i>';
-      else {
-        const counts = {};
-        for (const t of Campaign.garrisonFor(node)) counts[t] = (counts[t] || 0) + 1;
-        garrison = Object.entries(counts).map(([t, n]) => `${n}× ${DATA.units[t].name}`).join('<br>');
-      }
-      const thr = Math.round(c.threat[owner] || 0);
-      html += `<h2>${esc(node.name)}</h2>
-        <div class="sub">${Art.crest(owner) || `<span class="dot" style="background:${DATA.factions[owner].color}"></span>`}${DATA.factions[owner].name}${owner !== node.faction ? ` (einst ${DATA.factions[node.faction].name})` : ''} · ${NODE_TYPE_NAMES[node.type]}${node.special ? ' · ★' : ''}</div>
-        ${enemy && Doctrine.of(node.faction) ? `<div class="doctrine" title="${esc(Doctrine.of(node.faction).text)}">⚔ ${esc(Doctrine.of(node.faction).name)} <span class="small">· ${esc(Doctrine.of(node.faction).style)}</span></div>` : ''}
-        ${enemy && thr >= 50 && Campaign.isLiving(owner) ? `<div class="warnline">⚠ Gewarnt (Bedrohung ${thr} %): alle Wachen sind sofort alarmiert.</div>` : ''}
-        <div class="buttons" id="nodeButtons"></div>
-        <table class="facts">
-          <tr><td>${atNode ? 'Armee' : 'Ankunft'}</td><td class="key">${atNode ? `steht hier` : Campaign.arrivalText(Campaign.travelHours(here, node))}</td></tr>
-          ${enemy ? `<tr><td>Eure Ankunft</td><td>${Arrival.text(node, c.army, atNode ? Campaign.hour() : (Campaign.hour() + Campaign.travelHours(here, node)) % 24)}</td></tr>` : ''}
-          ${atNode ? '' : (() => { const risk = Campaign.travelRisk(here, node);
-            return `<tr><td>Hinterhalt</td><td>${Math.round(risk.chance * 100)} % <span class="small">(${risk.places.length} unbesiegte Orte am Weg)</span></td></tr>`; })()}
-          <tr><td>Besatzung</td><td>${garrison}${enemy && Campaign.recovery(node) < 1 ? `<br><span class="small">${(c.weakened || {})[node.id] && !(c.retaken || {})[node.id] ? 'Ein Trupp ist ausgezogen, die Besatzung füllt sich auf' : 'Zurückerobert, erholt sich'}: ${Math.round(Campaign.recovery(node) * 100)} % (voll in ${Math.ceil((1 - Campaign.recovery(node)) / (1 - DATA.recovery.startShare) * Campaign.recoveryDays(node))} Tagen)</span>` : ''}${enemy && (c.plundered || {})[node.id] && Object.keys(node.garrison).some(t => DATA.units[t].rank === 'UNIQUE') ? '<br><span class="small">Der Anführer ist gefallen und kehrt nicht zurück.</span>' : ''}</td></tr>
-          ${enemy ? `<tr><td>Beute</td><td>${this.rewardText(node)}</td></tr>` : ''}
-          ${node.special ? `<tr><td>Besonderheit</td><td>${this.specialText(node)}</td></tr>` : ''}
-          ${Song.infoRow(node)}${Era.infoRow(node)}
-          ${TrueName.infoRow(node)}
-          ${Pantheons.infoRow(node)}
-          ${Garrisons.infoRow(node)}
-          ${Stranded.of(node).length ? `<tr><td>Verwaist</td><td><b>${Stranded.of(node).length} Untote</b> warten hier auf den Lich</td></tr>` : ''}
-        </table>
-        <details ${this.infoDetails ? 'open' : ''}><summary>Mehr zum Ort</summary><table>
-          ${enemy && Doctrine.of(node.faction) ? `<tr><td>Doktrin</td><td><b>${esc(Doctrine.of(node.faction).name)}</b> (${esc(Doctrine.of(node.faction).style)})<br><span class="small">${esc(Doctrine.of(node.faction).text)}</span></td></tr>` : ''}
-          <tr><td>Kampffeld</td><td>${node.size} × ${node.size} Felder</td></tr>
-          ${enemy ? `<tr><td>Bedrohung</td><td>${thr} % <span class="small">(ab 50 % gewarnt)</span></td></tr>` : ''}
-        </table>${node.desc ? `<p class="small">${esc(node.desc)}</p>` : ''}</details>`;
-    } else if (node) {
+    if (raid) html = this.raidHtml(raid, here);
+    else if (node && Campaign.isRevealed(node)) html = this.placeHtml(node, here);
+    else if (node) {
       html += `<h2>Unbekanntes Land</h2><p class="small">Hier war noch kein Toter. Das Land wird erkundet, wenn die Armee, eine Expedition, das Hügelgrab oder ein eroberter Ort höchstens ${REVEAL_DISTANCE} Felder entfernt ist (Leichenhunde, Geister und Totenlichter sehen weiter).</p>`;
     } else if (this.selectedTile && !Fow.explored(this.selectedTile[0], this.selectedTile[1])) {
       html += `<h2>Unbekanntes Land</h2><p class="small">Hier war noch kein Toter. Das Land wird erkundet, wenn die Armee, eine Expedition, das Hügelgrab oder ein eroberter Ort höchstens ${REVEAL_DISTANCE} Felder entfernt ist.</p>`;
-    } else if (this.selectedTile) {
-      const [q, r] = this.selectedTile, w = game.world;
-      html += `<h2>Gelände</h2><table>
-        <tr><td>Feld</td><td>${q}, ${r}</td></tr>
-        <tr><td>Boden</td><td>${DATA.floorTypes[w.floorKeyAt(q, r)].name}</td></tr>
-        <tr><td>Höhe</td><td>${w.metersAt(q, r).toFixed(0)} m (Stufe ${w.levelAt(q, r)})</td></tr></table>`;
-    }
+    } else if (this.selectedTile) html = this.tileHtml(...this.selectedTile);
     // Nothing selected: no panel. A selection gets a close button.
     this.show('info', !!html);
     if (!html) { el.innerHTML = ''; return; }
@@ -8497,6 +8559,69 @@ const UI = {
       const b = document.createElement('button'); b.textContent = 'Abfangen'; b.className = 'primary';
       b.disabled = game.mode !== 'world'; b.onclick = () => { this.selectedRaid = null; Raids.intercept(raid); }; rb.appendChild(b);
     }
+    if (node) this.placeButtons(node, here);
+  },
+  raidHtml(raid, here) {
+    const days = Raids.interceptDays(raid), t = NODE_BY_ID[raid.targetId];
+    const units = Object.entries(raid.garrison).map(([u, n]) => `${n}× ${DATA.units[u].name}`).join('<br>');
+    return `<h2>⚔ ${esc(Raids.name(raid))}</h2><table>
+      <tr><td>Fraktion</td><td>${Art.crest(raid.faction)}${DATA.factions[raid.faction].name}</td></tr>
+      <tr><td>Ziel</td><td>${esc(t.name)} (${Math.ceil(hexDistance(Math.round(raid.q), Math.round(raid.r), t.q, t.r) / Raids.speed(raid))} Tage)</td></tr>
+      <tr><td>Lage</td><td>${raid.holding ? 'Wartet – der Lich ist zu nah' : 'Auf dem Marsch'}</td></tr>
+      <tr><td>Abfangen</td><td>${days} ${days === 1 ? 'Tag' : 'Tage'}, danach zurück nach ${esc(here.name)}</td></tr>
+      <tr><td>Stärke</td><td>${units}</td></tr></table>
+      <p class="small">Erreicht der Trupp sein Ziel, fällt der Ort an die Lebenden zurück und das tote Land dort hört auf zu wachsen. Ist der Lich in der Nähe (${RAIDS.safeRadius} Felder), wagt sich der Trupp nicht weiter.</p>
+      <div class="buttons" id="raidButtons"></div>`;
+  },
+  placeHtml(node, here) {
+    const c = game.campaign;
+    const owner = Campaign.owner(node), atNode = here.id === node.id;
+    const days = Campaign.travelDays(here, node);
+    const enemy = Campaign.isEnemy(node);
+    let garrison;
+    if (!enemy) garrison = '—';
+    else if (!Campaign.inSight(node)) garrison = '<i>Außer Sicht – was dort steht, weiß niemand</i>';
+    else if (node.type === 'CHRISTIAN' && !atNode && !Campaign.seesThroughVeil()) garrison = '<i>Verhüllt – nur Geister und Totenlichter sehen hindurch</i>';
+    else {
+      const counts = {};
+      for (const t of Campaign.garrisonFor(node)) counts[t] = (counts[t] || 0) + 1;
+      garrison = Object.entries(counts).map(([t, n]) => `${n}× ${DATA.units[t].name}`).join('<br>');
+    }
+    const thr = Math.round(c.threat[owner] || 0);
+    return `<h2>${esc(node.name)}</h2>
+      <div class="sub">${Art.crest(owner) || `<span class="dot" style="background:${DATA.factions[owner].color}"></span>`}${DATA.factions[owner].name}${owner !== node.faction ? ` (einst ${DATA.factions[node.faction].name})` : ''} · ${NODE_TYPE_NAMES[node.type]}${node.special ? ' · ★' : ''}</div>
+      ${enemy && Doctrine.of(node.faction) ? `<div class="doctrine" title="${esc(Doctrine.of(node.faction).text)}">⚔ ${esc(Doctrine.of(node.faction).name)} <span class="small">· ${esc(Doctrine.of(node.faction).style)}</span></div>` : ''}
+      ${enemy && thr >= 50 && Campaign.isLiving(owner) ? `<div class="warnline">⚠ Gewarnt (Bedrohung ${thr} %): alle Wachen sind sofort alarmiert.</div>` : ''}
+      <div class="buttons" id="nodeButtons"></div>
+      <table class="facts">
+        <tr><td>${atNode ? 'Armee' : 'Ankunft'}</td><td class="key">${atNode ? `steht hier` : Campaign.arrivalText(Campaign.travelHours(here, node))}</td></tr>
+        ${enemy ? `<tr><td>Eure Ankunft</td><td>${Arrival.text(node, c.army, atNode ? Campaign.hour() : (Campaign.hour() + Campaign.travelHours(here, node)) % 24)}</td></tr>` : ''}
+        ${atNode ? '' : (() => { const risk = Campaign.travelRisk(here, node);
+          return `<tr><td>Hinterhalt</td><td>${Math.round(risk.chance * 100)} % <span class="small">(${risk.places.length} unbesiegte Orte am Weg)</span></td></tr>`; })()}
+        <tr><td>Besatzung</td><td>${garrison}${enemy && Campaign.recovery(node) < 1 ? `<br><span class="small">${(c.weakened || {})[node.id] && !(c.retaken || {})[node.id] ? 'Ein Trupp ist ausgezogen, die Besatzung füllt sich auf' : 'Zurückerobert, erholt sich'}: ${Math.round(Campaign.recovery(node) * 100)} % (voll in ${Math.ceil((1 - Campaign.recovery(node)) / (1 - DATA.recovery.startShare) * Campaign.recoveryDays(node))} Tagen)</span>` : ''}${enemy && (c.plundered || {})[node.id] && Object.keys(node.garrison).some(t => DATA.units[t].rank === 'UNIQUE') ? '<br><span class="small">Der Anführer ist gefallen und kehrt nicht zurück.</span>' : ''}</td></tr>
+        ${enemy ? `<tr><td>Beute</td><td>${this.rewardText(node)}</td></tr>` : ''}
+        ${node.special ? `<tr><td>Besonderheit</td><td>${this.specialText(node)}</td></tr>` : ''}
+        ${Song.infoRow(node)}${Era.infoRow(node)}
+        ${TrueName.infoRow(node)}
+        ${Pantheons.infoRow(node)}
+        ${Garrisons.infoRow(node)}
+        ${Stranded.of(node).length ? `<tr><td>Verwaist</td><td><b>${Stranded.of(node).length} Untote</b> warten hier auf den Lich</td></tr>` : ''}
+      </table>
+      <details ${this.infoDetails ? 'open' : ''}><summary>Mehr zum Ort</summary><table>
+        ${enemy && Doctrine.of(node.faction) ? `<tr><td>Doktrin</td><td><b>${esc(Doctrine.of(node.faction).name)}</b> (${esc(Doctrine.of(node.faction).style)})<br><span class="small">${esc(Doctrine.of(node.faction).text)}</span></td></tr>` : ''}
+        <tr><td>Kampffeld</td><td>${node.size} × ${node.size} Felder</td></tr>
+        ${enemy ? `<tr><td>Bedrohung</td><td>${thr} % <span class="small">(ab 50 % gewarnt)</span></td></tr>` : ''}
+      </table>${node.desc ? `<p class="small">${esc(node.desc)}</p>` : ''}</details>`;
+  },
+  tileHtml(q, r) {
+    const w = game.world;
+    return `<h2>Gelände</h2><table>
+      <tr><td>Feld</td><td>${q}, ${r}</td></tr>
+      <tr><td>Boden</td><td>${DATA.floorTypes[w.floorKeyAt(q, r)].name}</td></tr>
+      <tr><td>Höhe</td><td>${w.metersAt(q, r).toFixed(0)} m (Stufe ${w.levelAt(q, r)})</td></tr></table>`;
+  },
+  // Orders that are possible at the selected place.
+  placeButtons(node, here) {
     const bx = $('nodeButtons');
     if (bx && node) {
       const add = (label, fn, primary, disabled) => {
@@ -8528,6 +8653,10 @@ const UI = {
       if (here.id === node.id && Stranded.of(node).length) add(`Verwaiste aufnehmen (${Stranded.of(node).length})`, () => Stranded.pickUp(node), true);
     }
   },
+});
+// ##### src/ui/recruit.js #####
+// UI: recruiting window.
+Object.assign(UI, {
   openRecruit() {
 
     const c = game.campaign;
@@ -8598,6 +8727,10 @@ const UI = {
     });
     $('modalBody').querySelectorAll('input[data-count]').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') $('modalBody').querySelector(`button[data-n="input"][data-type="${i.dataset.count}"]`).click(); });
   },
+});
+// ##### src/ui/ending.js #####
+// UI: endings and the hundred years of sleep.
+Object.assign(UI, {
   // The summit first; then he sleeps, or (with his full name) the player chooses.
   showEnd() { game.mode = 'end'; Story.on('finale').then(() => TrueName.complete() ? this.chooseEnding() : this.ending('silence')); },
   chooseEnding() {
@@ -8639,7 +8772,10 @@ const UI = {
       <h3>Das ist verloren</h3><p>Das Heer, die Vorräte und alle eroberten Orte.</p>`,
       [{ label: 'Zurück', keepOpen: true, action: () => this.showEndModal() }, { label: 'Schlafen', primary: true, keepOpen: true, action: () => Difficulty.choose(`${y}: Wie schwer?`, key => Era.nextRound(c, key), Difficulty.key()) }]);
   },
-
+});
+// ##### src/ui/battle_ui.js #####
+// UI: everything on screen during a battle.
+Object.assign(UI, {
   // ---- Battle -------------------------------------------------------------
   enterBattle() {
     Sfx.ambience('battle');
@@ -8742,9 +8878,9 @@ const UI = {
       ${(d.abilities || []).length ? `<div class="ucRow"><span>Fähigkeiten</span> ${d.abilities.filter(id => id !== 'LichTrueName' || TrueName.complete()).map(id => DATA.abilities[id]).filter(Boolean).map(a => `<span title="${esc(a.desc || '')}" style="border-bottom:1px dotted">${esc(a.name)}</span>`).join(', ')}</div>` : ''}
       <div class="ucRow more"><span>Feld</span> ${DATA.floorTypes[t.floor].name}, Stufe ${t.level}${t.building !== null ? ' · ' + b.field.buildings[t.building].name : ''}${(() => { const e = DATA.floorTypes[t.floor].effect || {};
         return u.def.flying ? '' : e.damageUndeadPerRound ? ` · Untote −${e.damageUndeadPerRound} LP/Runde` : e.healUndeadPerRound ? ` · Untote +${e.healUndeadPerRound} LP/Runde` : ''; })()}</div>`;
-  }
-};
-
+  },
+});
+// ##### src/ui/input.js #####
 // =============================================================================
 // Input
 // =============================================================================
@@ -9050,7 +9186,7 @@ function toggleEdges() {
   if (BattleView.optionalEdges) BattleView.optionalEdges.visible = game.showEdges;
   $('btnEdges').classList.toggle('on', !!game.showEdges);
 }
-
+// ##### src/ui/debug.js #####
 // =============================================================================
 // Debug overlay (F3)
 // =============================================================================
@@ -9164,7 +9300,7 @@ const Debug = {
     this.place();
   }
 };
-
+// ##### src/main.js #####
 // =============================================================================
 // Main loop and start-up
 // =============================================================================
@@ -9271,6 +9407,7 @@ function startGame(campaign) {
   const n = Campaign.armyNode();
   WorldView.placeArmy();
   game.view.cam.lookAtTile(n.q, n.r);
+  Fow.refresh(); WorldView.refresh();         // fog first: the panel below asks what is known
   UI.enterWorld();
   UI.selectNode(n.id);
   SaveGame.save();
@@ -9301,8 +9438,7 @@ async function boot() {
   const nx = Era.pending;
   if (nx && nx.action === 'load') { const c = SaveGame.load(); if (c) return startGame(c); }
   if (nx && nx.action === 'new') {
-    SaveGame.clear(); startGame(Campaign.create()); Difficulty.set(nx.difficulty || 'normal', true); Era.grant(game.campaign, nx.legacy); SaveGame.save(); UI.updateHeader(); WorldView.refresh();
-    setTimeout(() => UI.selectNode(PHYLACTERY.id), 400);               // once the land around him is known
+    SaveGame.clear(); startGame(Campaign.create()); Difficulty.set(nx.difficulty || 'normal', true); Era.grant(game.campaign, nx.legacy); SaveGame.save(); UI.updateHeader(); WorldView.refresh(); UI.selectNode(PHYLACTERY.id);
     return void Story.on('start').then(() => setTimeout(() => Narrator.speak('lich', Era.data ? LICH_LINES.awakenAgain : LICH_LINES.awaken, 'awaken'), 1200));
   }
   showIntro();

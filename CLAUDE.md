@@ -13,7 +13,8 @@ Fantasy-Taktikspiel mit norddeutscher Mythologie: Ein Lich erwacht 1371 im Hüge
 
 | Pfad | Inhalt |
 |-|-|
-| `index.html`, `data/` | Spielbares Spiel (Three.js r160, eine Datei, muss per Doppelklick über file:// laufen – kein `fetch` auf lokale Dateien) |
+| `src/` | **Quellcode des Spiels** (seit 27.12.2026): `core/`, `world/`, `campaign/`, `battle/`, `story/`, `ui/`, `coop/`, `main.js`, dazu `page.html`, `style.css`. Reihenfolge in `order.txt`; alle Dateien teilen sich einen Namensraum (kein import/export). Große Objekte sind auf mehrere Dateien verteilt (`Object.assign(Battle, {…})`) |
+| `index.html`, `data/` | Spielbares Spiel (Three.js r160, muss per Doppelklick über file:// laufen – kein `fetch` auf lokale Dateien). **`index.html` wird gebaut, nie von Hand ändern:** `python tools/build_index.py`. Wo unten „in `index.html`“ steht, ist der Code in `src/` gemeint (`grep -rn "const Name" src`) |
 | `design/design_notes.md` | Design-Dokument (Deutsch) |
 | `design/data/*.csv` | Spielwerte, Planungsstand und Quelle der Wahrheit fürs Balancing |
 | `tools/` | Python-Werkzeuge: Generator, Balancing- und Schlacht-Simulation, Karten-Pipeline |
@@ -37,7 +38,9 @@ Fantasy-Taktikspiel mit norddeutscher Mythologie: Ein Lich erwacht 1371 im Hüge
 - Nach Änderungen an Einheiten: `python tools/build_gallery.py`. Neue Einheit: Figur in `tools/build_units.py` (`build()` + `UNITS`), dann `build_units.py`, `render_portraits.py`, `build_game_figures.py`. Karten-Daten: `python tools/build_webmap.py --assets <Ordner mit Textures/ und Maps/>`. Danach `python tools/build_game_textures.py` (Bodentexturen fürs Spiel).
 - `data/world_data.js`: Einheiten und Kampfregeln (Bereiche `// <GEN:UNITS>`, `// <GEN:RULES>`) erzeugt `gen_data.py` aus den CSVs – dort nicht von Hand ändern. Fraktionen, Orte, Gebäude, Wirtschaft sind Handarbeit.
 - Spieltexte und Dokumentation auf Deutsch, Code-Kommentare auf Englisch.
-- **Vor jedem Commit** `python tools/make_version.py "<Commit-Nachricht>"` ausführen: schreibt Versionsnummer und letzte Änderungen in `index.html` (Debug-Fenster F3, Tooltip).
+- **Veröffentlichen:** `bash tools/publish.sh "<Commit-Nachricht>"` – Bilderliste, Version (`make_version.py`: Debug-Fenster F3, Tooltip), Bau, alle Tests, Commit, Push; bricht bei Fehlern ab. Mit `schnell` als zweitem Wort nur die Grundtests (nur neue Bilder oder Texte).
+- **Tests:** `node tools/test/all.js` (rund 4 Minuten). Neuer Fehler von Kevin → erst einen Test schreiben, der ihn zeigt, dann beheben (Kevin, 27.12.2026: Fehler nach Umbauten sind in Ordnung, dafür mehr Tests). Neue Tests mit `tools/test/harness.js`. Umbau ohne Spieländerung: `tools/test/compare.js` vergleicht mit der alten Fassung.
+- Neue Funktionen kurz halten: ab etwa 80 Zeilen aufteilen, Dateien möglichst unter 350 Zeilen.
 - Änderungen **direkt auf `main` committen und pushen** – ohne Branch und Pull Request. Das Spiel spielt aktuell nur Kevin, GitHub Pages darf sofort den neuen Stand zeigen.
 
 ## Getroffene Entscheidungen (Auszug)

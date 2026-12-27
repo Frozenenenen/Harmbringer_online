@@ -1,5 +1,16 @@
 # Testwerkzeuge
 
+**Alles auf einmal:** `NODE_PATH=$(npm root -g) node tools/test/all.js` (mit `schnell` nur die Grundtests). `tools/publish.sh` ruft das vor jedem Commit auf.
+
+- `harness.js` – gemeinsamer Unterbau (Attrappen, fester Zufall, alle Namen des Spiels unter `window.__T`). Neue Tests hiermit schreiben.
+- `names.js` – unbekannte Namen und Aufrufe, die es nicht gibt, ohne zu spielen.
+- `save.js` – Speichern, Laden, Speicherplätze, kaputte Spielstände.
+- `windows.js` – alle Fenster und alle Orte in 1371 und 1471: keine Fehler, kein „undefined“.
+- `era.js` – New Game+.
+- `compare.js` – alte gegen neue Fassung: gleiche Zufallszahlen, elf Kämpfe, alle Orte und Fenster müssen gleich sein. Für Umbauten ohne Spieländerung.
+
+## Einzelne Werkzeuge
+
 Brauchen Node und Playwright mit Chromium (`npm i playwright` bzw. die vorinstallierte Fassung).
 
 - `sneak.js` – spielt ganze Kämpfe mit einem einfachen Bot und meldet Sieg, Runden, Rufe, Glocke, lautlose Siege, Verluste.

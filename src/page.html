@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmbringer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
+<style>
+/*@style*/
+</style>
+<!-- Game data: classic scripts, loaded before the game module -->
+<!-- ?v=… forces browsers (GitHub Pages caches 10 min) to load data that matches this index.html.
+     tools/make_version.py sets it from the content of each file. -->
+<script src="data/heightmap.js?v=deba3fbd"></script>
+<script src="data/world_data.js?v=09546e18"></script>
+<script src="data/era_1471.js?v=4c45c2d1"></script>
+<script src="data/world_objects.js?v=f28c883f"></script>
+<script src="data/world_models.js?v=e61cbe7c"></script>
+<script src="data/ground_textures.js?v=13235cc0"></script>
+<script src="data/portraits.js?v=e06dae93"></script>
+<script src="data/ui_art.js?v=a4d39f3d"></script>
+<script src="data/figure_styles.js?v=fbb2de75"></script>
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" },
+  "integrity": {
+    "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js": "sha384-61S/Nu32S3E5+n+KpCOTb2eRYps6fVKm+9Gz1QBvSePFthb46f063Aa/qe/lykFZ",
+    "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/renderers/CSS2DRenderer.js": "sha384-oxPlnJSeUCYU9W3RMQswb4S/vFd4Bhxuy1Ffx0V2KJakWeb6n1gaqUtSE9Ic/F72",
+    "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js": "sha384-oxY9vSeh7Mrt5WmhN8xfWoDRnmoW9krEiRBY7vJKaK90jMUidM0fhbUwcblpBgTu",
+    "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js": "sha384-jHGXS4+FuVOBnZkNme2ury3Ccg5DWDLYK22xX/WGdZCZsjRM4J+3n6Qc4CXx1Hjf" } }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="labels"></div>
+
+<!-- World map UI -->
+<!-- World HUD in the manner of Heroes of Might and Magic: a sidebar on the right (minimap, armies,
+     actions, army details) and a bar at the bottom (resources, threat, time). -->
+<div id="header" class="hidden">
+  <div id="bottomBar" class="panel">
+    <div id="resources"></div>
+    <button id="threatChip" title="Bedrohung der Fraktionen (Klick für alle)"></button>
+    <button id="btnNews" title="Chronik: alle Meldungen der Welt (N)">📜 Chronik</button>
+    <button id="coopChip" class="hidden" title="Koop-Verbindung"></button>
+    <div class="spacer"></div>
+    <div id="status"><div id="dial"></div><div id="dayNo"></div><div id="clock"></div><div id="date" class="small"></div></div>
+    <div id="timeDelta"></div>
+  </div>
+  <div id="threatPop" class="panel hidden"><h3>Bedrohung</h3><div id="threats"></div>
+    <p class="small">Oberer Balken: Bedrohung. Unterer, roter Balken: wie viele Truppen der Fraktion noch leben (alle Orte und Trupps, gemessen am Anfang). Die Bedrohung steigt durch Angriffe auf Orte der Fraktion. Ab 50 % sind ihre Orte gewarnt: alle Wachen sofort alarmiert. Hohe Bedrohung schickt mehr Trupps aus.</p></div>
+  <div id="menuPop" class="panel hidden">
+    <button id="btnSound" title="Ton an/aus (Taste M)">Ton: aus</button>
+    <label id="volRow" title="Lautstärke"><span class="small">Lautstärke</span> <input id="volume" type="range" min="0" max="150" step="5" value="100"></label>
+    <button id="btnSaves" title="Spielstände: Plätze, Datei sichern und laden">Spielstände</button>
+    <button id="btnDrawn" title="Einheitenbilder: Zeichnungen oder Bilder der 3D-Figuren">Einheitenbilder: Zeichnung</button>
+    <button id="btnGfx" title="Grafik: Dichte, Sichtweite, Auflösung, Figuren">Grafik</button>
+    <button id="btnStory" title="Bilder der Chronik: gesehene Zwischenbilder noch einmal ansehen, Zwischenbilder an/aus">Bilder der Chronik</button>
+    <button id="btnHelp" title="Steuerung und Tastenkürzel">Tastenkürzel</button>
+    <button id="btnCoop" title="Koop-Kampagne zu zweit: eröffnen oder beitreten">Koop-Spiel</button>
+    <button id="btnDebugMenu" title="Debug-Fenster (F3)">Debug</button>
+    <button id="btnDifficulty" title="Schwierigkeit ändern (gilt ab dem nächsten Kampf)">Schwierigkeit: Mittel</button>
+    <button id="btnNewGame" title="Spielstand löschen und neu beginnen">Neues Spiel</button>
+  </div>
+</div>
+<div id="chatBox" class="hidden"><input id="chatIn" maxlength="300" placeholder="Nachricht an den Mitspieler – Enter sendet, Esc schließt"></div>
+<div id="sidebar" class="hidden">
+  <div id="minimap" class="hidden"><canvas id="miniMap" title="Linke Maustaste (Klick oder Ziehen): Kamera dorthin · Rechte Maustaste ziehen: Minimap verschieben · Mausrad: Zoom"></canvas>
+  <div class="zoom"><button id="miniIn" title="Hineinzoomen">+</button><button id="miniOut" title="Herauszoomen">−</button><button id="miniMode">◎</button></div>
+  <div class="zoomLabel" id="miniZoom">1×</div></div>
+  <div id="worldButtons" class="hidden">
+    <button id="btnHome" title="Zum Hügelgrab (H)"><span class="ic">⌂</span>Hügelgrab</button>
+    <button id="btnRecruitSite" title="Nächster Ort zum Rekrutieren, mehrmals klicken für die nächsten (R)"><span class="ic">☠</span>Rekrutieren</button>
+    <button id="btnBuild" title="Hügelgrab: Gebäude, Forschung, Pfade des Lichs – geht von überall (B)"><span class="ic">⚒</span>Ausbau</button>
+    <button id="btnRest" title="Rasten bis zu einer Tageszeit – z. B. um nachts anzugreifen"><span class="ic">☾</span>Rasten</button>
+    <button id="btnInventory" title="Artefakte und besondere Orte (I)"><span class="ic">✦</span>Inventar</button>
+    <button id="btnMenu" title="Menü: Ton, Spielstände, Neues Spiel, Tastenkürzel"><span class="ic">☰</span>Menü</button>
+    <button id="btnGo" class="primary hidden" title="Alle Befehle ausführen: die Zeit läuft für alle Armeen gleichzeitig (G)">Los</button>
+  </div>
+  <div id="armyPanel" class="hidden"></div>
+</div>
+<div id="info" class="panel hidden"></div>
+
+<div id="hint" class="panel hidden"></div>
+
+<!-- Battle UI -->
+<div id="initBar" class="hidden"></div>
+<div id="roundInfo" class="panel hidden"></div>
+<div id="battleBar" class="panel hidden"></div>
+<div id="unitCard" class="panel hidden"></div>
+<div id="hoverCard" class="panel hidden"></div>
+<div id="battleLog" class="hidden" title="Chronik – Klick: auf-/zuklappen"></div>
+<div id="battleButtons" class="hidden">
+  <div id="abilityBar"></div>
+  <button id="btnEndTurn" class="primary" title="Zug beenden (Leertaste)">Zug beenden<kbd>␣</kbd></button>
+  <button id="btnRetreat" title="Rückzug (R): Zu Beginn des nächsten Lich-Zugs löst sich die Armee vom Feind und bleibt vor dem Ort stehen. Ein Viertel jeder Truppe fällt als Nachhut, Lich und Kommandeure entkommen. Keine Beute, der Ort bleibt in Feindeshand. Bis dahin wird weiter gekämpft.">Rückzug<kbd>R</kbd></button>
+  <button id="btnEdges" class="icon" title="Feldkanten ein/aus (T)">⬡</button>
+  <button id="btnTokens" class="icon" title="Token-Modus: automatisch / an / aus (K)">◉</button>
+  <button id="btnBattleHelp" class="icon" title="Steuerung und Tastenkürzel">?</button>
+</div>
+<div id="edgeTip" class="panel hidden"></div>
+
+<div id="todoBar" class="hidden"></div>
+<div id="toast" class="panel hidden"></div>
+<div id="debug" class="hidden"></div>
+<div id="debugTools" class="panel hidden"></div>
+
+<!-- Modals -->
+<div id="loading" class="modal"><div class="panel">
+  <img class="mPic" src="assets/ui/fenster/titel.jpg" alt="" onerror="this.remove()">
+  <h2>Harmbringer</h2>
+  <p id="loadingText">Lade Höhenkarte …</p>
+  <div class="bar"><div id="loadingBar"></div></div>
+</div></div>
+<div id="modal" class="modal hidden"><div class="panel" id="modalBody"></div></div>
+<script type="module">
+//@scripts
+</script>
+</body>
+</html>

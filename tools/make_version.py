@@ -1,4 +1,5 @@
-"""Writes the build version into index.html (block // <GEN:VERSION> ... // </GEN:VERSION>).
+"""Writes the build version into src/core/constants.js (block // <GEN:VERSION> ... // </GEN:VERSION>),
+stamps the data files in src/page.html and puts index.html together (tools/build_index.py).
 
 Run before every commit with the commit message of the upcoming change:
     python tools/make_version.py "Kurze Beschreibung der Änderung"
@@ -18,20 +19,19 @@ changes = [{"date": c.split("|", 1)[0], "text": c.split("|", 1)[1]} for c in cha
 block = ("// <GEN:VERSION> written by tools/make_version.py - do not edit by hand\n"
          f"const BUILD = {json.dumps({'version': count, 'date': datetime.date.today().isoformat(), 'changes': changes}, ensure_ascii=False)};\n"
          "// </GEN:VERSION>")
-p = os.path.join(ROOT, "index.html")
+p = os.path.join(ROOT, "src", "core", "constants.js")
 s = open(p, encoding="utf-8").read()
 b, e = "// <GEN:VERSION>", "// </GEN:VERSION>"
-if b in s:
-    i, j = s.index(b), s.index(e) + len(e)
-    s = s[:i] + block + s[j:]
-else:
-    anchor = "const ECON = DATA.economy;"
-    s = s.replace(anchor, block + "\n" + anchor, 1)
+i, j = s.index(b), s.index(e) + len(e)
+open(p, "w", encoding="utf-8").write(s[:i] + block + s[j:])
 # Data files get a ?v= made from their content: a changed file is always loaded fresh (GitHub Pages lets
 # browsers keep files for 10 minutes; an old data file with a new index.html breaks the game).
 def stamp(m):
     with open(os.path.join(ROOT, m.group(1)), "rb") as f:
         return f'{m.group(1)}?v={hashlib.sha1(f.read()).hexdigest()[:8]}"'
+p = os.path.join(ROOT, "src", "page.html")
+s = open(p, encoding="utf-8").read()
 s = re.sub(r'(?<=<script src=")(data/[\w/]+\.js)\?v=\w+"', stamp, s)
 open(p, "w", encoding="utf-8").write(s)
+subprocess.run([sys.executable, os.path.join(ROOT, "tools", "build_index.py")], check=True)
 print(f"Version {count}: {msg or '(ohne Nachricht)'}")
