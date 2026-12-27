@@ -1,0 +1,91 @@
+# kind|state|time|scene ({L} = landmark of the place)
+town|calm|day|Two merchants in long coats and flat caps weigh a bale of cloth at a market stall and argue, eyes on the scales. Far behind them in a dark side alley stand two skeletons, unnoticed.
+town|calm|day|One baker in an apron carries a tray of bread on his head and whistles, one child follows him. Far behind them behind a parked hay cart two skulls look over the edge, unnoticed.
+town|calm|day|Two guards with long pikes lean on a wall and yawn, eyes half closed. Far behind them on the roof ridge of a house two skeletons sit like chimney sweeps, unnoticed.
+town|calm|day|One pedlar shows a printed sheet with the picture of a crowned skeleton to two laughing women. Far behind them at a street corner stands one real skeleton with a crown, unnoticed.
+town|calm|day|One barber shaves a fat customer in a chair in front of his shop, both faces relaxed. Far behind them at the well two hooded skeletons draw water, unnoticed.
+town|calm|day|Two masons on a low scaffold lay bricks and look at their work. Far below behind them out of an open cellar hatch two skulls look, unnoticed.
+town|calm|day|Three children play with a hoop on a street, laughing. Far behind them behind the bars of a gate stand two skeletons and watch, unnoticed.
+town|calm|day|One cooper hammers a hoop on a barrel, one helper holds it, both look at the barrel. Far behind them in a row of barrels one skull rises from an open one, unnoticed.
+town|calm|day|Two women wash linen at a stone trough and chat. Far behind them between hanging white sheets stand the shapes of two skeletons, unnoticed.
+town|calm|day|One gunner polishes a small bronze cannon on a wall with a cloth and smiles at it. Far below behind him three skeletons wade through the moat, unnoticed.
+town|calm|night|One night watchman with a horn lantern and a halberd walks through an empty street and sings with closed eyes. Far behind him two skeletons follow on tiptoe, unnoticed.
+town|calm|night|Two drunk men arm in arm stagger out of a tavern door and laugh, light falls from the door. Far away in the dark street stand two hooded skeletons, unnoticed.
+town|calm|night|One baker kneads dough at a lit window and looks at his hands. Far away in the dark lane outside three skeletons climb over a wall, unnoticed.
+town|calm|night|Two guards sit at a fire basket before a closed gate and play cards, eyes on the cards. High above on the wall walk stand two skeletons in the moonlight, unnoticed.
+town|calm|night|One old man with a nightcap closes a wooden shutter and yawns. Far below in the empty street a row of four skeletons walks by in the shadow, unnoticed.
+town|calm|night|One printer reads a fresh sheet by candlelight at an open window, his face close to the paper. Far outside in the street two skeletons look at a sheet on a door, unnoticed.
+town|calm|night|One lamplighter climbs down a ladder at a street corner, his back to the street. Far behind him two skeletons stand under an arch, unnoticed.
+town|calm|night|One cat sits on a barrel in an empty street, two sleeping beggars lie under an arch on the right. Far on the left three skeletons come around a corner, unnoticed.
+town|alarm|day|Two citizens and one woman with a child flee over a square toward the viewer, faces full of terror, a stall topples. Far behind them at the mouth of a street five skeletons, the square between them is empty.
+town|alarm|day|Four guards in iron helmets stand in a close line on the right and lower long pikes, faces tense. Far on the left, a wide empty street between, six skeletons with old swords come closer.
+town|alarm|day|One guard on a brick wall on the right fires a hand cannon, a short iron tube on a wooden pole, fire and smoke burst out, one helper covers his ears. Far below on the left on an empty field five small skeletons.
+town|alarm|day|Three citizens push a cart, a table and barrels together to a barricade on the right and shout. Far on the left in the empty street five skeletons approach.
+town|alarm|day|Two guards push the heavy leaves of a town gate shut with their shoulders, faces full of fear. Outside, far away on the empty road, seven small skeletons march toward the gate.
+town|alarm|day|One gunner lights a long bronze cannon on a wooden carriage on the right, two helpers duck away. Far on the left on an empty road a row of six skeletons.
+town|alarm|day|Two women throw roof tiles from an attic window high on the right, screaming. Far below on the left in an empty lane four skeletons raise their shields.
+town|alarm|day|One bell ringer hangs on the rope of a big bell in an open tower on the right and screams. Far below on the left six small skeletons climb over a wall, no other people.
+town|alarm|day|Two merchants throw chests into a boat on the right and climb in in panic. Far on the left at the end of an empty quay or bank four skeletons run toward them.
+town|alarm|day|One stout mayor with a gold chain holds up a key with a trembling hand and kneels, two councillors behind him run away. Far on the left, a wide empty square between, stands one skeleton king with a bare skull and an iron crown.
+town|alarm|night|Four citizens with burning torches and spears stand in a close line on the right, faces full of fear. Far on the left in a dark empty street six skeletons.
+town|alarm|night|One night watchman drops his horn lantern, blows a horn and runs toward the viewer in terror. Far behind him in the street five skeletons, the street between them is empty.
+town|alarm|night|Two guards with burning torches on a wall look down in horror, a fire basket burns beside them. Far below in the dark four skeletons climb a ladder made of bones.
+town|alarm|night|One family of four in nightshirts flees with one torch over a bridge toward the viewer. Far behind them at the other end stand five skeletons, the bridge between them is empty.
+town|alarm|night|One guard fires a hand cannon, a short iron tube on a wooden pole, to the left, the flash lights his frightened face, two men with torches crouch behind him. Far on the left five skeletons in the dark.
+town|alarm|night|Three citizens throw furniture onto a big fire that blocks a street on the right, sparks fly. Far on the left behind the flames stand five skeletons.
+town|alarm|night|Two women with torches bang on a house door and scream, one looks back. Far on the left at the end of the dark street four skeletons, the street between them is empty.
+town|alarm|night|One priest with a cross and two citizens with torches stand on church steps on the right, faces full of terror. Far on the left across an empty square six skeletons.
+village|calm|day|Two farmers mow a meadow with scythes in step and look at the grass. Far behind them at the edge of a wood stand three skeletons, unnoticed.
+village|calm|day|One old shepherd leans on his crook and dozes standing, six sheep graze before him. Far behind his back two skeletons crouch behind a low stone wall, unnoticed.
+village|calm|day|Two women shell peas on a bench before a house and gossip, heads together. Far behind them behind a garden fence stand two skeletons, unnoticed.
+village|calm|day|One carpenter saws a beam with his son, both look at the saw. Far behind them on a stack of coffins sits one skeleton, unnoticed.
+village|calm|day|One farmer ploughs a field with two oxen, seen from the side, eyes on the furrow. Far behind him out of the fresh furrow two bony hands and a skull rise, unnoticed.
+village|calm|day|One miller carries a sack from a windmill to a cart and pants. Far behind him between the turning sails sits one skeleton, unnoticed.
+village|calm|day|Three children pick apples from a tree, one stands on a ladder, laughing. Far behind them two skeletons stand between the beehives, unnoticed.
+village|calm|day|One beekeeper with a hood of basketwork lifts the lid of a straw beehive. Far behind him in the high grass two skulls look out, unnoticed.
+village|calm|day|One goose girl with a stick drives seven geese along a village street and sings. Far behind her at the last house stand two skeletons in rags, unnoticed.
+village|calm|day|Two old men sit on a bench under a lime tree and drink from jugs. Far behind them in a hay cart lie two skeletons under the hay, only skulls visible, unnoticed.
+village|calm|night|One farmer sits in the open door of a barn beside a cow in labour with a small horn lantern, eyes on the cow. Far outside in the moonlit yard three skeletons, unnoticed.
+village|calm|night|One old woman spins at a lit window. Far outside in the dark garden stand two skeletons and look in, unnoticed.
+village|calm|night|One sleeping dog lies before a house door, smoke rises from the chimney, no people. In the dark foreground three skeletons, seen from behind, stand at the fence.
+village|calm|night|Two lovers sit on a haystack in the moonlight and look into each other's eyes. Far behind them on another haystack sit two skeletons, unnoticed.
+village|calm|night|One drunk farmer sleeps in a wheelbarrow in the village street, his mouth open. Far behind him four skeletons walk by between the houses, unnoticed.
+village|calm|night|Two charcoal burners sleep beside a smoking kiln wrapped in blankets. Far behind them between the trees stand three skeletons, unnoticed.
+village|calm|night|One midwife with a horn lantern hurries over a field path, her face turned to the ground. Far behind her at a wayside cross stand two skeletons, unnoticed.
+village|alarm|day|Three farmers flee over a field toward the viewer, faces full of terror, one loses his straw hat. Far behind them, a wide empty field between, six skeletons with scythes.
+village|alarm|day|Three farmers with pitchforks and one with a flail stand before a barn door on the right, faces tense. Far on the left across an empty yard five skeletons.
+village|alarm|day|One woman with a baby and two children run into the open door of a small fortified church on the right, looking back in horror. Far on the left on an empty road five skeletons.
+village|alarm|day|One farmer whips two horses before a wagon loaded with furniture, his wife holds on and screams. Far behind them on the empty road four skeletons run after them.
+village|alarm|day|One boy pulls the rope of a bell in a wooden bell tower on the right with all his strength, mouth wide open. Far on the left across an empty meadow six skeletons.
+village|alarm|day|Two farmers throw burning straw onto a bridge on the right and step back in fear. Far on the left behind the smoke five skeletons.
+village|alarm|day|One priest in a white choir robe holds up a cross on the right, two kneeling women behind him hide their faces. Far on the left at the end of an empty village street four skeletons.
+village|alarm|day|Geese and pigs scatter in a village street, one woman climbs into a tree on the right and screams. Far on the left four skeletons enter the village, the street between is empty.
+village|alarm|night|Three farmers with burning torches and pitchforks stand back to back on the right, faces full of fear. Far on the left in the dark five skeletons.
+village|alarm|night|A thatched barn burns on the right, two farmers with buckets stop and stare to the left in horror. Far on the left out of the dark field five skeletons come.
+village|alarm|night|One family of four with one torch flees over a field path toward the viewer, faces full of terror. Far behind them at the dark houses six skeletons, a wide field between.
+village|alarm|night|Two farmers with torches pull up a ladder into the loft of a tower on the right. Far below on the left in the dark yard four skeletons look up.
+village|alarm|night|One woman in a doorway on the right swings a burning branch and screams, one child behind her skirt. Far on the left in the moonlit yard four skeletons.
+village|alarm|night|One farmer lights a tall beacon of wood on a hill on the right and waves his arms, his face bright with fear. Far below on the left six small skeletons on an empty road.
+abbey|calm|day|Two monks work in a herb garden and smell a bunch of herbs, smiling. Far behind them in an open doorway stands one skeleton, unnoticed.
+abbey|calm|day|One old monk writes in a big book at a desk in a cloister, nose close to the page. Far behind him between two columns stand two skeletons, unnoticed.
+abbey|calm|day|Three nuns hang white linen on a line and chat. Far behind them between the sheets stand two skeletons, unnoticed.
+abbey|calm|day|One fat monk taps beer from a barrel and tastes it with closed eyes. Far behind him in the dark cellar vault stand two skeletons, unnoticed.
+abbey|calm|day|Two monks carry a painted saint's statue through a courtyard, eyes on the ground. Far behind them two hooded skeletons follow in step, unnoticed.
+abbey|calm|day|One gravedigger monk leans on a spade and wipes his forehead. Far behind him two graves stand open and two skulls look out, unnoticed.
+abbey|calm|day|Two pilgrims with hats and staffs kneel on church steps and pray with closed eyes. Far behind them at the outer gate stand three skeletons, unnoticed.
+abbey|calm|night|Four monks with candles walk in a row through a dark cloister, heads bowed, singing. Far behind them two hooded skeletons without candles follow, unnoticed.
+abbey|calm|night|One monk sleeps at a desk over a book, a candle burns low. Far behind him at the dark window two skulls look in, unnoticed.
+abbey|calm|night|One nun kneels before a small altar with one candle and prays with closed eyes. Far behind her in the open church door stand two skeletons in the moonlight, unnoticed.
+abbey|calm|night|One gatekeeper monk snores on a stool beside a barred gate, a horn lantern at his feet. Behind the bars far away stand four skeletons in the moonlight, unnoticed.
+abbey|calm|night|One bell ringer monk pulls a rope and yawns with closed eyes, a small horn lantern beside him. Far away in the moonlit churchyard three skeletons rise from graves, unnoticed.
+abbey|alarm|day|Three monks press their shoulders against a church door on the right, faces full of terror. Far on the left across an empty courtyard five skeletons.
+abbey|alarm|day|One abbot in a mitre holds up a shining monstrance on church steps on the right, two monks kneel behind him in fear. Far on the left three skeletons shrink back, a wide empty yard between.
+abbey|alarm|day|Four nuns run through a cloister toward the viewer, veils flying, mouths open. Far behind them at the end of the cloister four skeletons, the walk between them is empty.
+abbey|alarm|day|Two monks throw books and a golden cross into a cart on the right, one looks back in horror. Far on the left on the empty road five skeletons.
+abbey|alarm|day|One monk hangs on a bell rope in an open tower on the right and screams. Far below on the left six small skeletons climb over the abbey wall.
+abbey|alarm|day|Three monks with a ladder, a spade and a candlestick as weapons stand on the right, trembling. Far on the left out of open graves four skeletons climb, a wide churchyard between.
+abbey|alarm|night|Three monks with burning torches stand before a church door on the right, faces full of fear. Far on the left between gravestones five skeletons.
+abbey|alarm|night|Four nuns with one torch flee over a bridge toward the viewer, looking back in terror. Far behind them at a dark gate four skeletons, the bridge between them is empty.
+abbey|alarm|night|One priest holds up a cross, bright rays break from a church window behind him on the right, two monks with torches crouch. Far on the left three skeletons cover their skulls, a wide empty yard between.
+abbey|alarm|night|One monk lights a pile of wood with a torch in a courtyard on the right, another prays on his knees. Far on the left at the broken gate five skeletons.
+abbey|alarm|night|Two monks with torches look down from a wall walk in horror. Far below in the dark five skeletons, seen from behind, stand before the gate.

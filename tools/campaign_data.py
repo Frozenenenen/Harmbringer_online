@@ -22,6 +22,12 @@ buildings = [
  B("DeadHall_2","Totenhalle",2,25,30,6,0,4,"DeadHall_1", produces=("FallenSister","GraveDruidess","DeathHunter","CryptLord"),
    effect="Untote Heide-Varianten (jeweils mit Wissen). 2 Ahnen pro Expedition"),
  B("KnowledgeAltar_1","Wissensaltar",1,5,5,0,0,1, effect="Wandelt erbeutetes Wissen in Freischaltungen. Voraussetzung für alle untoten Varianten"),
+ # Epoche 1471 (New Game+): Spielwerte in data/era_1471.js
+ B("Arsenal_1","Zeughaus der Toten",1,20,30,4,0,3,"BoneWorkshop_1", produces=("DeadPikeman",), effect="Ab 1471. Erst eine Büchse erbeuten"),
+ B("Arsenal_2","Zeughaus der Toten",2,30,40,8,0,4,"Arsenal_1", produces=("BoneGunner",)),
+ B("Arsenal_3","Zeughaus der Toten",3,50,60,14,0,6,"Arsenal_2", produces=("CorpseMortar",)),
+ B("BonePress_1","Knochenpresse",1,20,30,8,0,3,"KnowledgeAltar_1", effect="Ab 1471. Eigene Flugblätter: Bedrohung steigt langsamer"),
+ B("Ossuary_1","Beinhaus",1,20,20,4,0,3, effect="Ab 1471. Knochen und Leichen pro Tag"),
  B("BoneForge_1","Knochenschmiede",1,20,30,4,0,3,"BoneWorkshop_1","Know_DwarfForge",
    effect="Todesritter +2 SoulShield dauerhaft"),
  B("HeathAltar_1","Heidealtar",1,30,20,10,10,5,"KnowledgeAltar_1","Know_HeathQueen",

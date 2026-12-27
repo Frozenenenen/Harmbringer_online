@@ -36,7 +36,7 @@
 28. [Kampagnen-Struktur (Idee)](#kampagnen-struktur-idee)
 29. [Heide-Kampagne: Basis, Wissen, Begegnungen](#heide-kampagne-basis-wissen-begegnungen)
 30. [Startort der ersten Kampagne](#startort-der-ersten-kampagne)
-31. [New Game+ (Entwurf, nicht umgesetzt)](#new-game-entwurf-nicht-umgesetzt)
+31. [New Game+ (1471 eingebaut, spätere Epochen Entwurf)](#new-game-1471-eingebaut-spätere-epochen-entwurf)
 32. [Offene Fragen / Später entscheiden](#offene-fragen--später-entscheiden)
 33. [TODO (Implementierung)](#todo-implementierung)
 34. [Sicht- und Sinne-System](#sicht--und-sinne-system)
@@ -1358,6 +1358,16 @@ Prozentwert = wie viel des Schadens tatsächlich ankommt.
 | Wattjungfrau | Wattenmeer | Warrior / Caster | 2 | 14 | 4 | 6 | 3 | 6 | 3 | Arcane | Light | 5 / 3 | 6/4/2 | 0/1 | Spektral | +0 | – |
 | Klabautermann | Wattenmeer | Warrior / Support | 1 | 12 | 4 | 7 | 3 | 6 | 1 | Blunt | Light | 4 / 2 | 5/5/3 | 2/1 | – | +0 | – |
 | Blanker Hans | Wattenmeer | Unique / Caster | 4 | 80 | 10 | 5 | 4 | 14 | 3 | Blunt | Divine | 6 / 8 | 7/6/4 | 4/1 | – | +0 | – |
+| Knochenbüchser | Undead | Warrior / Ranged | 1 | 12 | 0 | 4 | 3 | 16 | 5 | Shot | Light | 0 / 0 | 4/2/0 | 3/1 | – | -3 | 5K |
+| Toter Spießknecht | Undead | CannonFodder / Melee | 1 | 18 | 0 | 4 | 3 | 7 | 1 | Pierce | Medium | 0 / 0 | 3/2/1 | 2/2 | – | -2 | 1L 1K |
+| Leichenmörser | Undead | Machine / Siege | 3 | 34 | 0 | 3 | 1 | 30 | 7 | Siege | Fortified | 0 / 0 | 5/2/1 | 5/4 | – | -7 | 6L 6K 2S |
+| Der Kopflose vom Grasbrook | Undead | Unique / Commander | 2 | 55 | 6 | 6 | 4 | 14 | 1 | Rend | Medium | 3 / 4 | 4/4/2 | 3/2 | – | +6 | – |
+| Büchsenschütze | Hanse | Warrior / Ranged | 1 | 14 | 0 | 4 | 3 | 13 | 5 | Shot | Light | 0 / 0 | 4/2/1 | 3/1 | – | +0 | – |
+| Spießknecht | Hanse | Warrior / Melee | 1 | 20 | 0 | 4 | 3 | 8 | 1 | Pierce | Medium | 0 / 0 | 4/2/1 | 2/2 | – | +0 | – |
+| Feldschlange | Hanse | Machine / Siege | 3 | 28 | 0 | 4 | 1 | 32 | 8 | Shot | Fortified | 0 / 0 | 6/2/1 | 5/1 | – | +0 | – |
+| Grabbruder | Clergy | Warrior / Melee | 1 | 22 | 4 | 5 | 4 | 8 | 1 | Holy | Medium | 4 / 3 | 5/3/4 | 2/1 | – | +0 | – |
+| Grabritter | Clergy | Warrior / Tank | 3 | 36 | 0 | 6 | 6 | 12 | 1 | Holy | Heavy | 4 / 4 | 5/3/3 | 3/2 | – | +0 | – |
+| Großmeister vom Grabe | Clergy | Unique / Commander | 2 | 85 | 8 | 6 | 4 | 17 | 1 | Holy | Heavy | 5 / 10 | 6/4/5 | 2/1 | – | +0 | – |
 <!--GEN:UNITS:END-->
 
 **Neue Lich-Einheiten in Kürze:**
@@ -1411,9 +1421,9 @@ Sonderfälle, die die Tabelle nicht ausdrückt (Zweit-Effekte, Bedingungen wie �
 | `FleshGiantCrush` | Zermalmen | Fleischriese, Hünenkönig, Schlangenkönig, Blanker Hans | Active | Enemy / Cone 1 | 1 | Damage (Blunt) | 10 | Stunned (1) | 3 / 2 | Trifft 3 Felder im Kegel, betäubt |
 | `PeasantMob` | Rottenmut | Widukinds Schatten, Bauer, Sachsenkrieger, Lutki | OnTurnStart | Self / SinglePoint | 0 | ApplyStatus (Pierce) | 0 | Enhanced (1) | 0 / 0 | Enhanced, wenn mind. 2 Bauern angrenzen |
 | `CrossbowPavise` | Setzschild | Lüneburger Armbrustschütze, Knochenschütze | Passive | Self / SinglePoint | 0 | ModifyTerrain (Pierce) | 0 | – | 0 / 0 | Wenn nicht bewegt: Kante zur Angriffsrichtung zählt als Cover |
-| `ClericCenser` | Weihrauch | Ophan, Seraph, Kleriker | Active | AllEnemies / Radius 1 | 0 | Damage (Holy) | 4 | – | 2 / 1 | 4 Holy-Schaden an alle angrenzenden Feinde |
-| `SisterHolyWater` | Weihwasser | Heideschwester | Active | Ally / SinglePoint | 2 | Heal (Heal) | 6 | – | 2 / 0 | Heilt Verbündeten um 6 HP |
-| `SisterConsecrate` | Geweihter Boden | Seraph, Heideschwester | Active | Ground / Radius 1 | 2 | ModifyTerrain (Holy) | 2 | – (3) | 3 / 3 | Felder werden 3 Runden HolyGround: 2 Holy-Schaden pro Runde an Untote |
+| `ClericCenser` | Weihrauch | Ophan, Seraph, Kleriker, Grabbruder | Active | AllEnemies / Radius 1 | 0 | Damage (Holy) | 4 | – | 2 / 1 | 4 Holy-Schaden an alle angrenzenden Feinde |
+| `SisterHolyWater` | Weihwasser | Heideschwester, Großmeister vom Grabe | Active | Ally / SinglePoint | 2 | Heal (Heal) | 6 | – | 2 / 0 | Heilt Verbündeten um 6 HP |
+| `SisterConsecrate` | Geweihter Boden | Seraph, Heideschwester, Großmeister vom Grabe | Active | Ground / Radius 1 | 2 | ModifyTerrain (Holy) | 2 | – (3) | 3 / 3 | Felder werden 3 Runden HolyGround: 2 Holy-Schaden pro Runde an Untote |
 | `WitchHex` | Hexenschuss | Cherub, Hexe, Erbin der Sieben, Mittagsfrau, Wattjungfrau | Active | Enemy / SinglePoint | 4 | ApplyStatus (Arcane) | 0 | Marked (2) | 2 / 1 | Ziel nimmt 2 Züge lang +25 % Schaden |
 | `DruidMistletoe` | Mistelsegen | Druide, Schlangenkönig | Active | Ally / SinglePoint | 3 | ApplyStatus (Heal) | 3 | Regeneration (3) | 2 / 1 | Verbündeter regeneriert 3 HP pro Zug |
 | `DruidessGraveRest` | Grabesruhe | Hügelgrab-Druidin, Rusalka | Active | Enemy / SinglePoint | 4 | ApplyStatus (Arcane) | 0 | Cursed (2) | 3 / 2 | Nur gegen Untote: -25 % Schaden |
@@ -1436,7 +1446,7 @@ Sonderfälle, die die Tabelle nicht ausdrückt (Zweit-Effekte, Bedingungen wie �
 | `DeathLightConfusion` | Totenirrlicht | Totenlicht | Passive | AllEnemies / Ring 2 | 0 | ApplyStatus (Arcane) | 0 | Confused (1) | 0 / 0 | Lebende Feinde im Umkreis 2 bewegen sich zufällig |
 | `FallenSisterGraveWater` | Grabwasser | Gefallene Schwester | Active | Ally / SinglePoint | 2 | Heal (Soul) | 6 | – | 2 / 0 | Heilt verbündeten Untoten um 6 HP |
 | `GraveDruidessBind` | Lebensbann | Grabdruidin | Active | Enemy / SinglePoint | 4 | ApplyStatus (Arcane) | 0 | Cursed (2) | 3 / 2 | Nur gegen Lebende: -25 % Schaden |
-| `DeathHunterCharge` | Todesritt | Bronzezeitlicher Reiterfürst, Totenjäger, Wilder Jäger | Active | Enemy / Line 2 | 2 | Damage (Pierce) | 9 | – | 3 / 2 | Reitet 2 Felder in Linie, trifft alle darauf |
+| `DeathHunterCharge` | Todesritt | Bronzezeitlicher Reiterfürst, Totenjäger, Wilder Jäger, Der Kopflose vom Grasbrook | Active | Enemy / Line 2 | 2 | Damage (Pierce) | 9 | – | 3 / 2 | Reitet 2 Felder in Linie, trifft alle darauf |
 <!--GEN:ABILITIES:END-->
 
 ### Balancing-Check (automatisch)
@@ -2924,6 +2934,11 @@ Beantwortet die offene Frage „Welche Gebäude-Typen in der Basis konkret?". St
 | Totenhalle | 1 | 15L 20K 3S | 3 | – | Todesritter, Nekromant, Nachtvogt, Seuchenvogt | Kommandeure. 1 Ahne pro Expedition |
 | Totenhalle | 2 | 25L 30K 6S | 4 | Totenhalle 1 | Gefallene Schwester, Grabdruidin, Totenjäger, Gruftfürst | Untote Heide-Varianten (jeweils mit Wissen). 2 Ahnen pro Expedition |
 | Wissensaltar | 1 | 5L 5K | 1 | – | – | Wandelt erbeutetes Wissen in Freischaltungen. Voraussetzung für alle untoten Varianten |
+| Zeughaus der Toten | 1 | 20L 30K 4S | 3 | Knochenwerkstatt 1 | Toter Spießknecht | Ab 1471. Erst eine Büchse erbeuten |
+| Zeughaus der Toten | 2 | 30L 40K 8S | 4 | Zeughaus der Toten 1 | Knochenbüchser |  |
+| Zeughaus der Toten | 3 | 50L 60K 14S | 6 | Zeughaus der Toten 2 | Leichenmörser |  |
+| Knochenpresse | 1 | 20L 30K 8S | 3 | Wissensaltar 1 | – | Ab 1471. Eigene Flugblätter: Bedrohung steigt langsamer |
+| Beinhaus | 1 | 20L 20K 4S | 3 | – | – | Ab 1471. Knochen und Leichen pro Tag |
 | Knochenschmiede | 1 | 20L 30K 4S | 3 | Knochenwerkstatt 1 + Zwergenschmiede | – | Todesritter +2 SoulShield dauerhaft |
 | Heidealtar | 1 | 30L 20K 10S 10E | 5 | Wissensaltar 1 + Herz der Heide | – | Eigene Untote heilen auf Heather-Feldern 2 HP/Runde. Pantheon-Synergien der Heide |
 <!--GEN:BUILDINGS:END-->
@@ -3152,9 +3167,26 @@ Nixen und verwandte Wassergeister können an allen größeren Flüssen vorkommen
 
 ---
 
-## New Game+ (Entwurf, nicht umgesetzt)
+## New Game+ (1471 eingebaut, spätere Epochen Entwurf)
 
-*Entwurf vom 18.11.2026 auf Kevins Wunsch. Noch nichts davon ist eingebaut.*
+*Entwurf vom 18.11.2026, 1471 eingebaut am 27.12.2026 auf Kevins Wunsch.*
+
+### Eingebaut: 1471
+
+Start: nach dem Sieg am Brocken „Hundert Jahre schlafen (1471)“, zum Testen F3 → „Zeitsprung“. Daten: `tools/eras/1471.js` und Texte daneben → `python tools/build_era.py` → `data/era_1471.js`; Code: `Era` und `Hunter` in `index.html`; Einheiten mit `era=1471` in `tools/gen_data.py`. Test: `tools/test/era.js`.
+
+- **Vermächtnis (fest, keine Auswahl):** Forschungen und Pfade bleiben, dazu bis zu 16 Wissen, die erkundete Karte, die getragenen Artefakte (bis 3) und die Gebäude, eine Stufe niedriger. Armee, Vorräte und Orte beginnen neu.
+- **Orte:** 208 statt 193. Etwa 40 bestehende sind verändert (Name, Besatzung, Fraktion, Zustand). **15 sind neu:** Grabwacht, Lüneburger Landwehr, Schlachtfeld Winsen, Grasbrook, Stecknitzkanal, Ahrensbök, Heide, Meldorf, Middeldorp, Wilsnack, Friesack, Kremmer Damm, Süpplingenburg, Königshagen, Marienhafe.
+- **Fraktionen:** Dänemark, Dithmarschen und der Orden vom Grabe sind neu, aus den Askaniern wird Brandenburg.
+- **Orden vom Grabe:** Ein Jagdzug sucht die Armee des Lichs. Ausweichen kostet eine Nachhut. Fällt Süpplingenburg, endet die Jagd.
+- **Druckstädte:** Bedrohung wächst schneller, solange Städte mit Druckerpresse frei sind.
+- **Waffen:** Büchsen und Geschütze (Schadensart Kugel, müssen nachladen), lange Spieße (schlagen gegen Angreifer zuerst). Zehn neue Einheiten.
+- **Gebäude:** Zeughaus der Toten, Knochenpresse, Beinhaus; Hügelgrab Stufe 4, Totenhalle Stufe 3.
+- **Forschung:** 9 neue Fragen mit 18 Antworten.
+- **Pfade:** Pulver, Legende, Alter; jeder der sechs alten Pfade bekommt eine fünfte Stufe.
+- **Noch nicht gebaut:** Heimsuchungen, Ruhm, andere Startgräber, Auswahl beim Vermächtnis. **Balance von 1471 ist nicht gemessen.**
+
+Der Rest dieses Kapitels ist der ursprüngliche Entwurf; wo er abweicht, gilt die Liste oben.
 
 **Idee in einem Satz:** Nach dem Sieg am Brocken beginnt ein neuer Feldzug auf derselben Karte, **hundert Jahre später** (Abschnitt 7). Der Lich verliert fast alles, nimmt aber ein **Vermächtnis** mit. Die Lebenden **erinnern sich** und sind besser vorbereitet. Wer will, legt sich freiwillig **Heimsuchungen** auf, für mehr Ruhm.
 

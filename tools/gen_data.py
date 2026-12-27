@@ -168,6 +168,27 @@ units = [
    12,0,7,3,6,1,"Blunt",1,T,"Light",4,2, 5,5,3,2,1,1,F,F,0),
  U("BlankerHans","Blanker Hans","Unique","Caster","Wattenmeer","Die Sturmflut selbst. Der Blanke Hans holte Rungholt.",
    80,0,5,4,14,3,"Blunt",1,T,"Divine",6,8, 7,6,4,4,1,4,F,F,0),
+ # --- Epoche 1471 (New Game+, 27.12.2026): Schwarzpulver, Piken, Orden vom Grabe ---
+ U("BoneGunner","Knochenbüchser","Warrior","Ranged","Undead","Skelett mit erbeuteter Handbüchse. Schießt durch Rüstung, muss danach eine Runde laden. Jeder Schuss weckt das Dorf.",
+   12,0,4,3,16,5,"Shot",1,F,"Light",0,0, 4,2,0,3,1,1,F,F,-3, k=5),
+ U("DeadPikeman","Toter Spießknecht","CannonFodder","Melee","Undead","Gefallener Söldner mit langem Spieß. Sticht zuerst, wenn ihn jemand im Nahkampf angreift.",
+   18,0,4,3,7,1,"Pierce",1,T,"Medium",0,0, 3,2,1,2,2,1,F,F,-2, l=1, k=1),
+ U("CorpseMortar","Leichenmörser","Machine","Siege","Undead","Bronzemörser, geladen mit dem, was gestern noch lebte. Bricht Mauern und verseucht, was dahinter steht.",
+   34,0,3,1,30,7,"Siege",1,F,"Fortified",0,0, 5,2,1,5,4,3,F,F,-7, l=6, k=6, s=2),
+ U("Headless","Der Kopflose vom Grasbrook","Unique","Commander","Undead","Ahne der Seeräuber. Ohne Kopf ging er an seinen Leuten vorbei, um sie zu retten. Er geht noch immer.",
+   55,6,6,4,14,1,"Rend",1,T,"Medium",3,4, 4,4,2,3,2,2,F,F,6, ab=("DeathHunterCharge",)),
+ U("Gunner","Büchsenschütze","Warrior","Ranged","Hanse","Bürger mit Handbüchse. Schießt durch jede Rüstung, muss danach eine Runde laden.",
+   14,0,4,3,13,5,"Shot",1,F,"Light",0,0, 4,2,1,3,1,1,F,F,0),
+ U("Pikeman","Spießknecht","Warrior","Melee","Hanse","Söldner mit langem Spieß. Sticht zuerst zu, wenn ihn jemand im Nahkampf angreift. Reiter fürchten ihn.",
+   20,0,4,3,8,1,"Pierce",1,T,"Medium",0,0, 4,2,1,2,2,1,F,F,0),
+ U("Serpentine","Feldschlange","Machine","Siege","Hanse","Langes Bronzerohr auf Rädern. Trifft über das halbe Feld und muss danach laden.",
+   28,0,4,1,32,8,"Shot",1,F,"Fortified",0,0, 6,2,1,5,1,3,F,F,0),
+ U("GraveBrother","Grabbruder","Warrior","Melee","Clergy","Bruder des Ordens vom Grabe. Gräbt, segnet und verbrennt, was nicht liegen bleiben will.",
+   22,4,5,4,8,1,"Holy",1,T,"Medium",4,3, 5,3,4,2,1,1,F,F,0, ab=("ClericCenser",)),
+ U("GraveKnight","Grabritter","Warrior","Tank","Clergy","Schwarzer Reiter des Ordens. Sein Schwert ist in Weihwasser gehärtet.",
+   36,0,6,6,12,1,"Holy",1,T,"Heavy",4,4, 5,3,3,3,2,3,F,F,0),
+ U("GrandMaster","Großmeister vom Grabe","Unique","Commander","Clergy","Hat sein Leben lang auf eine Nacht gewartet: die, in der das Hügelgrab sich wieder öffnet.",
+   85,8,6,4,17,1,"Holy",1,T,"Heavy",5,10, 6,4,5,2,1,2,F,F,0, ab=("SisterHolyWater","SisterConsecrate")),
 ]
 
 # Abilities for the mythic factions (reusing the designed ability set): name -> (abilities, energy)
@@ -263,6 +284,17 @@ GAME_UNITS = [
  ("wattjungfrau", "MudfatMaiden", dict(shape="cone", color="#9aaab0")),
  ("klabautermann", "Klabautermann", dict(shape="cone", color="#d8b030")),
  ("blanker_hans", "BlankerHans", dict(shape="octahedron", color="#2a5a7a")),
+ # Epoche 1471: nur in Feldzügen ab 1471 (index.html, Era)
+ ("knochenbuechser", "BoneGunner", dict(era=1471, traits=["GUNPOWDER"], shape="cylinder", color="#a8a090")),
+ ("totenpikenier", "DeadPikeman", dict(era=1471, traits=["PIKE"], shape="capsule", color="#8a6a4a")),
+ ("leichenmoerser", "CorpseMortar", dict(era=1471, traits=["GUNPOWDER"], shape="box", color="#6a7a4a")),
+ ("kopfloser", "Headless", dict(era=1471, aura="BOARDING", traits=["HITRUN"], shape="octahedron", color="#7a2a2a", ancestor=True)),
+ ("buechsenschuetze", "Gunner", dict(era=1471, traits=["GUNPOWDER"], shape="cylinder", color="#a8502a")),
+ ("spiessknecht", "Pikeman", dict(era=1471, traits=["PIKE"], shape="capsule", color="#c0902a")),
+ ("feldschlange", "Serpentine", dict(era=1471, traits=["GUNPOWDER"], shape="box", color="#b08a3a")),
+ ("grabbruder", "GraveBrother", dict(era=1471, shape="cone", color="#26262c")),
+ ("grabritter", "GraveKnight", dict(era=1471, traits=["CHARGE"], shape="box", color="#3a3a44")),
+ ("grossmeister", "GrandMaster", dict(era=1471, traits=["GUARD"], shape="octahedron", color="#5a1a1a")),
 ]
 
 # ---------- Abilities ----------
@@ -363,7 +395,7 @@ ENUMS = {
  "Rank": {"CannonFodder","Warrior","Machine","Commander","Unique"},
  "Role": {"Melee","Tank","Ranged","Caster","Support","Siege","Scout","Commander"},
  "Faction": {"Undead","Hanse","Guelphs","Clergy","Witches","WodanCult","Spreewald","Wattenmeer","HeathSpirits"},
- "PowerType": {"Pierce","Blunt","Rend","Siege","Fire","Poison","Arcane","Soul","Holy","Chaos","Heal"},
+ "PowerType": {"Pierce","Blunt","Rend","Siege","Shot","Fire","Poison","Arcane","Soul","Holy","Chaos","Heal"},
  "DefenseType": {"Unarmored","Light","Medium","Heavy","Fortified","Divine"},
  "Trigger": {"Active","OnDamageTaken","OnDamageDealt","OnDeath","OnAllyDeath","OnTurnStart","OnTurnEnd","Passive"},
  "Target": {"Self","Ally","Enemy","AllAllies","AllEnemies","Ground"},
@@ -628,6 +660,7 @@ def game_unit(gid, row, extra):
         d["rarityBonus"] = round(f - 1, 2)
     if "requiresPantheon" in extra: d["requiresPantheon"] = extra["requiresPantheon"]
     if extra.get("ancestor"): d["ancestor"] = True
+    if extra.get("era"): d["era"] = extra["era"]
     if extra.get("commander"): d["commander"] = True
     if extra.get("traits"): d["traits"] = extra["traits"]
     if extra.get("aura"): d["aura"] = extra["aura"]

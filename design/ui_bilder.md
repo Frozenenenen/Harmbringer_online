@@ -5,7 +5,7 @@ Stand und Prompts für alle Bilder der Oberfläche. Kevin erzeugt die Bilder, Cl
 - **Offene Bilder stehen oben**, erledigte unten. Neue Bilder kommen in die offene Liste.
 - **Ablage:** Kevin gibt die Bilder an Claude; Claude legt sie als JPG unter `assets/ui/<Dateiname>` ab (Endung `.jpg`, auch wo unten `.png` steht), führt `python tools/build_ui_art.py` aus (Liste fürs Spiel, Papier der Strichzeichnungen wird weiß) – dann zeigt das Spiel sie automatisch.
 - **Format:** PNG oder JPG, so groß wie möglich. Auflösung egal, das Verhältnis zählt. Claude verkleinert.
-- **Nummern** (Kevin, 18.11.2026): Jedes Bild hat eine feste Nummer (Nr. 001 bis Nr. 1080, nächste freie: 1081), zum Wiederfinden per Suche, z. B. „Nr. 042“. Die Nummer bleibt, auch wenn ein Bild nach „Erledigt“ wandert oder umsortiert wird. Neue Bilder bekommen die nächste freie Nummer – zuletzt vergeben: **Nr. 1048**.
+- **Nummern** (Kevin, 18.11.2026): Jedes Bild hat eine feste Nummer (Nr. 001 bis Nr. 1978, nächste freie: 1979), zum Wiederfinden per Suche, z. B. „Nr. 042“. Die Nummer bleibt, auch wenn ein Bild nach „Erledigt“ wandert oder umsortiert wird. Neue Bilder bekommen die nächste freie Nummer – zuletzt vergeben: **Nr. 1048**.
 - **Später überarbeiten:** Bilder, die nicht ganz passen, bleiben drin und stehen in der Liste „Später überarbeiten“ (vor „Erledigt“).
 - **Seitenverhältnis nie im Prompt** (Kevin, 18.11.2026): Das Verhältnis wird im Bildprogramm vor dem Erzeugen eingestellt, der Prompt kann es nicht mehr ändern. Es steht deshalb nur in der Überschrift hinter dem Dateinamen (z. B. „· 21:9“) – dort ablesen und im Programm einstellen. Prompts beschreiben nur Motiv, Standpunkt und Stil.
 - **Symbole:** schwarze Linien auf hellem Papier. Claude legt sie im Spiel per „Multiplizieren“ über den Papiergrund, ein freigestellter Hintergrund ist nicht nötig.
@@ -13,6 +13,10 @@ Stand und Prompts für alle Bilder der Oberfläche. Kevin erzeugt die Bilder, Cl
 - **Prompts auf Englisch**, weil die meisten Bildmodelle damit am besten arbeiten. Der Stilteil ist in jedem Prompt gleich, damit alles zusammenpasst.
 - **Bildkomposition muss stimmen** (Kevin, 18.11.2026): Jeder Prompt für eine Szene nennt Standpunkt und Blickwinkel und zeigt nur, was von dort aus sichtbar ist – z. B. nichts hinter einer Mauer, wenn man davor steht; Innen und Außen zugleich nur als bewusster Schnitt.
 - Erzeugt das Programm Schrift, Signaturen oder Dürers Monogramm „AD“ mit, bitte neu erzeugen oder Claude sagen, er entfernt es.
+
+## In Arbeit: New Game+ 1471 (Nr. 1081–1978, seit 27.12.2026)
+
+Prompts stehen in JSON-Dateien statt hier (zu viele): Nr. 1081–1088 `design/data/bilder_1471.json`, Nr. 1089–1916 `design/data/ortsbilder_1471.json` (Orte, je ahnungslos/Aufruhr × Tag/Nacht), Nr. 1917–1978 `design/data/ui_1471.json`. Claude rechnet sie über ComfyUI auf Kevins PC, prüft sie und baut sie ein.
 
 ## Stil
 

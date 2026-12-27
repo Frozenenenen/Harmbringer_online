@@ -328,5 +328,55 @@
   "h": 1,
   "beast": 0,
   "d": "a skeleton drummer: a complete bare human skeleton with a bare skull and a pointed cap, one small medieval drum hanging at his hip on a strap, a thigh bone as a drumstick in each hand"
+ },
+ "knochenbuechser": {
+  "h": 1,
+  "beast": 0,
+  "d": "a skeleton warrior with a bare skull in a rusty kettle hat and a torn leather jerkin, holding an early hand cannon, a short iron tube on a long wooden pole, with both hands in front of the body"
+ },
+ "totenpikenier": {
+  "h": 1,
+  "beast": 0,
+  "d": "a dead rotting foot soldier with a grey-green skull face, a dented iron breastplate, torn striped puffed sleeves and hose, holding one very long pike upright"
+ },
+ "leichenmoerser": {
+  "h": 1,
+  "beast": 1,
+  "d": "a huge short bronze mortar with a wide mouth on a low wooden carriage with four small wheels, decorated with skulls, a dead arm sticks out of the mouth, no people"
+ },
+ "kopfloser": {
+  "h": 1.1,
+  "beast": 0,
+  "d": "a headless pirate captain with nothing above the collar, a long red coat with a wide golden belt, a boarding axe in the right hand, holding a human skull under the left arm"
+ },
+ "buechsenschuetze": {
+  "h": 1,
+  "beast": 0,
+  "d": "a living 15th century town gunner with a red beret, an orange doublet and dark hose, holding an early hand cannon, a short iron tube on a long wooden pole, with both hands in front of the body"
+ },
+ "spiessknecht": {
+  "h": 1,
+  "beast": 0,
+  "d": "a living 15th century mercenary with a red flat cap with a white feather, an iron breastplate, yellow and red striped puffed sleeves and hose, holding one very long pike upright"
+ },
+ "feldschlange": {
+  "h": 1,
+  "beast": 1,
+  "d": "a long slim bronze field cannon on a wooden carriage with two large spoked wheels, no people"
+ },
+ "grabbruder": {
+  "h": 1,
+  "beast": 0,
+  "d": "a living grim monk of a brotherhood in a black hooded robe with a red cross on the chest, a gravedigger's spade in the right hand and a small horn lantern in the left hand"
+ },
+ "grabritter": {
+  "h": 1.45,
+  "beast": 1,
+  "d": "a living knight in blackened plate armour with a black surcoat with a red cross, a closed helmet and a raised sword, riding a black war horse"
+ },
+ "grossmeister": {
+  "h": 1.15,
+  "beast": 0,
+  "d": "a living old grand master with a long white beard, bare head, black plate armour, a white tabard with a red cross, a dark red cloak, a long two-handed sword in the right hand and a thick black book in the left hand"
  }
 }

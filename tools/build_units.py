@@ -404,6 +404,62 @@ def build(unit):
         crown(m, "#9a9a6a", 1.64, 0.12, 6); cloak(m, "#3a2a3a", w=0.56)
         hammer(m, head_="#8a8a90", length=1.3); shield(m, face="#4a4a52", rim="#9a9a6a", round_=False)
         return scaled(m, 1.3)
+    # --- 1471: gunpowder, pikes, the Order of the Grave (27.12.2026) ----
+    if unit in ("knochenbuechser", "buechsenschuetze"):
+        if unit == "knochenbuechser":
+            m = Mesh(); skeleton(m, bone="#d8ccb0"); arms(m, "#d8ccb0", "#d8ccb0", rr=0.03, r=(0.14, 1.02, 0.3), l=(-0.1, 1.08, 0.55)); helmet_kettle(m, "#6a5a4a")
+            m.B((0, 1.0, 0.0), (0.34, 0.08, 0.22), "#6a3a2a")
+        else:
+            m = human(shirt="#a8502a", pants="#3a4a3a", hair="#4a3020", belt="#2a1a10", r=(0.14, 1.02, 0.3), l=(-0.1, 1.08, 0.55))
+            m.C((0, 1.63, 0), (0, 1.67, 0), 0.19, 0.19, "#8a2a2a", seg=9); m.C((0, 1.67, 0), (0, 1.75, 0), 0.13, 0.11, "#8a2a2a", seg=9)
+        m.C((0.2, 0.98, -0.35), (-0.02, 1.08, 0.5), 0.025, 0.025, "#5a3a20", seg=5)                                 # pole
+        m.C((-0.02, 1.08, 0.45), (-0.16, 1.15, 1.05), 0.05, 0.055, "#4a4a50", seg=7)                                # iron tube
+        m.C((0.14, 1.02, 0.3), (0.16, 1.2, 0.34), 0.01, 0.01, "#c8b890", seg=3); m.O((0.16, 1.22, 0.34), (0.03, 0.04, 0.03), "#ff7a20", 3, 5)   # fuse
+        return m
+    if unit in ("totenpikenier", "spiessknecht"):
+        dead = unit == "totenpikenier"
+        m = human(skin="#9aa080" if dead else "#c89a78", shirt="#8a6a4a" if dead else "#c0902a", pants="#6a2a2a" if dead else "#8a2a2a", boots="#2a2018", hair="#3a3428" if dead else "#6a4a2a")
+        for sx in (-1, 1): m.O((sx * 0.24, 1.26, 0.03), (0.1, 0.11, 0.1), "#5a4a3a" if dead else "#8a2a2a", 4, 6)      # puffed sleeves
+        m.B((0, 1.12, 0.02), (0.38, 0.4, 0.25), "#5a5a54" if dead else "#9a9aa0")                                     # breastplate
+        if dead: helmet_kettle(m, "#6a5a4a")
+        else: m.C((0, 1.64, 0), (0, 1.68, 0), 0.2, 0.2, "#8a2a2a", seg=9); m.C((0.05, 1.68, 0), (0.18, 1.95, -0.16), 0.02, 0.0, "#e8e0d0", seg=4)
+        spear(m, wood="#5a3a20", tip="#b8b8b8", length=3.1); return m
+    if unit == "feldschlange":
+        m = Mesh()
+        for sx in (-1, 1):
+            m.C((sx * 0.34, 0.45, 0.1), (sx * 0.42, 0.45, 0.1), 0.45, 0.45, "#5a3a20", seg=12); m.C((sx * 0.33, 0.45, 0.1), (sx * 0.45, 0.45, 0.1), 0.09, 0.09, "#3a3a3a", seg=8)
+        m.B((0, 0.55, -0.35), (0.3, 0.16, 1.1), "#6e5536"); m.C((0, 0.55, -0.8), (0, 0.08, -1.45), 0.12, 0.09, "#6e5536", seg=5)
+        m.C((0, 0.78, -0.55), (0, 0.95, 1.35), 0.15, 0.1, "#b08a3a", seg=10)                                          # long bronze barrel
+        for z, y, r in ((-0.5, 0.785, 0.17), (0.1, 0.84, 0.15), (0.7, 0.89, 0.135), (1.32, 0.947, 0.135)): m.C((0, y, z - 0.03), (0, y + 0.006, z + 0.03), r, r, "#c9a227", seg=10)
+        return m
+    if unit == "leichenmoerser":
+        m = Mesh(); m.B((0, 0.25, 0), (0.8, 0.2, 1.2), "#4a3a2a")
+        for sx in (-1, 1):
+            m.B((sx * 0.32, 0.5, 0.0), (0.12, 0.4, 0.6), "#5a4632")
+            for z in (-0.4, 0.4): m.C((sx * 0.42, 0.2, z), (sx * 0.5, 0.2, z), 0.2, 0.2, "#2a2018", seg=8)
+        m.C((0, 0.5, -0.25), (0, 1.15, 0.4), 0.3, 0.36, "#6a7a5a", seg=10); m.C((0, 1.12, 0.37), (0, 1.17, 0.42), 0.4, 0.4, "#8a9a6a", seg=10)
+        m.O((0, 1.25, 0.48), (0.2, 0.18, 0.2), "#8a9a72", 4, 7); m.C((0.1, 1.25, 0.5), (0.28, 1.6, 0.6), 0.05, 0.04, "#8a9a72"); m.O((0.28, 1.63, 0.6), (0.06, 0.07, 0.05), "#8a9a72", 3, 5)   # an arm sticks out
+        for z in (-0.5, 0.0, 0.5): m.O((0.42, 0.42, z), (0.07, 0.08, 0.07), "#e4dcc6", 3, 6)
+        return m
+    if unit == "kopfloser":
+        m = Mesh(); legs(m, "#3a2a20", "#1e1610"); torso(m, "#8a2020", w=0.42, belt="#c9a227"); arms(m, "#8a2020", "#9aa080", w=0.42)
+        m.C((0, 1.38, 0), (0, 1.44, 0), 0.08, 0.07, "#6a1a1a", seg=8); m.C((0, 1.44, 0), (0, 1.45, 0), 0.055, 0.055, "#d8c8a8", seg=6)      # stump, no head
+        m.B((0, 0.75, 0.0), (0.44, 0.3, 0.28), "#7a1a1a"); cloak(m, "#2a2a34", top=1.36)
+        m.C((R_HAND[0], 0.5, R_HAND[2]), (R_HAND[0], 1.75, R_HAND[2]), 0.022, 0.022, "#4a3420", seg=5); m.B((R_HAND[0], 1.6, R_HAND[2] + 0.14), (0.03, 0.3, 0.26), "#9a9aa0")   # boarding axe
+        m.O((L_HAND[0], 0.82, L_HAND[2] + 0.04), (0.1, 0.12, 0.11), "#d8c8a8", 5, 8); m.C((L_HAND[0], 0.92, L_HAND[2] + 0.04), (L_HAND[0], 1.08, L_HAND[2] + 0.04), 0.015, 0.015, "#5a5a5a", seg=4)   # carries his skull, nail and all
+        return scaled(m, 1.1)
+    if unit == "grabbruder":
+        m = robed("#26262c", skin="#c89a78", sleeve="#1e1e24", belt="#c8b890"); hood(m, "#1e1e24", 1.54); m.B((0, 1.2, 0.13), (0.06, 0.3, 0.01), "#c02020"); m.B((0, 1.26, 0.13), (0.2, 0.06, 0.01), "#c02020")
+        m.C((R_HAND[0], 0.05, R_HAND[2]), (R_HAND[0], 1.75, R_HAND[2]), 0.022, 0.022, "#5a3a20", seg=5); m.B((R_HAND[0], 0.2, R_HAND[2]), (0.2, 0.28, 0.03), "#8a8a90"); lantern(m, glow="#ffd080"); return m
+    if unit == "grabritter":
+        m = Mesh(); horse(m, "#1e1e22", "#0e0e12", saddle="#7a1a1a"); rider(m, "#3a3a44", "#3a3a44", "#2a2a32", "#1a1a20")
+        helmet_great(m, "#4a4a54", y=2.13); m.B((0, 1.72, 0.125), (0.3, 0.46, 0.01), "#26262c"); m.B((0, 1.74, 0.135), (0.06, 0.34, 0.01), "#c02020"); m.B((0, 1.8, 0.135), (0.22, 0.06, 0.01), "#c02020")
+        sword(m, (0.27, 1.6, 0.25), blade="#e8e8f0", length=0.95); shield(m, (-0.27, 1.6, 0.25), face="#26262c", rim="#c02020", round_=False); return m
+    if unit == "grossmeister":
+        m = human(skin="#c8a888", shirt="#3a3a44", pants="#2a2a32", boots="#1a1a20", beard="#e0e0e0", hair="#d8d8d8")
+        m.B((0, 1.4, 0), (0.5, 0.09, 0.3), "#5a5a66"); m.B((0, 1.12, 0.125), (0.3, 0.56, 0.01), "#e8e4d8"); m.B((0, 1.14, 0.135), (0.07, 0.44, 0.01), "#c02020"); m.B((0, 1.22, 0.135), (0.26, 0.07, 0.01), "#c02020")
+        cloak(m, "#5a1a1a", w=0.58); sword(m, blade="#f0f0ff", hilt="#c9a227", length=1.25); cross(m, "#c9a227", (0, 1.44, 0.16))
+        m.B((L_HAND[0], L_HAND[1] + 0.02, L_HAND[2] + 0.06), (0.17, 0.22, 0.06), "#1e1610"); return scaled(m, 1.15)
     # --- people -------------------------------------------------------
     if unit == "bauer":
         m = human(shirt="#8a7a5a", pants="#5a4a32", hair="#6a4a2a", belt="#4a3a22"); pitchfork(m)
@@ -669,7 +725,8 @@ UNITS = ["lich", "ghul", "skelett", "bogner", "leichenhund", "zombie", "schleude
          "fleischriese", "totenjaeger", "knochendrache",
          "sachsenkrieger", "wodansrabe", "wilder_jaeger", "hackelberg", "lutki", "wassermann", "rusalka", "mittagsfrau",
          "schlangenkoenig", "ertrunkener", "wattjungfrau", "klabautermann", "blanker_hans", "wasserleiche", "reiterfuerst", "huenenkoenig", "widukind", "ratsherr", "ophan", "cherub", "seraph",
-         "nachzehrer", "gruftwaechter", "knochentrommler", "knochenhexer", "knochenreiter", "nachtvogt", "seuchenvogt", "gruftfuerst"]
+         "nachzehrer", "gruftwaechter", "knochentrommler", "knochenhexer", "knochenreiter", "nachtvogt", "seuchenvogt", "gruftfuerst",
+         "knochenbuechser", "totenpikenier", "leichenmoerser", "kopfloser", "buechsenschuetze", "spiessknecht", "feldschlange", "grabbruder", "grabritter", "grossmeister"]
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)

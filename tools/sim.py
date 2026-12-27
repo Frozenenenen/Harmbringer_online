@@ -102,7 +102,7 @@ def battle(U, player, enemy, gap=6, seed=0):
     minutes = (SEC_SETUP + turns["P"] * SEC_PLAYER_TURN + turns["E"] * SEC_ENEMY_TURN) / 60
     return dict(win=win, lost=lost, killed=[(x["n"], x.get("killer", "Chaos")) for x in killed], minutes=minutes, turns=turns)
 
-QUALITY = {"Pierce":1.0,"Blunt":0.7,"Rend":0.4,"Siege":0.3,"Fire":0.2,"Poison":0.5,"Arcane":0.8,"Chaos":0.8,"Soul":1.0,"Holy":0.0}
+QUALITY = {"Pierce":1.0,"Blunt":0.7,"Rend":0.4,"Siege":0.3,"Shot":0.6,"Fire":0.2,"Poison":0.5,"Arcane":0.8,"Chaos":0.8,"Soul":1.0,"Holy":0.0}
 SIZE_CORPSES = {1:1, 2:1, 3:2, 4:3}
 
 def loot(U, killed):
