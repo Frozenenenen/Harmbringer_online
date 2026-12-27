@@ -32,7 +32,7 @@ Object.assign(Battle, {
   // Fallen leaders stand up again with half of their life when the battle is over and at least one
   // of their undead is left (victory or retreat). Returns campaign entries for the army.
   risen(left) {
-    const b = game.battle, list = b.fallenLeaders || [];
+    const b = game.battle, list = (b.fallenLeaders || []).filter(f => f.type !== 'lich' || !Affliction.on('brittle') || b.node.finale);
     if (!list.length || !left.length) return [];
     return list.flatMap(f => Array.from({ length: f.n }, () => ({ type: f.type, hp: Math.max(1, Math.round(DATA.units[f.type].hp * 0.5)) })));
   },
@@ -119,6 +119,7 @@ Object.assign(Battle, {
       const risen = this.risen(c.army);
       if (risen.length) { c.army = [...risen, ...c.army]; html += this.risenText(risen); }
     } else html = this.leaveField(result, b, c, node);
+    html += Affliction.leaveBehind(b, c);
     if (c.march && result !== 'victory' && result !== 'withdraw') c.march.legs = c.march.legs.filter(l => l.id !== (b.expedition ? b.expedition.id : 'lich'));
     if (b.expedition) {
       // Write the result back to the expedition and restore the Lich army.
@@ -134,6 +135,7 @@ Object.assign(Battle, {
     Campaign.advanceHours(hours);
     html += `<p class="small">Der Kampf dauerte ${b.round} ${b.round === 1 ? 'Runde' : 'Runden'} (etwa ${hours} Stunden). Jetzt: ${Campaign.clockString(c.dayCount, Campaign.hour())}.</p>`;
     Campaign.healAtPhylactery();
+    Glory.check();
     SaveGame.save();
     setTimeout(() => {
       UI.modal((html.startsWith('<div class="mPic"') ? '' : Art.banner(result === 'victory' ? 'sieg' : result === 'defeat' && !b.expedition ? 'niederlage' : 'rueckzug')) + html, [{ label: 'Weiter', primary: true, action: () => { this.exit(); if (endNow) UI.showEnd(); else if (c.travel) resumeTravel(); else if (c.march) Expeditions.go(true); } }]);

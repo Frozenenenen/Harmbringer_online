@@ -36,6 +36,9 @@ const SaveGame = {
     if (c.research) c.research = { id: c.research.id, daysLeft: Math.max(1, Math.min(30, num(c.research.daysLeft, 1))) };
     if ('explored' in c) c.explored = (Array.isArray(c.explored) ? c.explored : []).slice(0, 6000).map(e => Array.isArray(e) ? [Math.round(num(e[0], 0)), Math.round(num(e[1], 0)), Math.max(1, Math.min(600, Math.round(num(e[2], 1))))] : null).filter(Boolean);
     if (!DATA.difficulty[c.difficulty]) c.difficulty = 'normal';
+    if ('afflictions' in c) c.afflictions = Affliction.valid(c.afflictions);
+    if (c.runId && !/^[a-z0-9]{4,24}$/.test(c.runId)) delete c.runId;
+    if (c.easiest && !DATA.difficulty[c.easiest]) delete c.easiest;
     if ('skills' in c) c.skills = [...new Set((Array.isArray(c.skills) ? c.skills : []).filter(id => Skills.all().some(x => x.id === id)))];
     if (c.buildings && typeof c.buildings === 'object') for (const k of Object.keys(c.buildings)) { if (!DATA.baseBuildings[k]) delete c.buildings[k]; else c.buildings[k] = Math.min(num(c.buildings[k]), DATA.baseBuildings[k].levels.length); }
     if (Array.isArray(c.raids)) c.raids = c.raids.filter(r => r && DATA.factions[r.faction] && NODE_BY_ID[r.targetId] && r.garrison && typeof r.garrison === 'object')
@@ -84,7 +87,7 @@ const SaveGame = {
   deleteSlot(i) { try { localStorage.removeItem(this.slotKey(i)); } catch (e) { /* ignore */ } },
   // Download the current campaign as a file (works under file:// too).
   exportFile() {
-    const blob = new Blob([JSON.stringify({ game: 'Harmbringer', version: typeof BUILD !== 'undefined' ? BUILD.version : 0, savedAt: new Date().toISOString(), c: game.campaign })], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ game: 'Harmbringer', version: typeof BUILD !== 'undefined' ? BUILD.version : 0, savedAt: new Date().toISOString(), glory: Glory.read(), c: game.campaign })], { type: 'application/json' });
     const a = document.createElement('a'), c = game.campaign;
     a.href = URL.createObjectURL(blob); a.download = `harmbringer_tag${c.dayCount}.json`;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -96,6 +99,7 @@ const SaveGame = {
       try {
         const w = JSON.parse(await f.text()), c = this.parse(JSON.stringify(w.c || w));
         if (!c) throw new Error('bad');
+        if (w.glory) Glory.merge(w.glory);
         UI.closeModal(); if (game.battle) Battle.exit(); startGame(c); UI.toast(`Spielstand geladen: ${this.info(c)}`, 5, false);
       } catch (e) { UI.toast('Diese Datei ist kein Harmbringer-Spielstand.', 3.5, false); }
     };

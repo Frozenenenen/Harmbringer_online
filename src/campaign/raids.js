@@ -7,7 +7,7 @@ const RAIDS = DATA.raids;
 const Raids = {
   list() { const c = game.campaign; return c ? (c.raids = c.raids || []) : []; },
   get(id) { return this.list().find(p => p.id === id); },
-  armyNear(q, r) { return Expeditions.armyNodes().some(a => hexDistance(Math.round(q), Math.round(r), a.q, a.r) <= RAIDS.safeRadius); },
+  armyNear(q, r) { return Expeditions.armyNodes().some(a => hexDistance(Math.round(q), Math.round(r), a.q, a.r) <= Affliction.safeRadius()); },
   targeted() { return new Set(this.list().map(p => p.targetId)); },
   // Best target for a party at (q, r): the nearest conquered place within range that the army does not guard.
   pickTarget(q, r, taken, region = null, strength = 0) {
@@ -62,9 +62,9 @@ const Raids = {
       if (Campaign.owner(o) !== o.faction || list.some(p => p.originId === o.id) || Pantheons.fallenFaction(o.faction)) continue;
       if (c.raidFactionDay[o.faction] !== undefined && c.dayCount - c.raidFactionDay[o.faction] < RAIDS.factionCooldown) continue;
       if (Campaign.recovery(o) < 1) continue;                    // only places at full strength send troops
-      const chance = (pid ? RAIDS.mythicChance : RAIDS.chanceBase + RAIDS.chancePerThreat * (c.threat[o.faction] || 0)) * (alliance && !pid ? 2 : 1) * Doctrine.raid(o.faction, 'chance');
+      const chance = (pid ? RAIDS.mythicChance : RAIDS.chanceBase + RAIDS.chancePerThreat * (c.threat[o.faction] || 0)) * (alliance && !pid ? 2 : 1) * Doctrine.raid(o.faction, 'chance') * (Affliction.on('vengeful') ? DATA.afflictions.vengeful.chance : 1);
       if (Math.random() >= chance) continue;
-      const t = this.pickTarget(o.q, o.r, taken, pid || null, Campaign.strength(Object.entries(o.garrison).filter(([u]) => DATA.units[u].rank !== 'UNIQUE').flatMap(([u, n]) => Array(Math.round(n * RAIDS.strength)).fill(u))));
+      const t = this.pickTarget(o.q, o.r, taken, pid || null, Campaign.strength(Object.entries(o.garrison).filter(([u]) => DATA.units[u].rank !== 'UNIQUE').flatMap(([u, n]) => Array(Math.round(n * RAIDS.strength * Muster.raidFactor())).fill(u))));
       if (!t) continue;
       taken.add(t.id);
       const p = this.create(o, t); if (pid) p.region = pid;
@@ -79,7 +79,7 @@ const Raids = {
   create(o, t) {
     const garrison = {};
     const types = Object.entries(o.garrison).filter(([u]) => DATA.units[u].rank !== 'UNIQUE');
-    const strength = RAIDS.strength * (game.campaign.alliance ? 1.5 : 1) * Doctrine.raid(o.faction, 'strength');
+    const strength = RAIDS.strength * Muster.raidFactor() * (game.campaign.alliance ? 1.5 : 1) * Doctrine.raid(o.faction, 'strength');
     for (const [u, n] of types) { const k = Math.round(n * strength); if (k > 0) garrison[u] = k; }
     let total = Object.values(garrison).reduce((a, b) => a + b, 0);
     if (total < RAIDS.minUnits && types.length) garrison[types[0][0]] = (garrison[types[0][0]] || 0) + RAIDS.minUnits - total;

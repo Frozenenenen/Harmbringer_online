@@ -1,7 +1,7 @@
 // The Order of the Grave (1471, data: hunter): one party that follows the Lich's army over the map instead of retaking
 // places. It grows with every hunt and ends when the order's castle falls.
 const Hunter = {
-  def() { return Era.data && Era.data.hunter; },
+  def() { const H = Era.data && Era.data.hunter, a = H && Affliction.on('hasty'); return a ? { ...H, startDay: a.startDay, cooldown: a.cooldown } : H; },
   active() { const H = this.def(); return !!H && Campaign.isEnemy(NODE_BY_ID[H.seat]); },
   party() { return Raids.list().find(p => p.hunter); },
   day() {

@@ -85,7 +85,7 @@ class Battlefield {
       const count = set.count ?? set.countPer16 * size / 16;
       const fences = set.fences ?? set.fencesPer16 * size / 16;
       this.placeBuildings(set, count, Math.floor(size / 3));
-      if (type === 'CHRISTIAN') this.consecrate(set);
+      if (type === 'CHRISTIAN') this.consecrate(set); else if (Affliction.on('hallowed')) this.hallow();
       this.placeFences(fences);
     }
     if (type === 'MYTHIC') {
@@ -237,12 +237,18 @@ class Battlefield {
     }
   }
 
+  // Affliction: a circle of holy ground around the church of every other place.
+  hallow() {
+    for (const h of this.buildings.filter(b => b.key === 'church' || b.key === 'chapel'))
+      for (const t of this.tilesWithin(h.tiles[0].q, h.tiles[0].r, DATA.afflictions.hallowed.radius)) if (!this.isWater(t) && (t.building === null || t.building === h.id)) t.floor = 'HOLY_GROUND';
+  }
+
   // Christian places: holy ground around the church, graveyard next to it.
   consecrate(set) {
     const church = this.buildings.find(b => b.key === set.first);
     if (!church) return;
-    const c0 = church.tiles[0], holy = new Set();
-    for (const t of this.tilesWithin(c0.q, c0.r, set.holyRadius)) {
+    const c0 = church.tiles[0], holy = new Set(), wide = Affliction.on('hallowed');
+    for (const t of this.tilesWithin(c0.q, c0.r, set.holyRadius + (wide ? wide.radius : 0))) {
       if (this.isWater(t) || (t.building !== null && t.building !== church.id)) continue;
       t.floor = 'HOLY_GROUND'; holy.add(t);
     }

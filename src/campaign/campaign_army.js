@@ -69,7 +69,7 @@ Object.assign(Campaign, {
     while (c.hour >= 24) { c.hour -= 24; this.passDays(1); }
   },
   // Time of day index into TIMES for an hour: night 22-4, morning 4-10, day 10-16, evening 16-22.
-  timeIndex(hour) { return hour >= 22 || hour < 4 ? 0 : hour < 10 ? 1 : hour < 16 ? 2 : 3; },
+  timeIndex(hour) { const N = Affliction.night(); return hour >= N.from || hour < N.to ? 0 : hour < 10 ? 1 : hour < 16 ? 2 : 3; },
   clockString(dayCount, hour) { return `${this.dateString(dayCount)}, ${hour} Uhr (${TIMES[this.timeIndex(hour)].name})`; },
   // When and at what time of day the army would arrive.
   arrivalText(hours) {

@@ -3,7 +3,7 @@ Object.assign(Battle, {
   // Corpses, bones, souls and the fixed reward of the place; a silent victory brings more.
   victoryLoot(b, c, node, fx) {
     const lootK = DIFF().loot || 1;
-    const corpses = Math.floor(b.kills.reduce((s, k) => s + ECON.corpsesPerKill * k.quality, 0) * (1 + (fx.lootCorpsesPct || 0)) * lootK);
+    const corpses = Math.floor(b.kills.reduce((s, k) => s + ECON.corpsesPerKill * k.quality, 0) * (1 + (fx.lootCorpsesPct || 0)) * lootK * (Affliction.on('lean') ? DATA.afflictions.lean.corpses : 1));
     const bones = Math.floor(b.kills.length * ECON.bonesPerKill * (1 + (fx.lootBonesPct || 0)) * lootK);
     const souls = b.kills.filter(k => k.soul).length * ECON.soulsPerSoulKill + (fx.soulsPerVictory || 0);
     const knowledgeBonus = fx.knowledgePerVictory || 0;
@@ -186,7 +186,7 @@ Object.assign(Battle, {
       // The Lich fell before the retreat: if any undead got away, he rises among them.
       const risen = this.risen(c.army);
       if (risen.length) { c.army = [...risen, ...c.army]; html += this.risenText(risen); }
-      else if (!c.army.some(u => u.type === 'lich')) {
+      else if (!c.army.length || (!Affliction.on('brittle') && !c.army.some(u => u.type === 'lich'))) {
         const deathDays = Base.lichDeathDays(); Story.on('lichDeath');
         c.army = [{ type: 'lich', hp: DATA.units.lich.hp }]; c.nodeId = PHYLACTERY.id; c.prevNodeId = null;
         Campaign.advanceDays(deathDays);

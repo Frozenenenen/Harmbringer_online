@@ -123,8 +123,8 @@ const Campaign = {
     const garrison = {};
     for (const [t, n] of pool) garrison[t] = Math.max(1, Math.round(total * n / sum));
     const name = src ? `Hinterhalt bei ${src.name}` : 'Überfall auf der Straße';
-    return { id: 'encounter', name, q, r, type: 'ENCOUNTER', faction, size: E.size, garrison, encounter: true,
-      desc: `${passed.length} unbesiegte Orte passiert.` };
+    return Muster.fitAmbush({ id: 'encounter', name, q, r, type: 'ENCOUNTER', faction, size: E.size, garrison, encounter: true,
+      desc: `${passed.length} unbesiegte Orte passiert.` });
   },
   // Special places the undead own (for income, buffs and the inventory screen).
   ownedSpecials() { return DATA.nodes.filter(n => n.special && this.isConquered(n)); },

@@ -16,7 +16,7 @@ Object.assign(UI, {
     return Story.gain('ending', kind).then(() => this.showEndModal());
   },
   showEndModal() {
-    const c = game.campaign; Era.markFinished();
+    const c = game.campaign, glory = Glory.victory(); Era.markFinished();
     const conquered = DATA.nodes.filter(n => Campaign.isConquered(n)).length;
     game.mode = 'end';
     const named = c.ending === 'name', nf = TrueName.found().length;
@@ -24,9 +24,10 @@ Object.assign(UI, {
       ${named ? '<p>Diesmal wirklich. Sein Heer legt sich hin, wo es steht, und niemand ruft es mehr. Im August blüht auf den grauen Stellen der Heide zum ersten Mal wieder das Kraut.</p>'
         : `<p>Das Lied, das den Lich einst unter den Stein bannte, ist verstummt. Seine Rache ist vollbracht. Er wird schlafen – bis auf dem Brocken wieder ein Feuer brennt.</p>${nf < TrueName.ids().length ? `<p class="small">Seinen Namen hat er nicht wiedergefunden (${nf} von ${TrueName.ids().length} Bruchstücken). Es gibt noch ein anderes Ende.</p>` : ''}`}
       <table><tr><td>Vergangene Tage</td><td>${c.dayCount}</td></tr><tr><td>Kämpfe</td><td>${c.battles}</td></tr>
-      <tr><td>Eroberte Orte</td><td>${conquered} von ${DATA.nodes.length - 1}</td></tr><tr><td>Datum</td><td>${Campaign.dateString(c.dayCount)}</td></tr></table>`,
+      <tr><td>Eroberte Orte</td><td>${conquered} von ${DATA.nodes.length - 1}</td></tr><tr><td>Datum</td><td>${Campaign.dateString(c.dayCount)}</td></tr>
+      <tr><td>Ruhm</td><td><b>+${glory}</b> (insgesamt ${Glory.total()}, ${esc(Glory.rank().name)})</td></tr></table>`,
       [{ label: Era.later() ? `Hundert Jahre schlafen (${Era.later()})` : `Noch einmal erwachen (${Era.year}, Runde ${Era.level + 1})`, primary: true, keepOpen: true, action: () => this.sleep() },
-        { label: 'Neues Spiel', action: () => newGame() },
+        { label: 'Neues Spiel', keepOpen: true, action: () => Difficulty.choose('Neues Spiel: Wie schwer?', key => { newGame(key); if (Era.year === Era.BASE) Difficulty.set(key, true); }, Difficulty.key(), Era.BASE) },
         ...(TrueName.complete() ? [{ label: 'Anders entscheiden', action: () => this.chooseEnding() }] : []),
         ...(named ? [] : [{ label: 'Weiter umherziehen', action: () => { game.mode = 'world'; } }])]);
   },
@@ -39,6 +40,6 @@ Object.assign(UI, {
       <h3>Das nimmt er mit</h3><ul><li><b>Alle Forschungen</b> (${L.upgrades.length}) und <b>alle Pfade</b> (${L.skills.length} Stufen)</li><li><b>${L.knowledge} Wissen</b> und die erkundete Karte</li>
         <li>Getragene Artefakte: ${list(L.artifacts, a => esc(DATA.artifacts[a].name))}</li><li>Die Gebäude, um eine Stufe verfallen</li>${L.nameKnown ? '<li>Seinen Namen</li>' : ''}</ul>
       <h3>Das ist verloren</h3><p>Das Heer, die Vorräte und alle eroberten Orte.</p>`,
-      [{ label: 'Zurück', keepOpen: true, action: () => this.showEndModal() }, { label: 'Schlafen', primary: true, keepOpen: true, action: () => Difficulty.choose(`${y}: Wie schwer?`, key => Era.nextRound(c, key), Difficulty.key()) }]);
+      [{ label: 'Zurück', keepOpen: true, action: () => this.showEndModal() }, { label: 'Schlafen', primary: true, keepOpen: true, action: () => Difficulty.choose(`${y}: Wie schwer?`, key => Era.nextRound(c, key), Difficulty.key(), y) }]);
   },
 });

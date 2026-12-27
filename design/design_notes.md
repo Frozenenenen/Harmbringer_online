@@ -3184,7 +3184,9 @@ Start: nach dem Sieg am Brocken „Hundert Jahre schlafen (1471)“, zum Testen 
 - **Gebäude:** Zeughaus der Toten, Knochenpresse, Beinhaus; Hügelgrab Stufe 4, Totenhalle Stufe 3.
 - **Forschung:** 9 neue Fragen mit 18 Antworten.
 - **Pfade:** Pulver, Legende, Alter; jeder der sechs alten Pfade bekommt eine fünfte Stufe.
-- **Noch nicht gebaut:** Heimsuchungen, Ruhm, andere Startgräber, Auswahl beim Vermächtnis.
+- **Heimsuchungen (28.12.2026, in jeder Epoche):** Beim Start eines neuen Spiels wählbar, Daten `afflictions`, Code `Affliction`: Volles Aufgebot 3, Wache Glocken 2, Geweihte Erde 2, Magere Ernte 3, Kurze Nächte 1, Rachsüchtige Trupps 3, Kaltes Grab 2, Brüchiges Phylakterium 4, Eiliger Orden 2 (nur ab 1471). Die Zahl ist der zusätzliche Ruhm beim Sieg.
+- **Ruhm (28.12.2026):** gilt über alle Feldzüge (`localStorage` `harmbringer_meta`, wird mit „Als Datei sichern“ mitgegeben), Daten `glory`, Code `Glory`, Fenster im Menü. Sieg 10, je Runde New Game+ 5 und die Heimsuchungen, mal 0,5 / 1 / 1,5 nach der leichtesten gespielten Stufe; Pantheon 2, Orden 4, vollständiger Name 2. Jede Tat zählt je Feldzug einmal. Ränge ab 6, 15, 30, 50, 80 schalten ein anderes Startgefolge frei (Moor, Schützen, Schatten, Reiter, Altes Gefolge), gleich stark wie das übliche: mehr Abwechslung, kein Vorteil.
+- **Noch nicht gebaut:** andere Startgräber, Lich-Ursprünge, Auswahl beim Vermächtnis.
 - **Balance (gemessen 27.12.2026, `design/balance_bericht.md` Abschnitt 8):** Die Lebenden erinnern sich. Je mitgebrachter Forschung und Pfadstufe haben sie 1,2 % mehr Männer und 2,2 % mehr Lebenspunkte und Schaden (`veterans`), im Ortsfenster als „Gewarnt“ sichtbar. So ist 1471 mit und ohne Vermächtnis etwa so schwer wie 1371.
 
 Der Rest dieses Kapitels ist der ursprüngliche Entwurf; wo er abweicht, gilt die Liste oben.

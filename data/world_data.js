@@ -1054,17 +1054,17 @@ window.HARMBRINGER_DATA = {
       enemyHpPct: -0.1, enemyDamagePct: -0.1, doctrine: 0.5, doctrineGarrison: false, ambush: false,
       ai: { aim: 0.3, kill: 0, leader: 0, focus: 0, cover: false, kite: false, ability: 0.5, doctrine: false },
       watch: { gain: 0.8, decay: 30, shoutNow: "none", bell: false, relief: 0, reliefShare: 0, patrols: 0, posts: -0.1, corpse: 40 },
-      raid: { chance: 0.6, strength: 0.85 }, threat: 0.75, retreatLoss: 0.15, loot: 1.15, startRes: 1.5 },
+      raid: { chance: 0.6, strength: 0.85 }, threat: 0.75, retreatLoss: 0.15, muster: 0.5, ambushSize: 0.75, loot: 1.15, startRes: 1.5 },
     normal: { name: "Mittel", text: "Der Normalstand. Jede Fraktion kämpft nach ihrer Doktrin, Posten und Streifen rufen sofort, einer läuft zur Glocke, die Lebenden suchen den Todesstoß und den Lich. Rückzug kostet 25 %.",
       enemyHpPct: 0, enemyDamagePct: 0, doctrine: 1, doctrineGarrison: true, ambush: true,
       ai: { aim: 1, kill: 30, leader: 15, focus: 0, cover: true, kite: false, ability: 1, doctrine: true },
       watch: { gain: 1, decay: 20, shoutNow: "watch", bell: true, relief: 0, reliefShare: 0, patrols: 0, posts: 0, corpse: 60 },
-      raid: { chance: 1, strength: 1 }, threat: 1, retreatLoss: 0.25, loot: 1, startRes: 1 },
+      raid: { chance: 1, strength: 1 }, threat: 1, retreatLoss: 0.25, muster: 1, ambushSize: 1, loot: 1, startRes: 1 },
     hard: { name: "Schwer", text: "Die Lebenden kämpfen klug: Sie bündeln ihre Angriffe auf Angeschlagene und auf den Lich, Schützen weichen vor Klingen zurück. Jede wache Wache ruft sofort, gefundene Tote bedeuten Alarm, Argwohn legt sich nur langsam, eine Streife mehr. Läutet die Glocke, trifft zwei Runden später Entsatz ein. Mehr und stärkere Trupps, die Bedrohung steigt schneller, Rückzug kostet 35 %. Dazu +20 % Lebenspunkte und +15 % Schaden.",
       enemyHpPct: 0.2, enemyDamagePct: 0.15, doctrine: 1, doctrineGarrison: true, ambush: true,
       ai: { aim: 1, kill: 40, leader: 25, focus: 20, cover: true, kite: true, ability: 1, doctrine: true },
       watch: { gain: 1.15, decay: 12, shoutNow: "all", bell: true, relief: 2, reliefShare: 0.4, patrols: 1, posts: 0.1, corpse: 100 },
-      raid: { chance: 1.3, strength: 1.15 }, threat: 1.25, retreatLoss: 0.35, loot: 1, startRes: 1 }
+      raid: { chance: 1.3, strength: 1.15 }, threat: 1.25, retreatLoss: 0.35, muster: 1.3, ambushSize: 1.2, loot: 1, startRes: 1 }
   },
 
   // Factions. doctrine = how a faction tends to fight (its identity), mirroring the player's playstyles:
@@ -1547,12 +1547,54 @@ window.HARMBRINGER_DATA = {
   // stacksPerTypeFew per type. A stack is only split while every part keeps minStackSize units.
   stacks: { maxStacks: 8, maxPerType: 3, fullStacksFromTypes: 4, stacksPerTypeFew: 2, minStackSize: 4 },
 
+  // Afflictions: optional rules for a harder campaign, chosen at its start (Glory). Each adds glory to the victory.
+  afflictions: {
+    levy:     { name: "Volles Aufgebot", glory: 3, muster: 1.5, text: "Die Lebenden stellen nach jeder Eroberung noch mehr Männer auf." },
+    bells:    { name: "Wache Glocken", glory: 2, text: "Jede Wache ruft sofort, und wer zur Glocke rennt, ist doppelt so schnell." },
+    hallowed: { name: "Geweihte Erde", glory: 2, radius: 2, text: "Um jede Kirche und Kapelle liegt geweihter Boden, in Klöstern reicht er weiter." },
+    lean:     { name: "Magere Ernte", glory: 3, corpses: 0.75, text: "Ein Viertel weniger Leichen aus Kämpfen." },
+    nights:   { name: "Kurze Nächte", glory: 1, from: 23, to: 3, text: "Die Nacht dauert nur noch von 23 bis 3 Uhr." },
+    vengeful: { name: "Rachsüchtige Trupps", glory: 3, radius: 25, chance: 1.5, text: "Trupps ziehen öfter aus und fürchten die Nähe des Lichs nicht mehr." },
+    unhealed: { name: "Kaltes Grab", glory: 2, text: "Das Hügelgrab heilt niemanden. Neue Kraft gibt es nur nach Siegen." },
+    brittle:  { name: "Brüchiges Phylakterium", glory: 4, text: "Fällt der Lich, steht er nicht wieder auf. Er erwacht Tage später im Hügelgrab, und das Heer wartet verwaist am Ort des Kampfes." },
+    hasty:    { name: "Eiliger Orden", glory: 2, era: 1471, startDay: 3, cooldown: 10, text: "Der Orden vom Grabe jagt von Anfang an und gönnt kaum eine Pause." }
+  },
+  // Glory: earned over all campaigns, kept outside the saves. Ranks unlock companions for the start (same strength as the usual ones).
+  glory: {
+    victory: 10, perRound: 5, difficulty: { easy: 0.5, normal: 1, hard: 1.5 }, pantheon: 2, order: 4, name: 2,
+    ranks: [
+      { from: 0,  name: "Namenloser", text: "Niemand schreibt über ihn. Die Pfarrer halten das leere Dorf für ein Werk der Pest." },
+      { from: 6,  name: "Grabherr", escort: "moor", text: "Ein Mönch in Ebstorf notiert am Rand einer Rechnung: „Es gehen wieder welche um, und einer führt sie.“" },
+      { from: 15, name: "Heideschreck", escort: "bows", text: "In Lüneburg singen die Kinder einen Abzählreim. Wer übrig bleibt, ist der Knochenmann." },
+      { from: 30, name: "Totenfürst", escort: "shades", text: "Der Rat von Lübeck lässt ein Bild von ihm malen. Der Maler hat ihn nie gesehen und trifft ihn doch genau." },
+      { from: 50, name: "Herr der grauen Heide", escort: "riders", text: "Kaufleute nehmen den Umweg über See. Auf ihren Karten steht südlich der Elbe nur noch ein Wort: grau." },
+      { from: 80, name: "Geißel des Nordens", escort: "old", text: "Man zählt die Jahre nicht mehr nach Christi Geburt, sondern danach, wie lange er schon schläft." }
+    ],
+    escorts: {
+      usual:  { name: "Ghule und Skelette", army: { ghul: 12, skelett: 8 } },
+      moor:   { name: "Moorgefolge", army: { moorleiche: 5, wasserleiche: 3, zombie: 6 } },
+      bows:   { name: "Schützengefolge", army: { skelett: 14, bogner: 7, knochenschuetze: 3 } },
+      shades: { name: "Schattengefolge", army: { nachzehrer: 5, geist: 3, leichenhund: 5 } },
+      riders: { name: "Reitergefolge", army: { knochenreiter: 7, leichenhund: 9 } },
+      old:    { name: "Altes Gefolge", army: { todesritter: 3, gruftwaechter: 3, skelett: 6 } }
+    }
+  },
+
   // Random encounters while travelling. Every unconquered place the army passes (within
   // passRadius tiles of the road) adds danger; each travel day rolls
   // chance = baseChance + chancePerDanger * danger (capped). The enemies come from the most
   // dangerous place passed; their number grows with the danger. At most one per journey.
   encounters: { baseChance: 0.03, chancePerDanger: 0.04, maxChance: 0.6, passRadius: 30,
-                danger: { VILLAGE: 0.5, 16: 1, 32: 2, 64: 3 }, unitsBase: 8, unitsPerDanger: 6, maxUnits: 64, size: 16 },
+                danger: { VILLAGE: 0.5, 16: 1, 32: 2, 64: 3 }, unitsBase: 8, unitsPerDanger: 6, maxUnits: 64, size: 16,
+                // Strength of an ambush as a share of the army (Muster.fitAmbush); the enemy strikes first, so 0.7 is hard.
+                minShare: 0.35, maxShare: 0.7, maxPerType: 160 },
+
+  // The living arm themselves (Muster): garrison size = base + perConquest x conquered places + perDay x days, at most max.
+  // Towns already have strong garrisons and take only a share of it (bySize).
+  // Difficulty scales the part above 1 (difficulty.*.muster); war parties take raidShare of it.
+  muster: { base: 1.3, perConquest: 0.055, perDay: 0.003, max: 4.5, raidShare: 0.8,
+            calmAfter: 5, calmPerDay: 0.04, calmMin: 0.55,      // quiet weeks: from the 6th day without a conquest men go home again
+            bySize: { 16: 1, 32: 0.45, 64: 0.35 } },
 
   // Buildings in the barrow (from design/data/DT_Buildings.csv, scaled to the game economy:
   // corpses x1.5, bones x60). levels[0] is level 1. A unit needs a building level that

@@ -119,3 +119,20 @@ Durchschnitt über noch laufende Kampagnen; schnelle Sieger fehlen in den späte
 | **Bot:** griff nach Verlusten unterwegs trotzdem an | prüft das Verhältnis bei der Ankunft neu |
 
 Grenzen: Die 1371-Zeile stammt vom Bot vor dieser letzten Bot-Korrektur (Gegenprobe mit 4 Läufen danach: 23 Orte an Tag 60). Der Bot greift nur an, was er schafft, deshalb sind die Siegquoten hoch; aussagekräftiger ist das Tempo. Reihenkämpfe 1471 (vor der `growth`-Senkung): am schwersten Wodan 63 %, Dithmarschen und Wettiner 75 %.
+
+## 9. Aufgebot der Lebenden (28.12.2026)
+
+Kevin: „Das Spiel ist offensichtlich noch zu leicht. Die Zufallskämpfe sind dafür richtig knackig.“ Gemessen (Bot, Mittel, 1371): An Orten war die Armee ab Tag 61 im Mittel 5,4-mal so stark wie die Besatzung, weil Besatzungen nicht mitwuchsen. Hinterhalte wuchsen dagegen mit den Orten am Weg ohne Rücksicht auf die Armee, und dort schlägt der Feind zuerst zu.
+
+| | vorher | nachher |
+|-|-|-|
+| Überlegenheit an Orten, Tag 11–30 / 31–60 / ab 61 (Mittelwert der Mitte) | 3,4 / 3,1 / 5,4 | 1,7 / 0,9 / 1,3 |
+| Rest der Armee in den schwersten 10 % der Kämpfe um Orte, Tag 31–60 | 0,87 | 0,36 |
+| Orte an Tag 60 / 100 | 22 / 32 | 19 / 28 |
+
+(Das Verhältnis zählt den Lich mit Grundwerten; mit seinen Boni ist die Armee stärker. „Nachher“: vier Läufe.)
+
+- **Aufgebot (`muster`):** Besatzung × (1,3 + 5,5 % je erobertem Ort + 0,3 % je Tag), höchstens 4,5. Orte der Größe 32 und 64 bekommen nur 45 bzw. 35 % des Zuschlags, sonst fiel in 100 Tagen keine Stadt mehr. Leicht nimmt die Hälfte, Schwer das 1,3-Fache. Im Ortsfenster „Gerüstet“.
+- **Ruhe:** Fällt fünf Tage kein Ort, gehen täglich 4 % wieder heim, bis 55 % übrig sind. Ohne das kam der Bot nach einer schweren Niederlage kaum wieder hoch.
+- **Hinterhalte:** 35–70 % der eigenen Stärke (Leicht × 0,75, Schwer × 1,2).
+- **1471:** Grundwert 1,05 statt 1,3; ohne Vermächtnis nur die halbe Zusatzstärke (`levyMin`).

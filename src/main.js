@@ -86,9 +86,9 @@ function showIntro() {
   buttons.push({ label: 'Spielstände …', action: () => setTimeout(() => SaveGame.open(true), 0) });
   buttons.push({ label: 'Erwachen', primary: true, keepOpen: true, action: () => Difficulty.choose('Wie schwer soll es werden?', key => { if (Era.data) return Era.go({ action: 'new', era: Era.year, ngLevel: Era.level, difficulty: key }); SaveGame.clear(); startGame(Campaign.create()); Difficulty.set(key, true); Story.on('start').then(() => setTimeout(() => { Narrator.speak('lich', LICH_LINES.awaken, 'awaken');
     Narrator.hint('Klicke auf der Karte ein nahes Dorf an, zum Beispiel Undeloh, und wähle „Hierher ziehen“. Die Farbe links am Ortsnamen zeigt die Gefahr: grün, gelb, rot.', 'start');
-    Narrator.hint('Kamera: W/A/S/D oder Maus an den Rand, rechte Maustaste drehen, Mausrad zoomen. H springt zum Hügelgrab, F3 zeigt das Debug-Fenster.', 'camera'); }, 1200)); }) });
-  if (Era.data) buttons.push({ label: 'Neues Spiel (1371)', keepOpen: true, action: () => Difficulty.choose('Neues Spiel: Wie schwer?', key => newGame(key)) });
-  else if (Era.finished() && Era.later()) buttons.push({ label: `Feldzug ${Era.later()}`, keepOpen: true, action: () => Difficulty.choose(`${Era.later()}: Wie schwer?`, key => Era.go({ action: 'new', era: Era.later(), ngLevel: 1, difficulty: key })) });
+    Narrator.hint('Kamera: W/A/S/D oder Maus an den Rand, rechte Maustaste drehen, Mausrad zoomen. H springt zum Hügelgrab, F3 zeigt das Debug-Fenster.', 'camera'); }, 1200)); }, null, Era.year) });
+  if (Era.data) buttons.push({ label: 'Neues Spiel (1371)', keepOpen: true, action: () => Difficulty.choose('Neues Spiel: Wie schwer?', key => newGame(key), null, Era.BASE) });
+  else if (Era.finished() && Era.later()) buttons.push({ label: `Feldzug ${Era.later()}`, keepOpen: true, action: () => Difficulty.choose(`${Era.later()}: Wie schwer?`, key => Era.go({ action: 'new', era: Era.later(), ngLevel: 1, difficulty: key }), null, Era.later()) });
   UI.modal(`${Art.window('erwachen')}<h2>Harmbringer</h2>
     ${Era.data ? Era.data.introText : `<p>Mai 1371. Unter dem Wilseder Berg, in einem Hügelgrab aus der Bronzezeit, öffnet ein Toter die Augen.
     Dreitausend Jahre lag der Lich unter einem Bann, nun ist er zerrissen. Wer ihn dort begrub, weiß er nicht mehr. Noch nicht.</p>
@@ -135,6 +135,7 @@ async function boot() {
   const nx = Era.pending;
   if (nx && nx.action === 'load') { const c = SaveGame.load(); if (c) return startGame(c); }
   if (nx && nx.action === 'new') {
+    if (nx.setup) Glory.setup = nx.setup;
     SaveGame.clear(); startGame(Campaign.create()); Difficulty.set(nx.difficulty || 'normal', true); Era.grant(game.campaign, nx.legacy); SaveGame.save(); UI.updateHeader(); WorldView.refresh(); UI.selectNode(PHYLACTERY.id);
     return void Story.on('start').then(() => setTimeout(() => Narrator.speak('lich', Era.data ? LICH_LINES.awakenAgain : LICH_LINES.awaken, 'awaken'), 1200));
   }

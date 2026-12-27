@@ -126,7 +126,7 @@ Object.assign(UI, {
   openRest() {
 
     if (game.mode !== 'world') return;
-    const h = Campaign.hour(), opts = [[22, 'Nacht'], [4, 'Morgen'], [10, 'Tag'], [16, 'Abend']].map(([t, n]) => [t, n, (t - h + 24) % 24 || 24]);
+    const h = Campaign.hour(), opts = [[Affliction.night().from, 'Nacht'], [Affliction.night().to, 'Morgen'], [10, 'Tag'], [16, 'Abend']].map(([t, n]) => [t, n, (t - h + 24) % 24 || 24]);
     this.modal(`${Art.banner('rasten')}<h2>Rasten</h2><p class="small">Jetzt: ${Campaign.clockString(game.campaign.dayCount, h)}. Die Armee wartet, die Welt läuft weiter (Trupps, Bauten). Kämpfe beginnen zur Tageszeit der Ankunft – nachts sind die Toten stärker und schwerer zu entdecken.</p>
       <p>${opts.map(([t, n, w]) => `<button data-rest="${w}">bis ${n} (${t} Uhr, ${w} Std.)</button>`).join(' ')} <button data-rest="6">6 Stunden</button></p>`, [{ label: 'Abbrechen', action: () => {} }]);
     document.querySelectorAll('[data-rest]').forEach(b => b.onclick = () => { if (Coop.cmd({ op: 'rest', hours: +b.dataset.rest })) { this.closeModal(); this.toast('Gerastet (der Gastgeber rechnet die Zeit).', 3, false); return; } Campaign.advanceHours(+b.dataset.rest); this.closeModal(); Campaign.healAtPhylactery(); SaveGame.save(); this.updateHeader(); this.renderInfo(); WorldView.refresh(); this.toast(`Gerastet: ${Campaign.clockString(game.campaign.dayCount, Campaign.hour())}.`); });
@@ -194,7 +194,7 @@ Object.assign(UI, {
       <tr><td>Lage</td><td>${raid.holding ? 'Wartet – der Lich ist zu nah' : 'Auf dem Marsch'}</td></tr>
       <tr><td>Abfangen</td><td>${days} ${days === 1 ? 'Tag' : 'Tage'}, danach zurück nach ${esc(here.name)}</td></tr>
       <tr><td>Stärke</td><td>${units}</td></tr></table>
-      <p class="small">Erreicht der Trupp sein Ziel, fällt der Ort an die Lebenden zurück und das tote Land dort hört auf zu wachsen. Ist der Lich in der Nähe (${RAIDS.safeRadius} Felder), wagt sich der Trupp nicht weiter.</p>
+      <p class="small">Erreicht der Trupp sein Ziel, fällt der Ort an die Lebenden zurück und das tote Land dort hört auf zu wachsen. Ist der Lich in der Nähe (${Affliction.safeRadius()} Felder), wagt sich der Trupp nicht weiter.</p>
       <div class="buttons" id="raidButtons"></div>`;
   },
   placeHtml(node, here) {
@@ -225,7 +225,7 @@ Object.assign(UI, {
         <tr><td>Besatzung</td><td>${garrison}${enemy && Campaign.recovery(node) < 1 ? `<br><span class="small">${(c.weakened || {})[node.id] && !(c.retaken || {})[node.id] ? 'Ein Trupp ist ausgezogen, die Besatzung füllt sich auf' : 'Zurückerobert, erholt sich'}: ${Math.round(Campaign.recovery(node) * 100)} % (voll in ${Math.ceil((1 - Campaign.recovery(node)) / (1 - DATA.recovery.startShare) * Campaign.recoveryDays(node))} Tagen)</span>` : ''}${enemy && (c.plundered || {})[node.id] && Object.keys(node.garrison).some(t => DATA.units[t].rank === 'UNIQUE') ? '<br><span class="small">Der Anführer ist gefallen und kehrt nicht zurück.</span>' : ''}</td></tr>
         ${enemy ? `<tr><td>Beute</td><td>${this.rewardText(node)}</td></tr>` : ''}
         ${node.special ? `<tr><td>Besonderheit</td><td>${this.specialText(node)}</td></tr>` : ''}
-        ${Song.infoRow(node)}${Era.infoRow(node)}
+        ${Song.infoRow(node)}${Muster.infoRow(node)}${Era.infoRow(node)}
         ${TrueName.infoRow(node)}
         ${Pantheons.infoRow(node)}
         ${Garrisons.infoRow(node)}

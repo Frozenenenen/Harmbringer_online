@@ -11,7 +11,9 @@ window.HARMBRINGER_ERAS[1471] = {
   // Garrisons: factor on all numbers (leaders excepted), then a share of one type becomes another. minSize: smallest place.
   growth: { VILLAGE: 1.1, WORLDLY: 1.2, CHRISTIAN: 1.15, MYTHIC: 1.1 },
   // The living remember: for every research answer and path step the Lich brings along their garrisons grow and fight better.
-  veterans: { units: 0.012, stats: 0.022 },
+  // Garrisons are bigger from the start (growth), so the levy adds less at the beginning (Muster).
+  muster: { base: 1.05 },
+  veterans: { units: 0.012, stats: 0.022, levyMin: 0.5, levyFull: 25 },
   loopGrowth: 0.2,                       // every further round in the same epoch
   swaps: [
     { from: "armbrust", to: "buechsenschuetze", share: 0.5, minSize: 16 },

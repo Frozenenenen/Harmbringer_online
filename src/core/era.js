@@ -18,6 +18,7 @@ const Era = {
   fits(c) { return (c.era || this.BASE) === this.year && (c.ngLevel || 0) === this.level; },
   later() { return Object.keys(window.HARMBRINGER_ERAS || {}).map(Number).filter(y => y > this.year).sort((a, b) => a - b)[0] || null; },
   apply(E) {
+    Object.assign(DATA.muster, E.muster);
     const D = DATA, by = id => D.nodes.find(n => n.id === id);
     D.map.startDate.year = E.year; D.economy.startResources = { ...E.startResources };
     Object.assign(D.factions, E.factions); Object.assign(D.specials, E.specials); Object.assign(D.artifacts, E.artifacts); Object.assign(D.ancestors, E.ancestors);
@@ -54,6 +55,8 @@ const Era = {
   threatFactor() { return (1 + (this.data ? this.data.press.threatPer * this.pressTowns().length : 0)) * Math.max(0.25, 1 + (Campaign.effects().threatPct || 0)); },
   // How well the living are prepared (share of more men / of better values): grows with what the Lich brought along.
   veterans(key) { const c = game.campaign, V = this.data && this.data.veterans; return V && c ? V[key] * (c.legacyPower ?? (c.legacySkills || 0) * 2) : 0; },
+  // Without a legacy to fear the living levy fewer men.
+  levyShare() { const V = this.data && this.data.veterans, c = game.campaign; return V ? Math.min(1, V.levyMin + (1 - V.levyMin) * (c.legacyPower ?? (c.legacySkills || 0) * 2) / V.levyFull) : 1; },
   desertion() { return this.data ? DATA.upgrades.reduce((s, u) => s + (u.fx && u.fx.desertPct && Upgrades.has(u.id) ? u.fx.desertPct : 0), 0) + Skills.all().reduce((s, k) => s + (k.fx && k.fx.desertPct && Skills.has(k.id) ? k.fx.desertPct : 0), 0) : 0; },
   infoRow(node) {
     if (!this.data) return '';
@@ -79,7 +82,7 @@ const Era = {
     if (L.named && this.data.introNamed) DATA.story.intro.slides[0].text = this.data.introNamed;
   },
   // Restart the page with an order for the next start.
-  go(order) { try { localStorage.setItem(this.NEXT, JSON.stringify(order)); } catch (e) { UI.toast('Der Browser erlaubt kein Speichern, der Zeitsprung geht hier nicht.', 5); return; } location.reload(); },
+  go(order) { if (order.action === 'new') order.setup = Glory.setup; try { localStorage.setItem(this.NEXT, JSON.stringify(order)); } catch (e) { UI.toast('Der Browser erlaubt kein Speichern, der Zeitsprung geht hier nicht.', 5); return; } location.reload(); },
   nextRound(c, difficulty) {
     const era = this.later() || this.year;
     this.go({ action: 'new', era, ngLevel: era === this.year ? this.level + 1 : 1, difficulty, legacy: this.legacy(c) });

@@ -17,7 +17,7 @@ Object.assign(UI, {
     const march = Math.hypot(o.x - a.x, o.z - a.z) < 1e-3 ? 3 : vectorToDirection(o.x - a.x, o.z - a.z);
     const wind = Battle.windAt(node), ang = (x, y) => Math.min((x - y + 6) % 6, (y - x + 6) % 6);
     const warned = (c.threat[node.faction] || 0) >= 50 || Raids.list().some(r => r.faction === node.faction);
-    const h = Campaign.hour(), T = TIMES[Campaign.timeIndex(h)], toNight = (22 - h + 24) % 24;
+    const h = Campaign.hour(), T = TIMES[Campaign.timeIndex(h)], toNight = (Affliction.night().from - h + 24) % 24;
     const cost = d => ang(d, march) * STEALTH.flankHours, upwind = d => ang((d + 3) % 6, wind) >= 2;
     const SHORT = ['N', 'NO', 'SO', 'S', 'SW', 'NW'];
     let sel = march;

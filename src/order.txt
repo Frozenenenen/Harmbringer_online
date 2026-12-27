@@ -17,6 +17,8 @@ world/scene.js
 campaign/campaign.js
 campaign/campaign_army.js
 campaign/campaign_places.js
+campaign/muster.js
+campaign/glory.js
 campaign/pantheons.js
 campaign/raids.js
 campaign/hunter.js

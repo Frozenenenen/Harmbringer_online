@@ -21,6 +21,7 @@ Object.assign(Campaign, {
     let rest = list.filter(t => DATA.units[t].rank !== 'UNIQUE');
     // A fallen pantheon leaves its factions weakened.
     if (Pantheons.fallenFaction(node.faction)) rest = rest.filter((t, i) => (i % 10) < LEY.fallenGarrison * 10);
+    if (!node.encounter) rest = Muster.grow(rest, Muster.factor(node));
     // Fear (1471): some of them would rather go home.
     const flee = node.type === 'MYTHIC' ? 0 : Era.desertion();
     if (flee) rest = rest.filter((t, i) => (i % 20) >= flee * 20);
@@ -52,7 +53,7 @@ Object.assign(Campaign, {
     }
   },
   healAtPhylactery() {
-    if (game.campaign.nodeId !== PHYLACTERY.id) return;
+    if (game.campaign.nodeId !== PHYLACTERY.id || Affliction.on('unhealed')) return;
     for (const u of game.campaign.army) u.hp = DATA.units[u.type].hp;
   },
   addResources(res) {

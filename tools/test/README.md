@@ -26,3 +26,5 @@ Fehler erkennt man an Zeilen mit `pageerror`, `TypeError`, `is not defined` am E
 - `song.js` – Lied der Sieben: `node tools/test/song.js flow` prüft Erbinnen, Zeugin und Szenen; `… brocken [Verhältnis] [Kämpfe] [Strophen 1,7]` misst den Endkampf.
 - `campaign.js` – Kampagnen-Bot: baut, forscht, lernt Pfade, rekrutiert, reist und greift an; Kämpfe spielt die Automatik (ohne Schleichen, ohne menschliches Geschick – eher zu vorsichtig als zu günstig).
   `node tools/test/campaign.js <gemischt|masse|klasse|schatten|eile|bollwerk|hexerei> [Tage 150] [Mindestverhältnis 1.0] [Saat 1] [easy|normal|hard] [1371|1471] [voll|halb|leer]` – in 1471 auch `pulver` und `legende`; das letzte Wort ist das mitgebrachte Vermächtnis. 150 Tage dauern 20–60 s.
+
+- `glory.js` – Heimsuchungen (Auswahl, Wirkung), Ruhm, Startgefolge, wachsende Besatzungen, Größe der Hinterhalte. Mit Ordner als Argument auch Bilder der Fenster.

@@ -289,7 +289,9 @@
   .nodeLabel.village { font-size: 12px; padding: 0 4px; }
   .nodeLabel.unknown { color: #555; background: rgba(200,200,200,.7); }
   .nodeLabel.faded { opacity: .72; }
-  .diffCards { display: flex; gap: 10px; } .diffCard { flex: 1; text-align: left; padding: 10px 12px; margin: 0; white-space: normal; line-height: 1.35; } .diffCard b { display: block; font-size: 19px; margin-bottom: 4px; }
+  .setup { margin: 8px 0; } .setup summary { cursor: pointer; } .setupList { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 8px 0; } .setupList label { display: flex; gap: 8px; align-items: flex-start; line-height: 1.3; }
+  #setupEscort { max-width: 100%; font: inherit; } @media (max-width: 760px) { .setupList { grid-template-columns: 1fr; } }
+  .diffCards { display: flex; gap: 10px; } .diffCard { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; text-align: left; padding: 10px 12px; margin: 0; white-space: normal; line-height: 1.35; } .diffCard b { display: block; font-size: 19px; margin-bottom: 4px; }
   .diffCard span { font-size: 13px; } .diffCard.on { border: 2px solid #c9a227; background: rgba(201,162,39,.14); } @media (max-width: 760px) { .diffCards { flex-direction: column; } }
   .doctrine { font-size: 14px; margin: 2px 0 4px; cursor: help; } .doctrine .small { font-size: 12px; }
   .nodeLabel.selected { outline: 2px solid var(--gold); }
@@ -381,8 +383,8 @@
 <!-- ?v=… forces browsers (GitHub Pages caches 10 min) to load data that matches this index.html.
      tools/make_version.py sets it from the content of each file. -->
 <script src="data/heightmap.js?v=deba3fbd"></script>
-<script src="data/world_data.js?v=09546e18"></script>
-<script src="data/era_1471.js?v=3598bd8c"></script>
+<script src="data/world_data.js?v=98d0e5f4"></script>
+<script src="data/era_1471.js?v=887c7cda"></script>
 <script src="data/world_objects.js?v=f28c883f"></script>
 <script src="data/world_models.js?v=e61cbe7c"></script>
 <script src="data/ground_textures.js?v=13235cc0"></script>
@@ -429,6 +431,7 @@
     <button id="btnHelp" title="Steuerung und Tastenkürzel">Tastenkürzel</button>
     <button id="btnCoop" title="Koop-Kampagne zu zweit: eröffnen oder beitreten">Koop-Spiel</button>
     <button id="btnDebugMenu" title="Debug-Fenster (F3)">Debug</button>
+    <button id="btnGlory" title="Ruhm über alle Feldzüge, Ränge, aktive Heimsuchungen">Ruhm</button>
     <button id="btnDifficulty" title="Schwierigkeit ändern (gilt ab dem nächsten Kampf)">Schwierigkeit: Mittel</button>
     <button id="btnNewGame" title="Spielstand löschen und neu beginnen">Neues Spiel</button>
   </div>
@@ -533,6 +536,7 @@ const Era = {
   fits(c) { return (c.era || this.BASE) === this.year && (c.ngLevel || 0) === this.level; },
   later() { return Object.keys(window.HARMBRINGER_ERAS || {}).map(Number).filter(y => y > this.year).sort((a, b) => a - b)[0] || null; },
   apply(E) {
+    Object.assign(DATA.muster, E.muster);
     const D = DATA, by = id => D.nodes.find(n => n.id === id);
     D.map.startDate.year = E.year; D.economy.startResources = { ...E.startResources };
     Object.assign(D.factions, E.factions); Object.assign(D.specials, E.specials); Object.assign(D.artifacts, E.artifacts); Object.assign(D.ancestors, E.ancestors);
@@ -569,6 +573,8 @@ const Era = {
   threatFactor() { return (1 + (this.data ? this.data.press.threatPer * this.pressTowns().length : 0)) * Math.max(0.25, 1 + (Campaign.effects().threatPct || 0)); },
   // How well the living are prepared (share of more men / of better values): grows with what the Lich brought along.
   veterans(key) { const c = game.campaign, V = this.data && this.data.veterans; return V && c ? V[key] * (c.legacyPower ?? (c.legacySkills || 0) * 2) : 0; },
+  // Without a legacy to fear the living levy fewer men.
+  levyShare() { const V = this.data && this.data.veterans, c = game.campaign; return V ? Math.min(1, V.levyMin + (1 - V.levyMin) * (c.legacyPower ?? (c.legacySkills || 0) * 2) / V.levyFull) : 1; },
   desertion() { return this.data ? DATA.upgrades.reduce((s, u) => s + (u.fx && u.fx.desertPct && Upgrades.has(u.id) ? u.fx.desertPct : 0), 0) + Skills.all().reduce((s, k) => s + (k.fx && k.fx.desertPct && Skills.has(k.id) ? k.fx.desertPct : 0), 0) : 0; },
   infoRow(node) {
     if (!this.data) return '';
@@ -594,7 +600,7 @@ const Era = {
     if (L.named && this.data.introNamed) DATA.story.intro.slides[0].text = this.data.introNamed;
   },
   // Restart the page with an order for the next start.
-  go(order) { try { localStorage.setItem(this.NEXT, JSON.stringify(order)); } catch (e) { UI.toast('Der Browser erlaubt kein Speichern, der Zeitsprung geht hier nicht.', 5); return; } location.reload(); },
+  go(order) { if (order.action === 'new') order.setup = Glory.setup; try { localStorage.setItem(this.NEXT, JSON.stringify(order)); } catch (e) { UI.toast('Der Browser erlaubt kein Speichern, der Zeitsprung geht hier nicht.', 5); return; } location.reload(); },
   nextRound(c, difficulty) {
     const era = this.later() || this.year;
     this.go({ action: 'new', era, ngLevel: era === this.year ? this.level + 1 : 1, difficulty, legacy: this.legacy(c) });
@@ -609,7 +615,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 264, "date": "2026-12-27", "changes": [{"date": "27.12. 23:29", "text": "Balance 1471: Lebende staerker je Vermaechtnis, Orden jagt haeufiger, Automatik bricht Tore, Bot kennt 1471"}, {"date": "27.12. 22:25", "text": "1471: alle Ortsbilder eingebaut"}, {"date": "27.12. 20:54", "text": "1471: 234 weitere Ortsbilder"}, {"date": "27.12. 16:47", "text": "1471: 249 weitere Ortsbilder, Zinnfiguren für Leichenmörser und Feldschlange"}, {"date": "27.12. 14:56", "text": "Umbau: Quellcode in src/ aufgeteilt, gemeinsamer Testlauf, Ortsfenster nach dem Start sofort bekannt"}, {"date": "27.12. 13:30", "text": "1471: 219 Ortsbilder, Einheiten- und Gebäudebilder, acht Zinnfiguren"}, {"date": "27.12. 10:52", "text": "Arbeitsstand nachgeführt"}, {"date": "27.12. 10:52", "text": "1471: Symbole, Wappen, Artefakte und Pappfiguren der neuen Einheiten"}, {"date": "27.12. 10:46", "text": "New Game+ 1471 spielbar: 15 neue Orte, Orden vom Grabe, Büchsen und Spieße, neue Forschung, Gebäude und Pfade"}, {"date": "27.12. 07:11", "text": "66 weitere Ortsbilder neu, 32 Bilder zur Geschichte von 1471 (New Game+)"}, {"date": "27.12. 05:24", "text": "Alle 535 Story-Bilder neu"}, {"date": "27.12. 05:19", "text": "326 weitere neue Story-Bilder"}]};
+const BUILD = {"version": 265, "date": "2026-12-27", "changes": [{"date": "27.12. 23:45", "text": "Lebende ruesten mit jeder Eroberung auf, Hinterhalte passen zur Armee, Heimsuchungen und Ruhm"}, {"date": "27.12. 23:31", "text": "Balance 1471: Lebende staerker je Vermaechtnis, Orden jagt haeufiger, Automatik bricht Tore, Bot kennt 1471"}, {"date": "27.12. 22:25", "text": "1471: alle Ortsbilder eingebaut"}, {"date": "27.12. 20:54", "text": "1471: 234 weitere Ortsbilder"}, {"date": "27.12. 16:47", "text": "1471: 249 weitere Ortsbilder, Zinnfiguren für Leichenmörser und Feldschlange"}, {"date": "27.12. 14:56", "text": "Umbau: Quellcode in src/ aufgeteilt, gemeinsamer Testlauf, Ortsfenster nach dem Start sofort bekannt"}, {"date": "27.12. 13:30", "text": "1471: 219 Ortsbilder, Einheiten- und Gebäudebilder, acht Zinnfiguren"}, {"date": "27.12. 10:52", "text": "Arbeitsstand nachgeführt"}, {"date": "27.12. 10:52", "text": "1471: Symbole, Wappen, Artefakte und Pappfiguren der neuen Einheiten"}, {"date": "27.12. 10:46", "text": "New Game+ 1471 spielbar: 15 neue Orte, Orden vom Grabe, Büchsen und Spieße, neue Forschung, Gebäude und Pfade"}, {"date": "27.12. 07:11", "text": "66 weitere Ortsbilder neu, 32 Bilder zur Geschichte von 1471 (New Game+)"}, {"date": "27.12. 05:24", "text": "Alle 535 Story-Bilder neu"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -2035,8 +2041,8 @@ const Campaign = {
     const garrison = {};
     for (const [t, n] of pool) garrison[t] = Math.max(1, Math.round(total * n / sum));
     const name = src ? `Hinterhalt bei ${src.name}` : 'Überfall auf der Straße';
-    return { id: 'encounter', name, q, r, type: 'ENCOUNTER', faction, size: E.size, garrison, encounter: true,
-      desc: `${passed.length} unbesiegte Orte passiert.` };
+    return Muster.fitAmbush({ id: 'encounter', name, q, r, type: 'ENCOUNTER', faction, size: E.size, garrison, encounter: true,
+      desc: `${passed.length} unbesiegte Orte passiert.` });
   },
   // Special places the undead own (for income, buffs and the inventory screen).
   ownedSpecials() { return DATA.nodes.filter(n => n.special && this.isConquered(n)); },
@@ -2116,7 +2122,7 @@ Object.assign(Campaign, {
     while (c.hour >= 24) { c.hour -= 24; this.passDays(1); }
   },
   // Time of day index into TIMES for an hour: night 22-4, morning 4-10, day 10-16, evening 16-22.
-  timeIndex(hour) { return hour >= 22 || hour < 4 ? 0 : hour < 10 ? 1 : hour < 16 ? 2 : 3; },
+  timeIndex(hour) { const N = Affliction.night(); return hour >= N.from || hour < N.to ? 0 : hour < 10 ? 1 : hour < 16 ? 2 : 3; },
   clockString(dayCount, hour) { return `${this.dateString(dayCount)}, ${hour} Uhr (${TIMES[this.timeIndex(hour)].name})`; },
   // When and at what time of day the army would arrive.
   arrivalText(hours) {
@@ -2149,6 +2155,7 @@ Object.assign(Campaign, {
     let rest = list.filter(t => DATA.units[t].rank !== 'UNIQUE');
     // A fallen pantheon leaves its factions weakened.
     if (Pantheons.fallenFaction(node.faction)) rest = rest.filter((t, i) => (i % 10) < LEY.fallenGarrison * 10);
+    if (!node.encounter) rest = Muster.grow(rest, Muster.factor(node));
     // Fear (1471): some of them would rather go home.
     const flee = node.type === 'MYTHIC' ? 0 : Era.desertion();
     if (flee) rest = rest.filter((t, i) => (i % 20) >= flee * 20);
@@ -2180,7 +2187,7 @@ Object.assign(Campaign, {
     }
   },
   healAtPhylactery() {
-    if (game.campaign.nodeId !== PHYLACTERY.id) return;
+    if (game.campaign.nodeId !== PHYLACTERY.id || Affliction.on('unhealed')) return;
     for (const u of game.campaign.army) u.hp = DATA.units[u.type].hp;
   },
   addResources(res) {
@@ -2188,6 +2195,162 @@ Object.assign(Campaign, {
     if (res.knowledge) Knowledge.discover();
   },
 });
+// ##### src/campaign/muster.js #####
+// The living arm themselves: garrisons grow with every place the Lich takes (and slowly with time),
+// so a growing army keeps meeting resistance. Ambushes are sized to the army instead of growing without limit.
+const Muster = {
+  // Garrison size as a multiple of the hand-written values.
+  factor(node) {
+    const c = game.campaign, M = DATA.muster; if (!c || !M) return 1;
+    const won = DATA.nodes.filter(n => Campaign.isConquered(n)).length;
+    const levy = Affliction.on('levy');
+    return 1 + (Math.min(M.max, M.base + M.perConquest * won + M.perDay * c.dayCount) - 1) * (DIFF().muster ?? 1) * (levy ? levy.muster : 1) * this.calm() * Era.levyShare() * ((node && M.bySize[node.size]) || 1);
+  },
+  // Share of the levy still under arms: weeks without a conquest send men home, so a beaten army can recover.
+  quietDays() { const c = game.campaign; return c.dayCount - Math.max(0, ...Object.values(c.conqueredDay || {})); },
+  calm() { const M = DATA.muster; return Math.max(M.calmMin, 1 - M.calmPerDay * Math.max(0, this.quietDays() - M.calmAfter)); },
+  // Applies the factor to a list of unit types (leaders excluded by the caller).
+  grow(list, f) {
+    if (f <= 1) return list;
+    const counts = {}; for (const t of list) counts[t] = (counts[t] || 0) + 1;
+    return Object.entries(counts).flatMap(([t, n]) => Array(Math.round(n * f)).fill(t));
+  },
+  // War parties grow half as fast, or no place far from the army could ever be held.
+  raidFactor() { return 1 + (this.factor(NODE_BY_ID.lueneburg) - 1) * DATA.muster.raidShare; },
+  // Sizes an ambush so that its strength stays between two shares of the army on the road.
+  fitAmbush(node) {
+    const E = DATA.encounters, own = Campaign.ownStrength(), k = Campaign.foeStrength(node) / Math.max(1, own), d = DIFF().ambushSize || 1;
+    const want = Math.min(E.maxShare * d, Math.max(E.minShare * d, k)); if (Math.abs(want - k) < 0.01) return node;
+    for (const t of Object.keys(node.garrison)) node.garrison[t] = Math.max(1, Math.min(E.maxPerType, Math.round(node.garrison[t] * want / k)));
+    // Many single fighters can still be too much for a tiny army: drop the rarest types.
+    const types = Object.keys(node.garrison).sort((a, b) => node.garrison[b] - node.garrison[a]);
+    while (types.length > 1 && Campaign.foeStrength(node) > own * want * 1.15) delete node.garrison[types.pop()];
+    return node;
+  },
+  infoRow(node) {
+    const f = this.factor(node); if (!Campaign.isEnemy(node) || node.encounter || f < 1.05) return '';
+    return `<tr><td>Gerüstet</td><td>Besatzung ${Math.round((f - 1) * 100)} % größer. Mit jedem Ort, den der Lich nimmt, stellen die Lebenden mehr Männer auf.${this.calm() < 1 ? ` Seit ${this.quietDays()} Tagen fiel kein Ort mehr, die ersten gehen wieder heim.` : ' Bleibt es länger ruhig, gehen viele wieder heim.'}</td></tr>`;
+  },
+};
+// ##### src/campaign/glory.js #####
+// Glory and afflictions. Afflictions are extra rules chosen when a campaign starts (c.afflictions);
+// glory is earned across all campaigns and kept in its own profile (localStorage 'harmbringer_meta').
+const Affliction = {
+  list() { return (game.campaign && game.campaign.afflictions) || []; },
+  // The data of an active affliction or null.
+  on(id) { return this.list().includes(id) ? DATA.afflictions[id] : null; },
+  available(year = Era.year) { return Object.entries(DATA.afflictions).filter(([, a]) => !a.era || a.era <= year); },
+  valid(list) { return [...new Set(Array.isArray(list) ? list : [])].filter(id => typeof id === 'string' && Object.hasOwn(DATA.afflictions, id)); },
+  glory(list = this.list()) { return this.valid(list).reduce((s, id) => s + DATA.afflictions[id].glory, 0); },
+  // Difficulty rules with the afflictions laid over them (see DIFF).
+  over(D) { return this.on('bells') ? { ...D, watch: { ...D.watch, shoutNow: 'all', bell: true } } : D; },
+  // Hours in which the night begins and ends on the map.
+  night() { const a = this.on('nights'); return a ? { from: a.from, to: a.to } : { from: 22, to: 4 }; },
+  // How close the army has to be to keep a war party at bay.
+  safeRadius() { const a = this.on('vengeful'); return a ? a.radius : RAIDS.safeRadius; },
+  // Brittle phylactery: the Lich fell and does not rise with the others. He wakes in the barrow, the army waits.
+  leaveBehind(b, c) {
+    if (!this.on('brittle') || b.expedition || c.army.some(u => u.type === 'lich')) return '';
+    const place = Campaign.armyNode(), days = Base.lichDeathDays(), rest = c.army;
+    if (rest.length) Stranded.add(place, rest);
+    c.army = [{ type: 'lich', hp: DATA.units.lich.hp }]; c.travel = null; c.nodeId = PHYLACTERY.id; c.prevNodeId = null;
+    Story.on('lichDeath'); Campaign.advanceDays(days);
+    return `<p class="bad"><b>Der Lich ist gefallen</b> und steht nicht wieder auf. ${days} ${days === 1 ? 'Tag' : 'Tage'} später erwacht er im Hügelgrab. ${rest.length ? `${rest.length} Untote warten bei ${esc(place.name)} auf ihn.` : ''}</p>`;
+  }
+};
+const Glory = {
+  KEY: 'harmbringer_meta', setup: { afflictions: [], escort: 'usual' },
+  // Profile: { runs: { id: { year, level, difficulty, days, won, afflictions, got: { reason: points } } } }
+  clean(raw) {
+    const P = { runs: {} };
+    for (const [id, r] of Object.entries((raw && raw.runs) || {}).slice(-200)) {
+      if (!/^[a-z0-9]{4,24}$/.test(id) || !r || typeof r.got !== 'object') continue;
+      const got = {}; for (const [k, v] of Object.entries(r.got || {})) if (/^[a-zA-Z_]{1,40}$/.test(k) && Number.isFinite(+v)) got[k] = Math.max(0, Math.min(200, Math.round(+v)));
+      P.runs[id] = { year: Math.round(+r.year) || 1371, level: Math.round(+r.level) || 0, difficulty: DATA.difficulty[r.difficulty] ? r.difficulty : 'normal', days: Math.round(+r.days) || 0, won: !!r.won, afflictions: Affliction.valid(r.afflictions), got };
+    }
+    return P;
+  },
+  read() { return this.clean(Era.read(this.KEY)); },
+  write(P) { try { localStorage.setItem(this.KEY, JSON.stringify(P)); } catch (e) { /* storage blocked */ } },
+  // A profile from a save file: keep the better value of every entry.
+  merge(raw) {
+    const P = this.read();
+    for (const [id, r] of Object.entries(this.clean(raw).runs)) {
+      const o = P.runs[id]; if (!o) { P.runs[id] = r; continue; }
+      for (const [k, v] of Object.entries(r.got)) o.got[k] = Math.max(o.got[k] || 0, v);
+      o.won = o.won || r.won; o.days = Math.max(o.days, r.days);
+    }
+    this.write(P);
+  },
+  sum(r) { return Object.values(r.got).reduce((a, b) => a + b, 0); },
+  total(P = this.read()) { return Object.values(P.runs).reduce((s, r) => s + this.sum(r), 0); },
+  rank(n = this.total()) { return DATA.glory.ranks.filter(r => n >= r.from).pop(); },
+  escorts(n = this.total()) { return ['usual', ...DATA.glory.ranks.filter(r => r.escort && n >= r.from).map(r => r.escort)]; },
+  // Called for every new campaign (Difficulty.set with fresh): writes the chosen rules into it.
+  begin(c) {
+    const S = this.setup, E = DATA.glory.escorts;
+    c.runId = Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+    c.afflictions = Affliction.valid(S.afflictions).filter(id => !DATA.afflictions[id].era || DATA.afflictions[id].era <= Era.year);
+    if (S.escort !== 'usual' && Object.hasOwn(E, S.escort) && this.escorts().includes(S.escort)) {
+      c.army = ['lich', ...Object.entries(E[S.escort].army).flatMap(([t, n]) => Array(n).fill(t))].map(type => ({ type, hp: DATA.units[type].hp }));
+    }
+    this.setup = { afflictions: [], escort: 'usual' };
+  },
+  // The easiest level a campaign was ever played on counts for its glory.
+  noteDifficulty(c, key) { const o = Object.keys(DATA.difficulty); if (!c.easiest || o.indexOf(key) < o.indexOf(c.easiest)) c.easiest = key; },
+  // Points for a deed, once per campaign. Loading an older save and doing it again gives nothing new.
+  earn(reason, points, text) {
+    const c = game.campaign; if (!c || Coop.role === 'guest' || points <= 0) return 0;
+    c.runId = c.runId || Date.now().toString(36);
+    const P = this.read(), before = this.total(P), r = P.runs[c.runId] = P.runs[c.runId] || { got: {} };
+    const had = r.got[reason] || 0; r.got[reason] = Math.max(had, points);
+    Object.assign(r, { year: Era.year, level: Era.level, difficulty: c.easiest || Difficulty.key(), days: c.dayCount, won: !!(r.won || c.won), afflictions: this.valid(c) });
+    this.write(P);
+    const gain = r.got[reason] - had, now = before + gain, R = this.rank(now);
+    if (gain) UI.news(`Ruhm +${gain}: ${text}`, 'world');
+    if (gain && R !== this.rank(before)) UI.toast(`Neuer Rang: ${R.name}.${R.escort ? ` Freigeschaltet fürs nächste Spiel: ${DATA.glory.escorts[R.escort].name}.` : ''}`, 8, 'world');
+    return gain;
+  },
+  valid(c) { return Affliction.valid(c.afflictions); },
+  // Deeds are read from the state of the campaign, so no other rule has to report them.
+  check() {
+    const c = game.campaign, G = DATA.glory; if (!c) return;
+    for (const pid of Object.keys(DATA.pantheons)) if (Pantheons.assimilated(pid)) this.earn('pantheon_' + pid, G.pantheon, `${DATA.pantheons[pid].name} gehört dem Lich.`);
+    const H = Hunter.def(); if (H && Campaign.isConquered(NODE_BY_ID[H.seat])) this.earn('order', G.order, 'Der Orden vom Grabe ist zerschlagen.');
+    if (TrueName.complete() && !c.nameKnown) this.earn('name', G.name, 'Der Lich kennt seinen Namen wieder.');
+  },
+  victoryPoints(c) {
+    const G = DATA.glory; return Math.round((G.victory + G.perRound * Era.level + Affliction.glory(c.afflictions || [])) * (G.difficulty[c.easiest || Difficulty.key()] || 1));
+  },
+  victory() { const c = game.campaign, n = this.victoryPoints(c); this.check(); this.earn('victory', n, 'Der Brocken ist gefallen.'); return n; },
+  // ---- windows --------------------------------------------------------------------------------
+  // Choices above the difficulty cards of a new game.
+  setupHtml(year) {
+    this.setup = { afflictions: [], escort: 'usual' };
+    const E = DATA.glory.escorts, mine = this.escorts(), army = a => Object.entries(a).map(([t, n]) => `${n} ${esc(DATA.units[t].name)}`).join(', ');
+    return `<details class="setup"><summary><b>Heimsuchungen</b> <span id="setupGlory" class="small">freiwillige Erschwernisse für mehr Ruhm</span></summary><div class="setupList">
+      ${Affliction.available(year).map(([id, a]) => `<label><input type="checkbox" data-aff="${id}"> <span><b>${esc(a.name)}</b> +${a.glory}<br><span class="small">${esc(a.text)}</span></span></label>`).join('')}</div></details>
+      ${mine.length > 1 ? `<p><label><b>Gefolge beim Erwachen</b> <select id="setupEscort">${mine.map(k => `<option value="${k}">${esc(E[k].name)}: ${army(E[k].army)}</option>`).join('')}</select></label></p>` : ''}`;
+  },
+  bindSetup() {
+    document.querySelectorAll('#modalBody [data-aff]').forEach(x => x.onchange = () => {
+      this.setup.afflictions = [...document.querySelectorAll('#modalBody [data-aff]:checked')].map(y => y.dataset.aff);
+      $('setupGlory').textContent = this.setup.afflictions.length ? `${this.setup.afflictions.length} gewählt, Ruhm beim Sieg +${Affliction.glory(this.setup.afflictions)}` : 'freiwillige Erschwernisse für mehr Ruhm';
+    });
+    const s = $('setupEscort'); if (s) s.onchange = () => { this.setup.escort = s.value; };
+  },
+  open() {
+    const P = this.read(), n = this.total(P), R = DATA.glory.ranks, now = this.rank(n), next = R.find(r => r.from > n), on = Affliction.list(), c = game.campaign;
+    const runs = Object.values(P.runs).filter(r => this.sum(r)).reverse().slice(0, 12);
+    UI.modal(`<h2>Ruhm: ${n}</h2><p><b>${esc(now.name)}.</b> ${esc(now.text)}</p>
+      ${next ? `<p class="small">Nächster Rang bei ${next.from}: ${esc(next.name)}.</p>` : ''}
+      <h3>In diesem Feldzug</h3><p>${on.length ? on.map(id => `<b>${esc(DATA.afflictions[id].name)}</b>: ${esc(DATA.afflictions[id].text)}`).join('<br>') : 'Keine Heimsuchungen. Sie werden beim Start eines neuen Spiels gewählt.'}</p>
+      <p class="small">Der Sieg am Brocken bringt ${this.victoryPoints(c)} Ruhm, jedes ganz eroberte Pantheon ${DATA.glory.pantheon}, sein vollständiger Name ${DATA.glory.name}${Hunter.def() ? `, der Fall des Ordens ${DATA.glory.order}` : ''}. Beim Sieg zählt die leichteste Stufe, auf der gespielt wurde.</p>
+      <h3>Freigeschaltet</h3><p>${R.filter(r => r.escort).map(r => `<span class="${n >= r.from ? '' : 'small'}">${r.from}: ${n >= r.from ? `<b>${esc(DATA.glory.escorts[r.escort].name)}</b> beim Erwachen` : 'noch verschlossen'}</span>`).join('<br>')}</p>
+      ${runs.length ? `<h3>Feldzüge</h3><table>${runs.map(r => `<tr><td>${r.year}${r.level > 1 ? `, Runde ${r.level}` : ''}, ${esc(DATA.difficulty[r.difficulty].name)}</td><td>${r.won ? 'Sieg' : 'offen'}, Tag ${r.days}${r.afflictions.length ? `, ${r.afflictions.length} Heimsuchungen` : ''}</td><td><b>+${this.sum(r)}</b></td></tr>`).join('')}</table>` : ''}`,
+      [{ label: 'Schließen', primary: true }]);
+  }
+};
 // ##### src/campaign/pantheons.js #####
 // =============================================================================
 // Pantheons and ley lines (DATA.pantheons, DATA.ley)
@@ -2279,7 +2442,7 @@ const RAIDS = DATA.raids;
 const Raids = {
   list() { const c = game.campaign; return c ? (c.raids = c.raids || []) : []; },
   get(id) { return this.list().find(p => p.id === id); },
-  armyNear(q, r) { return Expeditions.armyNodes().some(a => hexDistance(Math.round(q), Math.round(r), a.q, a.r) <= RAIDS.safeRadius); },
+  armyNear(q, r) { return Expeditions.armyNodes().some(a => hexDistance(Math.round(q), Math.round(r), a.q, a.r) <= Affliction.safeRadius()); },
   targeted() { return new Set(this.list().map(p => p.targetId)); },
   // Best target for a party at (q, r): the nearest conquered place within range that the army does not guard.
   pickTarget(q, r, taken, region = null, strength = 0) {
@@ -2334,9 +2497,9 @@ const Raids = {
       if (Campaign.owner(o) !== o.faction || list.some(p => p.originId === o.id) || Pantheons.fallenFaction(o.faction)) continue;
       if (c.raidFactionDay[o.faction] !== undefined && c.dayCount - c.raidFactionDay[o.faction] < RAIDS.factionCooldown) continue;
       if (Campaign.recovery(o) < 1) continue;                    // only places at full strength send troops
-      const chance = (pid ? RAIDS.mythicChance : RAIDS.chanceBase + RAIDS.chancePerThreat * (c.threat[o.faction] || 0)) * (alliance && !pid ? 2 : 1) * Doctrine.raid(o.faction, 'chance');
+      const chance = (pid ? RAIDS.mythicChance : RAIDS.chanceBase + RAIDS.chancePerThreat * (c.threat[o.faction] || 0)) * (alliance && !pid ? 2 : 1) * Doctrine.raid(o.faction, 'chance') * (Affliction.on('vengeful') ? DATA.afflictions.vengeful.chance : 1);
       if (Math.random() >= chance) continue;
-      const t = this.pickTarget(o.q, o.r, taken, pid || null, Campaign.strength(Object.entries(o.garrison).filter(([u]) => DATA.units[u].rank !== 'UNIQUE').flatMap(([u, n]) => Array(Math.round(n * RAIDS.strength)).fill(u))));
+      const t = this.pickTarget(o.q, o.r, taken, pid || null, Campaign.strength(Object.entries(o.garrison).filter(([u]) => DATA.units[u].rank !== 'UNIQUE').flatMap(([u, n]) => Array(Math.round(n * RAIDS.strength * Muster.raidFactor())).fill(u))));
       if (!t) continue;
       taken.add(t.id);
       const p = this.create(o, t); if (pid) p.region = pid;
@@ -2351,7 +2514,7 @@ const Raids = {
   create(o, t) {
     const garrison = {};
     const types = Object.entries(o.garrison).filter(([u]) => DATA.units[u].rank !== 'UNIQUE');
-    const strength = RAIDS.strength * (game.campaign.alliance ? 1.5 : 1) * Doctrine.raid(o.faction, 'strength');
+    const strength = RAIDS.strength * Muster.raidFactor() * (game.campaign.alliance ? 1.5 : 1) * Doctrine.raid(o.faction, 'strength');
     for (const [u, n] of types) { const k = Math.round(n * strength); if (k > 0) garrison[u] = k; }
     let total = Object.values(garrison).reduce((a, b) => a + b, 0);
     if (total < RAIDS.minUnits && types.length) garrison[types[0][0]] = (garrison[types[0][0]] || 0) + RAIDS.minUnits - total;
@@ -2454,7 +2617,7 @@ const Raids = {
 // The Order of the Grave (1471, data: hunter): one party that follows the Lich's army over the map instead of retaking
 // places. It grows with every hunt and ends when the order's castle falls.
 const Hunter = {
-  def() { return Era.data && Era.data.hunter; },
+  def() { const H = Era.data && Era.data.hunter, a = H && Affliction.on('hasty'); return a ? { ...H, startDay: a.startDay, cooldown: a.cooldown } : H; },
   active() { const H = this.def(); return !!H && Campaign.isEnemy(NODE_BY_ID[H.seat]); },
   party() { return Raids.list().find(p => p.hunter); },
   day() {
@@ -2794,21 +2957,24 @@ const GROUP_NAMES = { bone: 'Knochen-Untote', flesh: 'Fleisch-Untote', spirit: '
 // Difficulty (data: difficulty). "normal" is the reference; "easy" switches mechanics off and lets
 // the living fight carelessly, "hard" adds mechanics (relief after the bell, focus fire, archers
 // who fall back, guards who all shout at once). Read through DIFF() everywhere.
-const DIFF = () => DATA.difficulty[(game.campaign && game.campaign.difficulty) || 'normal'] || DATA.difficulty.normal;
+const DIFF = () => Affliction.over(DATA.difficulty[(game.campaign && game.campaign.difficulty) || 'normal'] || DATA.difficulty.normal);
 const Difficulty = {
   key() { return (game.campaign && DATA.difficulty[game.campaign.difficulty]) ? game.campaign.difficulty : 'normal'; },
   // Choose for a campaign; fresh = a new game (start stores follow the level).
   set(key, fresh) {
     const c = game.campaign; if (!c || !DATA.difficulty[key]) return;
     c.difficulty = key;
+    if (fresh) Glory.begin(c);
+    Glory.noteDifficulty(c, key);
     if (fresh) for (const k of Object.keys(c.resources)) c.resources[k] = Math.round((ECON.startResources[k] || 0) * (DATA.difficulty[key].startRes || 1));
     SaveGame.save(); UI.updateHeader();
   },
-  // The three levels as cards; onPick(key) after the choice.
-  choose(title, onPick, current) {
+  // The three levels as cards; onPick(key) after the choice. year: a new game in that epoch, with afflictions to choose.
+  choose(title, onPick, current, year = 0) {
     const cards = Object.entries(DATA.difficulty).map(([k, d]) => `<button class="diffCard ${k === current ? 'on' : ''}" data-diff="${k}"><b>${esc(d.name)}</b><span>${esc(d.text)}</span></button>`).join('');
-    UI.modal(`<h2>${title}</h2><p class="small">Die Stufe ändert nicht nur Werte: Sie bestimmt, wie klug die Lebenden kämpfen und welche Regeln gelten. Sie lässt sich später im Menü ändern (gilt ab dem nächsten Kampf).</p><div class="diffCards">${cards}</div>`,
+    UI.modal(`<h2>${title}</h2><p class="small">Die Stufe ändert nicht nur Werte: Sie bestimmt, wie klug die Lebenden kämpfen und welche Regeln gelten. Sie lässt sich später im Menü ändern (gilt ab dem nächsten Kampf).</p>${year ? Glory.setupHtml(year) : ''}<div class="diffCards">${cards}</div>`,
       current ? [{ label: 'Abbrechen' }] : []);
+    if (year) Glory.bindSetup();
     document.querySelectorAll('#modalBody [data-diff]').forEach(b => b.onclick = () => { UI.closeModal(); onPick(b.dataset.diff); });
   },
   // Hard: some rounds after the bell, relief from the next village arrives at the far edge of the field.
@@ -3396,6 +3562,9 @@ const SaveGame = {
     if (c.research) c.research = { id: c.research.id, daysLeft: Math.max(1, Math.min(30, num(c.research.daysLeft, 1))) };
     if ('explored' in c) c.explored = (Array.isArray(c.explored) ? c.explored : []).slice(0, 6000).map(e => Array.isArray(e) ? [Math.round(num(e[0], 0)), Math.round(num(e[1], 0)), Math.max(1, Math.min(600, Math.round(num(e[2], 1))))] : null).filter(Boolean);
     if (!DATA.difficulty[c.difficulty]) c.difficulty = 'normal';
+    if ('afflictions' in c) c.afflictions = Affliction.valid(c.afflictions);
+    if (c.runId && !/^[a-z0-9]{4,24}$/.test(c.runId)) delete c.runId;
+    if (c.easiest && !DATA.difficulty[c.easiest]) delete c.easiest;
     if ('skills' in c) c.skills = [...new Set((Array.isArray(c.skills) ? c.skills : []).filter(id => Skills.all().some(x => x.id === id)))];
     if (c.buildings && typeof c.buildings === 'object') for (const k of Object.keys(c.buildings)) { if (!DATA.baseBuildings[k]) delete c.buildings[k]; else c.buildings[k] = Math.min(num(c.buildings[k]), DATA.baseBuildings[k].levels.length); }
     if (Array.isArray(c.raids)) c.raids = c.raids.filter(r => r && DATA.factions[r.faction] && NODE_BY_ID[r.targetId] && r.garrison && typeof r.garrison === 'object')
@@ -3444,7 +3613,7 @@ const SaveGame = {
   deleteSlot(i) { try { localStorage.removeItem(this.slotKey(i)); } catch (e) { /* ignore */ } },
   // Download the current campaign as a file (works under file:// too).
   exportFile() {
-    const blob = new Blob([JSON.stringify({ game: 'Harmbringer', version: typeof BUILD !== 'undefined' ? BUILD.version : 0, savedAt: new Date().toISOString(), c: game.campaign })], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ game: 'Harmbringer', version: typeof BUILD !== 'undefined' ? BUILD.version : 0, savedAt: new Date().toISOString(), glory: Glory.read(), c: game.campaign })], { type: 'application/json' });
     const a = document.createElement('a'), c = game.campaign;
     a.href = URL.createObjectURL(blob); a.download = `harmbringer_tag${c.dayCount}.json`;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -3456,6 +3625,7 @@ const SaveGame = {
       try {
         const w = JSON.parse(await f.text()), c = this.parse(JSON.stringify(w.c || w));
         if (!c) throw new Error('bad');
+        if (w.glory) Glory.merge(w.glory);
         UI.closeModal(); if (game.battle) Battle.exit(); startGame(c); UI.toast(`Spielstand geladen: ${this.info(c)}`, 5, false);
       } catch (e) { UI.toast('Diese Datei ist kein Harmbringer-Spielstand.', 3.5, false); }
     };
@@ -4929,7 +5099,7 @@ class Battlefield {
       const count = set.count ?? set.countPer16 * size / 16;
       const fences = set.fences ?? set.fencesPer16 * size / 16;
       this.placeBuildings(set, count, Math.floor(size / 3));
-      if (type === 'CHRISTIAN') this.consecrate(set);
+      if (type === 'CHRISTIAN') this.consecrate(set); else if (Affliction.on('hallowed')) this.hallow();
       this.placeFences(fences);
     }
     if (type === 'MYTHIC') {
@@ -5081,12 +5251,18 @@ class Battlefield {
     }
   }
 
+  // Affliction: a circle of holy ground around the church of every other place.
+  hallow() {
+    for (const h of this.buildings.filter(b => b.key === 'church' || b.key === 'chapel'))
+      for (const t of this.tilesWithin(h.tiles[0].q, h.tiles[0].r, DATA.afflictions.hallowed.radius)) if (!this.isWater(t) && (t.building === null || t.building === h.id)) t.floor = 'HOLY_GROUND';
+  }
+
   // Christian places: holy ground around the church, graveyard next to it.
   consecrate(set) {
     const church = this.buildings.find(b => b.key === set.first);
     if (!church) return;
-    const c0 = church.tiles[0], holy = new Set();
-    for (const t of this.tilesWithin(c0.q, c0.r, set.holyRadius)) {
+    const c0 = church.tiles[0], holy = new Set(), wide = Affliction.on('hallowed');
+    for (const t of this.tilesWithin(c0.q, c0.r, set.holyRadius + (wide ? wide.radius : 0))) {
       if (this.isWater(t) || (t.building !== null && t.building !== church.id)) continue;
       t.floor = 'HOLY_GROUND'; holy.add(t);
     }
@@ -6273,7 +6449,7 @@ const Alarm = {
   async runToBell(e) {
     const b = game.battle, f = b.field, spot = e.bellAt;
     if (!spot || b.bell) return false;
-    if (hexDistance(e.q, e.r, spot.q, spot.r) > 0 && !(await this.walk(e, spot, moveOf(e)))) { b.bellRunner = null; e.bellAt = null; BattleView.updateHp(e); return false; }
+    if (hexDistance(e.q, e.r, spot.q, spot.r) > 0 && !(await this.walk(e, spot, moveOf(e) * (Affliction.on('bells') ? 2 : 1)))) { b.bellRunner = null; e.bellAt = null; BattleView.updateHp(e); return false; }
     if (game.battle !== b || !e.alive) return true;
     if (hexDistance(e.q, e.r, spot.q, spot.r) === 0) {
       b.bell = true; b.bellRunner = null; e.bellAt = null;
@@ -7330,7 +7506,7 @@ Object.assign(Battle, {
   // Fallen leaders stand up again with half of their life when the battle is over and at least one
   // of their undead is left (victory or retreat). Returns campaign entries for the army.
   risen(left) {
-    const b = game.battle, list = b.fallenLeaders || [];
+    const b = game.battle, list = (b.fallenLeaders || []).filter(f => f.type !== 'lich' || !Affliction.on('brittle') || b.node.finale);
     if (!list.length || !left.length) return [];
     return list.flatMap(f => Array.from({ length: f.n }, () => ({ type: f.type, hp: Math.max(1, Math.round(DATA.units[f.type].hp * 0.5)) })));
   },
@@ -7417,6 +7593,7 @@ Object.assign(Battle, {
       const risen = this.risen(c.army);
       if (risen.length) { c.army = [...risen, ...c.army]; html += this.risenText(risen); }
     } else html = this.leaveField(result, b, c, node);
+    html += Affliction.leaveBehind(b, c);
     if (c.march && result !== 'victory' && result !== 'withdraw') c.march.legs = c.march.legs.filter(l => l.id !== (b.expedition ? b.expedition.id : 'lich'));
     if (b.expedition) {
       // Write the result back to the expedition and restore the Lich army.
@@ -7432,6 +7609,7 @@ Object.assign(Battle, {
     Campaign.advanceHours(hours);
     html += `<p class="small">Der Kampf dauerte ${b.round} ${b.round === 1 ? 'Runde' : 'Runden'} (etwa ${hours} Stunden). Jetzt: ${Campaign.clockString(c.dayCount, Campaign.hour())}.</p>`;
     Campaign.healAtPhylactery();
+    Glory.check();
     SaveGame.save();
     setTimeout(() => {
       UI.modal((html.startsWith('<div class="mPic"') ? '' : Art.banner(result === 'victory' ? 'sieg' : result === 'defeat' && !b.expedition ? 'niederlage' : 'rueckzug')) + html, [{ label: 'Weiter', primary: true, action: () => { this.exit(); if (endNow) UI.showEnd(); else if (c.travel) resumeTravel(); else if (c.march) Expeditions.go(true); } }]);
@@ -7467,7 +7645,7 @@ Object.assign(Battle, {
   // Corpses, bones, souls and the fixed reward of the place; a silent victory brings more.
   victoryLoot(b, c, node, fx) {
     const lootK = DIFF().loot || 1;
-    const corpses = Math.floor(b.kills.reduce((s, k) => s + ECON.corpsesPerKill * k.quality, 0) * (1 + (fx.lootCorpsesPct || 0)) * lootK);
+    const corpses = Math.floor(b.kills.reduce((s, k) => s + ECON.corpsesPerKill * k.quality, 0) * (1 + (fx.lootCorpsesPct || 0)) * lootK * (Affliction.on('lean') ? DATA.afflictions.lean.corpses : 1));
     const bones = Math.floor(b.kills.length * ECON.bonesPerKill * (1 + (fx.lootBonesPct || 0)) * lootK);
     const souls = b.kills.filter(k => k.soul).length * ECON.soulsPerSoulKill + (fx.soulsPerVictory || 0);
     const knowledgeBonus = fx.knowledgePerVictory || 0;
@@ -7650,7 +7828,7 @@ Object.assign(Battle, {
       // The Lich fell before the retreat: if any undead got away, he rises among them.
       const risen = this.risen(c.army);
       if (risen.length) { c.army = [...risen, ...c.army]; html += this.risenText(risen); }
-      else if (!c.army.some(u => u.type === 'lich')) {
+      else if (!c.army.length || (!Affliction.on('brittle') && !c.army.some(u => u.type === 'lich'))) {
         const deathDays = Base.lichDeathDays(); Story.on('lichDeath');
         c.army = [{ type: 'lich', hp: DATA.units.lich.hp }]; c.nodeId = PHYLACTERY.id; c.prevNodeId = null;
         Campaign.advanceDays(deathDays);
@@ -8211,7 +8389,7 @@ Object.assign(UI, {
     const march = Math.hypot(o.x - a.x, o.z - a.z) < 1e-3 ? 3 : vectorToDirection(o.x - a.x, o.z - a.z);
     const wind = Battle.windAt(node), ang = (x, y) => Math.min((x - y + 6) % 6, (y - x + 6) % 6);
     const warned = (c.threat[node.faction] || 0) >= 50 || Raids.list().some(r => r.faction === node.faction);
-    const h = Campaign.hour(), T = TIMES[Campaign.timeIndex(h)], toNight = (22 - h + 24) % 24;
+    const h = Campaign.hour(), T = TIMES[Campaign.timeIndex(h)], toNight = (Affliction.night().from - h + 24) % 24;
     const cost = d => ang(d, march) * STEALTH.flankHours, upwind = d => ang((d + 3) % 6, wind) >= 2;
     const SHORT = ['N', 'NO', 'SO', 'S', 'SW', 'NW'];
     let sel = march;
@@ -8532,7 +8710,7 @@ Object.assign(UI, {
   openRest() {
 
     if (game.mode !== 'world') return;
-    const h = Campaign.hour(), opts = [[22, 'Nacht'], [4, 'Morgen'], [10, 'Tag'], [16, 'Abend']].map(([t, n]) => [t, n, (t - h + 24) % 24 || 24]);
+    const h = Campaign.hour(), opts = [[Affliction.night().from, 'Nacht'], [Affliction.night().to, 'Morgen'], [10, 'Tag'], [16, 'Abend']].map(([t, n]) => [t, n, (t - h + 24) % 24 || 24]);
     this.modal(`${Art.banner('rasten')}<h2>Rasten</h2><p class="small">Jetzt: ${Campaign.clockString(game.campaign.dayCount, h)}. Die Armee wartet, die Welt läuft weiter (Trupps, Bauten). Kämpfe beginnen zur Tageszeit der Ankunft – nachts sind die Toten stärker und schwerer zu entdecken.</p>
       <p>${opts.map(([t, n, w]) => `<button data-rest="${w}">bis ${n} (${t} Uhr, ${w} Std.)</button>`).join(' ')} <button data-rest="6">6 Stunden</button></p>`, [{ label: 'Abbrechen', action: () => {} }]);
     document.querySelectorAll('[data-rest]').forEach(b => b.onclick = () => { if (Coop.cmd({ op: 'rest', hours: +b.dataset.rest })) { this.closeModal(); this.toast('Gerastet (der Gastgeber rechnet die Zeit).', 3, false); return; } Campaign.advanceHours(+b.dataset.rest); this.closeModal(); Campaign.healAtPhylactery(); SaveGame.save(); this.updateHeader(); this.renderInfo(); WorldView.refresh(); this.toast(`Gerastet: ${Campaign.clockString(game.campaign.dayCount, Campaign.hour())}.`); });
@@ -8600,7 +8778,7 @@ Object.assign(UI, {
       <tr><td>Lage</td><td>${raid.holding ? 'Wartet – der Lich ist zu nah' : 'Auf dem Marsch'}</td></tr>
       <tr><td>Abfangen</td><td>${days} ${days === 1 ? 'Tag' : 'Tage'}, danach zurück nach ${esc(here.name)}</td></tr>
       <tr><td>Stärke</td><td>${units}</td></tr></table>
-      <p class="small">Erreicht der Trupp sein Ziel, fällt der Ort an die Lebenden zurück und das tote Land dort hört auf zu wachsen. Ist der Lich in der Nähe (${RAIDS.safeRadius} Felder), wagt sich der Trupp nicht weiter.</p>
+      <p class="small">Erreicht der Trupp sein Ziel, fällt der Ort an die Lebenden zurück und das tote Land dort hört auf zu wachsen. Ist der Lich in der Nähe (${Affliction.safeRadius()} Felder), wagt sich der Trupp nicht weiter.</p>
       <div class="buttons" id="raidButtons"></div>`;
   },
   placeHtml(node, here) {
@@ -8631,7 +8809,7 @@ Object.assign(UI, {
         <tr><td>Besatzung</td><td>${garrison}${enemy && Campaign.recovery(node) < 1 ? `<br><span class="small">${(c.weakened || {})[node.id] && !(c.retaken || {})[node.id] ? 'Ein Trupp ist ausgezogen, die Besatzung füllt sich auf' : 'Zurückerobert, erholt sich'}: ${Math.round(Campaign.recovery(node) * 100)} % (voll in ${Math.ceil((1 - Campaign.recovery(node)) / (1 - DATA.recovery.startShare) * Campaign.recoveryDays(node))} Tagen)</span>` : ''}${enemy && (c.plundered || {})[node.id] && Object.keys(node.garrison).some(t => DATA.units[t].rank === 'UNIQUE') ? '<br><span class="small">Der Anführer ist gefallen und kehrt nicht zurück.</span>' : ''}</td></tr>
         ${enemy ? `<tr><td>Beute</td><td>${this.rewardText(node)}</td></tr>` : ''}
         ${node.special ? `<tr><td>Besonderheit</td><td>${this.specialText(node)}</td></tr>` : ''}
-        ${Song.infoRow(node)}${Era.infoRow(node)}
+        ${Song.infoRow(node)}${Muster.infoRow(node)}${Era.infoRow(node)}
         ${TrueName.infoRow(node)}
         ${Pantheons.infoRow(node)}
         ${Garrisons.infoRow(node)}
@@ -8777,7 +8955,7 @@ Object.assign(UI, {
     return Story.gain('ending', kind).then(() => this.showEndModal());
   },
   showEndModal() {
-    const c = game.campaign; Era.markFinished();
+    const c = game.campaign, glory = Glory.victory(); Era.markFinished();
     const conquered = DATA.nodes.filter(n => Campaign.isConquered(n)).length;
     game.mode = 'end';
     const named = c.ending === 'name', nf = TrueName.found().length;
@@ -8785,9 +8963,10 @@ Object.assign(UI, {
       ${named ? '<p>Diesmal wirklich. Sein Heer legt sich hin, wo es steht, und niemand ruft es mehr. Im August blüht auf den grauen Stellen der Heide zum ersten Mal wieder das Kraut.</p>'
         : `<p>Das Lied, das den Lich einst unter den Stein bannte, ist verstummt. Seine Rache ist vollbracht. Er wird schlafen – bis auf dem Brocken wieder ein Feuer brennt.</p>${nf < TrueName.ids().length ? `<p class="small">Seinen Namen hat er nicht wiedergefunden (${nf} von ${TrueName.ids().length} Bruchstücken). Es gibt noch ein anderes Ende.</p>` : ''}`}
       <table><tr><td>Vergangene Tage</td><td>${c.dayCount}</td></tr><tr><td>Kämpfe</td><td>${c.battles}</td></tr>
-      <tr><td>Eroberte Orte</td><td>${conquered} von ${DATA.nodes.length - 1}</td></tr><tr><td>Datum</td><td>${Campaign.dateString(c.dayCount)}</td></tr></table>`,
+      <tr><td>Eroberte Orte</td><td>${conquered} von ${DATA.nodes.length - 1}</td></tr><tr><td>Datum</td><td>${Campaign.dateString(c.dayCount)}</td></tr>
+      <tr><td>Ruhm</td><td><b>+${glory}</b> (insgesamt ${Glory.total()}, ${esc(Glory.rank().name)})</td></tr></table>`,
       [{ label: Era.later() ? `Hundert Jahre schlafen (${Era.later()})` : `Noch einmal erwachen (${Era.year}, Runde ${Era.level + 1})`, primary: true, keepOpen: true, action: () => this.sleep() },
-        { label: 'Neues Spiel', action: () => newGame() },
+        { label: 'Neues Spiel', keepOpen: true, action: () => Difficulty.choose('Neues Spiel: Wie schwer?', key => { newGame(key); if (Era.year === Era.BASE) Difficulty.set(key, true); }, Difficulty.key(), Era.BASE) },
         ...(TrueName.complete() ? [{ label: 'Anders entscheiden', action: () => this.chooseEnding() }] : []),
         ...(named ? [] : [{ label: 'Weiter umherziehen', action: () => { game.mode = 'world'; } }])]);
   },
@@ -8800,7 +8979,7 @@ Object.assign(UI, {
       <h3>Das nimmt er mit</h3><ul><li><b>Alle Forschungen</b> (${L.upgrades.length}) und <b>alle Pfade</b> (${L.skills.length} Stufen)</li><li><b>${L.knowledge} Wissen</b> und die erkundete Karte</li>
         <li>Getragene Artefakte: ${list(L.artifacts, a => esc(DATA.artifacts[a].name))}</li><li>Die Gebäude, um eine Stufe verfallen</li>${L.nameKnown ? '<li>Seinen Namen</li>' : ''}</ul>
       <h3>Das ist verloren</h3><p>Das Heer, die Vorräte und alle eroberten Orte.</p>`,
-      [{ label: 'Zurück', keepOpen: true, action: () => this.showEndModal() }, { label: 'Schlafen', primary: true, keepOpen: true, action: () => Difficulty.choose(`${y}: Wie schwer?`, key => Era.nextRound(c, key), Difficulty.key()) }]);
+      [{ label: 'Zurück', keepOpen: true, action: () => this.showEndModal() }, { label: 'Schlafen', primary: true, keepOpen: true, action: () => Difficulty.choose(`${y}: Wie schwer?`, key => Era.nextRound(c, key), Difficulty.key(), y) }]);
   },
 });
 // ##### src/ui/battle_ui.js #####
@@ -9208,7 +9387,8 @@ function initInput() {
   $('btnSound').textContent = Sfx.muted ? 'Ton: aus (M)' : 'Ton: an (M)';
   $('btnSaves').onclick = () => { if (game.mode === 'world') SaveGame.open(); else UI.toast('Spielstände gibt es auf der Weltkarte.', 3.5, false); };
   $('btnNewGame').onclick = () => UI.modal('<h2>Neues Spiel?</h2><p>Der gespeicherte Stand wird gelöscht.</p>',
-    [{ label: 'Abbrechen' }, { label: 'Neues Spiel', primary: true, keepOpen: true, action: () => Difficulty.choose('Neues Spiel: Wie schwer?', key => { newGame(key); Difficulty.set(key, true); }, Difficulty.key()) }]);
+    [{ label: 'Abbrechen' }, { label: 'Neues Spiel', primary: true, keepOpen: true, action: () => Difficulty.choose('Neues Spiel: Wie schwer?', key => { newGame(key); if (Era.year === Era.BASE) Difficulty.set(key, true); }, Difficulty.key(), Era.BASE) }]);
+  $('btnGlory').onclick = () => { UI.show('menuPop', false); Glory.open(); };
   $('btnDifficulty').onclick = () => { UI.show('menuPop', false); Difficulty.choose('Schwierigkeit ändern', key => { Difficulty.set(key, false); UI.toast(`Schwierigkeit: ${DIFF().name} (gilt ab dem nächsten Kampf).`, 4); }, Difficulty.key()); };
 }
 function toggleEdges() {
@@ -9419,9 +9599,9 @@ function showIntro() {
   buttons.push({ label: 'Spielstände …', action: () => setTimeout(() => SaveGame.open(true), 0) });
   buttons.push({ label: 'Erwachen', primary: true, keepOpen: true, action: () => Difficulty.choose('Wie schwer soll es werden?', key => { if (Era.data) return Era.go({ action: 'new', era: Era.year, ngLevel: Era.level, difficulty: key }); SaveGame.clear(); startGame(Campaign.create()); Difficulty.set(key, true); Story.on('start').then(() => setTimeout(() => { Narrator.speak('lich', LICH_LINES.awaken, 'awaken');
     Narrator.hint('Klicke auf der Karte ein nahes Dorf an, zum Beispiel Undeloh, und wähle „Hierher ziehen“. Die Farbe links am Ortsnamen zeigt die Gefahr: grün, gelb, rot.', 'start');
-    Narrator.hint('Kamera: W/A/S/D oder Maus an den Rand, rechte Maustaste drehen, Mausrad zoomen. H springt zum Hügelgrab, F3 zeigt das Debug-Fenster.', 'camera'); }, 1200)); }) });
-  if (Era.data) buttons.push({ label: 'Neues Spiel (1371)', keepOpen: true, action: () => Difficulty.choose('Neues Spiel: Wie schwer?', key => newGame(key)) });
-  else if (Era.finished() && Era.later()) buttons.push({ label: `Feldzug ${Era.later()}`, keepOpen: true, action: () => Difficulty.choose(`${Era.later()}: Wie schwer?`, key => Era.go({ action: 'new', era: Era.later(), ngLevel: 1, difficulty: key })) });
+    Narrator.hint('Kamera: W/A/S/D oder Maus an den Rand, rechte Maustaste drehen, Mausrad zoomen. H springt zum Hügelgrab, F3 zeigt das Debug-Fenster.', 'camera'); }, 1200)); }, null, Era.year) });
+  if (Era.data) buttons.push({ label: 'Neues Spiel (1371)', keepOpen: true, action: () => Difficulty.choose('Neues Spiel: Wie schwer?', key => newGame(key), null, Era.BASE) });
+  else if (Era.finished() && Era.later()) buttons.push({ label: `Feldzug ${Era.later()}`, keepOpen: true, action: () => Difficulty.choose(`${Era.later()}: Wie schwer?`, key => Era.go({ action: 'new', era: Era.later(), ngLevel: 1, difficulty: key }), null, Era.later()) });
   UI.modal(`${Art.window('erwachen')}<h2>Harmbringer</h2>
     ${Era.data ? Era.data.introText : `<p>Mai 1371. Unter dem Wilseder Berg, in einem Hügelgrab aus der Bronzezeit, öffnet ein Toter die Augen.
     Dreitausend Jahre lag der Lich unter einem Bann, nun ist er zerrissen. Wer ihn dort begrub, weiß er nicht mehr. Noch nicht.</p>
@@ -9468,6 +9648,7 @@ async function boot() {
   const nx = Era.pending;
   if (nx && nx.action === 'load') { const c = SaveGame.load(); if (c) return startGame(c); }
   if (nx && nx.action === 'new') {
+    if (nx.setup) Glory.setup = nx.setup;
     SaveGame.clear(); startGame(Campaign.create()); Difficulty.set(nx.difficulty || 'normal', true); Era.grant(game.campaign, nx.legacy); SaveGame.save(); UI.updateHeader(); WorldView.refresh(); UI.selectNode(PHYLACTERY.id);
     return void Story.on('start').then(() => setTimeout(() => Narrator.speak('lich', Era.data ? LICH_LINES.awakenAgain : LICH_LINES.awaken, 'awaken'), 1200));
   }
