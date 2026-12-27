@@ -1,25 +1,17 @@
 // Reihenkämpfe: jede Fraktion gegen mehrere Armee-Typen, vom Spiel selbst gespielt (Automatik wie
 // nach dem Tod des Lichs). Misst Siegquote und Verluste, mit und ohne Doktrin der Fraktion.
-// Aufruf: node tools/test/matrix.js [Verhältnis 1.3] [Stunde 12] [Orte je Fraktion 3] [Teil k/n, z. B. 1/2] [Fraktionen, Komma oder -] [easy|normal|hard]
+// Aufruf: node tools/test/matrix.js [Verhältnis 1.3] [Stunde 12] [Orte je Fraktion 3] [Teil k/n, z. B. 1/2] [Fraktionen, Komma oder -] [easy|normal|hard] [fair|-] [1371|1471]
 // Ausgabe: eine JSON-Zeile je Kampf, am Ende eine Tabelle. Armee-Stärke = Verhältnis × Stärke der
 // Besatzung ohne Doktrin (Campaign.strength), alle Verteidiger sind gewarnt (kein Schleichen).
-const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
-const REPO = path.join(__dirname, '..', '..'), SP = __dirname;
-const RATIO = +(process.argv[2] || 1.3), HOUR = +(process.argv[3] || 12), PER = +(process.argv[4] || 3), PART = (process.argv[5] || '1/1').split('/').map(Number), ONLY = process.argv[6] && process.argv[6] !== '-' ? process.argv[6].split(',') : null, LEVEL = process.argv[7] || 'normal', FAIR = process.argv[8] === 'fair';   // fair: army sized against the garrison with its doctrine (Campaign.foeStrength), only fights with doctrine
+const { open } = require('./harness');
+const RATIO = +(process.argv[2] || 1.3), HOUR = +(process.argv[3] || 12), PER = +(process.argv[4] || 3), PART = (process.argv[5] || '1/1').split('/').map(Number), ONLY = process.argv[6] && process.argv[6] !== '-' ? process.argv[6].split(',') : null, LEVEL = process.argv[7] || 'normal', FAIR = process.argv[8] === 'fair', ERA = +(process.argv[9] || 1371);   // fair: army sized against the garrison with its doctrine (Campaign.foeStrength), only fights with doctrine
 (async () => {
-  const br = await chromium.launch(); const pg = await br.newPage(); const errs = [];
-  pg.on('pageerror', e => errs.push(e.message + ' ' + (e.stack || '').split('\n').slice(1, 3).join(' | ')));
+  const { br, pg, errs } = await open({ fast: true, order: ERA !== 1371 ? { action: 'new', era: ERA, ngLevel: 1, difficulty: LEVEL } : null });
   pg.on('console', m => { if (m.text().startsWith('ROW ')) console.log(m.text().slice(4)); });
-  await pg.route('https://cdn.jsdelivr.net/**', r => { const u = r.request().url(); r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(path.join(SP, u.includes('CSS2D') ? 'css2d.js' : u.includes('GLTFLoader') ? 'gltf.js' : 'three.js')) }); });
-  await pg.route('**/index.html', r => { let h = fs.readFileSync(path.join(REPO, 'index.html'), 'utf8').replace(/,\s*"integrity": \{[^}]*\}/, ''); const i = h.lastIndexOf('</script>');
-    h = h.slice(0, i) + '\nwindow.__T = { Battle, Campaign, Doctrine, game, newGame, DATA, Figures, NODE_BY_ID, Narrator, UI, Sfx, stackCount, SaveGame };\n' + h.slice(i);
-    h = h.replace('tw.t += dt * (tw.fast && game.hurry ? 4 : 1);', 'tw.t += 99;').replace(/const AI_PAUSE = [\d.]+/, 'const AI_PAUSE = 0')
-      .replace("if (u.side === 'player' && !b.auto) {", "if (u.side === 'player' && !b.auto && !window.__auto) {");
-    if (!h.includes('!window.__auto')) throw new Error('auto hook not found');
-    r.fulfill({ contentType: 'text/html', body: h }); });
-  await pg.goto('file://' + REPO + '/index.html'); await pg.waitForTimeout(6000);
   const res = await pg.evaluate(async ([RATIO, HOUR, PER, PART, ONLY, LEVEL, FAIR]) => {
-    const { Battle, Campaign, game, newGame, DATA, Figures, Narrator, UI, Sfx, stackCount, SaveGame } = window.__T; newGame();
+    const { Battle, Campaign, game, newGame, DATA, Figures, Narrator, UI, Sfx, stackCount, SaveGame, Era, Story } = window.__T;
+    Story.on = Story.gain = Story.memory = Story.beforeBattle = async () => {};
+    const fresh = () => { if (!Era.data) return newGame(); UI.closeModal(); if (game.battle) Battle.exit(); game.campaign = Campaign.create(); game.mode = 'world'; }; fresh();
     for (const t of Object.keys(DATA.units)) Figures.templates[t] = null;
     Narrator.hint = () => {}; Narrator.speak = () => {}; Narrator.say = () => {}; UI.toast = () => {}; UI.news = () => {}; SaveGame.save = () => {}; Sfx.muted = true;
     const ARMIES = {
@@ -31,6 +23,7 @@ const RATIO = +(process.argv[2] || 1.3), HOUR = +(process.argv[3] || 12), PER = 
       bollwerk:  { gruftwaechter: 5, todesritter: 3, zombie: 2, gruftfuerst: 0.6 },
       hexerei:   { knochenhexer: 4, grabdruidin: 2, gefallene_schwester: 2, bogner: 2, nekromant: 0.6 }
     };
+    if (Era.data) ARMIES.pulver = { knochenbuechser: 5, totenpikenier: 4, leichenmoerser: 1.5 };
     const S = t => Campaign.strength([t]);
     const build = (W, target) => {
       const army = [{ type: 'lich', hp: DATA.units.lich.hp }], got = {}; let total = 0; const sum = Object.values(W).reduce((a, b) => a + b, 0);
@@ -55,7 +48,7 @@ const RATIO = +(process.argv[2] || 1.3), HOUR = +(process.argv[3] || 12), PER = 
     for (let j = 0; j < jobs.length; j++) {
       if (j % PART[1] !== PART[0] - 1) continue;
       const { f, node, a, doc } = jobs[j];
-      newGame(); const c = game.campaign; c.hour = HOUR; c.nodeId = node.id; c.debugNoFog = true; c.difficulty = LEVEL;
+      fresh(); const c = game.campaign; c.hour = HOUR; c.nodeId = node.id; c.debugNoFog = true; c.difficulty = LEVEL;
       setDoctrine(false); const raw = Campaign.strength(Campaign.garrisonFor(node)); setDoctrine(doc);
       c.threat[f] = 60;                                                    // warned: a plain fight
       c.army = build(ARMIES[a], (FAIR ? Campaign.foeStrength(node) : raw) * RATIO);
@@ -81,5 +74,7 @@ const RATIO = +(process.argv[2] || 1.3), HOUR = +(process.argv[3] || 12), PER = 
   const avg = (l, f) => l.length ? l.reduce((s, r) => s + f(r), 0) / l.length : 0;
   console.error(`\nVerhältnis ${RATIO}, ${HOUR} Uhr. Siegquote / übrige Armee (Anteil der Stärke), mit und ohne Doktrin`);
   for (const [k, v] of Object.entries(F)) console.error(k.padEnd(13), 'mit', (avg(v.on, r => r.result === 'victory') * 100).toFixed(0).padStart(3) + '%', avg(v.on, r => r.left || 0).toFixed(2), ' ohne', (avg(v.off, r => r.result === 'victory') * 100).toFixed(0).padStart(3) + '%', avg(v.off, r => r.left || 0).toFixed(2), ' n=' + v.on.length);
+  const A = {}; for (const r of res) if (r.doc) (A[r.army] = A[r.army] || []).push(r);
+  for (const [k, l] of Object.entries(A)) console.error('Armee', k.padEnd(10), (avg(l, r => r.result === 'victory') * 100).toFixed(0).padStart(3) + '%', avg(l, r => r.left || 0).toFixed(2), 'Runden', avg(l, r => r.rounds || 40).toFixed(1), 'offen', l.filter(r => /timeout|stuck/.test(r.result)).length);
   if (errs.length) console.error('FEHLER:\n' + errs.slice(0, 5).join('\n'));
   await br.close(); })();

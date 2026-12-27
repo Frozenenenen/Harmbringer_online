@@ -3,7 +3,8 @@ Object.assign(Campaign, {
   // Garrison incl. threat reinforcements: +1 of the most common unit per full reinforcementPer %.
   garrisonFor(node) {
     const list = [];
-    for (const [type, n] of Object.entries(node.garrison)) for (let i = 0; i < n; i++) list.push(type);
+    const more = 1 + Era.veterans('units');
+    for (const [type, n] of Object.entries(node.garrison)) for (let i = 0, k = DATA.units[type].rank === 'UNIQUE' ? n : Math.round(n * more); i < k; i++) list.push(type);
     if (!list.length) return list;
     list.splice(0, list.length, ...Doctrine.garrison(node.faction, list));
     const threat = game.campaign.threat[node.faction] || 0;

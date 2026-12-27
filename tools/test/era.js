@@ -31,6 +31,11 @@ const REPO = path.join(__dirname, '..', '..'), OUT = process.argv[2];
   console.log('1471', JSON.stringify(b, null, 1));
   await shot('welt'); await pg.evaluate(() => { window.__T.UI.closeModal(); window.__T.Base.open('build'); }); await shot('gebaeude');
   await pg.evaluate(() => window.__T.Base.open('research')); await shot('forschung'); await pg.evaluate(() => window.__T.Base.open('lich')); await shot('pfade');
+  // Veterans: the more the Lich brings along, the stronger the garrisons.
+  const vet = await pg.evaluate(() => { const T = window.__T, c = T.game.campaign, n = T.NODE_BY_ID.celle, keep = c.legacyPower;
+    const at = p => { c.legacyPower = p; return [T.Campaign.garrisonFor(n).length, Math.round(T.Campaign.foeStrength(n))]; };
+    const none = at(0), full = at(25); c.legacyPower = keep; return { keep, none, full }; });
+  console.log('Veteranen', JSON.stringify(vet)); if (!(vet.full[0] > vet.none[0] && vet.full[1] > vet.none[1])) errs.push('Veteranen ohne Wirkung');
   // Hunter: comes, catches up, can be evaded.
   const h = await pg.evaluate(async () => { const T = window.__T, c = T.game.campaign; T.UI.closeModal(); c.nodeId = 'undeloh'; c.owners.undeloh = 'UNDEAD'; c.army.push(...Array(60).fill(0).map(() => ({ type: 'ghul', hp: 18 })));
     let day = null; for (let i = 0; i < 60; i++) { T.Campaign.passDays(1); if (c.hunted) { day = c.dayCount; break; } }

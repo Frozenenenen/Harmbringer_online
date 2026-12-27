@@ -52,11 +52,14 @@ const Era = {
   // Rules that only exist in later epochs.
   pressTowns() { return this.data ? this.data.press.nodes.map(id => NODE_BY_ID[id]).filter(n => Campaign.isEnemy(n)) : []; },
   threatFactor() { return (1 + (this.data ? this.data.press.threatPer * this.pressTowns().length : 0)) * Math.max(0.25, 1 + (Campaign.effects().threatPct || 0)); },
+  // How well the living are prepared (share of more men / of better values): grows with what the Lich brought along.
+  veterans(key) { const c = game.campaign, V = this.data && this.data.veterans; return V && c ? V[key] * (c.legacyPower ?? (c.legacySkills || 0) * 2) : 0; },
   desertion() { return this.data ? DATA.upgrades.reduce((s, u) => s + (u.fx && u.fx.desertPct && Upgrades.has(u.id) ? u.fx.desertPct : 0), 0) + Skills.all().reduce((s, k) => s + (k.fx && k.fx.desertPct && Skills.has(k.id) ? k.fx.desertPct : 0), 0) : 0; },
   infoRow(node) {
     if (!this.data) return '';
     const row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`, H = this.data.hunter;
     return (this.data.press.nodes.includes(node.id) ? row('Druckerei', Campaign.isEnemy(node) ? `Ihre Flugblätter lassen die Bedrohung überall ${Math.round(this.data.press.threatPer * 100)} % schneller steigen.` : 'Die Presse steht still.') : '')
+      + (Campaign.isEnemy(node) && this.veterans('stats') > 0 ? row('Gewarnt', `Sie wissen, was er kann: Lebenspunkte und Schaden +${Math.round(this.veterans('stats') * 100)} %, mehr Männer.`) : '')
       + (node.id === H.seat && Campaign.isEnemy(node) ? row('Orden vom Grabe', 'Von hier zieht der Jagdzug aus, der den Lich verfolgt. Fällt die Burg, endet die Jagd.') : '');
   },
   // What the Lich takes along into the next round: all research and paths, his knowledge (capped), the explored
@@ -69,7 +72,7 @@ const Era = {
   },
   grant(c, L) {
     if (!L) return;
-    c.upgrades = L.upgrades || []; c.skills = L.skills || []; c.legacySkills = c.skills.length; c.explored = L.explored || [];
+    c.upgrades = L.upgrades || []; c.skills = L.skills || []; c.legacySkills = c.skills.length; c.legacyPower = c.skills.length + c.upgrades.length; c.explored = L.explored || [];
     c.resources.knowledge = L.knowledge || 0; c.inventory = [...(L.artifacts || [])]; c.equipped = [...(L.artifacts || [])];
     c.buildings = Object.fromEntries(Object.entries(DATA.baseBuildings).map(([k, b]) => [k, Math.max(b.start || 0, (L.buildings || {})[k] || 0)]));
     if (L.known) c.known = L.known; c.nameKnown = !!L.nameKnown; c.legacyDays = L.days || 0;

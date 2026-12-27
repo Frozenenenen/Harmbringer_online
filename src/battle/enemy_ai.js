@@ -58,13 +58,33 @@ const EnemyAI = {
       }
     }
     if (best) { u.idleTurns = 0; await this.execute(u, reach, best.t, best.p); return; }
-    // 3. No attack: walk toward the nearest undead unit.
+    // 3. No attack: the undead break down the gate in their way, everybody else walks toward the nearest foe.
     u.idleTurns++;
+    if (canMove && u.side === 'player' && await this.siege(u, reach)) return;
     if (!canMove && !(isBallista && u.idleTurns >= 2)) return;
     const dest = this.approach(u, reach);
     if (dest && dest !== here) await Battle.moveAlong(u, Pathfinding.path(f, reach, dest));
   },
   allies(u) { return Battle.alive(u.side); },
+  // No open way to any foe: take the shortest one through gates and palisades (siege units: also walls) and strike
+  // the first of them. Returns false if there is an open way or nothing to break.
+  async siege(u, reach) {
+    const b = game.battle, f = b.field, here = f.get(u.q, u.r), foes = Battle.alive(u.side === 'player' ? 'enemy' : 'player');
+    const goalOf = search => { let best = null, c0 = Infinity; for (const [i, c] of search.cost) if (c < c0 && foes.some(p => Combat.canAttack(f, u, f.tiles[i], p).ok)) { best = f.tiles[i]; c0 = c; } return best; };
+    if (goalOf(Pathfinding.search(f, u, 9999, true))) return false;
+    f.passBreakable = info => info.kind === 'gate' || info.kind === 'palisade' || (info.kind === 'city' && isSiege(u));
+    let path = null; try { const full = Pathfinding.search(f, u, 9999, true), goal = goalOf(full); if (goal) path = Pathfinding.path(f, full, goal); } finally { f.passBreakable = null; }
+    if (!path) return false;
+    // Stand as close to the obstacle as possible and hit whatever breakable edge is in reach there.
+    let k = 0; const dirOf = i => directionTo(path[i].q, path[i].r, path[i + 1].q, path[i + 1].r);
+    while (k < path.length - 1 && !f.edgeInfoOf(path[k], dirOf(k))) k++;
+    const at = path[k], spot = reach.tiles.filter(t => !t.unit || t.unit === u).map(t => ({ t, d: hexDistance(t.q, t.r, at.q, at.r), x: Battle.edgeTargetsFrom(u, t).filter(x => x.info.kind !== 'house').sort((p, q) => p.info.hp / p.factor - q.info.hp / q.factor)[0] }))
+      .sort((p, q) => (q.x ? 1 : 0) - (p.x ? 1 : 0) || p.d - q.d)[0];
+    if (!spot) return false;
+    if (spot.t !== here) await Battle.moveAlong(u, Pathfinding.path(f, reach, spot.t));
+    if (spot.x && game.battle === b && !b.over && u.alive) await Battle.hitEdge(u, spot.x);
+    return true;
+  },
   async execute(u, reach, tile, target) {
     const b = game.battle, f = b.field;
     if (tile !== f.get(u.q, u.r)) {

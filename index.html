@@ -382,7 +382,7 @@
      tools/make_version.py sets it from the content of each file. -->
 <script src="data/heightmap.js?v=deba3fbd"></script>
 <script src="data/world_data.js?v=09546e18"></script>
-<script src="data/era_1471.js?v=4c45c2d1"></script>
+<script src="data/era_1471.js?v=3598bd8c"></script>
 <script src="data/world_objects.js?v=f28c883f"></script>
 <script src="data/world_models.js?v=e61cbe7c"></script>
 <script src="data/ground_textures.js?v=13235cc0"></script>
@@ -567,11 +567,14 @@ const Era = {
   // Rules that only exist in later epochs.
   pressTowns() { return this.data ? this.data.press.nodes.map(id => NODE_BY_ID[id]).filter(n => Campaign.isEnemy(n)) : []; },
   threatFactor() { return (1 + (this.data ? this.data.press.threatPer * this.pressTowns().length : 0)) * Math.max(0.25, 1 + (Campaign.effects().threatPct || 0)); },
+  // How well the living are prepared (share of more men / of better values): grows with what the Lich brought along.
+  veterans(key) { const c = game.campaign, V = this.data && this.data.veterans; return V && c ? V[key] * (c.legacyPower ?? (c.legacySkills || 0) * 2) : 0; },
   desertion() { return this.data ? DATA.upgrades.reduce((s, u) => s + (u.fx && u.fx.desertPct && Upgrades.has(u.id) ? u.fx.desertPct : 0), 0) + Skills.all().reduce((s, k) => s + (k.fx && k.fx.desertPct && Skills.has(k.id) ? k.fx.desertPct : 0), 0) : 0; },
   infoRow(node) {
     if (!this.data) return '';
     const row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`, H = this.data.hunter;
     return (this.data.press.nodes.includes(node.id) ? row('Druckerei', Campaign.isEnemy(node) ? `Ihre Flugblätter lassen die Bedrohung überall ${Math.round(this.data.press.threatPer * 100)} % schneller steigen.` : 'Die Presse steht still.') : '')
+      + (Campaign.isEnemy(node) && this.veterans('stats') > 0 ? row('Gewarnt', `Sie wissen, was er kann: Lebenspunkte und Schaden +${Math.round(this.veterans('stats') * 100)} %, mehr Männer.`) : '')
       + (node.id === H.seat && Campaign.isEnemy(node) ? row('Orden vom Grabe', 'Von hier zieht der Jagdzug aus, der den Lich verfolgt. Fällt die Burg, endet die Jagd.') : '');
   },
   // What the Lich takes along into the next round: all research and paths, his knowledge (capped), the explored
@@ -584,7 +587,7 @@ const Era = {
   },
   grant(c, L) {
     if (!L) return;
-    c.upgrades = L.upgrades || []; c.skills = L.skills || []; c.legacySkills = c.skills.length; c.explored = L.explored || [];
+    c.upgrades = L.upgrades || []; c.skills = L.skills || []; c.legacySkills = c.skills.length; c.legacyPower = c.skills.length + c.upgrades.length; c.explored = L.explored || [];
     c.resources.knowledge = L.knowledge || 0; c.inventory = [...(L.artifacts || [])]; c.equipped = [...(L.artifacts || [])];
     c.buildings = Object.fromEntries(Object.entries(DATA.baseBuildings).map(([k, b]) => [k, Math.max(b.start || 0, (L.buildings || {})[k] || 0)]));
     if (L.known) c.known = L.known; c.nameKnown = !!L.nameKnown; c.legacyDays = L.days || 0;
@@ -606,7 +609,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 263, "date": "2026-12-27", "changes": [{"date": "27.12. 22:21", "text": "1471: alle Ortsbilder eingebaut"}, {"date": "27.12. 20:54", "text": "1471: 234 weitere Ortsbilder"}, {"date": "27.12. 16:47", "text": "1471: 249 weitere Ortsbilder, Zinnfiguren für Leichenmörser und Feldschlange"}, {"date": "27.12. 14:56", "text": "Umbau: Quellcode in src/ aufgeteilt, gemeinsamer Testlauf, Ortsfenster nach dem Start sofort bekannt"}, {"date": "27.12. 13:30", "text": "1471: 219 Ortsbilder, Einheiten- und Gebäudebilder, acht Zinnfiguren"}, {"date": "27.12. 10:52", "text": "Arbeitsstand nachgeführt"}, {"date": "27.12. 10:52", "text": "1471: Symbole, Wappen, Artefakte und Pappfiguren der neuen Einheiten"}, {"date": "27.12. 10:46", "text": "New Game+ 1471 spielbar: 15 neue Orte, Orden vom Grabe, Büchsen und Spieße, neue Forschung, Gebäude und Pfade"}, {"date": "27.12. 07:11", "text": "66 weitere Ortsbilder neu, 32 Bilder zur Geschichte von 1471 (New Game+)"}, {"date": "27.12. 05:24", "text": "Alle 535 Story-Bilder neu"}, {"date": "27.12. 05:19", "text": "326 weitere neue Story-Bilder"}, {"date": "27.12. 02:54", "text": "86 weitere neue Story-Bilder"}]};
+const BUILD = {"version": 264, "date": "2026-12-27", "changes": [{"date": "27.12. 23:29", "text": "Balance 1471: Lebende staerker je Vermaechtnis, Orden jagt haeufiger, Automatik bricht Tore, Bot kennt 1471"}, {"date": "27.12. 22:25", "text": "1471: alle Ortsbilder eingebaut"}, {"date": "27.12. 20:54", "text": "1471: 234 weitere Ortsbilder"}, {"date": "27.12. 16:47", "text": "1471: 249 weitere Ortsbilder, Zinnfiguren für Leichenmörser und Feldschlange"}, {"date": "27.12. 14:56", "text": "Umbau: Quellcode in src/ aufgeteilt, gemeinsamer Testlauf, Ortsfenster nach dem Start sofort bekannt"}, {"date": "27.12. 13:30", "text": "1471: 219 Ortsbilder, Einheiten- und Gebäudebilder, acht Zinnfiguren"}, {"date": "27.12. 10:52", "text": "Arbeitsstand nachgeführt"}, {"date": "27.12. 10:52", "text": "1471: Symbole, Wappen, Artefakte und Pappfiguren der neuen Einheiten"}, {"date": "27.12. 10:46", "text": "New Game+ 1471 spielbar: 15 neue Orte, Orden vom Grabe, Büchsen und Spieße, neue Forschung, Gebäude und Pfade"}, {"date": "27.12. 07:11", "text": "66 weitere Ortsbilder neu, 32 Bilder zur Geschichte von 1471 (New Game+)"}, {"date": "27.12. 05:24", "text": "Alle 535 Story-Bilder neu"}, {"date": "27.12. 05:19", "text": "326 weitere neue Story-Bilder"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -1986,7 +1989,7 @@ const Campaign = {
     const dx = b.x - a.x, dz = b.z - a.z, len2 = dx * dx + dz * dz || 1, rad = E.passRadius * COL_SPACING;
     const out = [];
     for (const n of DATA.nodes) {
-      if (n === from || n === to || !this.isEnemy(n) || n.type === 'PHYLACTERY') continue;
+      if (n === from || n === to || !this.isEnemy(n) || n.type === 'PHYLACTERY' || n.noPatrol) continue;
       const p = hexToWorld(n.q, n.r), t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.z - a.z) * dz) / len2));
       if (Math.hypot(a.x + dx * t - p.x, a.z + dz * t - p.z) > rad) continue;
       out.push({ node: n, t, danger: n.type === 'VILLAGE' ? E.danger.VILLAGE : E.danger[n.size] || 1 });
@@ -2065,7 +2068,7 @@ Object.assign(Campaign, {
   STRENGTH_ARMOUR: { UNARMORED: 1, LIGHT: 1.05, MEDIUM: 1.15, HEAVY: 1.3, FORTIFIED: 1.5 },
   unitStrength(u) {
     if (u.power === 'HEAL') return (u.hp + (u.soulShield || 0)) * 1.5 + 20;
-    return (u.hp + (u.soulShield || 0)) * (u.spectral ? 3 : 1) * (this.STRENGTH_ARMOUR[u.defense] || 1) + u.damage * 3 * (u.range > 1 ? 1.2 : 1) * (u.initiative || 5) / 5;
+    return (u.hp + (u.soulShield || 0)) * (u.spectral ? 3 : 1) * (this.STRENGTH_ARMOUR[u.defense] || 1) + u.damage * 3 * (u.range > 1 ? 1.2 : u.power === 'HOLY' ? 2 : 1) * (u.initiative || 5) / 5;
   },
   strength(types) { return types.reduce((s, t) => s + this.unitStrength(DATA.units[t]), 0); },
   // The army of the Lich as it fights: the Lich with all he has grown by.
@@ -2128,7 +2131,8 @@ Object.assign(Campaign, {
   // Garrison incl. threat reinforcements: +1 of the most common unit per full reinforcementPer %.
   garrisonFor(node) {
     const list = [];
-    for (const [type, n] of Object.entries(node.garrison)) for (let i = 0; i < n; i++) list.push(type);
+    const more = 1 + Era.veterans('units');
+    for (const [type, n] of Object.entries(node.garrison)) for (let i = 0, k = DATA.units[type].rank === 'UNIQUE' ? n : Math.round(n * more); i < k; i++) list.push(type);
     if (!list.length) return list;
     list.splice(0, list.length, ...Doctrine.garrison(node.faction, list));
     const threat = game.campaign.threat[node.faction] || 0;
@@ -2473,8 +2477,9 @@ const Hunter = {
   },
   create() {
     const H = this.def(), o = NODE_BY_ID[H.seat], mix = { grabritter: 2, grabbruder: 5, buechsenschuetze: 2 }, c = game.campaign;
-    const unit = Object.entries(mix).reduce((s, [t, n]) => s + n * Campaign.unitStrength(DATA.units[t]), 0);
-    const k = Math.max(1, Campaign.ownStrength() * H.strengthOfArmy * (1 + H.growPer * (c.hunts || 0)) / unit), garrison = {};
+    // Measured as they will fight (doctrine, difficulty, legacy), so the danger stays what the numbers say.
+    const unit = Campaign.foeStrength({ garrison: Object.fromEntries(Object.entries(mix).map(([t, n]) => [t, n * 10])), faction: H.faction, encounter: true }) / 10;
+    const k = Math.max(1, Campaign.ownStrength() * Math.min(H.strengthMax, H.strengthOfArmy + H.growPer * (c.hunts || 0)) / unit), garrison = {};
     for (const [t, n] of Object.entries(mix)) garrison[t] = Math.max(1, Math.round(n * k));
     c.raidCounter = (c.raidCounter || 0) + 1;
     return { id: 'raid' + c.raidCounter, hunter: true, faction: H.faction, originId: H.seat, targetId: c.nodeId, q: o.q, r: o.r, garrison };
@@ -2842,7 +2847,7 @@ const Doctrine = {
       else if (key === 'hpPct' || key === 'damagePct' || key === 'curseOnHit') m[key] += v * k;
       else m[key] = (m[key] || 0) + (k >= 1 ? v : Math.trunc(v * k));
     }
-    m.hpPct += G.enemyHpPct || 0; m.damagePct += G.enemyDamagePct || 0;
+    m.hpPct += (G.enemyHpPct || 0) + Era.veterans('stats'); m.damagePct += (G.enemyDamagePct || 0) + Era.veterans('stats');
     return m;
   },
   // Garrison (list of unit types) in the faction's composition; leaders are never multiplied.
@@ -7061,15 +7066,9 @@ Object.assign(Battle, {
     return out;
   },
   edgeDamage(u, x) { return Math.max(1, Math.round(u.def.damage * stackCount(u) * x.factor)); },
-  // Hit a wall, gate or palisade; when it falls, the field changes (breach, ramp) and the noise wakes the town.
-  async attackEdge(x) {
-    const b = game.battle, u = b.current, f = b.field;
-    if (x.via && x.via !== f.get(u.q, u.r)) {
-      const path = Pathfinding.path(f, b.reach, x.via);
-      b.busy = true; this.clearOptions();
-      await this.moveAlong(u, path); u.hasMoved = true; b.busy = false; Alarm.check(u, path);
-    }
-    b.busy = true; this.clearOptions();
+  // One blow against a wall, gate or palisade; when it falls, the field changes (breach, ramp) and the noise wakes the town.
+  async hitEdge(u, x) {
+    const b = game.battle, f = b.field;
     const m = BattleView.edgeMeshes.find(mm => { const e = mm.userData.edge, t = f.get(e.q, e.r); return t && f.edgeKey(t, e.d) === x.key; });
     const fake = { view: { group: new THREE.Object3D(), body: new THREE.Object3D() } };
     if (m) fake.view.group.position.copy(m.position);
@@ -7085,6 +7084,17 @@ Object.assign(Battle, {
       this.log(x.info.kind === 'gate' ? 'Das Tor bricht!' : x.info.kind === 'city' ? 'Bresche in der Stadtmauer!' : `${S.name} bricht ein.`, 'good');
       UI.toast(x.info.kind === 'gate' ? 'Das Tor bricht!' : x.info.kind === 'city' ? 'Bresche!' : `${S.name} bricht ein.`, 3, false);
     }
+  },
+  // The player's order: walk up if necessary, strike, end the turn.
+  async attackEdge(x) {
+    const b = game.battle, u = b.current, f = b.field;
+    if (x.via && x.via !== f.get(u.q, u.r)) {
+      const path = Pathfinding.path(f, b.reach, x.via);
+      b.busy = true; this.clearOptions();
+      await this.moveAlong(u, path); u.hasMoved = true; b.busy = false; Alarm.check(u, path);
+    }
+    b.busy = true; this.clearOptions();
+    await this.hitEdge(u, x);
     u.hasAttacked = true; b.busy = false;
     if (b.over) return;
     if (u.alive && !u.hasMoved && b.current === u) { this.computeOptions(); if (b.reach && b.reach.tiles.some(t => !t.unit)) return; }
@@ -8026,13 +8036,33 @@ const EnemyAI = {
       }
     }
     if (best) { u.idleTurns = 0; await this.execute(u, reach, best.t, best.p); return; }
-    // 3. No attack: walk toward the nearest undead unit.
+    // 3. No attack: the undead break down the gate in their way, everybody else walks toward the nearest foe.
     u.idleTurns++;
+    if (canMove && u.side === 'player' && await this.siege(u, reach)) return;
     if (!canMove && !(isBallista && u.idleTurns >= 2)) return;
     const dest = this.approach(u, reach);
     if (dest && dest !== here) await Battle.moveAlong(u, Pathfinding.path(f, reach, dest));
   },
   allies(u) { return Battle.alive(u.side); },
+  // No open way to any foe: take the shortest one through gates and palisades (siege units: also walls) and strike
+  // the first of them. Returns false if there is an open way or nothing to break.
+  async siege(u, reach) {
+    const b = game.battle, f = b.field, here = f.get(u.q, u.r), foes = Battle.alive(u.side === 'player' ? 'enemy' : 'player');
+    const goalOf = search => { let best = null, c0 = Infinity; for (const [i, c] of search.cost) if (c < c0 && foes.some(p => Combat.canAttack(f, u, f.tiles[i], p).ok)) { best = f.tiles[i]; c0 = c; } return best; };
+    if (goalOf(Pathfinding.search(f, u, 9999, true))) return false;
+    f.passBreakable = info => info.kind === 'gate' || info.kind === 'palisade' || (info.kind === 'city' && isSiege(u));
+    let path = null; try { const full = Pathfinding.search(f, u, 9999, true), goal = goalOf(full); if (goal) path = Pathfinding.path(f, full, goal); } finally { f.passBreakable = null; }
+    if (!path) return false;
+    // Stand as close to the obstacle as possible and hit whatever breakable edge is in reach there.
+    let k = 0; const dirOf = i => directionTo(path[i].q, path[i].r, path[i + 1].q, path[i + 1].r);
+    while (k < path.length - 1 && !f.edgeInfoOf(path[k], dirOf(k))) k++;
+    const at = path[k], spot = reach.tiles.filter(t => !t.unit || t.unit === u).map(t => ({ t, d: hexDistance(t.q, t.r, at.q, at.r), x: Battle.edgeTargetsFrom(u, t).filter(x => x.info.kind !== 'house').sort((p, q) => p.info.hp / p.factor - q.info.hp / q.factor)[0] }))
+      .sort((p, q) => (q.x ? 1 : 0) - (p.x ? 1 : 0) || p.d - q.d)[0];
+    if (!spot) return false;
+    if (spot.t !== here) await Battle.moveAlong(u, Pathfinding.path(f, reach, spot.t));
+    if (spot.x && game.battle === b && !b.over && u.alive) await Battle.hitEdge(u, spot.x);
+    return true;
+  },
   async execute(u, reach, tile, target) {
     const b = game.battle, f = b.field;
     if (tile !== f.get(u.q, u.r)) {

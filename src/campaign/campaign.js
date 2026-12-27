@@ -77,7 +77,7 @@ const Campaign = {
     const dx = b.x - a.x, dz = b.z - a.z, len2 = dx * dx + dz * dz || 1, rad = E.passRadius * COL_SPACING;
     const out = [];
     for (const n of DATA.nodes) {
-      if (n === from || n === to || !this.isEnemy(n) || n.type === 'PHYLACTERY') continue;
+      if (n === from || n === to || !this.isEnemy(n) || n.type === 'PHYLACTERY' || n.noPatrol) continue;
       const p = hexToWorld(n.q, n.r), t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.z - a.z) * dz) / len2));
       if (Math.hypot(a.x + dx * t - p.x, a.z + dz * t - p.z) > rad) continue;
       out.push({ node: n, t, danger: n.type === 'VILLAGE' ? E.danger.VILLAGE : E.danger[n.size] || 1 });

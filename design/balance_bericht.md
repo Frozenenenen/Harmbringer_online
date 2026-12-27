@@ -91,5 +91,31 @@ Schatten-Armee (Lich, 10 Nachzehrer, 8 Geister, 4 Leichenhunde, Nachtvogt, ganze
 ## 7. Nicht getestet / Grenzen
 
 - Schleichen nur mit einfachem Bot; echtes Spielgefühl fehlt.
-- Städte mit Mauern: Die Automatik baut kein Belagerungsgerät und bleibt stecken (Kampf nach 40 Runden abgebrochen).
+- Städte mit Mauern: Die Automatik blieb stecken; seit 27.12.2026 bricht sie Tore und Palisaden auf (`EnemyAI.siege`).
 - Koop, Expeditionen, Pantheon-Kämpfe und das Finale am Brocken sind nicht durchgespielt.
+
+## 8. New Game+ 1471 (27.12.2026)
+
+Kampagnen-Bot auf „Mittel“, eroberte Orte (Durchschnitt). „Voll“ = 11 Pfadstufen, 14 Forschungen, Gebäude, 16 Wissen, 3 Artefakte; „halb“ = etwa die Hälfte; „leer“ = nichts mitgebracht.
+
+| Lauf | Tag 10 | 20 | 40 | 60 | 100 | Siege | Kampagnen |
+|-|-|-|-|-|-|-|-|
+| 1371 | 6,1 | 10,2 | 16,2 | 22,1 | 32,4 | 100 % | 14 |
+| 1471 voll, vorher | 6,3 | 13,6 | 24,3 | 31,1 | 45,8 | 100 % | 18 |
+| 1471 voll, **nachher** | 6,1 | 10,5 | 20,3 | 26,2 | 36,6 | 100 % | 18 |
+| 1471 halb, nachher | 5,0 | 8,8 | 19,0 | 25,2 | 29,0 | 99 % | 4 |
+| 1471 leer, vorher | 4,8 | 8,1 | 13,1 | 18,2 | 31,6 | 92 % | 18 |
+| 1471 leer, **nachher** | 5,3 | 9,7 | 16,1 | 21,4 | 30,1 | 95 % | 9 |
+
+Durchschnitt über noch laufende Kampagnen; schnelle Sieger fehlen in den späten Spalten. Leicht / Schwer mit vollem Vermächtnis (je 4 Läufe): 32 / 24 Orte an Tag 60.
+
+| Befund | Korrektur |
+|-|-|
+| Mit vollem Vermächtnis war 1471 leichter als 1371 | `veterans`: je Forschung und Pfadstufe +1,2 % Besatzung, +2,2 % LP und Schaden; Ortsfenster zeigt „Gewarnt“ |
+| Ohne Vermächtnis blieben 3 von 18 Läufen stecken | Grundzuschlag `growth` gesenkt; Streifen der Kapelle am Totengrund überfallen niemanden mehr (`noPatrol`) |
+| Jagdzug des Ordens kam in 150 Tagen 0–2 Mal und war schwach | schneller, öfter, Stärke 75–110 % der eigenen Armee (vorher 55 % und wachsend): jetzt 1–4 Kämpfe |
+| Gefahrenfarbe unterschätzte Orden und Geistliche (Reihenkämpfe Orden 25 % Siege) | Heiliger Nahkampfschaden zählt doppelt (`unitStrength`): 88 % |
+| Automatik blieb vor Stadttoren stehen | `EnemyAI.siege` bricht Tore und Palisaden auf |
+| **Bot:** griff nach Verlusten unterwegs trotzdem an | prüft das Verhältnis bei der Ankunft neu |
+
+Grenzen: Die 1371-Zeile stammt vom Bot vor dieser letzten Bot-Korrektur (Gegenprobe mit 4 Läufen danach: 23 Orte an Tag 60). Der Bot greift nur an, was er schafft, deshalb sind die Siegquoten hoch; aussagekräftiger ist das Tempo. Reihenkämpfe 1471 (vor der `growth`-Senkung): am schwersten Wodan 63 %, Dithmarschen und Wettiner 75 %.

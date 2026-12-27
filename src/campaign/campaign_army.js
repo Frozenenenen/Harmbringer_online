@@ -21,7 +21,7 @@ Object.assign(Campaign, {
   STRENGTH_ARMOUR: { UNARMORED: 1, LIGHT: 1.05, MEDIUM: 1.15, HEAVY: 1.3, FORTIFIED: 1.5 },
   unitStrength(u) {
     if (u.power === 'HEAL') return (u.hp + (u.soulShield || 0)) * 1.5 + 20;
-    return (u.hp + (u.soulShield || 0)) * (u.spectral ? 3 : 1) * (this.STRENGTH_ARMOUR[u.defense] || 1) + u.damage * 3 * (u.range > 1 ? 1.2 : 1) * (u.initiative || 5) / 5;
+    return (u.hp + (u.soulShield || 0)) * (u.spectral ? 3 : 1) * (this.STRENGTH_ARMOUR[u.defense] || 1) + u.damage * 3 * (u.range > 1 ? 1.2 : u.power === 'HOLY' ? 2 : 1) * (u.initiative || 5) / 5;
   },
   strength(types) { return types.reduce((s, t) => s + this.unitStrength(DATA.units[t]), 0); },
   // The army of the Lich as it fights: the Lich with all he has grown by.

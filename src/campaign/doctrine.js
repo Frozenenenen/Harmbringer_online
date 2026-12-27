@@ -11,7 +11,7 @@ const Doctrine = {
       else if (key === 'hpPct' || key === 'damagePct' || key === 'curseOnHit') m[key] += v * k;
       else m[key] = (m[key] || 0) + (k >= 1 ? v : Math.trunc(v * k));
     }
-    m.hpPct += G.enemyHpPct || 0; m.damagePct += G.enemyDamagePct || 0;
+    m.hpPct += (G.enemyHpPct || 0) + Era.veterans('stats'); m.damagePct += (G.enemyDamagePct || 0) + Era.veterans('stats');
     return m;
   },
   // Garrison (list of unit types) in the faction's composition; leaders are never multiplied.

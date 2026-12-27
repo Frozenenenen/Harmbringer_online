@@ -24,8 +24,9 @@ const Hunter = {
   },
   create() {
     const H = this.def(), o = NODE_BY_ID[H.seat], mix = { grabritter: 2, grabbruder: 5, buechsenschuetze: 2 }, c = game.campaign;
-    const unit = Object.entries(mix).reduce((s, [t, n]) => s + n * Campaign.unitStrength(DATA.units[t]), 0);
-    const k = Math.max(1, Campaign.ownStrength() * H.strengthOfArmy * (1 + H.growPer * (c.hunts || 0)) / unit), garrison = {};
+    // Measured as they will fight (doctrine, difficulty, legacy), so the danger stays what the numbers say.
+    const unit = Campaign.foeStrength({ garrison: Object.fromEntries(Object.entries(mix).map(([t, n]) => [t, n * 10])), faction: H.faction, encounter: true }) / 10;
+    const k = Math.max(1, Campaign.ownStrength() * Math.min(H.strengthMax, H.strengthOfArmy + H.growPer * (c.hunts || 0)) / unit), garrison = {};
     for (const [t, n] of Object.entries(mix)) garrison[t] = Math.max(1, Math.round(n * k));
     c.raidCounter = (c.raidCounter || 0) + 1;
     return { id: 'raid' + c.raidCounter, hunter: true, faction: H.faction, originId: H.seat, targetId: c.nodeId, q: o.q, r: o.r, garrison };

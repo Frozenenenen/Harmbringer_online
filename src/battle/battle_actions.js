@@ -43,15 +43,9 @@ Object.assign(Battle, {
     return out;
   },
   edgeDamage(u, x) { return Math.max(1, Math.round(u.def.damage * stackCount(u) * x.factor)); },
-  // Hit a wall, gate or palisade; when it falls, the field changes (breach, ramp) and the noise wakes the town.
-  async attackEdge(x) {
-    const b = game.battle, u = b.current, f = b.field;
-    if (x.via && x.via !== f.get(u.q, u.r)) {
-      const path = Pathfinding.path(f, b.reach, x.via);
-      b.busy = true; this.clearOptions();
-      await this.moveAlong(u, path); u.hasMoved = true; b.busy = false; Alarm.check(u, path);
-    }
-    b.busy = true; this.clearOptions();
+  // One blow against a wall, gate or palisade; when it falls, the field changes (breach, ramp) and the noise wakes the town.
+  async hitEdge(u, x) {
+    const b = game.battle, f = b.field;
     const m = BattleView.edgeMeshes.find(mm => { const e = mm.userData.edge, t = f.get(e.q, e.r); return t && f.edgeKey(t, e.d) === x.key; });
     const fake = { view: { group: new THREE.Object3D(), body: new THREE.Object3D() } };
     if (m) fake.view.group.position.copy(m.position);
@@ -67,6 +61,17 @@ Object.assign(Battle, {
       this.log(x.info.kind === 'gate' ? 'Das Tor bricht!' : x.info.kind === 'city' ? 'Bresche in der Stadtmauer!' : `${S.name} bricht ein.`, 'good');
       UI.toast(x.info.kind === 'gate' ? 'Das Tor bricht!' : x.info.kind === 'city' ? 'Bresche!' : `${S.name} bricht ein.`, 3, false);
     }
+  },
+  // The player's order: walk up if necessary, strike, end the turn.
+  async attackEdge(x) {
+    const b = game.battle, u = b.current, f = b.field;
+    if (x.via && x.via !== f.get(u.q, u.r)) {
+      const path = Pathfinding.path(f, b.reach, x.via);
+      b.busy = true; this.clearOptions();
+      await this.moveAlong(u, path); u.hasMoved = true; b.busy = false; Alarm.check(u, path);
+    }
+    b.busy = true; this.clearOptions();
+    await this.hitEdge(u, x);
     u.hasAttacked = true; b.busy = false;
     if (b.over) return;
     if (u.alive && !u.hasMoved && b.current === u) { this.computeOptions(); if (b.reach && b.reach.tiles.some(t => !t.unit)) return; }

@@ -3184,7 +3184,8 @@ Start: nach dem Sieg am Brocken „Hundert Jahre schlafen (1471)“, zum Testen 
 - **Gebäude:** Zeughaus der Toten, Knochenpresse, Beinhaus; Hügelgrab Stufe 4, Totenhalle Stufe 3.
 - **Forschung:** 9 neue Fragen mit 18 Antworten.
 - **Pfade:** Pulver, Legende, Alter; jeder der sechs alten Pfade bekommt eine fünfte Stufe.
-- **Noch nicht gebaut:** Heimsuchungen, Ruhm, andere Startgräber, Auswahl beim Vermächtnis. **Balance von 1471 ist nicht gemessen.**
+- **Noch nicht gebaut:** Heimsuchungen, Ruhm, andere Startgräber, Auswahl beim Vermächtnis.
+- **Balance (gemessen 27.12.2026, `design/balance_bericht.md` Abschnitt 8):** Die Lebenden erinnern sich. Je mitgebrachter Forschung und Pfadstufe haben sie 1,2 % mehr Männer und 2,2 % mehr Lebenspunkte und Schaden (`veterans`), im Ortsfenster als „Gewarnt“ sichtbar. So ist 1471 mit und ohne Vermächtnis etwa so schwer wie 1371.
 
 Der Rest dieses Kapitels ist der ursprüngliche Entwurf; wo er abweicht, gilt die Liste oben.
 

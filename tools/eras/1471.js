@@ -8,7 +8,9 @@ window.HARMBRINGER_ERAS[1471] = {
   art: { ASKANIER: "brandenburg" },  // crests that differ in this epoch
   legacy: { knowledgeMax: 16, buildingLoss: 1, artifacts: 3 },
   // Garrisons: factor on all numbers (leaders excepted), then a share of one type becomes another. minSize: smallest place.
-  growth: { VILLAGE: 1.25, WORLDLY: 1.25, CHRISTIAN: 1.2, MYTHIC: 1.1 },
+  growth: { VILLAGE: 1.1, WORLDLY: 1.2, CHRISTIAN: 1.15, MYTHIC: 1.1 },
+  // The living remember: for every research answer and path step the Lich brings along their garrisons grow and fight better.
+  veterans: { units: 0.012, stats: 0.022 },
   loopGrowth: 0.2,                       // every further round in the same epoch
   swaps: [
     { from: "armbrust", to: "buechsenschuetze", share: 0.5, minSize: 16 },
@@ -19,7 +21,7 @@ window.HARMBRINGER_ERAS[1471] = {
   // Broadsheets: every living printing town makes the threat rise faster; a fallen one falls silent.
   press: { nodes: ["luebeck", "rostock", "leipzig", "merseburg", "magdeburg"], threatPer: 0.12 },
   // The Order of the Grave: its party hunts the army itself.
-  hunter: { faction: "ORDEN", seat: "suepplingenburg", startDay: 25, cooldown: 30, speed: 1.15, strengthOfArmy: 0.55, growPer: 0.1, evadeLoss: 0.1 },
+  hunter: { faction: "ORDEN", seat: "suepplingenburg", startDay: 25, cooldown: 20, speed: 2.4, strengthOfArmy: 0.75, growPer: 0.08, strengthMax: 1.1, evadeLoss: 0.1 },
 
   factions: {
     ASKANIER: { name: "Brandenburg", color: "#3a4a6a", doctrine: { name: "Große Büchsen", style: "Artillerie",
@@ -68,7 +70,7 @@ window.HARMBRINGER_ERAS[1471] = {
   },
   // Places that did not exist in 1371 or did not matter yet.
   nodes: [
-    { id: "grabwacht", name: "Kapelle am Totengrund", q: 768, r: 727, type: "CHRISTIAN", faction: "ORDEN", size: 16, garrison: { grabbruder: 4, bauer: 4 }, special: "grabwacht",
+    { id: "grabwacht", noPatrol: true, name: "Kapelle am Totengrund", q: 768, r: 727, type: "CHRISTIAN", faction: "ORDEN", size: 16, garrison: { grabbruder: 4, bauer: 4 }, special: "grabwacht",
       desc: "Wachposten des Ordens vom Grabe, in Sichtweite des Hügelgrabs." },
     { id: "landwehr", name: "Lüneburger Landwehr", q: 884, r: 693, type: "WORLDLY", faction: "HANSE", size: 16, garrison: { stadtwache: 8, buechsenschuetze: 4, bauer: 8 }, special: "landwehr",
       desc: "Wall, Graben und Warttürme. Hier stehen die ersten Büchsen, die sich erbeuten lassen.", lat: 53.205, lon: 10.33 },
