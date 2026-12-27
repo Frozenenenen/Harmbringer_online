@@ -14,9 +14,9 @@ Stand und Prompts für alle Bilder der Oberfläche. Kevin erzeugt die Bilder, Cl
 - **Bildkomposition muss stimmen** (Kevin, 18.11.2026): Jeder Prompt für eine Szene nennt Standpunkt und Blickwinkel und zeigt nur, was von dort aus sichtbar ist – z. B. nichts hinter einer Mauer, wenn man davor steht; Innen und Außen zugleich nur als bewusster Schnitt.
 - Erzeugt das Programm Schrift, Signaturen oder Dürers Monogramm „AD“ mit, bitte neu erzeugen oder Claude sagen, er entfernt es.
 
-## In Arbeit: New Game+ 1471 (Nr. 1081–1978, seit 27.12.2026)
+## Erledigt: New Game+ 1471 (Nr. 1081–1978, 27.12.2026)
 
-Prompts stehen in JSON-Dateien statt hier (zu viele): Nr. 1081–1088 `design/data/bilder_1471.json`, Nr. 1089–1916 `design/data/ortsbilder_1471.json` (Orte, je ahnungslos/Aufruhr × Tag/Nacht), Nr. 1917–1978 `design/data/ui_1471.json`. Claude rechnet sie über ComfyUI auf Kevins PC, prüft sie und baut sie ein.
+Prompts stehen in JSON-Dateien statt hier (zu viele): Nr. 1081–1088 `design/data/bilder_1471.json`, Nr. 1089–1916 `design/data/ortsbilder_1471.json` (Orte, je ahnungslos/Aufruhr × Tag/Nacht), Nr. 1917–1978 `design/data/ui_1471.json`. Alle eingebaut.
 
 ## Stil
 
