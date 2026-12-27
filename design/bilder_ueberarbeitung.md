@@ -10,7 +10,7 @@ Durchsicht aller 806 Story-Bilder auf Sinn (26.12.2026, Auftrag von Kevin). **53
 | 4. Untote sehen aus wie Lebende | 46 | 17 min |
 | 5. Klein, nur bei Gelegenheit | 215 | 79 min |
 
-**Stand:** Erledigt am 27.12.2026. Alle 535 Bilder sind neu gerechnet, angesehen und im Spiel. Gültige Prompts: `design/data/bilder_neu.json` (sie ersetzen die alten in `ui_bilder.md` und `ortsbilder_tageszeit.json`).
+**Stand:** Erledigt am 27.12.2026. Zweite Runde: Von den übrigen 231 Ortsbildern wurden 66 neu gemacht, 165 bleiben. Alle 601 Bilder sind neu gerechnet, angesehen und im Spiel. Gültige Prompts: `design/data/bilder_neu.json` (sie ersetzen die alten in `ui_bilder.md` und `ortsbilder_tageszeit.json`).
 
 **Abarbeiten:** von oben nach unten. Neues Bild unter derselben Nummer und demselben Namen mit `tools/add_picture.py` einbauen (WebP), Prompt in `design/ui_bilder.md` bzw. `design/data/ortsbilder_tageszeit.json` anpassen, Zeile hier löschen. Jedes neue Bild in voller Größe prüfen, bevor es ins Spiel kommt.
 

@@ -5,7 +5,7 @@ Stand und Prompts für alle Bilder der Oberfläche. Kevin erzeugt die Bilder, Cl
 - **Offene Bilder stehen oben**, erledigte unten. Neue Bilder kommen in die offene Liste.
 - **Ablage:** Kevin gibt die Bilder an Claude; Claude legt sie als JPG unter `assets/ui/<Dateiname>` ab (Endung `.jpg`, auch wo unten `.png` steht), führt `python tools/build_ui_art.py` aus (Liste fürs Spiel, Papier der Strichzeichnungen wird weiß) – dann zeigt das Spiel sie automatisch.
 - **Format:** PNG oder JPG, so groß wie möglich. Auflösung egal, das Verhältnis zählt. Claude verkleinert.
-- **Nummern** (Kevin, 18.11.2026): Jedes Bild hat eine feste Nummer (Nr. 001 bis Nr. 691), zum Wiederfinden per Suche, z. B. „Nr. 042“. Die Nummer bleibt, auch wenn ein Bild nach „Erledigt“ wandert oder umsortiert wird. Neue Bilder bekommen die nächste freie Nummer – zuletzt vergeben: **Nr. 1048**.
+- **Nummern** (Kevin, 18.11.2026): Jedes Bild hat eine feste Nummer (Nr. 001 bis Nr. 1080, nächste freie: 1081), zum Wiederfinden per Suche, z. B. „Nr. 042“. Die Nummer bleibt, auch wenn ein Bild nach „Erledigt“ wandert oder umsortiert wird. Neue Bilder bekommen die nächste freie Nummer – zuletzt vergeben: **Nr. 1048**.
 - **Später überarbeiten:** Bilder, die nicht ganz passen, bleiben drin und stehen in der Liste „Später überarbeiten“ (vor „Erledigt“).
 - **Seitenverhältnis nie im Prompt** (Kevin, 18.11.2026): Das Verhältnis wird im Bildprogramm vor dem Erzeugen eingestellt, der Prompt kann es nicht mehr ändern. Es steht deshalb nur in der Überschrift hinter dem Dateinamen (z. B. „· 21:9“) – dort ablesen und im Programm einstellen. Prompts beschreiben nur Motiv, Standpunkt und Stil.
 - **Symbole:** schwarze Linien auf hellem Papier. Claude legt sie im Spiel per „Multiplizieren“ über den Papiergrund, ein freigestellter Hintergrund ist nicht nötig.
@@ -60,6 +60,47 @@ saturated colors, bright colors, photo, 3d render, glossy, modern, anime, cartoo
 **Größen im Spiel (24.12.2026):** `tools/build_ui_art.py` verkleinert UI-Bilder selbst auf rund das Dreifache der Anzeigegröße: Einheiten 300 × 400, Gebäude 320 × 240, Artefakte, Siegel, Forschung und Pfade 256 × 256, Wappen 160 × 160, Symbole 128 × 128. Banner und Story-Bilder bleiben groß; für die Bilder-Galerie entstehen Vorschaubilder in `assets/story/thumb/`. Große Originale: Git-Verlauf bis Version 201 und Kevins ComfyUI-Ordner.
 
 
+
+### 0 Neu am 27.12.2026: Geschichte 1471 (New Game+, Nr. 1049–1080)
+
+32 Bilder, 21:9, handkolorierter Holzschnitt. **Alle erzeugt und in `assets/story/e1471_*` abgelegt**, noch nirgends im Spiel benutzt (New Game+ ist nicht gebaut). Prompts: `design/data/bilder_1471.json`. Neue Technik nur in kleinen Dosen: Druckerpresse, Handbüchse, Feldschlange, Piken, Dreimaster.
+
+**Prompt-Lehre:** Für den Lich „skeleton king with a bare white skull“ schreiben; bei „lich“ allein malt das Modell oft einen lebenden Mann.
+
+| Nr. | Datei | Titel |
+|-|-|-|
+| 1049 | `e1471_intro_brocken` | Das Feuer |
+| 1050 | `e1471_intro_huegelgrab` | Das Hügelgrab |
+| 1051 | `e1471_intro_erwachen` | Das Erwachen |
+| 1052 | `e1471_intro_heide` | Hundert Jahre |
+| 1053 | `e1471_flugblatt` | Das Flugblatt |
+| 1054 | `e1471_flugblatt_markt` | Die Nachricht |
+| 1055 | `e1471_handbuechse` | Feuer und Rauch |
+| 1056 | `e1471_feldschlange` | Die Feldschlange |
+| 1057 | `e1471_pikenhaufen` | Der Haufen |
+| 1058 | `e1471_orden` | Der Orden vom Grabe |
+| 1059 | `e1471_orden_schwur` | Der Schwur |
+| 1060 | `e1471_orden_scheiterhaufen` | Asche |
+| 1061 | `e1471_erste_ernte` | Die erste Ernte |
+| 1062 | `e1471_heiliges_licht` | Heiliger Boden |
+| 1063 | `e1471_sturmleitern` | Vor den Mauern |
+| 1064 | `e1471_hamburg` | Hamburg |
+| 1065 | `e1471_lueneburg` | Lüneburg |
+| 1066 | `e1471_magdeburg` | Magdeburg |
+| 1067 | `e1471_rungholt` | Rungholt |
+| 1068 | `e1471_kyffhaeuser` | Kyffhäuser |
+| 1069 | `e1471_spreewald` | Spreewald |
+| 1070 | `e1471_brocken` | Der Brocken |
+| 1071 | `e1471_enkelin` | Die Hexenkönigin |
+| 1072 | `e1471_phylakterium` | Das Phylakterium |
+| 1073 | `e1471_scheiterhaufen` | Die Lebenden |
+| 1074 | `e1471_buendnis` | Das Bündnis |
+| 1075 | `e1471_ley_knoten` | Die Ley-Linien |
+| 1076 | `e1471_totentanz` | Der Totentanz |
+| 1077 | `e1471_untoter_landsknecht` | Die neuen Toten |
+| 1078 | `e1471_gipfel` | Der Gipfel |
+| 1079 | `e1471_schatten` | Der lange Schatten |
+| 1080 | `e1471_letzte_glut` | Die letzte Glut |
 
 ### 0 Neu am 25.12.2026 (abends): Tag und Nacht je Ort (Nr. 692–1048)
 

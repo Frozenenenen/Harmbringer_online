@@ -25,6 +25,11 @@
 "p": "A skeleton king with a bare skull in profile and an iron crown bends over one heavy open codex on a lectern; its pages show only drawn battle formations. Three skeletons in rusty armour stand in a row behind him like pupils. Vaulted monastery library with chained books, light through a round-arched window. Eye level."
 },
 {
+"n": 21,
+"f": "ort_egestorf",
+"p": "Beside a small church stands a timber-framed wooden bell tower, one farmer stands inside its open base and pulls the hanging bell rope down with both arms. Two women with rakes run toward the village on the right, looking back in fear. Far on the left at the edge of a birch thicket three skeletons in rags, a wide empty field between. Eye level in the field. Dusk, low evening light, long shadows."
+},
+{
 "n": 22,
 "f": "ort_schneverdingen",
 "p": "A straight trail of dead black heather, as wide as a man, runs through a field of blooming heather to the horizon, with prints of bare skeletal feet in it. On the right one beekeeper sleeps on the ground against a row of dome-shaped straw beehives, his hood over his face. A few thatched farmhouses far away. Eye level in the heath. Dusk, low evening light, long shadows."
@@ -53,6 +58,11 @@
 "n": 35,
 "f": "ort_fallingbostel",
 "p": "Inside a watermill the miller throws his whole weight against a wooden door on the left that is almost closed, his face full of dread. A skeleton outside squeezes its skull and one arm through the narrow gap of the door. On the far right his wife presses a child to herself beside the millstone. Eye level inside the room."
+},
+{
+"n": 36,
+"f": "ort_bienenbuettel",
+"p": "A small stone bridge over a river. On the right half of the bridge stands a salt wagon with two rearing horses, one carter in a hood stands beside the wagon with both feet on the ground, holds the reins and leans back in terror. On the far left end of the bridge stand four skeletons in rags and block the road, the bridge between them is empty. A small village with a church behind. Seen from the side at eye level. Dusk, low evening light, long shadows."
 },
 {
 "n": 37,
@@ -88,6 +98,11 @@
 "n": 46,
 "f": "ort_zeven",
 "p": "One knight on horseback, seen from behind, gallops in haste along a causeway over a black moor toward a small convent with a church on higher ground, his cloak flying, waving one arm to warn it. In the moor on the left four skeletons rise from the black water. Eye level on the causeway. Dusk, low evening light, long shadows."
+},
+{
+"n": 48,
+"f": "ort_boizenburg",
+"p": "Two customs guards in plain hoods stand on a wooden landing stage and shrink back in terror, both feet on the planks, their overturned barrel rolls away, dice on the floor. Far on the left four skeletons climb out of a flat wooden river boat, a wide stretch of empty planks between. A small stone customs tower. Eye level on the landing stage. Dusk, low evening light, long shadows."
 },
 {
 "n": 49,
@@ -240,9 +255,24 @@
 "p": "One fisherman in a small rowing boat throws himself back in horror and lets go of his net, the boat tips. Three skeletal hands reach out of the water over the rim of the boat from outside. Calm misty lake, a small castle on a peninsula far away. Close to the boat at water level. Dusk, low evening light, long shadows."
 },
 {
+"n": 92,
+"f": "ort_oldenburg",
+"p": "Four defenders on the wall of a moated castle raise torches, one blows an alarm horn, faces tense with fear, looking down. Far away in the foreground on the dark moor four skeletons, seen from behind, wade through the reeds. The banner flies. Eye level on the moor. Dusk, low evening light, long shadows."
+},
+{
 "n": 93,
 "f": "ort_alfeld",
 "p": "Three skeletons in rags stand between the trees at the edge of a hillside forest in the foreground, seen from behind, and look down into a valley with a small quiet town and church on a river. Two people harvest hay far below, unaware. Eye level at the forest edge. Dusk, low evening light, long shadows."
+},
+{
+"n": 95,
+"f": "ort_wolfenbuettel",
+"p": "Far away behind a wide marsh stands a moated castle, on its highest tower two tiny living watchmen in hoods, one waves a torch and one points down. In the foreground five skeletons, seen from behind, wade chest-deep through the water toward the castle, a wide empty water surface between. Fog over the reeds. Water level. Dusk, low evening light, long shadows."
+},
+{
+"n": 96,
+"f": "ort_kiel",
+"p": "Two merchants in fur caps run along a wooden pier toward the viewer, one drags the other by the arm, faces full of fear, bales knocked over. Far behind them at the end of the pier three skeletons climb out of the water in the fog, their feet on the planks. Masts of one-masted cogs. Eye level on the pier. Dusk, low evening light, long shadows."
 },
 {
 "n": 97,
@@ -253,6 +283,11 @@
 "n": 98,
 "f": "ort_minden",
 "p": "Four defenders with bearded faces and wide-brimmed iron helmets pull an iron chain across the end of a stone bridge in haste, one shouts and points. At the far other end of the long bridge a column of skeletons marches, the bridge between them is empty. A town with a cathedral behind the defenders, two forested mountains. Eye level at the bridge. Dusk, low evening light, long shadows."
+},
+{
+"n": 99,
+"f": "ort_rendsburg",
+"p": "Two guards in simple hooded coats and wide-brimmed iron helmets stand on a wooden drawbridge on the right and thrust their spears down, shouting. On the left, only in the river below the planks, four skeletons reach up out of the water. A castle on a river island behind. Close to the drawbridge at eye level. Dusk, low evening light, long shadows."
 },
 {
 "n": 100,
@@ -305,6 +340,11 @@
 "p": "Five burghers with bearded faces, spears and shields stand in a tight row in front of a brick gate tower, pale with fear. Opposite them in the foreground a dense mass of skeletons, seen from behind; an empty strip of ground lies between the two groups. Eye level behind the skeletons. Dusk, low evening light, long shadows."
 },
 {
+"n": 113,
+"f": "ort_jever",
+"p": "Four Frisian peasants in hoods and wool caps stand on the top of a dike and hold long spears pointed down the slope, shouting, faces full of fear. Below at the foot of the dike on the mudflats, only there, five skeletons climb up. A small castle in the marsh. Seen from the side at eye level. Dusk, low evening light, long shadows."
+},
+{
 "n": 114,
 "f": "ort_goslar",
 "p": "Three skeletons in rags climb out of a dark mine adit in the foreground on the slope of a mining mountain. Far below a quiet town with many church towers and a long Romanesque imperial palace, one miner walks downhill with a pickaxe on his shoulder, his back turned. Eye level at the adit. Dusk, low evening light, long shadows."
@@ -320,6 +360,11 @@
 "p": "One spectral rider on a horse rushes through storm clouds above the treetops and blows a hunting horn at his mouth, six hounds beside him, drawn in fine light lines. Below in a forest clearing an old mossy grave slab under an oak, no people. Stormy night. Eye level in the clearing, looking up."
 },
 {
+"n": 119,
+"f": "ort_herford",
+"p": "Four nuns in veils in fine robes flee across a convent courtyard toward the door of a Romanesque church on the right, faces full of terror. On the far left through the open gate step three skeletons in rags, the courtyard between them is empty. Eye level in the courtyard. Dusk, low evening light, long shadows."
+},
+{
 "n": 120,
 "f": "ort_lemgo",
 "p": "A weaver's workshop with one loom and one spinning wheel, a weaver works at the loom with her back to the window. Outside behind the small window two skeletons in rags pass in the street, their skulls clearly visible, unnoticed. Eye level inside the room."
@@ -328,6 +373,11 @@
 "n": 121,
 "f": "ort_havelberg",
 "p": "Two priests in white choir robes with friendly human faces stand talking at a small landing stage on a river below a hill with a large cathedral. Far behind them on the slope four skeletons climb up toward the cathedral, seen from behind, unnoticed. Eye level at the river. Dusk, low evening light, long shadows."
+},
+{
+"n": 122,
+"f": "ort_harzburg",
+"p": "Three skeletons in rags gather bones among ruined castle walls on a forested mountain top and lay them into baskets. No living people. Far below at the foot of the mountain a tiny village with a church. Eye level among the ruins. Dusk, low evening light, long shadows."
 },
 {
 "n": 123,
@@ -445,6 +495,11 @@
 "p": "Five farmers run across a field toward the viewer, hoes and baskets thrown away, a mother carries her child, all look terrified. Far behind them on the flat horizon stands a long thin row of skeletons; the wide field between is empty. A small town with a church tower at the side. Eye level on a field dike. Dusk, low evening light, long shadows."
 },
 {
+"n": 164,
+"f": "ort_koethen",
+"p": "Three reapers in linen shirts flee through high wheat toward the viewer, straw hats flying off, faces full of terror, one drops his scythe. Far behind them, a wide strip of uncut wheat between, a row of six skeletons with scythes mows its way forward. A small castle on the flat plain. Eye level in the field. Dusk, low evening light, long shadows."
+},
+{
 "n": 166,
 "f": "ort_muehlhausen",
 "p": "Four burghers with bearded faces and wide-brimmed iron helmets stand on a high inner town wall and aim spears and crossbows down, shouting. Below in the narrow space between two walls four skeletons, seen from behind, look up at them. A gate tower. Eye level between the walls. Dusk, low evening light, long shadows."
@@ -500,6 +555,11 @@
 "p": "Four dripping skeletons, seen from behind, walk out of the shallow water of a wide river estuary toward a castle on an island. One castle guard on the wall looks the other way. Far over the water a pale mirage of church spires. Eye level on the shore. Dusk, low evening light, long shadows."
 },
 {
+"n": 189,
+"f": "ort_leipzig",
+"p": "Two merchants and a woman with a child flee across a market square toward the viewer, faces full of terror, one stall topples, bolts of cloth roll on the ground. Far behind them at the mouth of a street a column of skeletons with spears enters the square, the square between them is empty. Half-timbered houses. Eye level on the square. Dusk, low evening light, long shadows."
+},
+{
 "n": 193,
 "f": "ort_prenzlau",
 "p": "Five townsfolk in hoods and gowns beat with their fists on the closed door of a large Gothic brick church in panic and look back screaming. In the foreground a half circle of skeletons in shrouds, seen from behind; the church steps between them are empty. A gable of lacelike tracery. Eye level behind the skeletons. Dusk, low evening light, long shadows."
@@ -513,6 +573,16 @@
 "n": 198,
 "f": "ort_pasewalk",
 "p": "Four whole skeletons in rusted armour with rusty swords rise out of the grass of an old battlefield, earth falls from their skulls. Nobody else. A small town with a church on a river far behind. Eye level on the battlefield. Dusk, low evening light, long shadows."
+},
+{
+"n": 201,
+"f": "ort_luebben",
+"p": "Three women in white headscarves and aprons kneel on a riverbank and lay loaves of bread into the water, their eyes on the water. Far behind them beyond a thatched log house two skeletons stand between the alder trees, small in the mist, unnoticed. A narrow channel. Water level. Dusk, low evening light, long shadows."
+},
+{
+"n": 202,
+"f": "ort_fuerstenwalde",
+"p": "One old bishop with a white beard and a mitre stands up in an open wagon loaded with chests and throws up his hands in terror, his driver pulls the reins with all his strength, the horses rear. Far ahead on the road, a wide gap between them, a row of five skeletons with spears blocks the way. A small town with a church by a river. Seen from the side at eye level. Dusk, low evening light, long shadows."
 },
 {
 "n": 204,
@@ -570,6 +640,11 @@
 "p": "One old monk in a hooded robe kneels on a library floor and holds up an open old book with both hands, his eyes shut in fear. A skeleton king with a bare skull and an iron crown bends over the book and opens his jaw. Two candles stand on the stone floor, their flames bend away. Shelves with chained books. Seen from the side at eye level."
 },
 {
+"n": 484,
+"f": "ort_egestorf_ahnungslos",
+"p": "Two villagers with baskets and one woman with firewood stand under a wooden bell tower and chat, their faces turned to each other. In the dark foreground, separated from them by a wooden fence and a wide yard, two skeletons crouch, seen from behind, unnoticed. A heath village with half-timbered houses. Eye level behind the fence. Dusk, low evening light, long shadows."
+},
+{
 "n": 485,
 "f": "ort_schneverdingen_aufruhr",
 "p": "One beekeeper in a hooded smock hurls a dome-shaped woven straw beehive with both hands, his face full of fear; a second one runs away with his arms over his head. Far on the left on a sandy path three skeletons stagger in a dense swarm of bees. A row of straw beehives, blooming heath. Eye level beside the hives. Dusk, low evening light, long shadows."
@@ -600,6 +675,11 @@
 "p": "One gravedigger with a bearded, horrified face holds his spade like a weapon and backs away from an open grave, his companion crawls away on all fours. On the other side of the grave one skeleton climbs out. A church with a pointed tower, bare trees. Eye level at the grave. Dusk, low evening light, long shadows."
 },
 {
+"n": 495,
+"f": "ort_bergen_aufruhr",
+"p": "Four villagers with scythes stand together inside a churchyard, one boy rings a hand bell with all his strength, all faces tense with fear and turned to the left. On the left behind the low wall, only outside, three skeletons start to climb over. A windmill and a church tower. Eye level in the churchyard. Dusk, low evening light, long shadows."
+},
+{
 "n": 497,
 "f": "ort_bienenbuettel_ahnungslos",
 "p": "One carter sits asleep on his loaded wagon, reins slack, chin on his chest; his horse trots over a small wooden bridge. Below the bridge in the shadow three skeletons cling to the beams and look up, unnoticed. A village with a church behind. Water level beside the bridge. Dusk, low evening light, long shadows."
@@ -620,6 +700,16 @@
 "p": "Three castle guards with crossbows stand on a wooden drawbridge and shoot, one more cranks the winch in panic. Far away on a causeway through the marsh a long row of skeletons marches toward them, the causeway between is empty. A small moated castle. Eye level on the drawbridge. Dusk, low evening light, long shadows."
 },
 {
+"n": 502,
+"f": "ort_walsrode_ahnungslos",
+"p": "Four nuns with candles walk in a calm row toward the door of a Romanesque convent church on the right, heads bowed, singing. Far on the left behind the iron bars of a closed gate stand two skeletons in the shadow, unnoticed, the wide courtyard between them is empty. Eye level in the courtyard. Dusk, low evening light, long shadows."
+},
+{
+"n": 504,
+"f": "ort_uelzen_aufruhr",
+"p": "Two merchants drive one covered wagon with two horses in a mad rush into an open town gate, faces full of panic, a guard waves them in with both arms, two spearmen brace themselves on the road. Far away on the road in the mist five skeletons run toward them. A brick town wall and a tall church tower. Eye level beside the gate. Dusk, low evening light, long shadows."
+},
+{
 "n": 505,
 "f": "ort_suderburg_aufruhr",
 "p": "One priest stands in the middle of a wooden bridge and holds a processional cross out in front of him, shouting; behind him on the right three villagers flee toward a small church with a wooden tower. At the far left end of the bridge two skeletons climb over the railing. Eye level on the bridge. Dusk, low evening light, long shadows."
@@ -635,6 +725,11 @@
 "p": "One rider in a cloak dozes in the saddle of his slowly walking horse on a sandy road, his hood deep over his face; only the horse pricks up its ears. In the foreground in the heather beside the road lie two skeletons and lift their human skulls, unnoticed. A lonely convent church on the horizon. Ground level in the heather. Dusk, low evening light, long shadows."
 },
 {
+"n": 508,
+"f": "ort_verden_aufruhr",
+"p": "Two farmers and two monks run across a plain toward the viewer, looking back in terror, one monk stumbles. Far behind them, a wide empty meadow between, a long row of skeletons with round shields and rusty swords rises from the ground. A large Gothic cathedral on the horizon. Eye level on the plain. Dusk, low evening light, long shadows."
+},
+{
 "n": 511,
 "f": "ort_stade_ahnungslos",
 "p": "Two toll collectors in felt hats and cloaks bend over an open ledger on a barrel and argue, one taps on the page. Far behind their backs at the edge of the quay three skulls and bony hands rise over the planks, unnoticed. Medieval warehouses and a church tower. Eye level on the quay. Dusk, low evening light, long shadows."
@@ -643,6 +738,11 @@
 "n": 512,
 "f": "ort_schwarmstedt_ahnungslos",
 "p": "Two fishermen sit sleepily in a small boat on a flooded meadow, a small horn lantern hangs on the bow, their eyes on the light. In the foreground two skulls rise out of the water behind their backs, unnoticed. A small church on a low island. Water level. Dusk, low evening light, long shadows."
+},
+{
+"n": 514,
+"f": "ort_achim_ahnungslos",
+"p": "Three farmers rake hay on a meadow and sing, facing the viewer. Far behind them on top of a high river dike three small skeletons kneel and dig, unnoticed, a first thin jet of water runs down the slope. A village with a church at the side. Eye level on the meadow. Dusk, low evening light, long shadows."
 },
 {
 "n": 516,
@@ -690,6 +790,11 @@
 "p": "Four councillors in fur-trimmed robes sit at a table in a brick town hall and clink pewter cups, laughing at each other. Behind their backs in the dark window two skulls press against the small panes, unnoticed. Candlelight. Eye level at the end of the table."
 },
 {
+"n": 527,
+"f": "ort_hagenow_ahnungslos",
+"p": "Three villagers thresh grain with flails on sheaves in front of a barn, all looking down, working in rhythm. Far behind them over a wooden fence look two skulls, unnoticed. A modest heath town with a church tower. Eye level in front of the threshers. Dusk, low evening light, long shadows."
+},
+{
 "n": 528,
 "f": "ort_segeberg_aufruhr",
 "p": "Four miners rush out of a cave in a white gypsum rock toward the viewer in panic, torches in their hands, stumbling, one looks back and screams. Deep in the darkness of the cave behind them three pale skeletons. A castle on top of the rock, night. Eye level outside the cave."
@@ -708,6 +813,16 @@
 "n": 531,
 "f": "ort_itzehoe_aufruhr",
 "p": "Two cowherds run toward the viewer in terror across a marsh pasture. Behind them ten cattle stampede with lowered horns through a row of skeletons, bones fly through the air. A small town with a church on the horizon. Eye level on the pasture. Dusk, low evening light, long shadows."
+},
+{
+"n": 532,
+"f": "ort_neumuenster_aufruhr",
+"p": "Four monks jump up from their benches in a Romanesque choir, feet on the floor, and press back against the wall on the right, faces full of horror, one climbs over his desk. On the far left in the open door stand three skeletons in old monk's habits with burning candles. Eye level in the choir."
+},
+{
+"n": 533,
+"f": "ort_gadebusch_ahnungslos",
+"p": "Two guards sit at a tithe chest and play dice on its lid by the light of a small horn lantern, heads together. Behind them from the darkness one skeletal hand lies on the edge of the chest, unnoticed. A squat brick church. Eye level beside the chest. Dusk, low evening light, long shadows."
 },
 {
 "n": 535,
@@ -765,6 +880,11 @@
 "p": "One fisherman dozes in his rowing boat, hat over his face, a fishing line tied to his toe. In the water around the boat, outside of it, four pale skeletal hands rise slowly out of the smooth lake, unnoticed. A castle on a peninsula in the mist. Close to the boat at water level. Dusk, low evening light, long shadows."
 },
 {
+"n": 548,
+"f": "ort_oldenburg_ahnungslos",
+"p": "One maid stands on the bank of a moat, empties a wooden bucket into the water and yawns with closed eyes, a small horn lantern in her other hand. Far behind her at the corner of a wall stand two skeletons, unnoticed. A moated castle with a flag. Eye level at the water. Dusk, low evening light, long shadows."
+},
+{
 "n": 549,
 "f": "ort_alfeld_aufruhr",
 "p": "Four townsfolk push the wings of a town gate shut from outside view, a woman with a child squeezes through at the last moment, a guard with a spear points it outward, all faces full of fear. Far in the foreground three skeletons, seen from behind, run toward the gate, the road between is empty. Forested hills. Eye level on the road. Dusk, low evening light, long shadows."
@@ -795,6 +915,16 @@
 "p": "Four passengers with terrified living faces lean to one side of a flat river boat and scream, the ferryman lifts his pole. Outside the boat on the other side skeletons in two floating coffins hook their fingers over the rim. A small walled town. Water level beside the boat. Dusk, low evening light, long shadows."
 },
 {
+"n": 556,
+"f": "ort_osterburg_aufruhr",
+"p": "One miller in the loft door of a watermill pushes a sack of flour out, white dust explodes; one helper beside him kicks a ladder away, both faces full of fear. Far below on the ground, only there, three skeletons are covered with flour. A cart. Eye level before the mill. Dusk, low evening light, long shadows."
+},
+{
+"n": 557,
+"f": "ort_helmstedt_ahnungslos",
+"p": "Four monks carry a richly carved shrine shaped like a small church on poles toward a Romanesque monastery church, heads bowed, singing. Far behind them, a long empty stretch of road between, three hooded skeletons follow, unnoticed. Seen from the side at eye level. Dusk, low evening light, long shadows."
+},
+{
 "n": 558,
 "f": "ort_parchim_ahnungslos",
 "p": "Two guards in plain iron helmets warm their hands at a fire basket between two town towers and look into the embers. Far behind them at the dark edge of the wet road three skeletons creep past on all fours, unnoticed. Eye level beside the fire. Dusk, low evening light, long shadows."
@@ -823,6 +953,11 @@
 "n": 564,
 "f": "ort_seesen_ahnungslos",
 "p": "Two merchants walk along a road and count coins in their palms, eyes on the money, leading two packhorses. Far behind them at the end of the caravan one hooded skeleton leads the last packhorse, unnoticed. A castle on a hill. Eye level beside the road. Dusk, low evening light, long shadows."
+},
+{
+"n": 565,
+"f": "ort_haldensleben_ahnungslos",
+"p": "Three foot soldiers sit on the ground in front of a town wall and polish their helmets, heads bent, joking. Behind them stands tall grain, in it a few spear points and two skulls, unnoticed. Eye level in front of the soldiers. Dusk, low evening light, long shadows."
 },
 {
 "n": 566,
@@ -865,6 +1000,11 @@
 "p": "Two priests in white choir robes hang on a bell rope and pull with all their strength in a tower hall; on the right two others push benches against a closed wooden door that bends under blows, faces full of fear. Eye level inside the hall."
 },
 {
+"n": 574,
+"f": "ort_guestrow_aufruhr",
+"p": "Four worshippers climb over the benches of a dark brick church to get out, a sacristan holds up a cross, faces full of horror. Far behind them one skeleton in princely robes and a coronet climbs out of an opened stone tomb. Candles. Eye level in the nave."
+},
+{
 "n": 575,
 "f": "ort_osnabrueck_aufruhr",
 "p": "Three pilgrims stand protectively before a richly carved house-shaped shrine, one prays loudly with outstretched arms, one holds his staff ready, terrified. On the left at the far end three skeletons creep out of the low arches of the crypt. Eye level beside the shrine."
@@ -883,6 +1023,16 @@
 "n": 580,
 "f": "ort_genthin_aufruhr",
 "p": "One reed cutter stands in his flat boat and raises his sickle, his mouth open in a scream. In the water outside the boat four skeletal hands with rags of sleeves reach for the rim. Reeds, mist. Water level in the reeds. Dusk, low evening light, long shadows."
+},
+{
+"n": 582,
+"f": "ort_husum_aufruhr",
+"p": "Four islanders run toward the viewer over wide mudflats, children on their shoulders, faces full of terror. Far behind them, a broad empty stretch of wet sand between, a thin row of skeletons with seaweed follows before the rising tide. Stormy. Eye level on the mudflats."
+},
+{
+"n": 583,
+"f": "ort_doberan_ahnungslos",
+"p": "Three Cistercian monks in white habits kneel in a herb garden and smell a bunch of herbs together, smiling, facing the viewer. Far behind them in the open church door stands one skeleton with a crown, unnoticed, the wide garden between them. A tall brick abbey church. Eye level in the garden. Dusk, low evening light, long shadows."
 },
 {
 "n": 584,
@@ -968,6 +1118,11 @@
 "n": 601,
 "f": "ort_lehnin_aufruhr",
 "p": "Four monks run toward the viewer through a vaulted brick cloister, faces full of horror, one drops a small lead box. Far behind them at the dark end of the corridor walks one skeleton king with an iron crown, the corridor between is empty. Eye level in the cloister. Dusk, low evening light, long shadows."
+},
+{
+"n": 602,
+"f": "ort_neuruppin_ahnungslos",
+"p": "Inside a church, seen from the back: far in front near the altar six living people sit on benches with candles, seen from behind, looking to the altar. Several empty benches separate them from the last bench in the near foreground, where two skeletons in rags sit alone with folded hands, seen from behind, unnoticed. Closed church nave with walls and vault. Eye level at the back of the church."
 },
 {
 "n": 604,
@@ -1095,9 +1250,19 @@
 "p": "Four castle people high on the wall of an island castle pull up a rope ladder and throw stones down, shouting. Below in the shallow water five skeletons wade toward the foot of the wall, seen from behind. No people below. Eye level on the shore. Dusk, low evening light, long shadows."
 },
 {
+"n": 629,
+"f": "ort_herzberg_aufruhr",
+"p": "Three townsfolk on a river bank scream and point at the water, a woman drops her laundry basket and turns to run, living faces full of horror. In the shallow water on the left, only there, stand three skeletons, skulls drift behind them. Eye level on the bank. Dusk, low evening light, long shadows."
+},
+{
 "n": 630,
 "f": "ort_koenigswusterhausen_ahnungslos",
 "p": "One nobleman in a fur-trimmed coat aims a crossbow at a boar on the right, one eye closed, holding his breath. Far behind his back in the reeds on the left crouch three skeletons of dogs, unnoticed. A hunting lodge. Eye level from the side. Dusk, low evening light, long shadows."
+},
+{
+"n": 631,
+"f": "ort_torgau_ahnungslos",
+"p": "One ferryman in a hood and a wool cap pushes a flat wooden ferry over a river with a long pole and yawns, eyes closed, face toward the viewer. Far behind his back at the other end of the ferry sit two hooded passengers with skull faces, unnoticed. A town on the bank. Water level in front of the ferry. Dusk, low evening light, long shadows."
 },
 {
 "n": 632,
@@ -1113,6 +1278,11 @@
 "n": 634,
 "f": "ort_prenzlau_ahnungslos",
 "p": "Five townsfolk stand on a market square with heads tilted back and admire the lacelike brick gable of a large church, one points upward, healthy smiling faces. Far behind them at the corner of a house stand two skeletons in shrouds, unnoticed. Eye level in front of the group. Dusk, low evening light, long shadows."
+},
+{
+"n": 635,
+"f": "ort_eberswalde_ahnungslos",
+"p": "One bearded smith in a leather apron hammers an open glowing horseshoe on an anvil, eyes on the sparks, only a small fire in the hearth. Far behind him in the dark at the wall of the forge stand two dim skeletons, unnoticed. Black ink only. Eye level in front of the anvil."
 },
 {
 "n": 637,
@@ -1155,6 +1325,11 @@
 "p": "Three parents in nightshirts run through a narrow street toward the viewer, small children in their arms, faces full of terror; a mother pulls a child through a door. Far behind them at the corner of the street three hooded skeletons. Timber-framed gables. Eye level in the street."
 },
 {
+"n": 646,
+"f": "ort_kassel_ahnungslos",
+"p": "One watchman sleeps sitting on a high scaffold beam of a castle under construction, legs dangling, a small horn lantern beside him. Below him on the ladder two skeletons climb up, unnoticed. A river valley behind. View at the height of the beam. Dusk, low evening light, long shadows."
+},
+{
 "n": 647,
 "f": "ort_kassel_aufruhr",
 "p": "Four soldiers with lion shields push with their shoulders against an almost closed castle gate, boots sliding on the stones, all facing the gate, shouting. Through the narrow gap reach three skeletal arms with swords. Torchlight. Eye level inside the gate."
@@ -1163,6 +1338,11 @@
 "n": 648,
 "f": "ort_koenigslutter_ahnungslos",
 "p": "Four monks kneel in the front of a Romanesque church and pray with closed eyes, one candle before them, faces to the viewer. Far behind their backs the stone lid of a royal tomb stands open a gap and a skeletal hand with rings feels along the edge, unnoticed. Eye level in the nave."
+},
+{
+"n": 650,
+"f": "ort_luckau_ahnungslos",
+"p": "Two guards in hoods sit in front of a town gate and play dice on an upturned barrel, eyes on the dice, a pig sleeps beside them. High above on the gate two skeletons raise a black banner, unnoticed. A brick town wall. Eye level on the road. Dusk, low evening light, long shadows."
 },
 {
 "n": 651,
@@ -1240,6 +1420,11 @@
 "p": "One young witch in a plain cloak and headscarf stumbles backwards up the shore on the right, one glowing hand raised, her face full of fear. On the left three skeletons in rotten mail wade out of the lake; two pale transparent bog spirits stand between them to defend her. Stormy. Seen from the side along the waterline."
 },
 {
+"n": 666,
+"f": "ort_arkona_ahnungslos",
+"p": "Four bearded Slavic druids in long white robes stand before a tall wooden post carved with four faces and pray with closed eyes, facing the viewer. Far behind them at the edge of a chalk cliff two skulls and bony hands rise over the rim, unnoticed, a wide strip of grass between. The sea. Eye level on the cliff top. Dusk, low evening light, long shadows."
+},
+{
 "n": 667,
 "f": "ort_arkona_aufruhr",
 "p": "Three Slavic druids in white robes strike with staffs at the edge of a chalk cliff, faces full of horror, one more flees. Over the edge of the cliff in front of them the skulls and arms of four skeletons rise. A tall wooden post with four carved faces behind them. Eye level on the cliff top. Dusk, low evening light, long shadows."
@@ -1268,6 +1453,11 @@
 "n": 673,
 "f": "ort_hackelberg_aufruhr",
 "p": "One ghostly pale huntsman on a rearing black horse on the right throws one spear forward, three black hounds with bared teeth leap ahead of him. On the left four skeletons stagger back, bones fly. Mountain forest, storm. Seen from the side at eye level."
+},
+{
+"n": 674,
+"f": "ort_hexentanzplatz_ahnungslos",
+"p": "Four witches with loose hair dance hand in hand around a high fire on a rock plateau, heads thrown back, laughing. Far behind them at the dark edge of the plateau two skulls and bony hands rise over the rim of the rock, unnoticed. A deep river gorge. Eye level on the plateau. Dusk, low evening light, long shadows."
 },
 {
 "n": 675,
@@ -1325,6 +1515,11 @@
 "p": "A sunken town under the sea with gabled houses and open market stalls: two drowned merchants in rich rotten robes stroll with empty eyes and look at the goods. Far behind them in the open town gate stands one skeleton king with an iron crown, unnoticed. Fish swim between the gables, light rays from above. Eye level in the street. Dusk, low evening light, long shadows."
 },
 {
+"n": 691,
+"f": "ort_vineta_aufruhr",
+"p": "A sunken town under the sea with gabled houses: on the right three drowned townsmen in long torn medieval coats overgrown with seaweed and mussels flee through the street, faces full of terror, a great bell swings in a tower. Far on the left at the end of the street four skeletons march in, the street between them is empty. Fish dart away, bubbles, light rays from above. Seen from the side at eye level."
+},
+{
 "n": 694,
 "f": "ort_bispingen_ahnungslos_nacht",
 "p": "One sexton with a small horn lantern locks the door of a squat church of rough fieldstones and looks at his keys, his back to the field. In the near foreground in an empty field strewn with boulders one skeletal hand pushes up from the earth, unnoticed. Nobody else. Eye level in the field. Deep night, black starry sky with a pale moon, all figures clearly readable."
@@ -1333,6 +1528,11 @@
 "n": 695,
 "f": "ort_bispingen_aufruhr_nacht",
 "p": "Four villagers flee screaming from a stone-strewn field toward a small fieldstone church on a rise, a stone cart lies overturned. In the foreground two skeletal arms and one skull push up between the boulders, the villagers are already far away. A priest holds the church door open. Eye level in the field. Three burning torches and one fire basket stand near the frightened people and light their faces. Deep night, black starry sky with a pale moon, all figures clearly readable."
+},
+{
+"n": 696,
+"f": "ort_egestorf_ahnungslos_tag",
+"p": "Two villagers with baskets and one woman with firewood stand under a wooden bell tower and chat, their faces turned to each other. In the dark foreground, separated from them by a wooden fence and a wide yard, two skeletons crouch, seen from behind, unnoticed. A heath village with half-timbered houses. Eye level behind the fence. Bright day, pale open sky with drifting clouds."
 },
 {
 "n": 697,
@@ -1475,6 +1675,11 @@
 "p": "Three castle guards with crossbows stand on a wooden drawbridge and shoot, one more cranks the winch in panic. Far away on a causeway through the marsh a long row of skeletons marches toward them, the causeway between is empty. A small moated castle. Eye level on the drawbridge. Bright day, pale open sky with drifting clouds."
 },
 {
+"n": 730,
+"f": "ort_walsrode_ahnungslos_tag",
+"p": "Four nuns with candles walk in a calm row toward the door of a Romanesque convent church on the right, heads bowed, singing. Far on the left behind the iron bars of a closed gate stand two skeletons in the shadow, unnoticed, the wide courtyard between them is empty. Eye level in the courtyard. Bright day, pale open sky with drifting clouds."
+},
+{
 "n": 731,
 "f": "ort_walsrode_aufruhr_tag",
 "p": "One nun runs across a convent yard toward a Romanesque church tower, robes flying, looking back in terror; another pulls the bell rope in the open tower door. In the foreground on a wooden bridge three skeletons, seen from behind, a wide gap between them and the nuns. Reeds and water. Eye level on the bridge. Bright day, pale open sky with drifting clouds."
@@ -1483,6 +1688,11 @@
 "n": 732,
 "f": "ort_bienenbuettel_ahnungslos_nacht",
 "p": "One carter sits asleep on his loaded wagon, reins slack, chin on his chest; his horse trots over a small wooden bridge. Below the bridge in the shadow three skeletons cling to the beams and look up, unnoticed. A village with a church behind. Water level beside the bridge. Deep night, black starry sky with a pale moon, all figures clearly readable."
+},
+{
+"n": 733,
+"f": "ort_bienenbuettel_aufruhr_nacht",
+"p": "A small stone bridge over a river. On the right half of the bridge stands a salt wagon with two rearing horses, one carter in a hood stands beside the wagon with both feet on the ground, holds the reins and leans back in terror. On the far left end of the bridge stand four skeletons in rags and block the road, the bridge between them is empty. A small village with a church behind. Seen from the side at eye level. Two burning torches on the wagon. Deep night, black starry sky with a pale moon, all figures clearly readable."
 },
 {
 "n": 734,
@@ -1545,6 +1755,11 @@
 "p": "Three toll collectors in hoods run toward the viewer along a wooden river quay, faces full of horror, jumping over ropes and barrels. Far behind them at the end of the quay three skeletons with seaweed climb out of the water. Medieval warehouses and a church. Eye level on the quay. Bright day, pale open sky with drifting clouds."
 },
 {
+"n": 751,
+"f": "ort_verden_aufruhr_nacht",
+"p": "Two farmers and two monks run across a plain toward the viewer, looking back in terror, one monk stumbles. Far behind them, a wide empty meadow between, a long row of skeletons with round shields and rusty swords rises from the ground. A large Gothic cathedral on the horizon. Eye level on the plain. Three burning torches light the frightened people. Deep night, black starry sky with a pale moon, all figures clearly readable."
+},
+{
 "n": 752,
 "f": "ort_celle_ahnungslos_tag",
 "p": "Two guards lean against the battlements high on the wall of a moated castle and look bored at the sky, one drinks from a leather flask. Far below in the moat at the foot of the wall two skulls look up out of the water, unnoticed. View from the water, looking steeply up. Bright day, pale open sky with drifting clouds."
@@ -1568,6 +1783,16 @@
 "n": 757,
 "f": "ort_boizenburg_aufruhr_tag",
 "p": "Two customs guards stand on a wooden landing stage and shrink back in terror, both feet on the planks, their overturned barrel rolls away, dice on the floor. On the left four skeletons climb out of a flat wooden river boat, empty planks between them. A small stone customs tower. Eye level on the landing stage. Bright day, pale open sky with drifting clouds."
+},
+{
+"n": 758,
+"f": "ort_achim_ahnungslos_nacht",
+"p": "Three farmers sleep in the hay on a meadow, hats over their faces, lying in the foreground. Far behind them on top of a high river dike three small skeletons kneel and dig, unnoticed, a first thin jet of water runs down the slope. A village with a church at the side. Eye level on the meadow. Deep night, black starry sky with a pale moon, all figures clearly readable."
+},
+{
+"n": 759,
+"f": "ort_achim_aufruhr_nacht",
+"p": "Four farmers in hoods and straw hats stand on top of a river dike and strike down with spades and pitchforks, faces grim with fear; one woman runs along the dike waving both arms. Below on the slope, only at the foot of the dike, four skeletons dig into the earth, water bursts through a gap. Eye level on the dike. Three burning torches light the frightened people. Deep night, black starry sky with a pale moon, all figures clearly readable."
 },
 {
 "n": 760,
@@ -1695,6 +1920,11 @@
 "p": "Inside a white limestone cave below a hill three skeletons in rags with torches, seen from behind, walk through a passage toward the bright cave mouth. No living people. Outside above on a hilltop a castle wall. Eye level deep in the passage. Night outside."
 },
 {
+"n": 785,
+"f": "ort_segeberg_aufruhr_tag",
+"p": "Four miners rush out of a cave in a white gypsum rock toward the viewer in panic, torches in their hands, stumbling, one looks back and screams. Deep in the darkness of the cave behind them three pale skeletons. A castle on top of the rock. Eye level outside the cave. Bright day, pale open sky with drifting clouds."
+},
+{
 "n": 786,
 "f": "ort_gifhorn_ahnungslos_nacht",
 "p": "Two open two-wheeled ox carts loaded with wooden salt barrels come along a sandy road toward the viewer, two oxen before each cart, one hooded skeleton leads the first team. No living people. A fallen wooden signpost, a small castle where two rivers meet. Eye level on the road. Deep night, black starry sky with a pale moon, all figures clearly readable."
@@ -1763,6 +1993,11 @@
 "n": 803,
 "f": "ort_delmenhorst_aufruhr_tag",
 "p": "Three guards jump back from a lowered portcullis in a castle gate, one falls with a cry. Behind the iron bars, only outside, stand three skeletons and reach their arms through. Torchlight. Eye level inside the gate behind the guards."
+},
+{
+"n": 804,
+"f": "ort_fallersleben_ahnungslos_nacht",
+"p": "Three women sit on a bench in front of a half-timbered house around one candle, spin wool and whisper, heads together, wide eyes. Far on the left behind a garden fence two skeletons lean on the pickets and listen, unnoticed, a dark street between them. Thatched houses. Eye level in the street. Deep night, black starry sky with a pale moon, all figures clearly readable."
 },
 {
 "n": 805,
@@ -1840,6 +2075,11 @@
 "p": "Two druids in white robes walk away between low round burial mounds, talking, seen from behind. In the foreground one mound has opened and a skeleton sits up, unnoticed. A misty heath with many mounds, no lights. Eye level on the heath. Bright day, pale open sky with drifting clouds."
 },
 {
+"n": 821,
+"f": "ort_pestrup_aufruhr_tag",
+"p": "Three druids in white robes run in terror between low round burial mounds toward the viewer, one stumbles and stretches out his hand. Far behind them skeletons climb out of two mounds and two large black hounds run between the mounds on the ground. Fog. View slightly from above from a mound. Bright day, pale open sky with drifting clouds."
+},
+{
 "n": 822,
 "f": "ort_wildeshausen_ahnungslos_tag",
 "p": "Megalithic stone graves in a heath: three skeletons in rags crawl out from between the boulders in the foreground. Far away a quiet town with a large church and one ploughman working his field, his back turned. Eye level in the heath. Bright day, pale open sky with drifting clouds."
@@ -1853,6 +2093,11 @@
 "n": 824,
 "f": "ort_wolfenbuettel_ahnungslos_nacht",
 "p": "One sentry in a cloak on a castle tower breathes into his cupped cold hands, his back to the battlements. Far below behind him in a foggy swamp several skulls stick out of the water, unnoticed. View from the tower beside him, looking down at the marsh. Deep night, black starry sky with a pale moon, all figures clearly readable."
+},
+{
+"n": 825,
+"f": "ort_wolfenbuettel_aufruhr_nacht",
+"p": "Far away behind a wide marsh stands a moated castle, on its highest tower two tiny living watchmen in hoods, one waves a torch and one points down. In the foreground five skeletons, seen from behind, wade chest-deep through the water toward the castle, a wide empty water surface between. Fog over the reeds. Water level. Deep night, black starry sky with a pale moon, all figures clearly readable."
 },
 {
 "n": 826,
@@ -1930,6 +2175,11 @@
 "p": "Four defenders on the wall of a moated castle raise torches, one blows an alarm horn, faces tense with fear, looking down. Far away in the foreground on the dark moor four skeletons, seen from behind, wade through the reeds. The banner flies. Eye level on the moor. Three burning torches and one fire basket stand near the frightened people and light their faces. Deep night, black starry sky with a pale moon, all figures clearly readable."
 },
 {
+"n": 846,
+"f": "ort_helmstedt_ahnungslos_tag",
+"p": "Four monks carry a richly carved shrine shaped like a small church on poles toward a Romanesque monastery church, heads bowed, singing. Far behind them, a long empty stretch of road between, three hooded skeletons follow, unnoticed. Seen from the side at eye level. Bright day, pale open sky with drifting clouds."
+},
+{
 "n": 847,
 "f": "ort_helmstedt_aufruhr_tag",
 "p": "Four monks shrink back in horror toward the door of a Romanesque monastery church, carrying a richly carved house-shaped reliquary on poles, one stumbles. Far opposite them on the left four skeletons block the way, empty paving between them. Eye level in front of the church. Bright day, pale open sky with drifting clouds."
@@ -1978,6 +2228,11 @@
 "n": 857,
 "f": "ort_seesen_aufruhr_tag",
 "p": "Two merchants whip their packhorses into a gallop toward the viewer, bent low over the necks, looking back in panic, one bale rolls on the road. Far behind them on the road four skeletons in rags run after them. A small town with a castle on a hill. Eye level on the road. Bright day, pale open sky with drifting clouds."
+},
+{
+"n": 859,
+"f": "ort_duemmer_aufruhr_tag",
+"p": "Two peat cutters throw away their spades and run over a plank path toward the viewer with wide open mouths. Far behind them three skeletons climb out of a black peat ditch, held back by two pale transparent bog spirits. Fog. Eye level on the plank path. Bright day, pale open sky with drifting clouds."
 },
 {
 "n": 860,
@@ -2075,6 +2330,11 @@
 "p": "Two fishwives and two monks run away from a shore toward a cathedral on the right, faces full of terror, a fish rack collapses. Far on the left at the waterline three skeletons with round shields and axes jump out of a rotten longship. Eye level on the beach. Bright day, pale open sky with drifting clouds."
 },
 {
+"n": 882,
+"f": "ort_herford_ahnungslos_nacht",
+"p": "Three nuns in veils embroider a large plain cloth in a courtyard, heads bent over their needles, smiling. Far behind them behind an iron gate two skeletons stand, fingers on the bars, unnoticed. A Romanesque church. Eye level in front of the women. Deep night, black starry sky with a pale moon, all figures clearly readable."
+},
+{
 "n": 883,
 "f": "ort_herford_aufruhr_tag",
 "p": "Four nuns in veils in fine robes flee across a convent courtyard toward the door of a Romanesque church on the right, faces full of terror. On the far left through the open gate step three skeletons in rags, the courtyard between them is empty. Eye level in the courtyard. Bright day, pale open sky with drifting clouds."
@@ -2135,6 +2395,11 @@
 "p": "Two women slam the shutters of a half-timbered house in panic and one man drags a child into a doorway of a narrow street. Far up the empty street four skeletons walk down toward them. A castle on a forested hill above. Eye level in the street. Bright day, pale open sky with drifting clouds."
 },
 {
+"n": 898,
+"f": "ort_jever_ahnungslos_nacht",
+"p": "Four Frisian peasants in hoods stand on a dike and cheer at two rams butting heads in front of them, faces toward the viewer. Far behind their backs on the wide mudflats a thin line of skeletons comes closer, unnoticed. A small castle at the side. Eye level on the land side. Deep night, black starry sky with a pale moon, all figures clearly readable."
+},
+{
 "n": 899,
 "f": "ort_jever_aufruhr_nacht",
 "p": "Four Frisian peasants in hoods and wool caps stand on the top of a dike and hold long spears pointed down the slope, shouting, faces full of fear. Below at the foot of the dike on the mudflats, only there, five skeletons climb up. A small castle in the marsh. Seen from the side at eye level. Three burning torches and one fire basket stand near the frightened people and light their faces. Deep night, black starry sky with a pale moon, all figures clearly readable."
@@ -2153,6 +2418,11 @@
 "n": 902,
 "f": "ort_schierke_ahnungslos_tag",
 "p": "Two villagers hang bunches of herbs over the door of a wooden house and look up at the lintel, busy. Very far away at the end of the village street in the fog stands one tiny dark figure with an iron crown and a few skeletons, unnoticed. A dark bald mountain behind. Eye level in the street. Bright day, pale open sky with drifting clouds."
+},
+{
+"n": 903,
+"f": "ort_schierke_aufruhr_tag",
+"p": "Four mountain villagers far up a street slam shutters and drag children into wooden houses, faces full of horror, looking toward the viewer. In the foreground three skeletons, seen from behind, march up the street; the street between them is empty. Stormy sky. Eye level behind the skeletons. Bright day, pale open sky with drifting clouds."
 },
 {
 "n": 904,
@@ -2235,9 +2505,19 @@
 "p": "Two burghers with bearded faces and wide-brimmed iron helmets stand on a high smooth town wall and push with a pole, faces full of horror. Outside at the foot of the wall skeletons climb on top of each other and form a slope of bones that leans against the wall. A round tower. View from the ground, looking up. Three burning torches and one fire basket stand near the frightened people and light their faces. Deep night, black starry sky with a pale moon, all figures clearly readable."
 },
 {
+"n": 921,
+"f": "ort_hexentanzplatz_ahnungslos_tag",
+"p": "Four witches with loose hair dance hand in hand around a high fire on a rock plateau, heads thrown back, laughing. Far behind them at the dark edge of the plateau two skulls and bony hands rise over the rim of the rock, unnoticed. A deep river gorge. Eye level on the plateau. Bright day, pale open sky with drifting clouds."
+},
+{
 "n": 922,
 "f": "ort_hexentanzplatz_aufruhr_tag",
 "p": "Four witches with loose hair and headscarves flee from their bonfire on a rock plateau toward the viewer, faces full of terror, two more rise into the air on brooms. Far behind on the ground at the edge of the plateau five skeletons climb up. A deep river gorge. Eye level on the plateau. Bright day, pale open sky with drifting clouds."
+},
+{
+"n": 923,
+"f": "ort_doberan_ahnungslos_tag",
+"p": "Three Cistercian monks in white habits kneel in a herb garden and smell a bunch of herbs together, smiling, facing the viewer. Far behind them in the open church door stands one skeleton with a crown, unnoticed, the wide garden between them. A tall brick abbey church. Eye level in the garden. Bright day, pale open sky with drifting clouds."
 },
 {
 "n": 924,
@@ -2263,6 +2543,11 @@
 "n": 928,
 "f": "ort_paderborn_aufruhr_nacht",
 "p": "One woman in a headscarf jumps back from the edge of a clear spring pool in terror, her clay jug breaks on the stones. On the far side of the pool three skeletons wade through the water, which turns black like ink around their legs. A cathedral with one mighty square tower behind. Eye level at the pool. Three burning torches and one fire basket stand near the frightened people and light their faces. Deep night, black starry sky with a pale moon, all figures clearly readable."
+},
+{
+"n": 929,
+"f": "ort_aurich_ahnungslos_nacht",
+"p": "One Frisian chieftain in a fur cloak sits on a bench before his brick tower house and sharpens a straight sword with a whetstone, eyes on the blade. Behind the far corner of the house one skeleton peers out, unnoticed. A flat heath plain. Eye level in front of him. Deep night, black starry sky with a pale moon, all figures clearly readable."
 },
 {
 "n": 930,
@@ -2345,6 +2630,11 @@
 "p": "Three skeletons in shrouds dig bones out of a black slag heap with bony hands in the foreground. No living people near. Behind them low thatched smelting huts with a little smoke and a castle on a hill. Eye level on the slag heap. Bright day, pale open sky with drifting clouds."
 },
 {
+"n": 950,
+"f": "ort_mansfeld_aufruhr_tag",
+"p": "Two smelters in hoods stand before a glowing furnace, one hurls a shovel of red-hot slag, his face full of fear. Opposite on the left three skeletons climb down a black slag heap. A castle on a hill. Eye level at the furnace. Bright day, pale open sky with drifting clouds."
+},
+{
 "n": 952,
 "f": "ort_waren_aufruhr_tag",
 "p": "Three fishermen drag a boat up a beach in panic, looking back; one more jumps from a second boat into the shallow water. Far out on the lake three skeletons wade toward the shore. A vast lake without a far shore. Eye level on the beach. Bright day, pale open sky with drifting clouds."
@@ -2398,6 +2688,11 @@
 "n": 964,
 "f": "ort_muenster_aufruhr_tag",
 "p": "Four knights in full plate armour and long cloaks, bearded faces under open helmets, sit on nervous rearing horses side by side in front of a large Gothic cathedral with two towers and lower their lances toward the left, faces tense and afraid. Crosses on their shields. The square before them is empty and lies in shadow. No skeletons in the picture. Seen from the side at eye level. Bright day, pale open sky with drifting clouds."
+},
+{
+"n": 966,
+"f": "ort_koethen_aufruhr_tag",
+"p": "Three reapers in linen shirts flee through high wheat toward the viewer, straw hats flying off, faces full of terror, one drops his scythe. Far behind them, a wide strip of uncut wheat between, a row of six skeletons with scythes mows its way forward. A small castle on the flat plain. Eye level in the field. Bright day, pale open sky with drifting clouds."
 },
 {
 "n": 968,
@@ -2515,6 +2810,11 @@
 "p": "One stone mason sleeps sitting at the feet of a life-sized statue of a noblewoman, hammer in his lap, a candle beside him. In a row of statues farther back one figure is a skeleton that turns its skull, unnoticed. Closed Gothic choir, pale light through tall windows. Eye level. Night outside."
 },
 {
+"n": 996,
+"f": "ort_naumburg_aufruhr_tag",
+"p": "Three priests in white choir robes in long robes with tonsures push against a heavy church door, one drags a bench, one holds a candlestick like a club, faces full of terror. Far behind on the right two skeletons climb through a broken church window. Eye level inside a Gothic cathedral."
+},
+{
 "n": 998,
 "f": "ort_stralsund_aufruhr_tag",
 "p": "Four defenders with bearded faces stand on a harbour wall and throw burning torches, faces full of fear. Far out on the water, only in their boats, skeletons with spears row closer, one boat burns. Magnificent brick gables. Eye level on the wall. Bright day, pale open sky with drifting clouds."
@@ -2553,6 +2853,16 @@
 "n": 1006,
 "f": "ort_berlin_aufruhr_nacht",
 "p": "Two fishermen bend hard over their oars and row away toward the viewer, looking back with horror; one skeleton hangs outside on the stern of the boat, its legs in the water. High above on a wooden bridge in the background a column of skeletons with spears marches toward a town gate. Two small brick towns. Close to the boat at water level. Three burning torches and one fire basket stand near the frightened people and light their faces. Deep night, black starry sky with a pale moon, all figures clearly readable."
+},
+{
+"n": 1007,
+"f": "ort_leipzig_ahnungslos_nacht",
+"p": "One night watchman with a horn walks across an empty market square past closed stalls and calls, looking up at a church tower. Far behind him between the last two stalls stand two hooded skeletons, unnoticed. Half-timbered houses. Eye level on the square. Deep night, black starry sky with a pale moon, all figures clearly readable."
+},
+{
+"n": 1008,
+"f": "ort_leipzig_aufruhr_nacht",
+"p": "Two merchants and a woman with a child flee across a market square toward the viewer, faces full of terror, one stall topples, bolts of cloth roll on the ground. Far behind them at the mouth of a street a column of skeletons with spears enters the square, the square between them is empty. Half-timbered houses. Eye level on the square. Three burning torches light the frightened people. Deep night, black starry sky with a pale moon, all figures clearly readable."
 },
 {
 "n": 1009,
@@ -2605,6 +2915,11 @@
 "p": "Five townsfolk stand on a market square with heads tilted back and admire the lacelike brick gable of a large church, one points upward, healthy smiling faces. Far behind them at the corner of a house stand two skeletons in shrouds, unnoticed. Eye level in front of the group. Bright day, pale open sky with drifting clouds."
 },
 {
+"n": 1020,
+"f": "ort_prenzlau_aufruhr_tag",
+"p": "Five townsfolk in hoods and gowns beat with their fists on the closed door of a large Gothic brick church in panic and look back screaming. In the foreground a half circle of five standing skeletons, bare white skulls, bare ribs and backbones, seen from behind; the church steps between them are empty. A gable of lacelike tracery. Eye level behind the skeletons. Bright day, pale open sky with drifting clouds."
+},
+{
 "n": 1021,
 "f": "ort_eberswalde_ahnungslos_tag",
 "p": "One bearded smith in a leather apron hammers an open glowing horseshoe on an anvil, eyes on the sparks, only a small fire in the hearth. Far behind him in the dark at the wall of the forge stand two dim skeletons, unnoticed. Black ink only. Eye level in front of the anvil."
@@ -2628,6 +2943,11 @@
 "n": 1030,
 "f": "ort_wolgast_aufruhr_tag",
 "p": "Four castle people high on the wall of an island castle pull up a rope ladder and throw stones down, shouting. Below in the shallow water five skeletons wade toward the foot of the wall, seen from behind. No people below. Eye level on the shore. Bright day, pale open sky with drifting clouds."
+},
+{
+"n": 1031,
+"f": "ort_arkona_ahnungslos_tag",
+"p": "Four bearded Slavic druids in long white robes stand before a tall wooden post carved with four faces and pray with closed eyes, facing the viewer. Far behind them at the edge of a chalk cliff two skulls and bony hands rise over the rim, unnoticed, a wide strip of grass between. The sea. Eye level on the cliff top. Bright day, pale open sky with drifting clouds."
 },
 {
 "n": 1032,
@@ -2658,6 +2978,16 @@
 "n": 1041,
 "f": "ort_fuerstenwalde_ahnungslos_nacht",
 "p": "One old bishop with a white beard and a mitre sits asleep on iron-bound chests in a plain open box wagon, his mouth open. On the driver's bench far in front of him sits a hooded driver with a skull face, unnoticed. A town with a cathedral. Eye level beside the wagon. Deep night, black starry sky with a pale moon, all figures clearly readable."
+},
+{
+"n": 1042,
+"f": "ort_fuerstenwalde_aufruhr_tag",
+"p": "One old bishop with a white beard and a mitre stands up in an open wagon loaded with chests and throws up his hands in terror, his driver pulls the reins with all his strength, the horses rear. Far ahead on the road, a wide gap between them, a row of five skeletons with spears blocks the way. A small town with a church by a river. Seen from the side at eye level. Bright day, pale open sky with drifting clouds."
+},
+{
+"n": 1043,
+"f": "ort_luebben_ahnungslos_nacht",
+"p": "Three women in white headscarves and aprons kneel on a riverbank and lay loaves of bread into the water, their eyes on the water. Far behind them beyond a thatched log house two skeletons stand between the alder trees, small in the mist, unnoticed. A narrow channel. Water level. Deep night, black starry sky with a pale moon, all figures clearly readable."
 },
 {
 "n": 1044,
