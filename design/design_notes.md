@@ -3176,7 +3176,7 @@ Nixen und verwandte Wassergeister können an allen größeren Flüssen vorkommen
 Start: nach dem Sieg am Brocken „Hundert Jahre schlafen (1471)“, zum Testen F3 → „Zeitsprung“. Daten: `tools/eras/1471.js` und Texte daneben → `python tools/build_era.py` → `data/era_1471.js`; Code: `Era` und `Hunter` in `index.html`; Einheiten mit `era=1471` in `tools/gen_data.py`. Test: `tools/test/era.js`.
 
 - **Vermächtnis (fest, keine Auswahl):** Forschungen und Pfade bleiben, dazu bis zu 16 Wissen, die erkundete Karte, die getragenen Artefakte (bis 3) und die Gebäude, eine Stufe niedriger. Armee, Vorräte und Orte beginnen neu.
-- **Orte:** 208 statt 193. Etwa 40 bestehende sind verändert (Name, Besatzung, Fraktion, Zustand). **15 sind neu:** Grabwacht, Lüneburger Landwehr, Schlachtfeld Winsen, Grasbrook, Stecknitzkanal, Ahrensbök, Heide, Meldorf, Middeldorp, Wilsnack, Friesack, Kremmer Damm, Süpplingenburg, Königshagen, Marienhafe.
+- **Orte:** 208 statt 193. 35 bestehende sind verändert (Name, Besatzung, Fraktion, Zustand). **15 sind neu:** Kapelle am Totengrund, Lüneburger Landwehr, Schlachtfeld von Winsen, Richtstätte am Grasbrook, Schleuse der Stecknitzfahrt, Kartause Ahrensbök, Heide, Meldorf, Mitteldorp vor Büsum, Wilsnack, Burgruine Friesack, Kremmer Damm, Ordensburg Süpplingenburg, Wüstung Königshagen, Marienhafe.
 - **Fraktionen:** Dänemark, Dithmarschen und der Orden vom Grabe sind neu, aus den Askaniern wird Brandenburg.
 - **Orden vom Grabe:** Ein Jagdzug sucht die Armee des Lichs. Ausweichen kostet eine Nachhut. Fällt Süpplingenburg, endet die Jagd.
 - **Druckstädte:** Bedrohung wächst schneller, solange Städte mit Druckerpresse frei sind.

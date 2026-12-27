@@ -335,12 +335,12 @@
   "d": "a skeleton warrior with a bare skull in a rusty kettle hat and a torn leather jerkin, holding an early hand cannon, a short iron tube on a long wooden pole, with both hands in front of the body"
  },
  "totenpikenier": {
-  "h": 1,
+  "h": 1.2,
   "beast": 0,
   "d": "a dead rotting foot soldier with a grey-green skull face, a dented iron breastplate, torn striped puffed sleeves and hose, holding one very long pike upright"
  },
  "leichenmoerser": {
-  "h": 1,
+  "h": 0.8,
   "beast": 1,
   "d": "a huge short bronze mortar with a wide mouth on a low wooden carriage with four small wheels, decorated with skulls, a dead arm sticks out of the mouth, no people"
  },
@@ -355,12 +355,12 @@
   "d": "a living 15th century town gunner with a red beret, an orange doublet and dark hose, holding an early hand cannon, a short iron tube on a long wooden pole, with both hands in front of the body"
  },
  "spiessknecht": {
-  "h": 1,
+  "h": 1.2,
   "beast": 0,
   "d": "a living 15th century mercenary with a red flat cap with a white feather, an iron breastplate, yellow and red striped puffed sleeves and hose, holding one very long pike upright"
  },
  "feldschlange": {
-  "h": 1,
+  "h": 0.75,
   "beast": 1,
   "d": "a long slim bronze field cannon on a wooden carriage with two large spoked wheels, no people"
  },
@@ -370,7 +370,7 @@
   "d": "a living grim monk of a brotherhood in a black hooded robe with a red cross on the chest, a gravedigger's spade in the right hand and a small horn lantern in the left hand"
  },
  "grabritter": {
-  "h": 1.45,
+  "h": 1.6,
   "beast": 1,
   "d": "a living knight in blackened plate armour with a black surcoat with a red cross, a closed helmet and a raised sword, riding a black war horse"
  },
