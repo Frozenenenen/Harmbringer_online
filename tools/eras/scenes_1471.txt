@@ -89,3 +89,35 @@ abbey|alarm|night|Four nuns with one torch flee over a bridge toward the viewer,
 abbey|alarm|night|One priest holds up a cross, bright rays break from a church window behind him on the right, two monks with torches crouch. Far on the left three skeletons cover their skulls, a wide empty yard between.
 abbey|alarm|night|One monk lights a pile of wood with a torch in a courtyard on the right, another prays on his knees. Far on the left at the broken gate five skeletons.
 abbey|alarm|night|Two monks with torches look down from a wall walk in horror. Far below in the dark five skeletons, seen from behind, stand before the gate.
+village|calm|day|One potter shapes a jug on a wheel before his hut and looks at the clay. Far behind him, across a wide yard, two skeletons look around the corner of a barn, unnoticed.
+village|calm|day|Two women draw water at a village well and talk, faces turned to each other. Far away on the hill behind the village a row of five tiny skeletons walks along the horizon, unnoticed.
+village|calm|day|One blacksmith hammers a glowing horseshoe on an anvil in an open smithy, sparks fly. Far away behind him on an empty road stand three small skeletons, unnoticed.
+village|calm|day|One fisherman sits in a small boat on a pond and looks at his line. Far away on the other bank two skeletons stand among the reeds, unnoticed.
+village|calm|day|One thatcher sits on a roof high above and ties straw, his back to the fields. Far below on the empty fields four small skeletons walk in a line, unnoticed.
+village|calm|day|Four peasants dance in a ring to a bagpiper under a linden tree, laughing. Far away at the edge of the forest stand two tiny skeletons, unnoticed.
+village|calm|day|An empty village street at noon, one cat sleeps on a doorstep, washing hangs on a line, no people. On the far left three skeletons look around a hedge.
+village|calm|day|One boy chases a runaway pig over a field, both muddy. Far away behind a wayside cross stand two small skeletons, unnoticed.
+village|calm|night|An empty village street in the moonlight, one lit window, no people. In the middle of the street walks a row of five skeletons, long shadows on the ground.
+village|calm|night|Two fishermen mend a net by a small fire at a river bank, eyes on the net. Far away on the other bank four small skeletons wade into the water, unnoticed.
+village|calm|night|One family of four sits at a table behind a lit window and eats soup, seen from outside. Far on the left in the dark garden behind a fence stand two skeletons.
+village|calm|night|One shepherd sleeps in a small wheeled hut, a dog beside him, sheep lie around. Far away on the moonlit ridge walks a row of six tiny skeletons, unnoticed.
+village|calm|night|One old man with a horn lantern looks into a chicken coop, his back to the yard. Far away at the open yard gate stand three skeletons in the moonlight, unnoticed.
+village|calm|night|A village churchyard in the moonlight, no people, all windows of the village dark. Four skeletons climb over the low churchyard wall one after another.
+village|calm|night|One owl sits on a wayside cross in the foreground, a sleeping village in the valley under the moon, no people. On the road to the village walks a long row of small skeletons.
+village|calm|night|One baker woman pushes loaves into an outdoor bread oven, her face lit by the glow. Far behind her in the dark, across an empty field, stand two small skeletons, unnoticed.
+village|alarm|day|Four villagers dig a ditch and set sharp stakes on the right, one points to the left in horror. Far on the left on an empty field a row of six small skeletons.
+village|alarm|day|Two men lift a heavy wagon wheel and a plough onto a barricade between two houses on the right, faces tense. Far on the left on the empty road four skeletons.
+village|alarm|day|Three villagers row away in a small boat on the right in panic. Far on the left on the empty bank stand five skeletons.
+village|alarm|day|One woman on a ladder on the right throws beehives from a roof, bees swarm. Far below on the left in the empty street three skeletons.
+village|alarm|day|An empty village, doors stand open, a pot boils over on a fire, shoes and a hat lie on the road, no people. On the far left five skeletons walk into the village street.
+village|alarm|day|Two men with a long ladder and an axe chop down a wooden bridge on the right, chips fly. Far on the left across the river stand six skeletons.
+village|alarm|day|One old farmer with an old sword stands alone on a road on the right, legs apart, a dog barks beside him. Far on the left on the empty road seven small skeletons.
+village|alarm|day|Four children and one old woman hide in a hollow oak on the right and look out in fear. Far on the left on an empty meadow walk four skeletons.
+village|alarm|night|Five villagers with burning torches stand on a low churchyard wall on the right and look to the left in fear. Far on the left on the dark field a row of eight small skeletons.
+village|alarm|night|One boy on a galloping horse with a torch rides toward the viewer and shouts. Far behind him on the moonlit road six small skeletons.
+village|alarm|night|One smith in a doorway on the right hands out glowing iron bars and axes to three men with torches. Far on the left at the end of the dark street four skeletons.
+village|alarm|night|Three villagers roll burning barrels down a hill on the right, sparks fly, faces lit red. Far below on the left in the dark five skeletons.
+village|alarm|night|Four villagers with torches row over a dark river to the right and look back in horror. Far on the left on the bank stand six skeletons, their shapes lit by a burning hut.
+village|alarm|night|One old woman with a torch bangs a pan at an open window on the right and screams, lights go on in two other houses. Far on the left in the dark street four skeletons.
+village|alarm|night|Three men with torches pull a frightened ox before a gate to block it on the right. Far on the left on the moonlit road five skeletons.
+village|alarm|night|One priest and four villagers with candles and torches crowd in the lit door of a small church on the right, faces full of terror. Far on the left between the graves four skeletons.
