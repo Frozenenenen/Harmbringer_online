@@ -64,7 +64,7 @@ village|alarm|night|Three farmers with burning torches and pitchforks stand back
 village|alarm|night|A thatched barn burns on the right, two farmers with buckets stop and stare to the left in horror. Far on the left out of the dark field five skeletons come.
 village|alarm|night|One family of four with one torch flees over a field path toward the viewer, faces full of terror. Far behind them at the dark houses six skeletons, a wide field between.
 village|alarm|night|Two living farmers with torches look down in fear from the high open loft door of a barn on the right and pull a ladder up to them. Far below on the left in the dark yard four skeletons look up.
-village|alarm|night|One woman in a doorway on the right swings a burning branch and screams, one child behind her skirt. Far on the left in the moonlit yard four skeletons.
+village|alarm|night|One woman in a doorway on the right swings a burning branch and screams, one living child with brown hair and a red shirt behind her skirt. Far on the left in the moonlit yard four skeletons.
 village|alarm|night|One farmer lights a tall beacon of wood on a hill on the right and waves his arms, his face bright with fear. Far below on the left six small skeletons on an empty road.
 abbey|calm|day|Two monks work in a herb garden and smell a bunch of herbs, smiling. Far behind them in an open doorway stands one skeleton, unnoticed.
 abbey|calm|day|One old monk writes in a big book at a desk in a cloister, nose close to the page. Very far away on the other side of the wide cloister garden stand two tiny skeletons, unnoticed.
@@ -73,9 +73,9 @@ abbey|calm|day|One fat monk taps beer from a barrel and tastes it with closed ey
 abbey|calm|day|Two monks carry a painted saint's statue through a courtyard, eyes on the ground. Far behind them two hooded skeletons follow in step, unnoticed.
 abbey|calm|day|One gravedigger monk leans on a spade and wipes his forehead. Far behind him two graves stand open and two skulls look out, unnoticed.
 abbey|calm|day|Two pilgrims with hats and staffs kneel on church steps and pray with closed eyes. Far behind them at the outer gate stand three skeletons, unnoticed.
-abbey|calm|night|Four monks with candles walk in a row through a dark cloister, heads bowed, singing. Far behind them two hooded skeletons without candles follow, unnoticed.
+abbey|calm|night|Four monks with candles walk in a row through a dark cloister, heads bowed, singing. Very far away at the end of the wide dark cloister garden stand two tiny hooded skeletons, unnoticed.
 abbey|calm|night|One monk sleeps at a desk over a book, a candle burns low. Far behind him at the dark window two skulls look in, unnoticed.
-abbey|calm|night|One nun kneels before a small altar with one candle and prays with closed eyes. Far behind her in the open church door stand two skeletons in the moonlight, unnoticed.
+abbey|calm|night|One nun kneels before a small altar with one candle and prays with closed eyes. Very far away, seen through the open church door, two tiny skeletons stand on a moonlit field, unnoticed.
 abbey|calm|night|One gatekeeper monk snores on a stool beside a barred gate, a horn lantern at his feet. Behind the bars far away stand four skeletons in the moonlight, unnoticed.
 abbey|calm|night|One bell ringer monk pulls a rope and yawns with closed eyes, a small horn lantern beside him. Far away in the moonlit churchyard three skeletons rise from graves, unnoticed.
 abbey|alarm|day|Three monks press their shoulders against a church door on the right, faces full of terror. Far on the left across an empty courtyard five skeletons.
@@ -89,7 +89,7 @@ abbey|alarm|night|Four nuns with one torch flee over a bridge toward the viewer,
 abbey|alarm|night|One priest holds up a cross, bright rays break from a church window behind him on the right, two monks with torches crouch. Far on the left three skeletons shrink back and hold their arms before their eyes, a wide empty yard between.
 abbey|alarm|night|One monk lights a pile of wood with a torch in a courtyard on the right, another prays on his knees. Far on the left at the broken gate five skeletons.
 abbey|alarm|night|Two monks with torches look down from a wall walk in horror. Far below in the dark five skeletons, seen from behind, stand before the gate.
-village|calm|day|One potter shapes a jug on a wheel before his hut and looks at the clay. Far behind him, across a wide yard, two skeletons look around the corner of a barn, unnoticed.
+village|calm|day|One potter shapes a jug on a wheel before his hut and looks at the clay. Very far away, across a wide empty meadow, two tiny skeletons look around the corner of a lonely barn, unnoticed.
 village|calm|day|Two women draw water at a village well and talk, faces turned to each other. Far away on the hill behind the village a row of five tiny skeletons walks along the horizon, unnoticed.
 village|calm|day|One blacksmith hammers a glowing horseshoe on an anvil in an open smithy, sparks fly. Far away behind him on an empty road stand three small skeletons, unnoticed.
 village|calm|day|One fisherman sits in a small boat on a pond and looks at his line. Far away on the other bank two skeletons stand among the reeds, unnoticed.
