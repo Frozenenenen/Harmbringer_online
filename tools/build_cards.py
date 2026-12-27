@@ -96,6 +96,14 @@ def drop_shadow_plates(j, blob):
     return bytes(blob), gone
 
 
+def lift(im):
+    """Brightens the colours of a model that came out much darker than the other pewter figures."""
+    a = np.asarray(im).astype(float); g = a.mean(axis=2); mid = np.median(g[g > 8]) if (g > 8).any() else 255
+    if mid >= 95: return im
+    from PIL import Image
+    return Image.fromarray(np.clip(a * min(3.0, 135 / mid), 0, 255).astype("uint8"))
+
+
 def pewter(unit, glb, height=1.0, yaw=0.0):
     """Scales the model to its height, puts the images in as WebP and wraps it as a script."""
     from PIL import Image
@@ -107,12 +115,13 @@ def pewter(unit, glb, height=1.0, yaw=0.0):
         r = m["pbrMetallicRoughness"]; r.pop("metallicRoughnessTexture", None); r["metallicFactor"] = 0.0; r["roughnessFactor"] = 0.6
     used = sorted({t["index"] for m in j["materials"] for t in (m["pbrMetallicRoughness"].get("baseColorTexture"), m.get("normalTexture")) if t})
     keep = {j["textures"][i]["source"] for i in used}
+    base = {j["textures"][m["pbrMetallicRoughness"]["baseColorTexture"]["index"]]["source"] for m in j["materials"] if "baseColorTexture" in m["pbrMetallicRoughness"]}
     parts, views = [], []
     img_views = {im["bufferView"]: i for i, im in enumerate(j.get("images", [])) if "bufferView" in im}
     for i, v in enumerate(j["bufferViews"]):
         d = blob[v.get("byteOffset", 0):v.get("byteOffset", 0) + v["byteLength"]]
         if i in img_views:
-            im = Image.open(io.BytesIO(d)).convert("RGB"); im.thumbnail((512, 512) if img_views[i] in keep else (4, 4)); o = io.BytesIO(); im.save(o, "JPEG", quality=85); d = o.getvalue()
+            im = Image.open(io.BytesIO(d)).convert("RGB"); im.thumbnail((512, 512) if img_views[i] in keep else (4, 4)); im = lift(im) if img_views[i] in base else im; o = io.BytesIO(); im.save(o, "JPEG", quality=85); d = o.getvalue()
             j["images"][img_views[i]]["mimeType"] = "image/jpeg"
         off = sum(map(len, parts)); d += b"\0" * (-len(d) % 4); parts.append(d)
         views.append({**v, "byteOffset": off, "byteLength": len(d)})
