@@ -10,7 +10,7 @@ Durchsicht aller 806 Story-Bilder auf Sinn (26.12.2026, Auftrag von Kevin). **53
 | 4. Untote sehen aus wie Lebende | 46 | 17 min |
 | 5. Klein, nur bei Gelegenheit | 215 | 79 min |
 
-**Stand:** 196 von 535 Bildern sind neu im Spiel (Zeilen gelöscht), der Rest wird gerade gerechnet. Neue Prompts: `design/data/bilder_neu.json`.
+**Stand:** 522 von 535 Bildern sind neu im Spiel (Zeilen gelöscht), der Rest wird gerade gerechnet. Neue Prompts: `design/data/bilder_neu.json`.
 
 **Abarbeiten:** von oben nach unten. Neues Bild unter derselben Nummer und demselben Namen mit `tools/add_picture.py` einbauen (WebP), Prompt in `design/ui_bilder.md` bzw. `design/data/ortsbilder_tageszeit.json` anpassen, Zeile hier löschen. Jedes neue Bild in voller Größe prüfen, bevor es ins Spiel kommt.
 
@@ -44,61 +44,8 @@ Die Szene stimmt nicht: Lebende sind Skelette, wichtige Figuren fehlen oder schw
 
 | Nr. | Datei | Problem | Soll zeigen |
 |-|-|-|-|
-| 579 | `ort_ilsenburg_aufruhr.jpg` | Skelette sitzen gemütlich neben den Mönchen auf der Mauer | Skelette klettern außen hoch, Mönche wehren sie ab |
-| 617 | `ort_stralsund_aufruhr.jpg` | Die Fackelwerfer auf der Mauer sind Skelette | Lebende Verteidiger auf der Mauer, Skelette nur in den Booten |
-| 620 | `ort_greifswald_aufruhr.jpg` | Kein Lebender zu sehen | wie Nr. 1010, Tag |
-| 630 | `ort_koenigswusterhausen_ahnungslos.jpg` | Armbrust zerfällt, der Jäger hält sie wie einen Stift; Hunde fehlen | Saubere Armbrust im Anschlag, Skeletthunde hinter ihm |
-| 653 | `ort_moelln_aufruhr.jpg` | Keine Toten zu sehen, der Narr lebt, die Grabsteine sind aus dem 19. Jahrhundert | Skelette steigen zwischen schlichten Holzkreuzen auf, eins mit Narrenkappe |
-| 657 | `ort_wittingen_aufruhr.jpg` | Die Verteidiger sind selbst Skelette | wie Nr. 767, Abend |
-| 659 | `ort_zerbst_aufruhr.jpg` | Skelette und Bürger stehen gemischt in einer Menge um die Statue | Lebende im Ring um die Kinder, Skelette kommen aus den Gassen |
-| 667 | `ort_arkona_aufruhr.jpg` | Der Götze ist ein nackter Mensch mit Turm aus Köpfen | Wankender Holzpfahl mit vier Gesichtern |
-| 668 | `ort_duemmer_ahnungslos.jpg` | Die Hände aus dem Torfgraben fehlen | Ledrige Hände greifen direkt hinter den Torfstechern heraus |
-| 711 | `ort_munster_aufruhr_nacht.jpg` | Nur eine Menschenmenge, keine Barrikade, keine Untoten | Barrikade aus Karren und Fässern, dahinter Bürger, im Sturm davor Skelette |
-| 715 | `ort_visselhoevede_aufruhr_nacht.jpg` | Der gestürzte Totengräber hat einen Totenschädel | Lebendes, entsetztes Gesicht |
-| 718 | `ort_fallingbostel_ahnungslos_nacht.jpg` | Müller mit Kerze in der Tür fehlt, jemand sitzt mit Skeletten am Feuer | Müller im Nachthemd in der Tür, Skelette hinter dem Mühlrad |
-| 729 | `ort_bergedorf_aufruhr_tag.jpg` | Keine Untoten erkennbar, Soldaten wirken wie 17. Jahrhundert | Wächter auf der Zugbrücke schießen, auf dem Damm kommt die Skelettreihe |
-| 731 | `ort_walsrode_aufruhr_tag.jpg` | Nur fliehende Nonnen, keine Untoten | Im Vordergrund auf der Brücke Skelette von hinten, Nonne läuft zum Turm |
-| 743 | `ort_lauenburg_aufruhr_tag.jpg` | Untote kaum zu finden, niemand reagiert | Große Skelette steigen vorn aus dem Wasser, Schiffer fliehen die Gassen hinauf |
-| 757 | `ort_boizenburg_aufruhr_tag.jpg` | Die Zöllner schweben hoch in der Luft | Sie stehen auf dem Steg und weichen zurück, Fass kippt |
 | 762 | `ort_teufelsmoor_ahnungslos_tag.jpg` | Zwei Leute rudern statt der Kräuterfrau mit Stange | Eine Kräuterfrau stakt den Torfkahn und singt |
-| 765 | `ort_oldesloe_aufruhr_tag.jpg` | Skelette kochen das Salz, kein Salzsieder zu sehen | Lebende Salzsieder schleudern kochende Sole auf Skelette in der Tür |
-| 767 | `ort_wittingen_aufruhr_tag.jpg` | Die Verteidiger auf der Mauer sind selbst Skelette | Lebende Bürger werfen Steine und kippen Wasser, Skelette nur außen an der Mauer |
-| 789 | `ort_itzehoe_aufruhr_nacht.jpg` | Nur eine Rinderherde, keine Hirten, keine Skelette | Hirten rennen, Rinder brechen durch eine Skelettreihe, Knochen fliegen |
-| 792 | `ort_luebeck_ahnungslos_nacht.jpg` | Untote wirken wie nackte Badende | Knochige Tote mit Lumpen im Schilf |
-| 795 | `ort_peine_aufruhr_nacht.jpg` | Die Schützen auf dem Wall sind Skelette | Lebende Armbrustschützen mit Kesselhüten auf dem Wall |
-| 803 | `ort_delmenhorst_aufruhr_tag.jpg` | Das Fallgitter ist offen, Wachen recken nur die Arme | Gitter unten, Skelettarme greifen durch die Stäbe |
-| 813 | `ort_braunschweig_aufruhr_tag.jpg` | Statt Bürgern stehen Skelette mit Schilden und Fackeln um den Löwen | Lebende Bürger mit Spießen Rücken an Rücken, Skelette von außen |
-| 814 | `ort_hildesheim_ahnungslos_tag.jpg` | Der Lich ist ein lebender, bartloser König | Lich mit Totenschädel, Rose verdorrt unter seiner Hand |
-| 815 | `ort_hildesheim_aufruhr_tag.jpg` | Kaum ein Skelett zu sehen, die Domherren laufen aufeinander zu | Skelette brechen durch den Rosenstock, Domherren fliehen nach vorn |
-| 818 | `ort_ploen_ahnungslos_nacht.jpg` | Die Hände kommen aus dem Boot statt aus dem See | Hände ragen rings um das Boot aus dem Wasser |
-| 824 | `ort_wolfenbuettel_ahnungslos_nacht.jpg` | Der Wächter spielt Flöte | Er haucht in die Hände, Schädel unten im Sumpf |
-| 826 | `ort_koenigslutter_ahnungslos_nacht.jpg` | Die Mönche sitzen direkt vor dem offenen Grab, in der Kirche scheint der Mond | Grab hinter ihrem Rücken, geschlossener Kirchenraum |
-| 831 | `ort_schwerin_aufruhr_tag.jpg` | Skelette und Lebende rudern gemeinsam in einem Boot | Fischer allein im Boot, Skelette greifen von außen nach dem Rand |
-| 840 | `ort_kiel_ahnungslos_nacht.jpg` | Die schlafenden Matrosen haben Totenschädel und moderne Matrosenmützen | Lebende Gesichter, Wollkappen oder Gugeln |
-| 853 | `ort_vechta_aufruhr_tag.jpg` | Lebende werfen auf Lebende, keine Untoten | Skelette kommen aus dem Rauch, Torfstecher werfen brennenden Torf |
-| 856 | `ort_seesen_ahnungslos_tag.jpg` | Skelette reiten offen, keine Kaufleute | Lebende Kaufleute zählen Münzen, nur die letzten drei Führer sind verhüllte Skelette |
-| 869 | `ort_perleberg_aufruhr_nacht.jpg` | In den Fenstern stehen Skelette statt Bürger | wie Nr. 561, Nacht |
-| 871 | `ort_parchim_aufruhr_nacht.jpg` | Bürger stürmen, ein Gegner fehlt | Vorn Skelette von hinten, ihnen gegenüber die Bürger mit Forken |
-| 878 | `ort_haldensleben_ahnungslos_tag.jpg` | Speere stehen auf der Mauer, kein Korn, keine Schädel | Hohes Korn hinter den Soldaten, darin Speerspitzen und Schädel |
-| 879 | `ort_haldensleben_aufruhr_tag.jpg` | Die Untoten sind Leute mit Locken von hinten | Dichte Masse von Skeletten von hinten |
-| 885 | `ort_ilsenburg_aufruhr_tag.jpg` | Ein Mönch steht allein zwischen steinewerfenden Skeletten | Mehrere Mönche auf der Mauer gießen Suppe, Skelette darunter |
-| 886 | `ort_corvey_ahnungslos_tag.jpg` | Alle Schreiber sind Skelette, der Witz geht verloren | Lebende Mönche, nur der letzte in der Reihe ist ein Skelett |
-| 895 | `ort_stendal_aufruhr_tag.jpg` | Vor dem Tor stehen normale Bürger statt Untote | Skelette drängen gegen das Tor, oben Händler |
 | 907 | `ort_bielefeld_aufruhr_nacht.jpg` | Keine Bleicher zu sehen, nur Skelette am Leinen | Lebende Bleicher fliehen, einer im Tuch verheddert |
-| 909 | `ort_havelberg_aufruhr_tag.jpg` | Glocken hängen frei in der Kirchentür, niemand läutet | Zwei Domherren am Glockenseil, andere verrammeln die Tür |
-| 916 | `ort_burg_aufruhr_nacht.jpg` | Keine Untoten zwischen den Tüchern | Skelette treten zwischen den Tüchern hervor |
-| 925 | `ort_guestrow_ahnungslos_tag.jpg` | Nur die liegende Grabfigur, nichts bewegt sich | Grabplatte verschoben, Knochenhand mit Siegelring greift heraus |
-| 926 | `ort_guestrow_aufruhr_tag.jpg` | Der Fürst lebt und trägt Umhang wie im Theater | Skelettfürst steigt aus dem geöffneten Grab |
-| 945 | `ort_bernburg_ahnungslos_tag.jpg` | Keine Untoten zu sehen | Skelette deutlich auf dem Felsenpfad |
-| 954 | `ort_zerbst_aufruhr_tag.jpg` | Skelette stehen mit Fackeln mitten unter den Bürgern | Lebende im Ring um die Kinder, Skelette kommen aus den Gassen |
-| 956 | `ort_sangerhausen_aufruhr_tag.jpg` | Nur Skelette mit Hüten, keine fliehenden Pflüger | Drei lebende Pflüger fliehen vor der Skelettreihe, Pflug und Ochsen bleiben stehen |
-| 973 | `ort_lehnin_ahnungslos_tag.jpg` | Zwei Liche: klein im Gang und riesig auf dem Dach | Nur eine dunkle Gestalt am Ende des Gangs |
-| 998 | `ort_stralsund_aufruhr_tag.jpg` | Fackelwerfer auf der Hafenmauer sind Skelette | Lebende Verteidiger auf der Mauer, Skelette nur in den Booten |
-| 1002 | `ort_templin_aufruhr_nacht.jpg` | Keine Wächter in den Wachhäusern | Lebende Wächter blicken entsetzt auf die Kletternden |
-| 1010 | `ort_greifswald_aufruhr_nacht.jpg` | Kein Lebender, nur Skelette in einem Kahn | Treidler springen aus dem Kahn, Skelette ziehen am Seil vom Ufer |
-| 1015 | `ort_bergen_ruegen_ahnungslos_tag.jpg` | Keine Skelette zu sehen | Skelette hocken um den Götzen hinter den Nonnen |
-| 1016 | `ort_bergen_ruegen_aufruhr_tag.jpg` | Der Götze ist ein laufender Mann mit mehreren Köpfen | Skelette tragen einen Holzpfahl mit geschnitzten Gesichtern auf den Schultern |
-| 1023 | `ort_koenigswusterhausen_ahnungslos_nacht.jpg` | Statt Jagdhunden kriechen Menschenskelette, und zwar vor dem Jäger | Skeletthunde im Schilf hinter ihm, er zielt nach vorn auf den Keiler |
 
 ## 2. Falsche Stimmung (51)
 
@@ -106,137 +53,16 @@ Das Bild passt nicht zum Zustand des Orts: „überrascht“, obwohl jemand die 
 
 | Nr. | Datei | Problem | Soll zeigen |
 |-|-|-|-|
-| 625 | `ort_merseburg_aufruhr.jpg` | Aufruhr: Der Domherr sitzt ruhig und liest den Skeletten vor | Domherren fliehen, einer liest im Stehen laut, die Skelette halten sich die Schädel |
-| 664 | `ort_arendsee_ahnungslos.jpg` | Die Hexe schaut die Schädel direkt an | Schädel tauchen hinter ihrem Rücken auf |
-| 744 | `ort_uelzen_ahnungslos_nacht.jpg` | wie Nr. 43 | wie Nr. 43, Nacht |
-| 764 | `ort_oldesloe_ahnungslos_nacht.jpg` | Sieder sehen die Untoten; Innenraum und Straße mit Mond vermischt | Geschlossene Hütte, Sieder müde, Untote in der offenen Tür hinter ihnen |
-| 769 | `ort_burgdorf_aufruhr_tag.jpg` | Aufruhr: die Dorfleute schauen gelassen zu | Türen und Läden schlagen zu, ein Wächter bläst ins Horn |
-| 774 | `ort_hitzacker_ahnungslos_nacht.jpg` | Überrascht, aber im Hintergrund fliehen die Winzer; die Untoten wirken wie alte Bauern | Winzer lesen Trauben, Skelette zwischen den hinteren Reben |
-| 775 | `ort_hitzacker_aufruhr_tag.jpg` | Aufruhr: die Winzerin schlendert lächelnd | Sie rennt entsetzt, Körbe fliegen |
-| 777 | `ort_ratzeburg_aufruhr_tag.jpg` | Aufruhr: kein einziger Lebender zu sehen | Mönche fliehen auf dem Damm, Skelette hinter ihnen |
-| 781 | `ort_hannover_aufruhr_tag.jpg` | Aufruhr: Die Leute auf Mauer und Gerüst stehen ruhig da, die Untoten wirken wie alte Bauern | Bauleute klettern in Panik vom Gerüst, Skelettreihe davor |
 | 782 | `ort_syke_ahnungslos_nacht.jpg` | Überrascht, aber der Jäger schaut genau auf die Skelette | Er sitzt mit dem Rücken zu ihnen, nur die Hirsche fliehen |
-| 783 | `ort_syke_aufruhr_nacht.jpg` | Aufruhr: Jäger und Skelette stehen friedlich im Halbkreis | Ein Jäger schießt, Hunde zerren, Skelette greifen an |
-| 797 | `ort_neumuenster_aufruhr_tag.jpg` | Aufruhr: die Mönche sitzen ruhig da | Mönche springen auf, einer klettert über das Pult |
-| 805 | `ort_fallersleben_aufruhr_tag.jpg` | Aufruhr: keine ängstlichen Gesichter hinter den Läden | Gesichter in den Spalten deutlich zeigen |
-| 809 | `ort_gadebusch_aufruhr_tag.jpg` | wie Nr. 75 | wie Nr. 75, Tag |
-| 828 | `ort_arendsee_ahnungslos_tag.jpg` | wie Nr. 664 | wie Nr. 664, Tag |
-| 833 | `ort_minden_aufruhr_tag.jpg` | Aufruhr: keine Verteidiger zu sehen, die Untoten sind lebende Männer mit Stangen | Verteidiger spannen eine Kette am Brückenende, Skelette marschieren heran |
-| 845 | `ort_oldenburg_aufruhr_nacht.jpg` | Aufruhr: keine Reaktion zu sehen, Untote wie nackte Männer | Verteidiger auf der Mauer mit Fackeln und Horn, Skelette vorn |
-| 847 | `ort_helmstedt_aufruhr_tag.jpg` | Aufruhr: Die Mönche stehen ruhig am Schrein, Untote wie nackte Männer | Mönche weichen entsetzt mit dem Schrein zurück, Skelette versperren den Weg |
-| 860 | `ort_gandersheim_ahnungslos_tag.jpg` | wie Nr. 107 | wie Nr. 107, Tag |
-| 866 | `ort_osterburg_ahnungslos_tag.jpg` | Überrascht, aber der Müller steht den Untoten direkt gegenüber, sie wirken wie nackte Männer | Verlassener Karren, Skelette in der Mühlentür, kein Lebender |
-| 868 | `ort_perleberg_ahnungslos_nacht.jpg` | wie Nr. 108 | wie Nr. 108, Nacht mit Nachtwächter |
-| 877 | `ort_harzburg_aufruhr_tag.jpg` | Aufruhr: Die Dorfleute stehen gelassen herum | Sie rennen auf uns zu, ein Mann trägt seine Mutter |
-| 908 | `ort_havelberg_ahnungslos_tag.jpg` | wie Nr. 121 | wie Nr. 121, Tag |
-| 910 | `ort_tangermuende_ahnungslos_tag.jpg` | wie Nr. 115 | wie Nr. 115, Tag |
-| 918 | `ort_quedlinburg_aufruhr_tag.jpg` | Aufruhr: Die Stiftsdamen schreiten ruhig, die Skelette gehen in die andere Richtung | Sie rennen mit gerafften Röcken, Skelette ein paar Stufen dahinter |
-| 933 | `ort_muenden_ahnungslos_nacht.jpg` | wie Nr. 147, dazu doppelter Kaufmann | wie Nr. 147, Nacht |
-| 935 | `ort_rostock_ahnungslos_tag.jpg` | wie Nr. 590, Skelette direkt vor ihm | wie Nr. 590 |
-| 962 | `ort_neuruppin_aufruhr_tag.jpg` | Aufruhr: die Gemeinde hört weiter der Predigt zu; über der Kanzel hängt ein Teufel | Alle drehen sich entsetzt zum Lich um, Kruzifix an der Wand |
-| 974 | `ort_lehnin_aufruhr_tag.jpg` | Aufruhr: Die Mönche gehen ruhig mit gesenktem Blick, der Lich geht neben ihnen | Mönche rennen auf uns zu, der Lich weit hinter ihnen |
-| 983 | `ort_neubrandenburg_ahnungslos_nacht.jpg` | wie Nr. 174 | wie Nr. 174, Nacht |
-| 993 | `ort_spandau_ahnungslos_tag.jpg` | wie Nr. 175 | wie Nr. 175, Tag |
-| 994 | `ort_spandau_aufruhr_tag.jpg` | Aufruhr: Das Tor steht offen, alle sind ruhig, die Skelette hängen an den Torflügeln | Wächter stemmen Fässer gegen das geschlossene, splitternde Tor |
-| 1000 | `ort_weissenfels_aufruhr_tag.jpg` | Aufruhr: Die Wächter stehen ruhig am Korb voller Skelette | Sie kappen hastig die Seile, der Korb stürzt ab |
 
 ## 3. Zeit- und Logikfehler (156)
 
 | Nr. | Datei | Problem | Soll zeigen |
 |-|-|-|-|
-| 610 | `ort_muehlhausen_ahnungslos.jpg` | Kesselhüte sind spitze Hexenhüte | Breitkrempige Eisenhüte |
-| 613 | `ort_eisleben_ahnungslos.jpg` | Petroleumlampe mit Glaszylinder | Offene Tonlampe |
-| 616 | `ort_jueterbog_ahnungslos.jpg` | Gläserner Henkelkrug, Köpfe riesig gegen den Turm | Tonkrug, passende Größen |
-| 622 | `ort_berlin_ahnungslos.jpg` | Zylinderhut | Kesselhut, Gugel |
-| 623 | `ort_delitzsch_aufruhr.jpg` | Ochsen ziehen den Wagen in beide Richtungen | Nur ein Gespann vorn |
-| 626 | `ort_anklam_ahnungslos.jpg` | Die untere Hälfte liegt unter einem harten Schattenbalken | Gleichmäßiges Nachtlicht bis zum Rand |
-| 633 | `ort_weissenfels_aufruhr.jpg` | Der liegende Wächter hat eine Skeletthand, Krummsäbel | Menschliche Hand, von einer Knochenhand gepackt; Messer |
-| 641 | `ort_fuerstenwalde_ahnungslos.jpg` | Kutsche wie im 18. Jahrhundert mit Glaslaterne | Einfacher offener Kastenwagen |
-| 643 | `ort_dresden_aufruhr.jpg` | Schranke mit modernem Streifenmuster, die Zöllner stehen ruhig zwischen den Skeletten | Karren quer über der Brücke, Zöllner dahinter, Skelette mit Abstand |
-| 645 | `ort_hameln_aufruhr.jpg` | Mehrere Kinder auf den Armen haben Totenschädel | Lebende Kinder mit Haaren und weinenden Gesichtern |
-| 647 | `ort_kassel_aufruhr.jpg` | Etliche Soldaten haben Totengesichter, Krummsäbel, niemand stemmt sich gegen das Tor | Lebende Soldaten drücken mit den Schilden gegen das Tor |
-| 654 | `ort_naumburg_ahnungslos.jpg` | Die Statue wirkt lebendig und hält selbst den Meißel, moderne Schirmmütze | Steinerne Figur, der Steinmetz hält Hammer und Meißel, Gugel |
-| 656 | `ort_wittingen_ahnungslos.jpg` | wie Nr. 610, der Schädel als Kugel fehlt | Eisenhüte, eine Kugel ist ein Schädel |
-| 661 | `ort_bergen_ruegen_aufruhr.jpg` | Auf dem Balken stehen lebende Köpfe, die Nonnen laufen auf ihn zu | Holzpfahl mit geschnitzten Gesichtern, Nonnen laufen weg |
-| 662 | `ort_harzburg_ahnungslos.jpg` | Die Frau schneidet mit der Schere an einem Fass | Sie schneidet ihrem Mann die Haare |
-| 670 | `ort_externsteine_ahnungslos.jpg` | wie Nr. 900 | wie Nr. 900 |
-| 671 | `ort_externsteine_aufruhr.jpg` | wie Nr. 900 | wie Nr. 900 |
-| 672 | `ort_hackelberg_ahnungslos.jpg` | Der Jäger bläst zwei Hörner gleichzeitig | Ein Horn am Mund |
-| 680 | `ort_pestrup_ahnungslos.jpg` | Petroleumlaternen | Eine kleine Hornlaterne |
-| 682 | `ort_schierke_ahnungslos.jpg` | Auf der rechten Straßenseite hängen Skelette die Kräuter auf | Nur lebende Dorfleute, der Lich am Ende der Straße |
-| 685 | `ort_sieben_steinhaeuser_aufruhr.jpg` | Das Riesenskelett hat drei Arme | Zwei Arme |
-| 686 | `ort_teufelsmauer_ahnungslos.jpg` | Die Hexe ist ein bärtiger Zauberer mit Spitzhut | Junge Frau mit Kopftuch |
-| 688 | `ort_teufelsmoor_ahnungslos.jpg` | Straßenlaterne an der Stange | Kleine Hornlaterne am Bug |
-| 694 | `ort_bispingen_ahnungslos_nacht.jpg` | Laterne wie eine Petroleumlampe, Bauern sammeln mitten in der Nacht Steine | Hornlaterne, Feld menschenleer |
-| 695 | `ort_bispingen_aufruhr_nacht.jpg` | Mehrere fliehende Dorfleute haben Skelettbeine | Lebende mit ganzen Körpern, Skelette greifen aus dem Boden |
-| 698 | `ort_schneverdingen_ahnungslos_nacht.jpg` | Moderne Bienenkästen, Imker mitten in der Nacht bei der Arbeit | Strohkörbe, Imker schläft daneben |
-| 699 | `ort_schneverdingen_aufruhr_nacht.jpg` | Moderne Bienenkästen | Geflochtene Strohkörbe |
-| 708 | `ort_amelinghausen_ahnungslos_nacht.jpg` | Eine Laterne schwebt in der Luft | Nur die Laterne in der Hand |
-| 709 | `ort_amelinghausen_aufruhr_tag.jpg` | Skelette mit Hörnern | Normale Schädel |
 | 719 | `ort_fallingbostel_aufruhr_nacht.jpg` | wie Nr. 35 | wie Nr. 35, Nacht |
-| 722 | `ort_hermannsburg_ahnungslos_nacht.jpg` | Petroleumlaternen aus Glas | Hornlaterne oder Kienspan |
-| 726 | `ort_ebstorf_ahnungslos_tag.jpg` | Weltkarte zeigt die heutigen Kontinente | Runde Ebstorfer Karte wie in Nr. 494 |
-| 740 | `ort_zeven_ahnungslos_tag.jpg` | wie Nr. 507 | Menschliche Schädel und Knochenhände |
-| 745 | `ort_uelzen_aufruhr_nacht.jpg` | Die Pferde haben Menschengesichter, ein Spießträger hat Skelettbeine | Normale Pferdeköpfe, zwei lebende Spießträger |
 | 746 | `ort_schwarmstedt_ahnungslos_nacht.jpg` | Laterne schwebt zwischen den Booten | Laterne am Bootsrand |
-| 748 | `ort_stade_ahnungslos_tag.jpg` | Moderne Schirmmützen | Gugeln oder breite Filzhüte |
-| 752 | `ort_celle_ahnungslos_tag.jpg` | Ein Wächter raucht, 1371 gab es keinen Tabak | Trinkt aus einer Flasche |
-| 754 | `ort_bleckede_ahnungslos_nacht.jpg` | Schranke mit modernem Streifenmuster | Einfacher Schlagbaum aus Holz |
-| 755 | `ort_bleckede_aufruhr_nacht.jpg` | Rot-weiß gestreifte Schranke, ein zerrissenes Skelett ohne Hals | Einfacher Schlagbaum aus Holz, klare Skelette |
-| 761 | `ort_moelln_aufruhr_tag.jpg` | Zehn lebende Narren springen auf dem Friedhof, keine Toten | Skelette steigen zwischen Holzkreuzen auf, eins mit Narrenkappe |
-| 768 | `ort_burgdorf_ahnungslos_tag.jpg` | wie Nr. 58, der Bote fehlt | Gefaltetes Pergament, toter Bote am Weg |
-| 773 | `ort_neustadt_aufruhr_tag.jpg` | Moderne Kochmützen | Kopftuch oder Gugel |
-| 776 | `ort_ratzeburg_ahnungslos_tag.jpg` | wie Nr. 523 | Unter der klaren Wasserfläche |
-| 778 | `ort_bremen_ahnungslos_nacht.jpg` | Straßenlaternen am Kai, Untote wie nackte Männer | Ohne Laternen, Skelette mit Tang |
-| 779 | `ort_bremen_aufruhr_nacht.jpg` | Moderne Schirmmützen, Denkmal auf hohem Sockel | Gugeln, steinerner Roland mit Schild |
-| 780 | `ort_hannover_ahnungslos_nacht.jpg` | Petroleumlaterne | Hornlaterne |
-| 791 | `ort_dannenberg_aufruhr_tag.jpg` | Junge sitzt auf den Schultern des Alten, Menschen fliegen durch die Luft | Junge wird aufs Pferd gezogen, Untote hinter der Herde |
-| 793 | `ort_luebeck_aufruhr_tag.jpg` | Moderner Kran mit Stahlausleger | Hölzerner Tretradkran |
-| 794 | `ort_peine_ahnungslos_tag.jpg` | Bögen wie moderne Sportbögen mit Visier | Einfache Langbögen aus Holz |
-| 806 | `ort_otterndorf_ahnungslos_nacht.jpg` | Deichwart läuft in einer Reihe mit den Skeletten | Er unten am Deichfuß, Skelette oben auf der Krone |
-| 808 | `ort_gadebusch_ahnungslos_nacht.jpg` | Petroleumlaterne | Hornlaterne |
-| 817 | `ort_kloetze_aufruhr_tag.jpg` | Ein Förster hat einen Totenschädel, ein Hund beißt den Förster | Lebende Förster, Hunde beißen in Knochen |
-| 820 | `ort_pestrup_ahnungslos_tag.jpg` | Petroleumlaterne bei Tag | Ohne Laterne |
-| 844 | `ort_oldenburg_ahnungslos_nacht.jpg` | Laterne schwebt neben der Magd | Laterne in der Hand |
-| 848 | `ort_gardelegen_ahnungslos_tag.jpg` | Braukessel und Zapfanlage wie im 19. Jahrhundert, moderne Schürzenschnallen | Offene Kessel über Holzfeuer, Leinenschürzen |
-| 854 | `ort_wismar_ahnungslos_tag.jpg` | wie Nr. 554 | Einmastige Hansekogge |
-| 865 | `ort_goslar_aufruhr_tag.jpg` | Die Lampen sehen aus wie Glühbirnen | Kleine offene Öllampen |
-| 874 | `ort_cloppenburg_ahnungslos_tag.jpg` | Tierschädel | Menschlicher Schädel |
-| 876 | `ort_harzburg_ahnungslos_tag.jpg` | Knochenkorb schwebt | Skelett trägt den Korb |
-| 894 | `ort_stendal_ahnungslos_tag.jpg` | Laterne wie eine Petroleumlampe, die Skelette kommen aus dem Tor heraus | Hornlaterne, Skelette gehen auf Zehenspitzen hinein |
-| 899 | `ort_jever_aufruhr_nacht.jpg` | Moderne Schirmmützen und Helme | Gugeln und Wollkappen |
-| 900 | `ort_externsteine_ahnungslos_tag.jpg` | Externsteine sehen aus wie Hinkelsteine | Wenige hohe, zerklüftete Sandsteinfelsen im Wald |
-| 901 | `ort_externsteine_aufruhr_tag.jpg` | wie Nr. 900 | wie Nr. 900 |
-| 912 | `ort_teufelsmauer_ahnungslos_tag.jpg` | Die Hexe ist ein bärtiger Zauberer mit Spitzhut | Frau mit Kopftuch |
-| 919 | `ort_goettingen_ahnungslos_tag.jpg` | Skelett steckt mitten in der Mauer | Knochenhand am Mauerrand |
-| 924 | `ort_doberan_aufruhr_tag.jpg` | Straßenlaternen an der Kirchenwand | Weglassen |
-| 927 | `ort_paderborn_ahnungslos_nacht.jpg` | wie Nr. 595 | Krug unter die Quelle halten |
-| 934 | `ort_muenden_aufruhr_nacht.jpg` | Moderne Schirmmützen, Lebende und Skelette in einer Menge | Gugeln, Skelette steigen aus den Booten |
-| 942 | `ort_rathenow_aufruhr_nacht.jpg` | Ein Reifen hängt als Fender am Boot, der Fischer wirkt ruhig, sein Knochen liegt lose im Netz | Ohne Reifen, Knochenarm greift über den Rand, erschrockenes Gesicht |
-| 943 | `ort_kassel_ahnungslos_nacht.jpg` | Petroleumlaterne | Hornlaterne |
-| 947 | `ort_emden_ahnungslos_tag.jpg` | Moderne Matrosenmützen | Wollkappen und Gugeln |
-| 949 | `ort_mansfeld_ahnungslos_tag.jpg` | Fabrikschornsteine | Niedrige Schmelzhütten mit Rauch |
-| 952 | `ort_waren_aufruhr_tag.jpg` | Ein Mann schwebt in der Luft, die Fischer sehen aus wie Soldaten mit Helmen | Fischer ziehen Boote an Land, der Mann springt über den Bootsrand |
-| 953 | `ort_zerbst_ahnungslos_nacht.jpg` | Straßenlaterne und Stielgläser | Holzbecher, Kerzenlaterne |
-| 959 | `ort_muehlhausen_ahnungslos_tag.jpg` | wie Nr. 610 | Breitkrempige Eisenhüte |
-| 960 | `ort_muehlhausen_aufruhr_tag.jpg` | wie Nr. 610 | Breitkrempige Eisenhüte |
 | 961 | `ort_neuruppin_ahnungslos_nacht.jpg` | Bänke stehen im Freien statt in der Kirche | Geschlossenes Kirchenschiff |
-| 969 | `ort_belzig_ahnungslos_tag.jpg` | Buchstabensalat im Stein | Nur Kerben, keine Schrift |
 | 971 | `ort_nauen_ahnungslos_nacht.jpg` | Hexenhüte und Petroleumlaterne, die Bauern stehen neben statt im Graben | Gugeln, Hornlaterne, Skelette am Grabenrand hinter ihnen |
-| 978 | `ort_barth_aufruhr_nacht.jpg` | Moderne Schirmmützen | Gugeln oder Wollkappen |
-| 984 | `ort_neubrandenburg_aufruhr_tag.jpg` | Lange Rohre wie Gewehre, große asiatische Gongs, einer raucht | Armbrüste, kleine Sturmglocke |
-| 990 | `ort_merseburg_aufruhr_tag.jpg` | Domherr mit Perücke und Rock wie im 18. Jahrhundert | Tonsur und Chorgewand |
-| 992 | `ort_delitzsch_aufruhr_nacht.jpg` | Ein Ochse läuft auch hinter dem Wagen | Nur ein Gespann vorn |
-| 995 | `ort_naumburg_ahnungslos_nacht.jpg` | Mond und Sterne im Dom | Mondlicht durch Fenster |
-| 1003 | `ort_jueterbog_ahnungslos_tag.jpg` | Köpfe riesig gegen das Tor | Passende Größen |
-| 1004 | `ort_jueterbog_aufruhr_nacht.jpg` | wie Nr. 610 | Breitkrempige Eisenhüte |
-| 1009 | `ort_greifswald_ahnungslos_nacht.jpg` | Kahn mit Kajüte und Reifen | Flacher offener Holzkahn |
-| 1011 | `ort_bernau_ahnungslos_tag.jpg` | Straßenlaterne auf dem Torturm | Weglassen |
-| 1013 | `ort_anklam_ahnungslos_tag.jpg` | Wandlaterne aus Glas am Turm | Weglassen |
-| 1024 | `ort_koenigswusterhausen_aufruhr_tag.jpg` | Der Edelmann hat ein Tiergesicht | Menschliches Gesicht mit Bart, Hunde nur hinter ihm |
-| 1039 | `ort_luckau_ahnungslos_nacht.jpg` | Die Wurst schwebt neben der Gabel, moderne Schirmmütze | Wurst am Holzspieß, Gugel |
-| 1041 | `ort_fuerstenwalde_ahnungslos_nacht.jpg` | Prunkkutsche wie im 18. Jahrhundert mit Glaslaterne | Einfacher offener Kastenwagen mit Truhen |
-| 1048 | `ort_dresden_aufruhr_nacht.jpg` | Rot-weiße Schranke wie am Bahnübergang, der Zöllner bleibt ruhig | Karren quer über der Brücke, Zöllner läutet entsetzt die Glocke |
 
 ## 4. Untote sehen aus wie Lebende (46)
 
@@ -244,165 +70,14 @@ Immer derselbe Fehler, meist bei Prompts mit „undead“. Lässt sich in einem 
 
 | Nr. | Datei | Problem | Soll zeigen |
 |-|-|-|-|
-| 159 | `ort_muenster.jpg` | Untote nur dunkle Umrisse wie Bürger | Skelette deutlich im Vordergrund |
-| 697 | `ort_egestorf_aufruhr_tag.jpg` | Die Untoten wirken wie zwei barfüßige Frauen | Skelette in Lumpen |
-| 702 | `ort_salzhausen_ahnungslos_tag.jpg` | Untote wie nackte Männer | Knochen und Lumpen deutlich |
-| 710 | `ort_munster_ahnungslos_nacht.jpg` | Untote sehen aus wie Wanderer | Knochen und Lumpen deutlich |
-| 720 | `ort_buxtehude_ahnungslos_tag.jpg` | Untote wie nackte Menschen | Knochen und Lumpen deutlich |
-| 723 | `ort_hermannsburg_aufruhr_nacht.jpg` | Untote wie Spaziergänger, Junge mit Angel fehlt | Knochen deutlich, Junge flieht |
-| 728 | `ort_bergedorf_ahnungslos_nacht.jpg` | Untote wie nackte Männer | Knochen und Lumpen deutlich |
-| 747 | `ort_schwarmstedt_aufruhr_nacht.jpg` | Die Untoten sehen aus wie lebende Bauern | Knochen und Lumpen deutlich |
-| 753 | `ort_celle_aufruhr_nacht.jpg` | Untote wie muskulöse nackte Männer | Knochen und Lumpen deutlich |
-| 772 | `ort_neustadt_ahnungslos_tag.jpg` | Untote wie nackte Männer | Knochen und Lumpen deutlich |
-| 784 | `ort_segeberg_ahnungslos_nacht.jpg` | Untote wie lebende Fackelträger | Knochen und Lumpen deutlich |
-| 816 | `ort_kloetze_ahnungslos_tag.jpg` | Untote wie nackte Menschen | Knochen und Lumpen deutlich |
-| 822 | `ort_wildeshausen_ahnungslos_tag.jpg` | Untote wie nackte alte Männer | Knochen und Lumpen deutlich |
 | 830 | `ort_schwerin_ahnungslos_tag.jpg` | Untote wie nackte Männer | Knochen und Lumpen deutlich |
-| 842 | `ort_alfeld_ahnungslos_tag.jpg` | Untote wie nackte alte Männer | Knochen und Lumpen deutlich |
-| 852 | `ort_vechta_ahnungslos_tag.jpg` | Untote wie nackte Männer | Knochen und Lumpen deutlich |
-| 864 | `ort_goslar_ahnungslos_tag.jpg` | Untote wie nackte Männer | Knochen und Lumpen deutlich |
-| 883 | `ort_herford_aufruhr_tag.jpg` | Untote wie nackte Männer | Knochen und Lumpen deutlich |
-| 884 | `ort_ilsenburg_ahnungslos_nacht.jpg` | Untote wie Wanderer | Knochen und Lumpen deutlich |
-| 892 | `ort_oschersleben_ahnungslos_nacht.jpg` | Untote wie nackte Männer, sie kommen aus der Burg | Skelette von hinten, auf die Burg zu |
-| 897 | `ort_wernigerode_aufruhr_tag.jpg` | Untote wie Passanten | Knochen und Lumpen deutlich |
-| 904 | `ort_halberstadt_ahnungslos_tag.jpg` | Untote wie nackte Männer, sie salutieren | Skelette halten den Arm vor die Augenhöhlen |
-| 906 | `ort_bielefeld_ahnungslos_nacht.jpg` | Untote wie Spaziergänger | Knochen und Lumpen deutlich |
-| 930 | `ort_aurich_aufruhr_nacht.jpg` | Die Untoten ringsum sehen aus wie lebende Bauern | Knochen und Lumpen deutlich |
-| 964 | `ort_muenster_aufruhr_tag.jpg` | Untote wie lebende Männer, die Ritter sind doppelt so groß und ohne Pferd | Ritter zu Pferd, Skelette vorn von hinten |
 
 ## 5. Klein, nur bei Gelegenheit (215)
 
 | Nr. | Datei | Problem | Soll zeigen |
 |-|-|-|-|
-| 414 | `erinnerung_sieben.jpg` | Eine der sieben Frauen hält selbst den Speer, statt zu singen | Zwei Krieger halten ihn, sieben Frauen singen |
-| 609 | `ort_dessau_aufruhr.jpg` | Moderne Schirmmütze, niemand klettert wirklich | Zwei Männer in den Ästen, ein dritter am Fuß gepackt |
-| 611 | `ort_sangerhausen_aufruhr.jpg` | Ein Beutel oder Kopf schwebt am Rücken, unteres Viertel schwarz | Hut fliegt weg, Bild bis zum Rand |
-| 612 | `ort_barth_aufruhr.jpg` | Gekentertes Boot fehlt, das Boot ist eine Kiste | Flacher Kahn, daneben ein umgeschlagenes Boot mit einem Mann daran |
-| 614 | `ort_potsdam_aufruhr.jpg` | Der Fischer schwebt, das Netz ist eine Wolke, drei Männer statt zwei | Zwei Fischer, Netz fällt über das Skelett |
-| 615 | `ort_wittenberg_ahnungslos.jpg` | Das Floß ist ein Rahmen voller Wasser, der Fährmann steht darin | Festes Floß aus Baumstämmen |
-| 618 | `ort_neubrandenburg_aufruhr.jpg` | Vor der Mauer stehen nur Fahnen und verschwommene Menschen, Frauen halten Gewehre | Skelette mit Speeren vor dem Tor, Bögen und Steineimer oben |
-| 619 | `ort_spandau_aufruhr.jpg` | Glasflaschen und Laborgerät auf dem Tisch, das Tor steht offen, die Wachen fehlen | Zwei Wächter stemmen Fässer gegen das geschlossene, splitternde Tor |
-| 621 | `ort_halle_ahnungslos.jpg` | Hüte wie Tropenhelme, die Skelette stehen frontal da | Kopftücher, zwei Skelette gehen in der Reihe mit |
-| 624 | `ort_templin_ahnungslos.jpg` | Die Wurst schwebt über dem Feuerkorb | Wurst am Holzspieß in der Hand |
-| 627 | `ort_bernau_ahnungslos.jpg` | Der Kessel ist so groß wie der Turm, ein Städter hat einen Totenschädel | Kleinerer Kessel, nur lebende Städter |
-| 628 | `ort_wolgast_aufruhr.jpg` | Die Burgleute stehen unten vor dem Tor statt oben, einer hat einen Schädel | Lebende oben im Turm ziehen die Leiter hoch |
-| 632 | `ort_leipzig_ahnungslos.jpg` | Marktleute mit Schädeln und Tropenhelmen, Skelette unverhüllt | Lebende mit Gugeln, wenige Skelette unter Kapuzen |
-| 634 | `ort_prenzlau_ahnungslos.jpg` | Ein Bürger im Vordergrund hat ein Totengesicht | Nur lebende Gesichter vorn |
-| 637 | `ort_pasewalk_aufruhr.jpg` | Zwei verwachsene Köpfe am Krämer, die toten Ritter wirken lebendig | Krämer mit aufgeplatztem Bündel, Schädel unter den Helmen |
-| 638 | `ort_strausberg_aufruhr.jpg` | Der Fischer zeigt in den Himmel, niemand wirkt panisch | Er zeigt aufs Ufer, der andere rudert mit aller Kraft |
-| 640 | `ort_luebben_aufruhr.jpg` | Die Skelette sitzen mit im Kahn, die Frauen bleiben ruhig | Skelette greifen von außen, die Frauen schreien und schlagen zu |
-| 642 | `ort_meissen_aufruhr.jpg` | Wimmelbild, Winzer und Skelette kaum zu unterscheiden | Näher heran: Mann stößt die Mauer um, Skelette darunter |
-| 644 | `ort_hameln_ahnungslos.jpg` | Dudelsack wie ein schottisches Modell, einzelne Schädel in der Menge | Einfache Sackpfeife, nur lebende Tänzer |
-| 648 | `ort_koenigslutter_ahnungslos.jpg` | Überzählige Körper und ein kleiner Kopf zwischen den Mönchen, Bürsten wirken modern | Drei klare Mönche mit Reisigbürsten |
 | 651 | `ort_luckau_aufruhr.jpg` | Die Leute stehen auf der Brücke und schauen heraus, statt ins Tor zu laufen | Von hinten: Leute rennen ins offene Tor |
-| 652 | `ort_moelln_ahnungslos.jpg` | Weitere halbe Totengesichter in der Menge, die Skelette ohne Kapuzen | Zwei, drei Skelette unter Kapuzen, sonst Lebende |
-| 655 | `ort_naumburg_aufruhr.jpg` | Domherren wie Soldaten in kurzen Röcken | Lange Gewänder und Tonsur |
-| 658 | `ort_zerbst_ahnungslos.jpg` | Skelette stehen offen mitten in der Menge | Nur die Finger im Spundloch und ein Skelett im Schatten der Statue |
-| 660 | `ort_bergen_ruegen_ahnungslos.jpg` | Der Götze ist ein sitzender Mann mit drei Köpfen | Geschnitzter Holzpfahl mit Gesichtern |
-| 663 | `ort_harzburg_aufruhr.jpg` | Die alte Mutter sitzt vorn und hat einen Bart, die Leute wirken ruhig | Mann trägt eine alte Frau auf dem Rücken, alle rennen |
-| 665 | `ort_arendsee_aufruhr.jpg` | Spitzer Märchenhut statt schlichtem Umhang | Kapuze oder Kopftuch |
-| 673 | `ort_hackelberg_aufruhr.jpg` | Der Speer hat an beiden Enden eine Spitze | Eine Spitze, nach vorn gerichtet |
-| 675 | `ort_hexentanzplatz_aufruhr.jpg` | Auch die Skelette schwingen Fackeln, keine Hexe auf dem Besen | Nur Hexen mit brennenden Scheiten, zwei fliegen auf Besen |
-| 678 | `ort_oldendorf_ahnungslos.jpg` | Die Hofdamen haben Bart und Totengesicht, das Skelett spielt offen Harfe | Lebende Frauen und Harfner, Knochenhände zwischen den Steinen |
-| 681 | `ort_pestrup_aufruhr.jpg` | Die Hunde fliegen hoch am Himmel, nur ein Druide | Hunde springen zwischen den Hügeln, mehrere Druiden rennen |
-| 683 | `ort_schierke_aufruhr.jpg` | Die Dorfleute laufen hinter den Skeletten her | Skelette von hinten, die Leute fliehen vor ihnen in die Häuser |
-| 689 | `ort_teufelsmoor_aufruhr.jpg` | Die Skelette sitzen mit im Boot | Skelette ziehen von außen am Rand, sie schlägt mit der Stange |
-| 690 | `ort_vineta_ahnungslos.jpg` | Zwei gekrönte Gestalten, Straßenlaterne und große Schaufenster | Nur ein Lich im Tor, offene Verkaufsläden |
-| 700 | `ort_hanstedt_ahnungslos_tag.jpg` | Der Axtstiel ist gebrochen und angebunden | Heile Äxte im Baumstumpf |
-| 703 | `ort_salzhausen_aufruhr_nacht.jpg` | Einige fliehende Dorfleute haben Totengesichter | Lebende Gesichter |
-| 705 | `ort_soltau_aufruhr_tag.jpg` | Windmühlenflügel aus Knochen, Schädel mit Kappen verwachsen | Wassermühle, klare Schädel |
-| 707 | `ort_tostedt_aufruhr_tag.jpg` | Mehrere gekrönte Skelette, viele Gäste bleiben ruhig | Nur ein gekrönter Lich, alle Gäste fliehen |
-| 712 | `ort_oldendorf_ahnungslos_tag.jpg` | Eine Hofdame hat ein Totengesicht | Nur lebende Frauen |
-| 714 | `ort_visselhoevede_ahnungslos_nacht.jpg` | Torfstecher mit Helmen und Kniehosen, bei Nacht an der Arbeit | Kittel und Gugeln, sie gehen mit dem Rücken zum Arm heim |
-| 717 | `ort_sieben_steinhaeuser_aufruhr_tag.jpg` | Der Deckstein geht mitten durch das Riesenskelett | Skelett steigt neben dem gekippten Stein heraus |
-| 721 | `ort_buxtehude_aufruhr_tag.jpg` | Skelette schweben vor den Hausfassaden | Skelette auf dem Kai und an den Seilen |
-| 724 | `ort_bergen_ahnungslos_tag.jpg` | Die Toten sehen aus wie lebende Nonnen, unteres Viertel schwarz | Schädel und Knochenhände in Leichentüchern, Bild bis zum Rand |
-| 725 | `ort_bergen_aufruhr_tag.jpg` | Skelette sitzen auf der Mauer, eine Sichel schwebt, die Handglocke fehlt | Skelette klettern herüber, Junge läutet eine Handglocke |
-| 732 | `ort_bienenbuettel_ahnungslos_nacht.jpg` | Die Skelette baumeln wie kleine Puppen unter der Brücke | Skelette in passender Größe klammern sich an die Balken |
-| 734 | `ort_unterluess_ahnungslos_tag.jpg` | Der Meiler ist gemauert und hat eine Tür | Mit Erde bedeckter Holzhaufen ohne Tür |
-| 735 | `ort_unterluess_aufruhr_tag.jpg` | Tagbild wirkt wie Nacht | Heller Himmel zwischen den Bäumen |
-| 739 | `ort_suderburg_aufruhr_tag.jpg` | Dorfleute und Ertrunkene sind nicht zu unterscheiden, der Priester ist riesig | Knochen deutlich, Dorfleute fliehen zur Kirche |
-| 741 | `ort_zeven_aufruhr_tag.jpg` | Der Ritter reitet vom Kloster weg | Ritter von hinten, auf das Kloster zu |
-| 749 | `ort_stade_aufruhr_tag.jpg` | Die Zöllner laufen auf die Skelette zu | Sie rennen mit Entsetzen von ihnen weg |
-| 760 | `ort_moelln_ahnungslos_nacht.jpg` | Der Narr trägt eine Schirmmütze | Narrenkappe mit Glöckchen |
 | 763 | `ort_teufelsmoor_aufruhr_tag.jpg` | Die Skelette sitzen mit im Boot | Skelette ziehen von außen am Rand, sie schlägt mit der Stange |
-| 766 | `ort_wittingen_ahnungslos_nacht.jpg` | Die Bürger schlafen nicht, ihre Helme sind Zipfelmützen | Geschlossene Augen, breitkrempige Eisenhüte |
 | 770 | `ort_nienburg_ahnungslos_nacht.jpg` | Der Ritter hat zwei Schwerter | Nur das Schwert auf dem Steg |
-| 771 | `ort_nienburg_aufruhr_nacht.jpg` | Zwei Skelette schweben in der Luft | Alle Skelette auf dem Steg oder im Wasser |
-| 786 | `ort_gifhorn_ahnungslos_nacht.jpg` | Die Karren haben keine Ochsen, die Skelette hängen dazwischen | Ochsen vor jedem Karren, Skelette gehen daneben |
-| 790 | `ort_dannenberg_ahnungslos_tag.jpg` | Untote nur als schwarze Männchen | Näher heran, Knochen deutlich |
-| 799 | `ort_salzwedel_aufruhr_tag.jpg` | Mehrere Ratsherren wirken müde statt erschrocken, Totenschädel als Wandbilder | Alle springen auf, leere Wände |
-| 800 | `ort_hagenow_ahnungslos_tag.jpg` | Die Dorfleute fegen, statt zu dreschen | Dreschflegel über Garben |
-| 801 | `ort_hagenow_aufruhr_tag.jpg` | Die Verteidiger schauen von den Skeletten weg, ein Kind ist ein Skelett | Alle Gesichter zu den Skeletten, lebende Kinder am Tor |
-| 802 | `ort_delmenhorst_ahnungslos_tag.jpg` | Untote kaum erkennbar | Skelette auf der Brücke deutlich |
-| 807 | `ort_otterndorf_aufruhr_nacht.jpg` | Die Skelette stehen nur herum, der Deich hat keinen Bruch | Skelette graben am Deich, Wasser schießt durch die Lücke |
-| 810 | `ort_stadthagen_ahnungslos_tag.jpg` | Schädel im Wald kaum zu sehen | Schädel zwischen den Stämmen |
-| 811 | `ort_stadthagen_aufruhr_tag.jpg` | Verfolger kaum zu unterscheiden | Skelette zwischen den Bäumen heller |
-| 819 | `ort_ploen_aufruhr_nacht.jpg` | Die Hände sehen aus wie die von Lebenden und wachsen aus dem Boot | Knochige Hände greifen aus dem Wasser über den Rand |
-| 823 | `ort_wildeshausen_aufruhr_tag.jpg` | Skelette und Bürger bilden eine gemischte Menge, das Kreuz ist riesig | Bürger laufen nach vorn weg, Skelette hinter ihnen zwischen den Steinen |
-| 827 | `ort_koenigslutter_aufruhr_tag.jpg` | Der tote Kaiser hat ein lebendes, bärtiges Gesicht, ein Löwe hat ein Menschengesicht | Schädel unter der Krone, zwei steinerne Löwen |
 | 832 | `ort_minden_ahnungslos_nacht.jpg` | Die Skelette unter der Brücke sind ein Knochengewirr | Wenige klare Skelette klammern sich an die Steine |
-| 834 | `ort_hameln_ahnungslos_tag.jpg` | Sechs schottische Dudelsackspieler statt einem Spielmann | Ein Spielmann mit einfacher Sackpfeife |
-| 835 | `ort_hameln_aufruhr_tag.jpg` | Die Eltern gehen ruhig, die Skelette laufen in ihrer Reihe mit | Eltern rennen auf uns zu, Skelette mit Abstand hinter ihnen |
-| 837 | `ort_rinteln_aufruhr_nacht.jpg` | Die Lebenden haben Rippen und Totengesichter, die Skelette sitzen im Boot | Lebende mit ganzen Körpern, Skelette greifen von außen über den Rand |
-| 843 | `ort_alfeld_aufruhr_tag.jpg` | Der Wächter sticht in Richtung der Frau, das Tor steht offen | Speer zeigt auf die Skelette, Bürger drücken das Tor zu |
-| 849 | `ort_gardelegen_aufruhr_tag.jpg` | Geschlossene Kupferkessel mit Rohren wie im 19. Jahrhundert | Offene runde Kessel über Holzfeuer |
-| 851 | `ort_diepholz_aufruhr_nacht.jpg` | Der Torfstecher ist nicht eingesunken und läuft mit den Skeletten mit | Bis zur Hüfte im Moor, streckt die Arme aus |
-| 855 | `ort_wismar_aufruhr_tag.jpg` | Die Hafenleute stehen ruhig da, das Schiff hat zwei Masten | Sie weichen zurück, einmastige Kogge |
-| 857 | `ort_seesen_aufruhr_tag.jpg` | Die Verfolger sehen aus wie lebende alte Männer | Skelette in Lumpen |
-| 861 | `ort_gandersheim_aufruhr_tag.jpg` | Skelette sitzen ruhig in den Kirchenbänken | Skelette nur an der Tür, alle Nonnen fliehen |
-| 862 | `ort_hackelberg_ahnungslos_tag.jpg` | Ein zweites Pferd steht ohne Reiter dicht hinter dem ersten | Nur ein Pferd |
-| 867 | `ort_osterburg_aufruhr_tag.jpg` | Die Helfer unten arbeiten ruhig neben den Skeletten | Nur der Müller oben und ein Helfer, der die Leiter umstößt |
-| 870 | `ort_parchim_ahnungslos_tag.jpg` | Helm mit Spitze und Federkamm | Schlichter Eisenhut |
-| 872 | `ort_lemgo_ahnungslos_tag.jpg` | Vor den Fenstern stehen normale Leute, keine Untoten zu erkennen | Schädel und Knochen deutlich vor dem Fenster |
-| 875 | `ort_cloppenburg_aufruhr_nacht.jpg` | Der Reiter reitet auf die Mauer zu, Untote wie nackte Männer | Reiter prescht auf uns zu, Skelette versperren den Weg |
-| 881 | `ort_schleswig_aufruhr_tag.jpg` | Die Fliehenden laufen auf das Schiff der Skelette zu und tragen Waffen | Fischfrauen und Mönche rennen vom Ufer weg zur Kirche |
-| 889 | `ort_husum_aufruhr_tag.jpg` | Flüchtende und Ertrunkene verschmelzen | Lücke zwischen beiden Gruppen |
-| 890 | `ort_osterode_ahnungslos_nacht.jpg` | Der Fluss ist nicht gefroren, die Untoten sind kaum zu erkennen | Eisfläche, Skelette darauf näher am Betrachter |
-| 891 | `ort_osterode_aufruhr_nacht.jpg` | Die Verfolger sehen aus wie lebende Bettler | Skelette in tropfenden Lumpen |
-| 893 | `ort_oschersleben_aufruhr_tag.jpg` | Die Bauern schleichen mit gesenktem Kopf und gehen von der Burg weg | Sie rennen auf die Burg zu, Skelette aus dem Schilf |
-| 902 | `ort_schierke_ahnungslos_tag.jpg` | Der Lich schwebt riesig über der Straße, Skelette stehen offen neben den Leuten | Lich und Skelette klein am Ende der Straße |
-| 905 | `ort_halberstadt_aufruhr_tag.jpg` | Skelette und Bürger drängen als gemischte Menge zur Tür | Skelette bleiben mit Abstand am Rand des Lichts stehen |
-| 911 | `ort_tangermuende_aufruhr_tag.jpg` | Das untere Fünftel ist fast schwarz, die Verfolger wirken halb lebendig | Bild bis zum Rand, klare Skelette |
-| 913 | `ort_teufelsmauer_aufruhr_tag.jpg` | Märchenhafte Hexenhüte, die Skelette laufen in der Reihe mit | Kopftücher, Skelette springen vom Fels |
-| 914 | `ort_osnabrueck_aufruhr_tag.jpg` | Fast keine Skelette | Skelette aus den Bögen der Krypta |
-| 915 | `ort_burg_ahnungslos_tag.jpg` | Die Tuchmacher schauen auf die Schatten, ein Skelett steht offen vor dem Tuch | Sie kehren den Tüchern den Rücken, nur Schatten |
-| 920 | `ort_goettingen_aufruhr_nacht.jpg` | Hüte wie im 17. Jahrhundert, die Skelette stehen schon auf der Mauer | Eisenhüte, der Knochenhang lehnt außen an der Mauer |
-| 922 | `ort_hexentanzplatz_aufruhr_tag.jpg` | Wimmelbild, auch Skelette fliegen und werfen Feuer | Wenige Hexen auf Besen, Skelette nur am Boden |
-| 928 | `ort_paderborn_aufruhr_nacht.jpg` | Die Frau blickt ruhig auf den Krug | Erschrockenes Gesicht zu den Skeletten |
-| 931 | `ort_genthin_ahnungslos_nacht.jpg` | Die Toten im Schilf haben lebende Gesichter | Bleiche Schädel zwischen den Halmen |
-| 937 | `ort_wittstock_ahnungslos_tag.jpg` | Skelette stehen offen bei den Kindern, die Eskorte ist unverhüllt | Nur die letzten Reiter unter Kapuzen sind Skelette |
-| 938 | `ort_wittstock_aufruhr_tag.jpg` | Der Bischof reitet aus dem Tor heraus auf die Untoten zu, sie wirken lebendig | Von hinten: er galoppiert ins Tor, Skelette hinter ihm |
-| 939 | `ort_nordhausen_ahnungslos_nacht.jpg` | Die Betrunkenen umarmen einander statt der Statue | Beide umarmen die Beine der Holzfigur |
-| 944 | `ort_kassel_aufruhr_tag.jpg` | Das Tor steht weit offen, die Soldaten schreien sich gegenseitig an | Alle drücken gegen das fast geschlossene Tor, Knochenarme im Spalt |
-| 946 | `ort_bernburg_aufruhr_tag.jpg` | Wimmelbild, die Knechte stehen unten zwischen den Skeletten | Knechte oben, sie rollen Fässer auf die Skelette am Pfad |
-| 948 | `ort_emden_aufruhr_tag.jpg` | Zweimaster mit gebrochenem Maststumpf vor dem Segel | Einmastige Kogge |
-| 958 | `ort_brandenburg_aufruhr_tag.jpg` | Soldaten im Hintergrund wirken wie Schützen mit Gewehren | Spieße und Eisenhüte |
-| 963 | `ort_muenster_ahnungslos_tag.jpg` | Tote in den Arkaden kaum zu sehen | Schädel im Schatten der Bögen |
-| 968 | `ort_dessau_aufruhr_tag.jpg` | Männer und Skelette stehen ruhig in einer Reihe, nur einer klettert | Zwei Männer in den Ästen, ein dritter am Fuß gepackt, Skelette am Stamm |
-| 970 | `ort_belzig_aufruhr_tag.jpg` | Der Wächter trägt eine Krone, die Untoten sehen aus wie Soldaten | Eisenhut, dichte Reihe von Skeletten |
-| 972 | `ort_nauen_aufruhr_nacht.jpg` | Flüchtende und Untote verschmelzen | Untote als Reihe am Horizont |
-| 975 | `ort_halle_ahnungslos_nacht.jpg` | Hüte wie moderne Fischerhüte, Skelette zwischen den Arbeitern | Gugeln, Skelette nur hinten im Dampf |
-| 976 | `ort_halle_aufruhr_nacht.jpg` | Die Salzsieder gehen gelassen mit Körben auf die Skelette zu | Sie weichen mit erschrockenen Gesichtern zurück, Körbe fallen |
-| 980 | `ort_demmin_aufruhr_tag.jpg` | Fährleute und Skelette laufen gemeinsam über die Brücke | Fährleute am Ende kappen die Seile, Skelette kommen ihnen entgegen |
-| 981 | `ort_wittenberg_ahnungslos_nacht.jpg` | Die Skelette sitzen wie Fahrgäste mit dem Rücken zum Fährmann | Sie ziehen sich hinten aus dem Wasser aufs Floß |
-| 987 | `ort_treuenbrietzen_ahnungslos_tag.jpg` | Mehrere Geiger sind Skelette, Geigen wie im 18. Jahrhundert | Ein Skelett mit Fidel unter lebenden Musikanten |
-| 988 | `ort_treuenbrietzen_aufruhr_tag.jpg` | Der Lich hält den Schlüssel schon selbst, seine Hand ist nicht knochig | Der Alte hält ihn hoch, Knochenhand greift danach |
-| 989 | `ort_merseburg_ahnungslos_tag.jpg` | Die Skelette kommen die Treppe herunter | Skelette von hinten, sie steigen hinauf |
-| 991 | `ort_delitzsch_ahnungslos_nacht.jpg` | Der Wächter schaut zu den Schädeln und wirkt erschrocken | Er gähnt und schaut zur anderen Seite |
-| 1001 | `ort_templin_ahnungslos_tag.jpg` | Die Skelette sitzen auf der Mauer, die Wurst hängt an der Kette | Skelette klettern außen hoch, Wurst am Holzspieß |
-| 1005 | `ort_berlin_ahnungslos_nacht.jpg` | Zwei Fischer strecken die Beine durch die Bordwand ins Wasser | Alle sitzen ganz im Boot |
-| 1006 | `ort_berlin_aufruhr_nacht.jpg` | Das Skelett schwebt zwischen Brücke und Boot | Es klammert sich ans Heck |
-| 1014 | `ort_anklam_aufruhr_tag.jpg` | Das Tor steht offen, der Wächter bleibt gelassen | Geschlossenes Tor, erschrockener Wächter |
-| 1017 | `ort_torgau_ahnungslos_tag.jpg` | Der Fährmann trägt einen Tropenhelm | Gugel oder Strohhut |
-| 1018 | `ort_torgau_aufruhr_tag.jpg` | Ein fremder Arm hält die Stange | Der Fährmann hält sie selbst |
-| 1019 | `ort_prenzlau_ahnungslos_tag.jpg` | Skelette stehen in der Gruppe, die Bürger wirken selbst wie Tote | Gesunde Gesichter, Skelette mit Abstand dahinter |
-| 1021 | `ort_eberswalde_ahnungslos_tag.jpg` | Große rote Farbfläche, das Hufeisen ist ein geschlossener Ring | Nur Glut am Herd, offenes Hufeisen |
-| 1028 | `ort_herzberg_aufruhr_tag.jpg` | Skelette und Bürger stehen gemischt am Ufer, einige Bürger haben Schädel | Bürger mit Gesichtern am Ufer, Skelette nur im flachen Wasser |
-| 1030 | `ort_wolgast_aufruhr_tag.jpg` | Die Burgleute stehen unten vor dem Tor, die Leiter ist noch unten | Lebende oben ziehen die Strickleiter hoch und werfen Steine |
-| 1032 | `ort_arkona_aufruhr_tag.jpg` | Skelette schweben über den Palisaden, die Druiden stehen in Pose | Skelette klettern über die Klippe, Druiden schlagen mit Stäben zu |
-| 1034 | `ort_pasewalk_aufruhr_nacht.jpg` | Hirten und tote Ritter sehen gleich aus, alle in Rüstung und lebendig | Hirten in Kitteln, Schädel unter den Helmen der Ritter |
-| 1036 | `ort_strausberg_aufruhr_tag.jpg` | Skelette laufen auf dem Wasser, der Fischer zeigt an ihnen vorbei | Skelette stehen bis zur Hüfte im Wasser, er zeigt auf sie |
-| 1040 | `ort_luckau_aufruhr_tag.jpg` | Die Leute laufen vom Tor weg, der Wächter winkt hinter ihnen | Von hinten: Leute rennen ins offene Tor |
 | 1044 | `ort_luebben_aufruhr_nacht.jpg` | Die Skelette sitzen mit im Kahn, die Frauen bleiben ruhig | Skelette greifen von außen, die Frauen schreien und schlagen zu |
-| 1046 | `ort_meissen_aufruhr_tag.jpg` | Wimmelbild, ein Winzer hat Skelettbeine, Körbe schweben | Näher heran: Mann stößt die Mauer um, Skelette darunter |

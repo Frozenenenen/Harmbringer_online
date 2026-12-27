@@ -1167,7 +1167,7 @@
 {
 "n": 651,
 "f": "ort_luckau_aufruhr",
-"p": "Five townsfolk, seen from behind, run over a wooden bridge into an open city gate, one pulls a pig, one carries a crying child who looks back; a guard waves them in frantically. On the far left two skeletons wade out of the moat. Brick wall and gate tower. Eye level on the bridge. Dusk, low evening light, long shadows."
+"p": "Four townsfolk, seen from behind, run over a wooden bridge into an open city gate, one pulls a pig on a rope, a mother holds her child tightly in both arms against her shoulder; a guard in the gate waves them in. Far on the left two skeletons wade out of the moat. Brick wall and gate tower. Eye level on the bridge. Dusk, low evening light, long shadows."
 },
 {
 "n": 652,
@@ -1427,7 +1427,7 @@
 {
 "n": 719,
 "f": "ort_fallingbostel_aufruhr_nacht",
-"p": "Inside a watermill the miller throws his whole weight against the wooden door to keep it shut, his face full of dread; three skeletal arms reach through the gap of the door. On the far side of the room his wife presses a child to herself beside the millstone. Eye level inside the room. Night outside."
+"p": "Inside a watermill the miller throws his whole weight against the only door on the left, which is almost closed, his face full of dread. A skeleton outside squeezes its skull and one arm through the narrow gap of the door. On the far right his wife presses a child to herself beside the millstone. One candle, no other door, no window. Eye level inside the room. Night outside."
 },
 {
 "n": 720,
@@ -1527,7 +1527,7 @@
 {
 "n": 746,
 "f": "ort_schwarmstedt_ahnungslos_nacht",
-"p": "Two fishermen sit sleepily in a small boat on a flooded meadow, a small horn lantern hangs on the bow, their eyes on the light. In the foreground two skulls rise out of the water behind their backs, unnoticed. A small church on a low island. Water level. Deep night, black starry sky with a pale moon, all figures clearly readable."
+"p": "Two living fishermen sit sleepily in a small boat in the background on a flooded meadow, a small horn lamp hangs on the bow. In the near foreground, several steps in front of the boat, two skulls rise out of the open water, unnoticed. The boat is empty except for the two men. A small church on a low island. Water level. Deep night, black starry sky with a pale moon, all figures clearly readable."
 },
 {
 "n": 747,
@@ -1582,12 +1582,12 @@
 {
 "n": 762,
 "f": "ort_teufelsmoor_ahnungslos_tag",
-"p": "One herb woman in a headscarf stands in a flat peat boat, pushes it with a long pole along a black canal and sings, looking ahead. Far behind the boat two skeletons wade through the shallow water in the mist, unnoticed. Crooked birches, small will-o'-the-wisps. Eye level on the bank. Bright day, pale open sky with drifting clouds."
+"p": "One woman in a headscarf stands in a flat boat loaded with dark peat, pushes it with a long pole along a black canal and sings, looking ahead. Far behind the boat two skeletons wade through the shallow water in the mist, unnoticed. Crooked birches. The planks of the boat are plain wood without any letters. Eye level on the bank. Bright day, pale open sky with drifting clouds."
 },
 {
 "n": 763,
 "f": "ort_teufelsmoor_aufruhr_tag",
-"p": "One herb woman in a headscarf stands alone in a flat peat boat and beats at the water with her pole, her face full of horror. In the water outside the boat three skeletal arms pull at the rim. Glowing will-o'-the-wisps rush toward her over the black water. Crooked birches. Eye level on the bank. Bright day, pale open sky with drifting clouds."
+"p": "One woman in a headscarf stands alone in a flat boat and beats at the water with her pole, her face full of horror. In the water outside the boat three skeletal arms pull at the rim. Small glowing round lights hover low over the black water around the boat. Crooked birches. Plain wooden planks without letters. Eye level on the bank. Bright day, pale open sky with drifting clouds."
 },
 {
 "n": 764,
@@ -1622,7 +1622,7 @@
 {
 "n": 770,
 "f": "ort_nienburg_ahnungslos_nacht",
-"p": "One knight in armour without helmet kneels on a wooden landing stage and washes his face with both hands, his eyes closed, one sword lies beside him on the planks. Behind his back one skeletal hand comes out of the water and reaches for the sword, unnoticed. A castle with two round towers. Eye level from the side. Deep night, black starry sky with a pale moon, all figures clearly readable."
+"p": "One living knight with long hair, beard and a healthy human face kneels in armour without helmet on a wooden landing stage and scoops water to his cheeks with both hands, his eyes closed, one sword lies beside him on the planks. Behind his back one skeletal hand comes out of the water and reaches for the sword, unnoticed. A castle with two round towers. Eye level from the side. Deep night, black starry sky with a pale moon, all figures clearly readable."
 },
 {
 "n": 771,
@@ -1682,7 +1682,7 @@
 {
 "n": 782,
 "f": "ort_syke_ahnungslos_nacht",
-"p": "One hunter with a crossbow on his knees sits on a fallen trunk on the right and dozes, chin on his chest. Five red deer leap past in panic. Far on the left between the trunks of old oaks stand three skeletons in shrouds, unnoticed. Mist. Eye level in the forest. Deep night, black starry sky with a pale moon, all figures clearly readable."
+"p": "One hunter with a crossbow on his knees sits on a fallen trunk on the right and dozes, chin on his chest. Three stags with antlers leap past in panic, drawn in black lines like everything else. Far on the left between the trunks of old oaks stand three skeletons in shrouds, unnoticed. Mist. Eye level in the forest. Deep night, black starry sky with a pale moon, all figures clearly readable."
 },
 {
 "n": 783,
@@ -1872,7 +1872,7 @@
 {
 "n": 830,
 "f": "ort_schwerin_ahnungslos_tag",
-"p": "One rowing boat with a ducal banner and two rowers glides over a large lake toward a castle on an island. In the foreground on the shore three skeletons in rags stand behind reeds, seen from behind, watching it; nobody in the boat looks back. A town with a cathedral on the far shore. Eye level on the shore. Bright day, pale open sky with drifting clouds."
+"p": "One rowing boat with a banner glides over a large lake toward a castle on an island; in it sit two living bearded rowers in wool hoods with healthy human faces, turned toward the viewer, chatting. In the foreground on the shore three skeletons in rags stand behind reeds, seen from behind, watching. A town with a cathedral on the far shore. Eye level on the shore. Bright day, pale open sky with drifting clouds."
 },
 {
 "n": 831,
@@ -1882,7 +1882,7 @@
 {
 "n": 832,
 "f": "ort_minden_ahnungslos_nacht",
-"p": "One drunken carter walks over a stone bridge with a goose under his arm and sings. Below him under the arch in the shadow three skeletons cling to the stones, unnoticed. A cathedral and two forested mountains behind. View from the river at water level. Deep night, black starry sky with a pale moon, all figures clearly readable."
+"p": "One drunken man in a hood walks over a stone bridge with a live goose under his arm and sings. Below him under the arch in the shadow three skeletons cling to the stones, unnoticed. The stones of the bridge are plain without any letters. A cathedral and two forested mountains behind. View from the river at water level. Deep night, black starry sky with a pale moon, all figures clearly readable."
 },
 {
 "n": 833,
@@ -2172,7 +2172,7 @@
 {
 "n": 907,
 "f": "ort_bielefeld_aufruhr_nacht",
-"p": "Three bleachers run toward the viewer over long white strips of linen, faces full of terror, one is tangled in the cloth and falls. Far behind them at the other end of the linen three skeletons pull at the cloth. A castle on a forested ridge. Eye level in the meadow. Three burning torches and one fire basket stand near the frightened people and light their faces. Deep night, black starry sky with a pale moon, all figures clearly readable."
+"p": "Three men run toward the viewer across a night meadow, faces full of terror; one of them is tangled in a long white strip of cloth and falls. Long strips of white cloth lie flat on the grass. Far behind them at the other end of the cloth three skeletons pull at it. Only these three men, nobody else, no table. A castle on a forested ridge. Eye level in the meadow. Three burning torches light the frightened people. Deep night, black starry sky with a pale moon, all figures clearly readable."
 },
 {
 "n": 908,
@@ -2382,7 +2382,7 @@
 {
 "n": 961,
 "f": "ort_neuruppin_ahnungslos_nacht",
-"p": "Six people sit on benches inside a church at the midnight mass with candles in their hands, two are asleep, all looking to the front. In the last row nearest to the viewer sit two skeletons with folded hands, seen from the side, unnoticed. Closed church nave with walls and vault. Eye level in the side aisle. Night outside."
+"p": "Inside a church, seen from the back: far in front near the altar six living people sit on benches with candles, seen from behind, looking to the altar. Several empty benches separate them from the last bench in the near foreground, where two skeletons in rags sit alone with folded hands, seen from behind, unnoticed. Closed church nave with walls and vault. Eye level at the back of the church. Night outside."
 },
 {
 "n": 962,
@@ -2417,7 +2417,7 @@
 {
 "n": 971,
 "f": "ort_nauen_ahnungslos_nacht",
-"p": "Three farmers in hoods and smocks stand in a drainage ditch with spades and look down into the mud by the light of one small horn lantern. Far behind them on the horizon of the flat moor a row of four skeletons stands, unnoticed. Eye level in front of the ditch. Deep night, black starry sky with a pale moon, all figures clearly readable."
+"p": "Three farmers in hoods and smocks stand in a drainage ditch with spades and look down into the mud; one of them holds a burning torch in his raised hand. Far behind them on the horizon of the flat moor a row of four skeletons stands, unnoticed. Eye level in front of the ditch. Deep night, black starry sky with a pale moon, all figures clearly readable."
 },
 {
 "n": 972,
@@ -2662,7 +2662,7 @@
 {
 "n": 1044,
 "f": "ort_luebben_aufruhr_nacht",
-"p": "Three women in white headscarves and aprons in a wooden punt scream, one beats with a paddle at the water, loaves of bread float. Outside the boat only skeletal hands and two skulls rise above the water. A narrow channel, thatched log houses. Water level. Three burning torches and one fire basket stand near the frightened people and light their faces. Deep night, black starry sky with a pale moon, all figures clearly readable."
+"p": "Three women in white headscarves and aprons sit in a flat wooden boat and scream, one beats with a paddle at the water, loaves of bread float. Outside the boat only skeletal hands and two skulls rise above the water. A narrow channel, thatched log houses. The planks of the boat are plain wood without any letters. Water level. Three burning torches light the frightened people. Deep night, black starry sky with a pale moon, all figures clearly readable."
 },
 {
 "n": 1046,
