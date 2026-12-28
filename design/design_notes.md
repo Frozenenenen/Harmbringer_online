@@ -1301,7 +1301,7 @@ Prozentwert = wie viel des Schadens tatsächlich ankommt.
 | Geist | Undead | Warrior / Scout | 1 | 10 | 0 | 8 | 5 | 8 | 1 | Soul | Unarmored | 4 / 6 | 5/4/0 | 0/0 | Spektral/Flug | -3 | 2S |
 | Balliste | Undead | Machine / Siege | 3 | 25 | 0 | 5 | 1 | 20 | 6 | Siege | Fortified | 0 / 0 | 6/3/1 | 4/1 | – | -5 | 3L 5K |
 | Nekromant | Undead | Commander / Caster | 2 | 18 | 8 | 5 | 3 | 6 | 4 | Soul | Light | 5 / 4 | 4/3/2 | 1/2 | – | +4 | 2L 2S |
-| Fleischriese | Undead | Warrior / Tank | 4 | 70 | 3 | 2 | 2 | 14 | 1 | Blunt | Medium | 1 / 0 | 3/2/2 | 4/4 | – | -8 | 15L |
+| Fleischriese | Undead | Warrior / Tank | 4 | 70 | 3 | 3 | 2 | 14 | 1 | Blunt | Medium | 1 / 0 | 3/2/2 | 4/4 | – | -8 | 15L |
 | Knochendrache | Undead | Warrior / Tank | 4 | 120 | 4 | 5 | 6 | 18 | 2 | Soul | Heavy | 4 / 4 | 6/4/3 | 4/2 | Flug | -16 | 30K 6S |
 | Nachzehrer | Undead | Warrior / Scout | 1 | 12 | 0 | 6 | 4 | 7 | 1 | Rend | Unarmored | 1 / 0 | 4/3/2 | 1/1 | – | -2 | 2L |
 | Gruftwächter | Undead | Warrior / Tank | 2 | 30 | 0 | 3 | 2 | 7 | 1 | Blunt | Heavy | 2 / 2 | 3/2/1 | 3/2 | – | -3 | 1L 4K |
@@ -1503,7 +1503,7 @@ Treffer bis Tod = aufrunden((HP + SoulShield) / Schaden)
 | Ghul | 3.7 | 1.67 | 6.1 | 2 | 3.06 |
 | Todesritter | 9.5 | 2.50 | 23.8 | 4 | 5.94 |
 | Geist | 3.8 | 3.89 | 14.9 | 3 | 4.97 |
-| Fleischriese | 15.0 | 1.28 | 19.2 | 8 | 2.40 |
+| Fleischriese | 15.0 | 1.92 | 28.8 | 8 | 3.59 |
 | Balliste | 9.3 | 3.75 | 35.0 | 5 | 7.00 |
 | Moorleiche | 6.0 | 1.12 | 6.8 | 3 | 2.25 |
 | Totenlicht | 2.0 | 1.41 | 2.8 | 1 | 2.82 |
@@ -1520,7 +1520,7 @@ Treffer bis Tod = aufrunden((HP + SoulShield) / Schaden)
 | Befund | Korrektur |
 |-|-|
 | MagicResist als fester Abzug machte magischen Schaden gegen MR ≥ 5 fast wirkungslos: Heideschwester brauchte 50 Treffer für den Lich, 38 für den Todesritter. Heilig soll aber *die* Waffe gegen Untote sein | MagicResist wirkt prozentual (5 %/Punkt, max. 50 %). Jetzt 13 Treffer |
-| Fleischriese: Kampfwert/KP 0,64 – klar schlechter als jede Alternative | 15 → **8 KP**, Initiative 1 → **2**. Jetzt 2,4 (mit Flächenangriff effektiv ~4,8) |
+| Fleischriese: Kampfwert/KP 0,64 – klar schlechter als jede Alternative | 15 → **8 KP**, Initiative 1 → **2**. Jetzt 2,4 (mit Flächenangriff effektiv ~4,8). Seit 28.12.2026 Initiative **3**, gleichauf mit dem Zombie (Kevin) |
 | Zombie: zu selten am Zug (Initiative 2) | Initiative 2 → **3** |
 | Initiative-Formel nicht linear (siehe unten) | Neue Formel `2520 / Initiative` |
 | Todesritter liegt mit ~5,9 am oberen Rand | Bleibt vorerst – er kostet als einzige Grundeinheit Seelen. Im Spieltest beobachten |
