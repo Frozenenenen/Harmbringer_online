@@ -48,14 +48,7 @@ Object.assign(UI, {
     this.renderUnitCard(b.selected || cur);
     const myTurn = cur && cur.side === 'player' && !b.busy && !b.over;
     $('btnEndTurn').disabled = !myTurn;
-    const bar = $('abilityBar');
-    if (myTurn) {
-      bar.innerHTML = Abilities.actives(cur).map(([id, a], i) => {
-        const block = Abilities.blocker(cur, id);
-        return `<button data-ab="${id}" class="${b.abilityMode === id ? 'active' : ''}" ${block ? 'disabled' : ''} title="${esc(a.name)} (Taste ${i + 1}): ${esc(a.desc || '')}${a.energy ? ` · Energie ${a.energy}` : ''}${a.cooldown ? ` · Abklingzeit ${a.cooldown}` : ''}${block ? ' – ' + block : ''}">${esc(a.name)}${a.energy ? ` <span class="small">(${a.energy})</span>` : ''}</button>`;
-      }).join('');
-      bar.querySelectorAll('[data-ab]').forEach(x => x.onclick = () => Battle.chooseAbility(x.dataset.ab));
-    } else bar.innerHTML = '';
+    this.renderDeck();
     $('btnRetreat').disabled = b.retreatPending || b.over || b.auto;
     const wd = this.canWithdrawCached !== undefined && this.cwRound === b.round && this.cwContact === !!b.contact ? this.canWithdrawCached : (this.cwRound = b.round, this.cwContact = !!b.contact, this.canWithdrawCached = Battle.canWithdraw());
     $('btnRetreat').innerHTML = Art.icon(wd ? 'act_abziehen' : 'act_rueckzug', '', 20) + ' ' + (wd ? 'Abziehen' : 'Rückzug') + '<kbd>R</kbd>';
@@ -99,7 +92,7 @@ Object.assign(UI, {
       ${traitHtml(d) ? `<div class="ucRow"><span>Merkmale</span> ${traitHtml(d)}</div>` : ''}
       ${isLeaderUnit(u) ? `<div class="ucRow more"><span>Anführer</span> nimmt ${Math.round(LEADER_GUARD * 100)} % weniger Schaden (Leibwache)</div>` : ''}
       ${Abilities.statusHtml(u) ? `<div class="ucRow"><span>Zustand</span> ${Abilities.statusHtml(u)}</div>` : ''}
-      ${(d.abilities || []).length ? `<div class="ucRow"><span>Fähigkeiten</span> ${d.abilities.filter(id => id !== 'LichTrueName' || TrueName.complete()).map(id => DATA.abilities[id]).filter(Boolean).map(a => `<span title="${esc(a.desc || '')}" style="border-bottom:1px dotted">${esc(a.name)}</span>`).join(', ')}</div>` : ''}
+      ${(d.abilities || []).length ? `<div class="ucRow"><span>Fähigkeiten</span> ${d.abilities.filter(id => id !== 'LichTrueName' || TrueName.complete()).map(id => [id, DATA.abilities[id]]).filter(x => x[1]).map(([id, a]) => `<span class="ab" title="${esc(a.desc || '')}">${abilityIcon(id, 16)} ${esc(a.name)}</span>`).join(' ')}</div>` : ''}
       <div class="ucRow more"><span>Feld</span> ${DATA.floorTypes[t.floor].name}, Stufe ${t.level}${t.building !== null ? ' · ' + b.field.buildings[t.building].name : ''}${(() => { const e = DATA.floorTypes[t.floor].effect || {};
         return u.def.flying ? '' : e.damageUndeadPerRound ? ` · Untote −${e.damageUndeadPerRound} LP/Runde` : e.healUndeadPerRound ? ` · Untote +${e.healUndeadPerRound} LP/Runde` : ''; })()}</div>`;
   },

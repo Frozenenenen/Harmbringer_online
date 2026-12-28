@@ -40,6 +40,7 @@ Object.assign(Battle, {
       if (b.over) return;
     }
     b.lastTick = u.nextTick;
+    b.streak = b.current === u ? (b.streak || 1) + 1 : 1;             // the same unit twice in a row
     b.current = u;
     b.selected = u;
     u.hasMoved = false; u.hasAttacked = false; u.movedThisTurn = false; u.steps = 0; u.hitrun = false;
@@ -49,6 +50,7 @@ Object.assign(Battle, {
     UI.updateBattle();
     if (u.side === 'player' && !b.auto) {
       this.computeOptions();
+      if (b.streak > 1) BattleView.floatText(u, 'Noch einmal am Zug', true);
     } else {
       b.busy = true;
       this.clearOptions();

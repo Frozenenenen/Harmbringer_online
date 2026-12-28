@@ -42,6 +42,7 @@ campaign/travel_clock.js
 ui/minimap.js
 battle/rules.js
 ui/art.js
+ui/ability_icons.js
 battle/figures.js
 battle/battlefield.js
 battle/buildings.js
@@ -71,6 +72,7 @@ ui/place_info.js
 ui/recruit.js
 ui/ending.js
 ui/battle_ui.js
+ui/action_deck.js
 ui/input.js
 ui/debug.js
 main.js

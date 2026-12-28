@@ -1,0 +1,55 @@
+// Icons of the abilities, the attack and the movement: bold ink drawings (SVG, 32 x 32) that stay readable at 16 pixels.
+// Stroke and fill take the text colour, class "a" the accent (kind of magic). GLYPHS: drawing, ABILITY_ICONS: ability -> [drawing, accent].
+const GLYPHS = {
+  sword: '<path class="f" d="M24 3h5v5L15 22l-5-5z"/><path d="M7 15l10 10" stroke-width="3.4"/><path d="M11 21l-5 5" stroke-width="3.4"/><circle class="f" cx="5.4" cy="26.6" r="2.4"/>',
+  bow: '<path d="M8 3Q29 3 29 24" stroke-width="3"/><path d="M8 3l21 21" stroke-width="1.3"/><path d="M4 28L21 11" stroke-width="2.4"/><path class="f" d="M26 6l-9 2.6 6.4 6.4z"/><path d="M4 28v-6M4 28h6" stroke-width="2.4"/>',
+  boot: '<path class="f" d="M9 3h9v13c2 4 10 3 11 9v2H9z"/><path d="M8 29.4h22" stroke-width="2.4"/><path class="cut" d="M9.5 8h8M9.5 12h8"/>',
+  soul: '<path class="a" d="M9 15C4 11 8 6 7 2c5 2 5 5 5 7 1-3 3-5 4-8 1 3 3 5 4 8 0-2 0-5 5-7-1 4 3 9-2 13z"/><path class="f" fill-rule="evenodd" d="M16 10c-6 0-8.5 4-8.5 8 0 3 1.5 4 2.5 6v5h12v-5c1-2 2.5-3 2.5-6 0-4-2.5-8-8.5-8zM12.5 17a2.3 2.3 0 1 0 .01 0zM19.5 17a2.3 2.3 0 1 0 .01 0zM16 22.500l-1.5 2.500h3z"/>',
+  whisper: '<path class="f" d="M3 11c4-1 6-3 8-1 2-2 4 0 6 2-1 6-3 9-7 9S4 17 3 11z"/><path class="cut" d="M4 13c4 2 8 2 12 0"/><path class="s" d="M20 11q3 4.5 0 9M24 8q5 7.5 0 15M28 5q7 10.5 0 21"/>',
+  crown: '<path class="f" d="M4 12l6 5 6-10 6 10 6-5-3 14H7z"/><path d="M7 29h18" stroke-width="2.6"/><path class="s" d="M16 1v3M7 4l1.5 3M25 4l-1.5 3"/>',
+  light: '<path class="a" d="M16 7c6 6 6 9 6 12a6 6 0 0 1-12 0c0-3 0-6 6-12z"/><path d="M16 7c6 6 6 9 6 12a6 6 0 0 1-12 0c0-3 0-6 6-12z"/><path d="M16 1v3M4 7l3 2.500M28 7l-3 2.500M2 18h4M26 18h4M6 28l3-2.500M26 28l-3-2.5"/>',
+  fog: '<path d="M3 9q4-4 8 0t8 0 8 0" stroke-width="3"/><path class="s" d="M6 16q4-4 8 0t8 0 8 0" stroke-width="3"/><path d="M2 23q4-4 8 0t8 0 8 0" stroke-width="3"/><path class="s" d="M8 29q3-2.5 6 0t6 0" stroke-width="2.4"/>',
+  bolt: '<path d="M9 23L22 10" stroke-width="4"/><path class="f" d="M30 2l-3 11-8-8z"/><circle class="f" cx="5" cy="24" r="3.2"/><circle class="f" cx="8" cy="27" r="3.2"/><path class="s" d="M6 13l5-5M18 25l5-5M4 7l3-3M25 27l3-3"/>',
+  door: '<path d="M14 4h13v24H14" stroke-width="3"/><path d="M20 16H6" stroke-width="3"/><path class="f" d="M2 16l8-6v12z"/>',
+  bones: '<path d="M8 8l16 16M24 8L8 24" stroke-width="4"/><g class="f"><circle cx="5" cy="8" r="3"/><circle cx="8" cy="5" r="3"/><circle cx="27" cy="8" r="3"/><circle cx="24" cy="5" r="3"/><circle cx="5" cy="24" r="3"/><circle cx="8" cy="27" r="3"/><circle cx="27" cy="24" r="3"/><circle cx="24" cy="27" r="3"/></g>',
+  bite: '<path class="f" d="M3 3h26v5l-3.5 6-3-6-3.2 6-3.3-6-3.3 6-3.2-6-3 6L3 8z"/><path class="f" d="M5 29h22v-4l-3-5.5-3 5.5-2.5-5.500L16 25l-2.5-5.500L11 25l-3-5.500L5 25z"/><path class="a" d="M16 14c2.5 3 2.5 6 0 6s-2.5-3 0-6z"/>',
+  maw: '<path class="f" d="M3 6c8-5 18-5 26 0l-3 7-3.5-4-3 5-3.5-5-3.5 5-3-5L6 13z"/><path class="f" d="M5 24l3-5 3.5 4 4.5-5 4.5 5 3.5-4 3 5c-6 7-16 7-22 0z"/><path class="s" d="M8 16h16" stroke-width="3"/><circle class="a" cx="7" cy="16" r="2.4"/><circle class="a" cx="25" cy="16" r="2.4"/>',
+  shield: '<path class="f" d="M4 5c5 1 9 0 12-3 3 3 7 4 12 3 1 12-3 20-12 25C7 25 3 17 4 5z"/><path class="cut" d="M16 6v19M8 13h16" stroke-width="2.6"/>',
+  raise: '<path class="f" d="M12 24l-1-8-3-5 2-1 3 4-1-9 2.2-.4L16 13l.4-9.500h2.200l.2 9.5 2-7.5 2 .5-1 9 2.4-3 2 1.2-4 7-1 4z"/><path d="M3 27c4-4 22-4 26 0" stroke-width="3"/><path class="s" d="M4 20l3 1M28 20l-3 1"/>',
+  crush: '<path class="f" d="M8 2h16v8l-2 6H10L8 10z"/><path class="cut" d="M12 3v7M16 3v7M20 3v7"/><path class="f" d="M4 21l5-2 3 3 4-4 4 4 3-3 5 2-4 2H8z"/><path class="s" d="M10 25l-4 5M16 25v5M22 25l4 5" stroke-width="2.6"/>',
+  mob: '<g class="f"><circle cx="8" cy="11" r="4"/><circle cx="24" cy="11" r="4"/><circle cx="16" cy="8" r="4.5"/><path d="M1 28c0-8 3-11 7-11 1.5 0 2.5.5 3.5 1.500L10 28zM31 28c0-8-3-11-7-11-1.5 0-2.5.5-3.5 1.500L22 28zM11 28c0-9 2-13 5-13s5 4 5 13z"/></g>',
+  pavise: '<path class="f" d="M7 4h18v24l-9-3-9 3z"/><path class="cut" d="M16 5v19" stroke-width="2.6"/><path class="s" d="M1 12h4M1 18h4M27 12h4M27 18h4"/>',
+  censer: '<path d="M16 2v9M16 11l-7 7M16 11l7 7"/><path class="f" d="M7 18h18c0 6-4 9-9 9s-9-3-9-9z"/><path d="M12 30h8" stroke-width="3"/><path class="s" d="M5 13q-4-4 0-8M27 13q4-4 0-8"/>',
+  holydrop: '<path class="f" d="M16 2c7 9 10 13 10 18a10 10 0 0 1-20 0c0-5 3-9 10-18z"/><path class="cut" d="M16 13v12M11 17.500h10" stroke-width="2.8"/>',
+  cross: '<path class="f" d="M14 3h4v6h6v4h-6v11h-4V13H8V9h6z"/><path class="s" d="M3 28h26" stroke-width="3"/><path class="s" d="M5 23l3-2M27 23l-3-2M4 6l2 1M28 6l-2 1"/>',
+  eye: '<path class="f" d="M2 16C8 7 24 7 30 16 24 25 8 25 2 16z"/><circle class="cutf" cx="16" cy="16" r="6"/><circle class="a" cx="16" cy="16" r="3.6"/><path d="M8 6L6 3M16 5V1M24 6l2-3"/>',
+  mistletoe: '<path d="M16 2v13"/><path class="f" d="M16 14C9 12 4 16 3 24c7 1 12-3 13-10zM16 14c7-2 12 2 13 10-7 1-12-3-13-10z"/><circle class="a" cx="13" cy="26" r="2.8"/><circle class="a" cx="19" cy="26" r="2.8"/><circle class="a" cx="16" cy="21.5" r="2.8"/>',
+  grave: '<path class="f" d="M7 27V12a9 9 0 0 1 18 0v15z"/><path class="cut" d="M16 9v11M12 13h8" stroke-width="2.6"/><path d="M3 29h26" stroke-width="3"/>',
+  stones: '<path class="f" d="M3 28l1-8 6-3 5 4-1 7zM16 28l1-8 6-3 6 5-1 6zM9 15l2-8 6-3 6 5-1 6-6 3z"/>',
+  grip: '<path class="f" d="M10 21L5 13l2.5-1.500L12 16 9 6l2.6-.8L15 14l.3-11H18l.6 11L22 5l2.5.8L22 16l3.5-3 1.8 1.800L21 22z"/><path class="s" d="M2 25q4-4 7 0t7 0 7 0 7 0M5 30q3-3 6 0t6 0 6 0" stroke-width="2.6"/>',
+  spiral: '<path d="M16 16c0-3 5-2 5 2s-6 6-10 3-4-12 3-14 14 3 13 11-9 11-15 10" stroke-width="3"/><circle class="a" cx="26" cy="5" r="2.2"/><circle class="a" cx="5" cy="27" r="2.2"/>',
+  paw: '<g class="f"><ellipse cx="7" cy="14" rx="3" ry="4"/><ellipse cx="13" cy="7" rx="3" ry="4.5"/><ellipse cx="20" cy="7" rx="3" ry="4.5"/><ellipse cx="26" cy="14" rx="3" ry="4"/><path d="M16.5 14c5 0 9 6 8 11-1 4-5 2-8 2s-7 2-8-2c-1-5 3-11 8-11z"/></g>',
+  antlers: '<path d="M14 21C5 19 4 12 5 3M7 14L2 11M10 18l0-9M18 21c9-2 10-9 9-18M25 14l5-3M22 18V9" stroke-width="2.6"/><path class="f" d="M11 20h10l-2 7-3 4-3-4z"/><circle class="a" cx="13.5" cy="24" r="1.3"/><circle class="a" cx="18.5" cy="24" r="1.3"/>',
+  horseshoe: '<path d="M8 23C1 10 8 4 14 4s13 6 6 19" stroke-width="4.6"/><path d="M4 25h7M17 25h7" stroke-width="3"/><path class="s" d="M27 8h4M28 14h3M27 20h4"/>',
+  lance: '<path d="M2 28L20 12" stroke-width="3.4"/><path class="f" d="M30 3l-4 13-9-9z"/><path class="f" d="M9 15l8 8-8 2z"/><path class="s" d="M3 13l6-5M19 29l6-5M3 6l4-3"/>',
+  horn: '<path class="f" d="M29 6c0 12-7 20-18 19-5 0-8-3-9-6 4 2 7 1 9-1 5-3 5-9 6-14z"/><ellipse class="cutf" cx="23" cy="5.3" rx="4.5" ry="1.5"/><path class="s" d="M12 10L8 6M10 14l-6-2"/>',
+  anvil: '<path class="f" d="M3 10h26c0 5-5 6-9 7v4l4 4v3H8v-3l4-4v-4C6 17 3 14 3 10z"/><path class="s" d="M16 1v5M9 2l2 4M23 2l-2 4"/>',
+  coin: '<circle class="f" cx="16" cy="16" r="13"/><circle class="cut" cx="16" cy="16" r="9.5"/><path class="cutf" fill-rule="evenodd" d="M16 9c-4 0-5.5 3-5.5 5.5 0 2 1 2.5 1.5 4V22h8v-3.500c.5-1.5 1.5-2 1.5-4C21.5 12 20 9 16 9zM13.5 14a1.3 1.3 0 1 0 .01 0zM18.5 14a1.3 1.3 0 1 0 .01 0z"/>',
+  rings: '<circle cx="11" cy="16" r="8" stroke-width="3.4"/><circle class="s" cx="21" cy="16" r="8" stroke-width="3.4"/>',
+  flower: '<g class="f"><ellipse cx="16" cy="6.5" rx="4" ry="5.5"/><ellipse cx="16" cy="6.5" rx="4" ry="5.5" transform="rotate(72 16 15)"/><ellipse cx="16" cy="6.5" rx="4" ry="5.5" transform="rotate(144 16 15)"/><ellipse cx="16" cy="6.5" rx="4" ry="5.5" transform="rotate(216 16 15)"/><ellipse cx="16" cy="6.5" rx="4" ry="5.5" transform="rotate(288 16 15)"/></g><circle class="cutf" cx="16" cy="15" r="4"/><circle class="a" cx="16" cy="15" r="3"/>',
+  thorns: '<path d="M2 24C10 8 22 26 30 7" stroke-width="3.6"/><path class="f" d="M6 17L3 9l8 5zM13 18l1 9 5-7zM19 17l-1-9 6 6zM25 14l5 6 0-9z"/>',
+  mire: '<path class="f" d="M13.5 2h5v5h5v5h-5v5h-5v-5h-5V7h5z"/><path class="s" d="M2 23q4-4 7 0t7 0 7 0 7 0M5 29q3-3 6 0t6 0 6 0" stroke-width="3"/>',
+  darkdrop: '<path class="f" d="M16 2c7 9 10 13 10 18a10 10 0 0 1-20 0c0-5 3-9 10-18z"/><path class="cut" d="M16 14v10M11 19h10" stroke-width="3"/><path class="s" d="M3 8l3 2M29 8l-3 2"/>',
+  heartban: '<path class="f" d="M15 9C12 3 3 4 3 12c0 7 7 12 12 17l-2-8 4-4-4-4zM18 8.500C21 3 29 5 29 12c0 6-5 11-11 16l-1-6 4-5-4-4z"/>'
+};
+const ABILITY_ICONS = {
+  LichSoulDrain: ['soul', 'soul'], LichGraveWhisper: ['whisper', 'soul'], LichTrueName: ['crown', 'gold'], LichRetreat: ['door', 'soul'], DeathLightLure: ['light', 'ice'], DeathLightConfusion: ['spiral', 'ice'],
+  HexerGraveFog: ['fog', 'soul'], HexerMarrowBolt: ['bolt', 'soul'], SkeletonReassemble: ['bones', 'soul'], ZombieInfect: ['bite', 'poison'], GhoulCorpseEater: ['maw', 'blood'], DeathKnightShieldWall: ['shield', 'soul'],
+  NecroRaiseDead: ['raise', 'soul'], FleshGiantCrush: ['crush', 'blood'], FallenSisterGraveWater: ['darkdrop', 'soul'], GraveDruidessBind: ['heartban', 'soul'], DeathHunterCharge: ['lance', 'blood'], BogCorpseMire: ['mire', 'poison'],
+  PeasantMob: ['mob', 'blood'], CrossbowPavise: ['pavise', 'blood'], ClericCenser: ['censer', 'gold'], SisterHolyWater: ['holydrop', 'gold'], SisterConsecrate: ['cross', 'gold'], WitchHex: ['eye', 'blood'], DruidMistletoe: ['mistletoe', 'poison'],
+  DruidessGraveRest: ['grave', 'soul'], DruidessEarthBind: ['stones', 'poison'], MoorGrip: ['grip', 'poison'], FromThePeat: ['mire', 'poison'], WispConfusion: ['spiral', 'ice'], WispFalseLight: ['light', 'ice'], HoundPack: ['paw', 'blood'],
+  WodeWildHunt: ['antlers', 'blood'], WodeRideThrough: ['horseshoe', 'blood'], WodeHorn: ['horn', 'gold'], DwarfKingForge: ['anvil', 'gold'], DwarfKingTreasureCurse: ['coin', 'gold'], DwarfKingStoneSkin: ['stones', 'blood'],
+  HeathQueenLeyBond: ['rings', 'soul'], HeathQueenBloom: ['flower', 'gold'], HeathQueenThorns: ['thorns', 'blood']
+};
+const glyph = (name, accent = 'soul', size = 32) => `<svg class="glyph acc-${accent}" viewBox="0 0 32 32" width="${size}" height="${size}" aria-hidden="true">${GLYPHS[name]}</svg>`;
+const abilityIcon = (id, size = 32) => { const [g, a] = ABILITY_ICONS[id] || ['spiral', 'soul']; return glyph(g, a, size); };
