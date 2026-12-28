@@ -48,7 +48,7 @@ def report():
     for k, u in U.items():
         if u["side"] != "undead" or k == "lich" or u.get("ancestor") or u["power"] == "HEAL": continue
         r = row(u); tf, pf = 1.0, 1.0
-        for t in u.get("traits", []): tf *= TRAIT_FACTORS[t][0]; pf *= TRAIT_FACTORS[t][1]
+        for t in u.get("traits", []): tf *= TRAIT_FACTORS.get(t, (1, 1))[0]; pf *= TRAIT_FACTORS.get(t, (1, 1))[1]
         tough = sum(min(40, hits(e, r)) for e in E) / len(E) * tf
         punch = sum(u["initiative"] / hits(r, e) for e in E) / len(E) * pf * (1.3 if u["range"] > 1 else 1.0)
         cp = u.get("commandPoints", 0); cost = sum(RES_VALUE[x] * v for x, v in u.get("cost", {}).items())

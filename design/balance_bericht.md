@@ -266,3 +266,35 @@ Auftrag Kevin: „Mach mal solche Prüfungen für viele verschiedene Kombination
 | Nachtschar | 69 | 33/75/100 | 47 | 50 | 78 | 67 | eile+auslese (+0) | 234 L / 0 K / 26 S | 2.9 |
 | nur Nachzehrer | 67 | 33/75/92 | 38 | 42 | 78 | 67 | bollwerk+eile (+6) | 324 L / 0 K / 0 S | 4.5 |
 | nur Lich | 0 | 0/0/0 | 0 | 0 | 0 | 0 | auslese+bollwerk (+0) | 0 L / 0 K / 0 S | 2.9 |
+
+## Kommando ×5 und neue Preise (28.12.2026)
+
+Auftrag Kevin: „Kommando insgesamt mal auf das 5-fache erhöhen. Im Erhalt und in den Kosten. Danach lässt es sich leichter balancieren.“ Reine Umrechnung geprüft: 96 von 96 Vergleichskämpfen liefen exakt gleich. Die Tabellen oben rechnen noch in alten Punkten.
+
+**Neue Preise** (vorher ×5 → neu): Todesritter 20 → 26, Balliste 25 → 35, Totenlicht 5 → 9, Zombie 5 → 6, Knochenschleuderer 10 → 9, Ghul 10 → 8, Bogenschütze 10 → 7, Knochenhexer 15 → 12, Wasserleiche 15 → 12, Moorleiche 15 → 11, Grabdruidin 15 → 10.
+
+**Siege in %, vorher → nachher** (1.824 Kämpfe, 35 und 60 % des Kommandos, gleiche Orte wie oben):
+
+| Armee | mitte | spaet |
+|-|-|-|
+| nur Todesritter | 92 → 88 | 100 → 100 |
+| Belagerung | 96 → 88 | 96 → 96 |
+| Drache und Todesritter | 83 → 83 | 100 → 100 |
+| nur Ballisten | 96 → 83 | 100 → 96 |
+| Hexenzirkel | 58 → 83 | 83 → 92 |
+| Todesritter und Riesen | 83 → 79 | 92 → 92 |
+| Bollwerk | 83 → 83 | 88 → 88 |
+| Bunt gemischt | 79 → 79 | 92 → 88 |
+| nur Zombies | 71 → 67 | 92 → 88 |
+| Sumpf | 50 → 62 | 58 → 83 |
+| Horde | 67 → 62 | 83 → 83 |
+| nur Wasserleichen | 50 → 67 | 62 → 75 |
+| nur Schleuderer | 50 → 58 | 75 → 83 |
+| nur Bogenschützen | 42 → 58 | 62 → 79 |
+| nur Moorleichen | 54 → 58 | 58 → 75 |
+| nur Totenlichter | 88 → 62 | 96 → 71 |
+| nur Ghule | 46 → 50 | 62 → 79 |
+| nur Knochenhexer | 42 → 54 | 67 → 75 |
+| nur Grabdruidinnen | 33 → 50 | 54 → 71 |
+
+Der Abstand zwischen schwächster und stärkster dieser Armeen schrumpft im Stand „mitte“ von 33–96 % auf 50–88 %. Offen: Volle Armeen gewinnen weiter fast alles, das löst kein Einheitenpreis.

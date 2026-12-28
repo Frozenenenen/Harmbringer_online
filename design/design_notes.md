@@ -1295,18 +1295,18 @@ Prozentwert = wie viel des Schadens tatsächlich ankommt.
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
 | Lich | Undead | Unique / Commander | 2 | 60 | 10 | 6 | 3 | 12 | 3 | Soul | Unarmored | 8 / 20 | 5/4/2 | 1/3 | – | +0 | – |
 | Skelett | Undead | CannonFodder / Melee | 1 | 10 | 0 | 5 | 3 | 5 | 1 | Pierce | Light | 0 / 0 | 3/2/0 | 2/1 | – | -5 | 2K |
-| Zombie | Undead | CannonFodder / Melee | 2 | 20 | 0 | 3 | 2 | 6 | 1 | Blunt | Unarmored | 0 / 0 | 2/2/3 | 2/4 | – | -5 | 1L |
-| Ghul | Undead | CannonFodder / Melee | 2 | 18 | 0 | 5 | 3 | 6 | 1 | Rend | Unarmored | 1 / 0 | 3/2/4 | 2/4 | – | -10 | 1L |
-| Todesritter | Undead | Warrior / Tank | 2 | 35 | 3 | 4 | 3 | 10 | 1 | Pierce | Heavy | 3 / 3 | 3/3/1 | 3/2 | – | -20 | 1L 3K 1S |
+| Zombie | Undead | CannonFodder / Melee | 2 | 20 | 0 | 3 | 2 | 6 | 1 | Blunt | Unarmored | 0 / 0 | 2/2/3 | 2/4 | – | -6 | 1L |
+| Ghul | Undead | CannonFodder / Melee | 2 | 18 | 0 | 5 | 3 | 6 | 1 | Rend | Unarmored | 1 / 0 | 3/2/4 | 2/4 | – | -8 | 1L |
+| Todesritter | Undead | Warrior / Tank | 2 | 35 | 3 | 4 | 3 | 10 | 1 | Pierce | Heavy | 3 / 3 | 3/3/1 | 3/2 | – | -26 | 1L 3K 1S |
 | Geist | Undead | Warrior / Scout | 1 | 10 | 0 | 8 | 5 | 8 | 1 | Soul | Unarmored | 4 / 6 | 5/4/0 | 0/0 | Spektral/Flug | -15 | 2S |
-| Balliste | Undead | Machine / Siege | 3 | 25 | 0 | 5 | 1 | 20 | 6 | Siege | Fortified | 0 / 0 | 6/3/1 | 4/1 | – | -25 | 3L 5K |
+| Balliste | Undead | Machine / Siege | 3 | 25 | 0 | 5 | 1 | 20 | 6 | Siege | Fortified | 0 / 0 | 6/3/1 | 4/1 | – | -35 | 3L 5K |
 | Nekromant | Undead | Commander / Caster | 2 | 18 | 8 | 5 | 3 | 6 | 4 | Soul | Light | 5 / 4 | 4/3/2 | 1/2 | – | +20 | 2L 2S |
 | Fleischriese | Undead | Warrior / Tank | 4 | 70 | 3 | 3 | 3 | 14 | 1 | Blunt | Medium | 1 / 0 | 3/2/2 | 4/4 | – | -30 | 15L |
 | Knochendrache | Undead | Warrior / Tank | 4 | 120 | 4 | 5 | 6 | 18 | 2 | Soul | Heavy | 4 / 4 | 6/4/3 | 4/2 | Flug | -80 | 30K 6S |
 | Nachzehrer | Undead | Warrior / Scout | 1 | 12 | 0 | 6 | 4 | 7 | 1 | Rend | Unarmored | 1 / 0 | 4/3/2 | 1/1 | – | -10 | 2L |
 | Gruftwächter | Undead | Warrior / Tank | 2 | 30 | 0 | 3 | 2 | 7 | 1 | Blunt | Heavy | 2 / 2 | 3/2/1 | 3/2 | – | -15 | 1L 4K |
 | Knochentrommler | Undead | Warrior / Support | 1 | 12 | 0 | 5 | 3 | 3 | 1 | Blunt | Light | 0 / 0 | 3/2/0 | 4/1 | – | -10 | 3K |
-| Knochenhexer | Undead | Warrior / Caster | 2 | 14 | 8 | 5 | 3 | 6 | 4 | Soul | Light | 3 / 2 | 4/3/0 | 1/1 | – | -15 | 1L 3K |
+| Knochenhexer | Undead | Warrior / Caster | 2 | 14 | 8 | 5 | 3 | 6 | 4 | Soul | Light | 3 / 2 | 4/3/0 | 1/1 | – | -12 | 1L 3K |
 | Knochenreiter | Undead | Warrior / Scout | 3 | 20 | 0 | 6 | 6 | 7 | 1 | Pierce | Medium | 1 / 0 | 4/3/0 | 3/1 | – | -15 | 1L 5K |
 | Seuchenvogt | Undead | Commander / Commander | 2 | 22 | 4 | 4 | 3 | 7 | 1 | Poison | Light | 3 / 4 | 4/3/2 | 2/3 | – | +25 | 4L 1S |
 | Nachtvogt | Undead | Commander / Scout | 2 | 20 | 4 | 7 | 4 | 8 | 1 | Rend | Light | 3 / 4 | 5/4/2 | 0/1 | – | +20 | 2L 2S |
@@ -1331,16 +1331,16 @@ Prozentwert = wie viel des Schadens tatsächlich ankommt.
 | Der Wode | HeathSpirits | Unique / Melee | 3 | 55 | 8 | 8 | 6 | 12 | 1 | Pierce | Divine | 5 / 6 | 6/5/5 | 4/2 | – | +0 | – |
 | Hügelgrab-Zwergenkönig | HeathSpirits | Unique / Tank | 2 | 50 | 6 | 3 | 2 | 11 | 1 | Blunt | Divine | 6 / 4 | 4/6/4 | 2/1 | – | +0 | – |
 | Die Heidekönigin | Witches | Unique / Caster | 3 | 60 | 10 | 6 | 2 | 10 | 4 | Arcane | Divine | 8 / 10 | 6/5/5 | 1/2 | – | +0 | – |
-| Moorleiche | Undead | Warrior / Tank | 3 | 28 | 2 | 3 | 2 | 8 | 1 | Blunt | Unarmored | 2 / 0 | 3/3/2 | 2/4 | – | -15 | 3L |
-| Totenlicht | Undead | CannonFodder / Scout | 1 | 6 | 0 | 9 | 5 | 3 | 1 | Arcane | Unarmored | 6 / 2 | 6/3/0 | 0/0 | Spektral/Flug | -5 | 1S |
+| Moorleiche | Undead | Warrior / Tank | 3 | 28 | 2 | 3 | 2 | 8 | 1 | Blunt | Unarmored | 2 / 0 | 3/3/2 | 2/4 | – | -11 | 3L |
+| Totenlicht | Undead | CannonFodder / Scout | 1 | 6 | 0 | 9 | 5 | 3 | 1 | Arcane | Unarmored | 6 / 2 | 6/3/0 | 0/0 | Spektral/Flug | -9 | 1S |
 | Gefallene Schwester | Undead | Warrior / Support | 2 | 14 | 4 | 5 | 3 | 4 | 2 | Soul | Light | 4 / 2 | 4/3/2 | 1/2 | – | -10 | 1L 1S |
-| Grabdruidin | Undead | Warrior / Caster | 2 | 14 | 5 | 6 | 3 | 7 | 4 | Arcane | Light | 5 / 2 | 4/3/4 | 1/3 | – | -15 | 1L 1K 1S |
-| Wasserleiche | Undead | Warrior / Tank | 2 | 26 | 3 | 3 | 3 | 8 | 1 | Blunt | Unarmored | 3 / 2 | 3/2/4 | 2/4 | – | -15 | 2L 1S |
+| Grabdruidin | Undead | Warrior / Caster | 2 | 14 | 5 | 6 | 3 | 7 | 4 | Arcane | Light | 5 / 2 | 4/3/4 | 1/3 | – | -10 | 1L 1K 1S |
+| Wasserleiche | Undead | Warrior / Tank | 2 | 26 | 3 | 3 | 3 | 8 | 1 | Blunt | Unarmored | 3 / 2 | 3/2/4 | 2/4 | – | -12 | 2L 1S |
 | Knochenschütze | Undead | CannonFodder / Ranged | 2 | 10 | 0 | 4 | 3 | 8 | 5 | Pierce | Light | 0 / 0 | 5/2/0 | 2/1 | – | -10 | 3K |
 | Totenjäger | Undead | Warrior / Scout | 3 | 22 | 3 | 7 | 6 | 9 | 1 | Pierce | Light | 2 / 0 | 5/4/3 | 3/3 | – | -20 | 3L 2K 1S |
-| Skelett-Bogenschütze | Undead | CannonFodder / Ranged | 1 | 9 | 0 | 4 | 3 | 4 | 4 | Pierce | Light | 0 / 0 | 5/2/1 | 1/1 | – | -10 | 3K |
+| Skelett-Bogenschütze | Undead | CannonFodder / Ranged | 1 | 9 | 0 | 4 | 3 | 4 | 4 | Pierce | Light | 0 / 0 | 5/2/1 | 1/1 | – | -7 | 3K |
 | Leichenhund | Undead | CannonFodder / Scout | 1 | 10 | 0 | 7 | 5 | 4 | 1 | Rend | Unarmored | 0 / 0 | 4/4/6 | 1/3 | – | -5 | 1L |
-| Knochenschleuderer | Undead | Warrior / Ranged | 1 | 10 | 0 | 4 | 3 | 6 | 4 | Blunt | Light | 0 / 0 | 5/2/1 | 1/1 | – | -10 | 3K |
+| Knochenschleuderer | Undead | Warrior / Ranged | 1 | 10 | 0 | 4 | 3 | 6 | 4 | Blunt | Light | 0 / 0 | 5/2/1 | 1/1 | – | -9 | 3K |
 | Stadtwache | Hanse | Warrior / Melee | 2 | 18 | 0 | 5 | 3 | 6 | 1 | Pierce | Medium | 0 / 0 | 5/3/2 | 2/2 | – | +0 | – |
 | Ritter | Guelphs | Warrior / Tank | 2 | 30 | 0 | 6 | 4 | 9 | 1 | Pierce | Heavy | 1 / 1 | 5/2/2 | 3/2 | – | +0 | – |
 | Stadtballiste | Hanse | Machine / Siege | 3 | 25 | 0 | 5 | 1 | 20 | 6 | Siege | Fortified | 0 / 0 | 6/3/1 | 4/1 | – | +0 | – |
@@ -1499,16 +1499,16 @@ Treffer bis Tod = aufrunden((HP + SoulShield) / Schaden)
 | Einheit | Zähigkeit | Schlagkraft | Kampfwert | KP | Kampfwert/KP |
 |-|-|-|-|-|-|
 | Skelett | 2.5 | 1.65 | 4.1 | 5 | 0.82 |
-| Zombie | 4.2 | 0.96 | 4.0 | 5 | 0.80 |
-| Ghul | 3.7 | 1.67 | 6.1 | 10 | 0.61 |
-| Todesritter | 9.5 | 2.50 | 23.8 | 20 | 1.19 |
+| Zombie | 4.2 | 0.96 | 4.0 | 6 | 0.67 |
+| Ghul | 3.7 | 1.67 | 6.1 | 8 | 0.76 |
+| Todesritter | 9.5 | 2.50 | 23.8 | 26 | 0.91 |
 | Geist | 3.8 | 3.89 | 14.9 | 15 | 0.99 |
 | Fleischriese | 15.0 | 1.92 | 28.8 | 30 | 0.96 |
-| Balliste | 9.3 | 3.75 | 35.0 | 25 | 1.40 |
-| Moorleiche | 6.0 | 1.12 | 6.8 | 15 | 0.45 |
-| Totenlicht | 2.0 | 1.41 | 2.8 | 5 | 0.56 |
+| Balliste | 9.3 | 3.75 | 35.0 | 35 | 1.00 |
+| Moorleiche | 6.0 | 1.12 | 6.8 | 11 | 0.61 |
+| Totenlicht | 2.0 | 1.41 | 2.8 | 9 | 0.31 |
 | Gefallene Schwester | 3.8 | 1.36 | 5.2 | 10 | 0.52 |
-| Grabdruidin | 4.0 | 2.00 | 8.0 | 15 | 0.53 |
+| Grabdruidin | 4.0 | 2.00 | 8.0 | 10 | 0.80 |
 | Knochenschütze | 2.5 | 1.61 | 4.0 | 10 | 0.40 |
 | Totenjäger | 5.0 | 2.82 | 14.1 | 20 | 0.70 |
 <!--GEN:BAL_VALUE:END-->
