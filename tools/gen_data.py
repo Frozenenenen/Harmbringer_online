@@ -39,7 +39,7 @@ units = [
  U("Necromancer","Nekromant","Commander","Caster","Undead","Generischer Kommandeur, ruft Tote.",
    18,8,5,3,6,4,"Soul",1,F,"Light",5,4, 4,3,2,1,2,2,F,F,4, l=2, s=2, ab=("NecroRaiseDead",)),
  U("FleshGiant","Fleischriese","Warrior","Tank","Undead","Aus 15 Leichen vernäht.",
-   70,3,3,2,14,1,"Blunt",1,T,"Medium",1,0, 3,2,2,4,4,4,F,F,-8, l=15, ab=("FleshGiantCrush",)),
+   70,3,3,3,14,1,"Blunt",1,T,"Medium",1,0, 3,2,2,4,4,4,F,F,-8, l=15, ab=("FleshGiantCrush",)),
  U("BoneDragon","Knochendrache","Warrior","Tank","Undead","Aus den Gebeinen eines Lindwurms gefügt. Fliegt, sein Totenhauch trifft zwei Felder weit.",
    120,4,5,6,18,2,"Soul",1,T,"Heavy",4,4, 6,4,3,4,2,4,F,T,-16, k=30, s=6),
  # --- Spielstile (14.11.2026): Meuchler, Bollwerk, Trommler, Hexer, Reiter und drei Kommandeure mit Aura ---
@@ -70,7 +70,7 @@ units = [
  U("BronzeRider","Bronzezeitlicher Reiterfürst","Unique","Commander","Undead","Ahne aus dem Pestruper Gräberfeld. Reitet seit dreitausend Jahren mit der Wilden Jagd.",
    45,6,7,6,12,1,"Pierce",1,T,"Medium",3,4, 6,4,3,3,2,3,F,F,6, ab=("DeathHunterCharge","WodeHorn")),
  U("BarrowKing","Hünenkönig","Unique","Commander","Undead","Ahne aus den Sieben Steinhäusern. Riesige Gebeine unter den Decksteinen.",
-   60,5,4,3,14,1,"Blunt",1,T,"Heavy",4,4, 4,3,2,4,2,3,F,F,6, ab=("FleshGiantCrush","DeathKnightShieldWall")),
+   60,5,5,5,14,1,"Blunt",1,T,"Heavy",4,4, 4,3,2,4,2,3,F,F,6, ab=("FleshGiantCrush","DeathKnightShieldWall")),
  U("WidukindShade","Widukinds Schatten","Unique","Commander","Undead","Der Sachsenherzog, der Karl trotzte. An den Externsteinen erhebt er sich erneut.",
    50,6,6,4,12,1,"Pierce",1,T,"Medium",4,6, 5,4,3,2,2,2,F,F,8, ab=("PeasantMob","WodeHorn")),
  U("RungholtAlderman","Ratsherr von Rungholt","Unique","Commander","Undead","Der Ratsherr, der Gott verspottete. Die Flut nahm ihn, der Lich gibt ihn zurück.",

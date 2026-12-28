@@ -1,5 +1,12 @@
 // UI: recruiting window.
 Object.assign(UI, {
+  // Noise and smell of one creature with research, paths and artifacts. Known only to those who learned
+  // to read the wind (research "Windkunde" or skill "Windlesen", effect attackPlan); null = unknown.
+  recruitTraces(type) {
+    const fx = Campaign.effects(), d = DATA.units[type]; if (!fx.attackPlan) return null;
+    const m = Upgrades.mods(type), r = x => Math.round(Math.max(0, x) * 10) / 10;
+    return d.spectral ? { noise: 0, scent: 0 } : { noise: r((d.noise || 0) + m.noise + (fx.noise || 0)), scent: r(Math.max(0, (d.scent || 0) + m.scent) * Math.max(0, 1 + (fx.scentPct || 0))) };
+  },
   openRecruit() {
 
     const c = game.campaign;
@@ -20,9 +27,12 @@ Object.assign(UI, {
     const SORTS = [['name', 'Name', u => u.name], ['corpses', 'Leichen', u => cost(u, 'corpses')], ['bones', 'Knochen', u => cost(u, 'bones')], ['souls', 'Seelen', u => cost(u, 'souls')],
       ['command', 'Kommando', u => u.commandPoints || 0], ['hp', 'Lebenspunkte', u => u.hp], ['damage', 'Schaden', u => u.damage], ['initiative', 'Initiative', u => u.initiative],
       ['move', 'Bewegung', u => u.move], ['range', 'Reichweite', u => u.range]];
+    // Noise and smell only for those who can read the wind.
+    const traces = Object.fromEntries(Recruitment.candidates().map(([t]) => [t, this.recruitTraces(t)])), knowsWind = !!Campaign.effects().attackPlan;
+    if (knowsWind) SORTS.push(['noise', 'Lautstärke', (u, t) => traces[t].noise], ['scent', 'Geruch', (u, t) => traces[t].scent]);
     this.recruitCat = this.recruitCat || 'all'; this.recruitSort = this.recruitSort || 'name'; this.recruitDir = this.recruitDir || 1;
     const all = Recruitment.candidates(), cat = [...CATS, ...STYLES].find(x => x[0] === this.recruitCat) || CATS[0], srt = SORTS.find(x => x[0] === this.recruitSort) || SORTS[0];
-    const list = all.filter(([t, u]) => cat[2](t, u)).sort(([, a], [, b]) => { const x = srt[2](a), y = srt[2](b); return (typeof x === 'string' ? x.localeCompare(y) : x - y) * this.recruitDir || a.name.localeCompare(b.name); });
+    const list = all.filter(([t, u]) => cat[2](t, u)).sort(([ta, a], [tb, b]) => { const x = srt[2](a, ta), y = srt[2](b, tb); return (typeof x === 'string' ? x.localeCompare(y) : x - y) * this.recruitDir || a.name.localeCompare(b.name); });
     const catBtn = ([k, n, f]) => { const cnt = all.filter(([t, u]) => f(t, u)).length;
         return `<button data-rcat="${k}" class="${k === cat[0] ? 'on' : ''}" ${cnt ? '' : 'disabled'}>${n} <span class="small">${cnt}</span></button>`; };
     const side = `<div class="recSide"><h3>Kategorie</h3>${CATS.map(catBtn).join('')}
@@ -34,7 +44,7 @@ Object.assign(UI, {
       const locked = !!block && block.startsWith('Benötigt');
       return `<div class="recruitRow ${locked ? 'locked' : ''}">${portraitHtml(type, u)}
         <div><b>${u.name}</b> <span class="small">· ${u.commandPoints < 0 ? `+${-u.commandPoints} Kommando (Anführer)` : u.commandPoints + ' Kommando'} · Kosten: ${cost}</span><br>
-        ${u.rarityBonus ? `<span class="small" title="Seltene Einheiten sind stärker: +5 % je nötigem Wissenspunkt, +10 % aus gestürzten Pantheons">✦ selten: +${Math.round(u.rarityBonus * 100)} % LP, Schaden, Schild</span><br>` : ''}<span class="small">LP ${u.hp} · Ini ${u.initiative} · Bew ${u.move} · Schaden ${u.damage} ${POWER_NAMES[u.power]} · Reichweite ${u.range} · Rüstung ${DEFENSE_NAMES[u.defense]}</span><br>
+        ${u.rarityBonus ? `<span class="small" title="Seltene Einheiten sind stärker: +5 % je nötigem Wissenspunkt, +10 % aus gestürzten Pantheons">✦ selten: +${Math.round(u.rarityBonus * 100)} % LP, Schaden, Schild</span><br>` : ''}<span class="small">LP ${u.hp} · Ini ${u.initiative} · Bew ${u.move} · Schaden ${u.damage} ${POWER_NAMES[u.power]} · Reichweite ${u.range} · Rüstung ${DEFENSE_NAMES[u.defense]}${knowsWind ? ` · <span title="Je Kreatur, mit Forschung und Pfaden. Jeder weitere Untote verstärkt beides um 3 %.">Lautstärke ${String(traces[type].noise).replace('.', ',')} · Geruch ${String(traces[type].scent).replace('.', ',')}</span>` : ''}</span><br>
         ${traitHtml(u) ? traitHtml(u) + '<br>' : ''}<span class="small"><i>${esc(u.desc || '')}</i></span></div>
         <div class="recruitBtns">${(() => { const max = Recruitment.maxAffordable(type);
           return `<button data-type="${type}" data-n="1" ${block ? 'disabled' : ''} title="${block || 'Eine Einheit'}">+1</button>
@@ -48,6 +58,7 @@ Object.assign(UI, {
     const place = Recruitment.site();
     this.modal(`${Art.banner('rekrutieren')}<h2>${esc(place.name)} – Rekrutieren</h2>
       <p class="small">${Knowledge.hint()}</p>
+      ${knowsWind ? '' : '<p class="small">Wie laut eine Einheit ist und wie weit sie riecht, zeigt erst die Forschung „Windkunde“ (Wissensaltar) oder „Windlesen“ (Pfad Schatten).</p>'}
       ${place.type !== 'PHYLACTERY' ? '<p class="small">Eroberte Orte erheben nur, was ihre Gräber hergeben. Alle Einheiten gibt es im Hügelgrab, Geister auch an mythischen Orten.</p>' : ''}
       <div class="stickyRes">${resSummary(r)} <span class="cost" title="Kommando">${resIcon('command')}${Campaign.commandUsed()} / ${Campaign.commandLimit()}</span></div>
       <div class="recLayout">${side}<div class="recList">${rows || '<p class="small">Keine Einheit in dieser Kategorie.</p>'}${this.armyHtml()}</div></div>`, [{ label: 'Schließen', primary: true, action: () => { Recruitment.remote = false; this.renderInfo(); this.updateHeader(); } }]);
@@ -55,7 +66,7 @@ Object.assign(UI, {
     $('modalBody').querySelectorAll('[data-rcat]').forEach(b => b.onclick = () => { this.recruitCat = b.dataset.rcat; this.openRecruit(); });
     $('modalBody').querySelectorAll('[data-rsort]').forEach(b => b.onclick = () => {
       if (this.recruitSort === b.dataset.rsort) this.recruitDir = -this.recruitDir;
-      else { this.recruitSort = b.dataset.rsort; this.recruitDir = ['name', 'corpses', 'bones', 'souls', 'command'].includes(b.dataset.rsort) ? 1 : -1; }
+      else { this.recruitSort = b.dataset.rsort; this.recruitDir = ['name', 'corpses', 'bones', 'souls', 'command', 'noise', 'scent'].includes(b.dataset.rsort) ? 1 : -1; }
       this.openRecruit(); });
     $('modalBody').querySelectorAll('button[data-type]').forEach(b => b.onclick = () => {
       const type = b.dataset.type, max = Recruitment.maxAffordable(type);

@@ -1301,7 +1301,7 @@ Prozentwert = wie viel des Schadens tatsächlich ankommt.
 | Geist | Undead | Warrior / Scout | 1 | 10 | 0 | 8 | 5 | 8 | 1 | Soul | Unarmored | 4 / 6 | 5/4/0 | 0/0 | Spektral/Flug | -3 | 2S |
 | Balliste | Undead | Machine / Siege | 3 | 25 | 0 | 5 | 1 | 20 | 6 | Siege | Fortified | 0 / 0 | 6/3/1 | 4/1 | – | -5 | 3L 5K |
 | Nekromant | Undead | Commander / Caster | 2 | 18 | 8 | 5 | 3 | 6 | 4 | Soul | Light | 5 / 4 | 4/3/2 | 1/2 | – | +4 | 2L 2S |
-| Fleischriese | Undead | Warrior / Tank | 4 | 70 | 3 | 3 | 2 | 14 | 1 | Blunt | Medium | 1 / 0 | 3/2/2 | 4/4 | – | -8 | 15L |
+| Fleischriese | Undead | Warrior / Tank | 4 | 70 | 3 | 3 | 3 | 14 | 1 | Blunt | Medium | 1 / 0 | 3/2/2 | 4/4 | – | -8 | 15L |
 | Knochendrache | Undead | Warrior / Tank | 4 | 120 | 4 | 5 | 6 | 18 | 2 | Soul | Heavy | 4 / 4 | 6/4/3 | 4/2 | Flug | -16 | 30K 6S |
 | Nachzehrer | Undead | Warrior / Scout | 1 | 12 | 0 | 6 | 4 | 7 | 1 | Rend | Unarmored | 1 / 0 | 4/3/2 | 1/1 | – | -2 | 2L |
 | Gruftwächter | Undead | Warrior / Tank | 2 | 30 | 0 | 3 | 2 | 7 | 1 | Blunt | Heavy | 2 / 2 | 3/2/1 | 3/2 | – | -3 | 1L 4K |
@@ -1315,7 +1315,7 @@ Prozentwert = wie viel des Schadens tatsächlich ankommt.
 | Cherub | Clergy | Warrior / Caster | 3 | 45 | 4 | 5 | 4 | 12 | 2 | Holy | Divine | 6 / 8 | 8/6/4 | 2/0 | Flug | +0 | – |
 | Seraph | Clergy | Warrior / Caster | 4 | 55 | 6 | 7 | 5 | 14 | 3 | Holy | Divine | 7 / 10 | 8/6/4 | 2/0 | Flug | +0 | – |
 | Bronzezeitlicher Reiterfürst | Undead | Unique / Commander | 3 | 45 | 6 | 7 | 6 | 12 | 1 | Pierce | Medium | 3 / 4 | 6/4/3 | 3/2 | – | +6 | – |
-| Hünenkönig | Undead | Unique / Commander | 3 | 60 | 5 | 4 | 3 | 14 | 1 | Blunt | Heavy | 4 / 4 | 4/3/2 | 4/2 | – | +6 | – |
+| Hünenkönig | Undead | Unique / Commander | 3 | 60 | 5 | 5 | 5 | 14 | 1 | Blunt | Heavy | 4 / 4 | 4/3/2 | 4/2 | – | +6 | – |
 | Widukinds Schatten | Undead | Unique / Commander | 2 | 50 | 6 | 6 | 4 | 12 | 1 | Pierce | Medium | 4 / 6 | 5/4/3 | 2/2 | – | +8 | – |
 | Ratsherr von Rungholt | Undead | Unique / Commander | 2 | 35 | 8 | 5 | 3 | 9 | 3 | Soul | Light | 6 / 6 | 5/4/3 | 1/3 | – | +6 | – |
 | Bauer | Hanse | CannonFodder / Melee | 2 | 10 | 0 | 4 | 3 | 4 | 1 | Pierce | Unarmored | 0 / 0 | 4/3/2 | 2/2 | – | +0 | – |
@@ -1520,7 +1520,7 @@ Treffer bis Tod = aufrunden((HP + SoulShield) / Schaden)
 | Befund | Korrektur |
 |-|-|
 | MagicResist als fester Abzug machte magischen Schaden gegen MR ≥ 5 fast wirkungslos: Heideschwester brauchte 50 Treffer für den Lich, 38 für den Todesritter. Heilig soll aber *die* Waffe gegen Untote sein | MagicResist wirkt prozentual (5 %/Punkt, max. 50 %). Jetzt 13 Treffer |
-| Fleischriese: Kampfwert/KP 0,64 – klar schlechter als jede Alternative | 15 → **8 KP**, Initiative 1 → **2**. Jetzt 2,4 (mit Flächenangriff effektiv ~4,8). Seit 28.12.2026 Initiative **3**, gleichauf mit dem Zombie (Kevin) |
+| Fleischriese: Kampfwert/KP 0,64 – klar schlechter als jede Alternative | 15 → **8 KP**, Initiative 1 → **2**. Jetzt 2,4 (mit Flächenangriff effektiv ~4,8). Seit 28.12.2026 Initiative **3** und Bewegung **3**, dazu Hünenkönig Initiative und Bewegung **5** (Kevin) |
 | Zombie: zu selten am Zug (Initiative 2) | Initiative 2 → **3** |
 | Initiative-Formel nicht linear (siehe unten) | Neue Formel `2520 / Initiative` |
 | Todesritter liegt mit ~5,9 am oberen Rand | Bleibt vorerst – er kostet als einzige Grundeinheit Seelen. Im Spieltest beobachten |
@@ -2447,7 +2447,7 @@ Ziel: Die Armee soll ausdrücken, **wie** man spielen will. Fünf Richtungen, je
 
 | Pfad | 1 | 2 | 3 | 4 |
 |-|-|-|-|-|
-| Schatten | Windlesen: Angriffsplan mit Seitenwahl und Windanzeige | Lautstärke −1, Geruch halb so weit | Überraschung +50 % | Wachen sehen 1 Feld weniger, leise 1 Feld weiter |
+| Schatten | Windlesen: Angriffsplan mit Seitenwahl und Windanzeige, Lautstärke und Geruch im Rekrutieren | Lautstärke −1, Geruch halb so weit | Überraschung +50 % | Wachen sehen 1 Feld weniger, leise 1 Feld weiter |
 | Flut | +10 Kommando | +25 % Leichen und Knochen | Billige +15 % Schaden und LP | +20 Kommando |
 | Auslese | Krieger +15 % LP | Krieger +15 % Schaden | Krieger +3 Seelenschild | Krieger +20 % LP und Schaden |
 | Hexerei | +2 Energie | Fähigkeiten +25 % | Abklingzeit −1 | Fähigkeiten +25 %, +1 Energie je Zug |
@@ -2475,7 +2475,7 @@ Ein Fenster (Knopf „Ausbau“, Taste B, von überall) mit drei Reitern; jeder 
 | Totenhalle 1 | Wofür steht die Halle? | Banner: +20 % LP, +10 % Schaden | Leibgarde: +6 Schild |
 | Totenhalle 2 | Wie wird das Heer gedrillt? | Eiserne Zucht: +1 Magieresistenz | Gewaltmarsch: +1 Initiative |
 | Wissensaltar 1 | Was wird aus den Schriften gelernt? | Verbotene Schriften: +5 % Schaden | Anatomie: Überraschung +25 % |
-| Wissensaltar 1 | Was verraten die Schriften über das Land? | Windkunde: Angriffsplan mit Seitenwahl und Windanzeige | Wegekunde: Reisen +15 % |
+| Wissensaltar 1 | Was verraten die Schriften über das Land? | Windkunde: Angriffsplan mit Seitenwahl und Windanzeige, Lautstärke und Geruch im Rekrutieren | Wegekunde: Reisen +15 % |
 | Phylakterium 1 | Was nährt das Phylakterium? | Seelenanker: Lich +40 LP | Seelenquell: +2 Energie |
 | Phylakterium 2 | Wonach greift der Lich? | Krone aus Staub: +8 Schaden, +20 Schild | Herrscherwille: +10 Kommando |
 
