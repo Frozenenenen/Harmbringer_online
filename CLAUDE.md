@@ -40,7 +40,7 @@ Fantasy-Taktikspiel mit norddeutscher Mythologie: Ein Lich erwacht 1371 im Hüge
 - `data/world_data.js`: Einheiten und Kampfregeln (Bereiche `// <GEN:UNITS>`, `// <GEN:RULES>`) erzeugt `gen_data.py` aus den CSVs – dort nicht von Hand ändern. Fraktionen, Orte, Gebäude, Wirtschaft sind Handarbeit.
 - Spieltexte und Dokumentation auf Deutsch, Code-Kommentare auf Englisch.
 - **Veröffentlichen:** `bash tools/publish.sh "<Commit-Nachricht>"` – Bilderliste, Version (`make_version.py`: Debug-Fenster F3, Tooltip), Bau, alle Tests, Commit, Push; bricht bei Fehlern ab. Mit `schnell` als zweitem Wort nur die Grundtests (nur neue Bilder oder Texte).
-- **Tests:** `node tools/test/all.js` (rund 4 Minuten). Neuer Fehler von Kevin → erst einen Test schreiben, der ihn zeigt, dann beheben (Kevin, 27.12.2026: Fehler nach Umbauten sind in Ordnung, dafür mehr Tests). Neue Tests mit `tools/test/harness.js`. Umbau ohne Spieländerung: `tools/test/compare.js` vergleicht mit der alten Fassung.
+- **Tests:** `node tools/test/all.js` (rund 4 Minuten). Neuer Fehler von Kevin → erst einen Test schreiben, der ihn zeigt, dann beheben (Kevin, 27.12.2026: Fehler nach Umbauten sind in Ordnung, dafür mehr Tests). Neue Tests mit `tools/test/harness.js`. Armee-Vergleich fürs Balancing: `tools/test/combos.js` (rund 1 Stunde, nicht in `all.js`). Umbau ohne Spieländerung: `tools/test/compare.js` vergleicht mit der alten Fassung.
 - Neue Funktionen kurz halten: ab etwa 80 Zeilen aufteilen, Dateien möglichst unter 350 Zeilen.
 - Änderungen **direkt auf `main` committen und pushen** – ohne Branch und Pull Request. Das Spiel spielt aktuell nur Kevin, GitHub Pages darf sofort den neuen Stand zeigen.
 

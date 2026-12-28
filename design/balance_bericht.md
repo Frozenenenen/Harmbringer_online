@@ -154,3 +154,115 @@ Bot, 100 Tage, ein Lauf je Stil (1371 sieben Stile, 1471 je drei):
 - Überlegenheit an Orten in 1371 (Median): Tag 11–30 1,6, Tag 31–60 1,6, ab 61 2,7 (vor Version 265: 3,4 / 3,1 / 5,4). Kein Lauf bleibt stecken.
 - Die Bedrohung folgt dem Tempo: Wer schnell erobert, trifft auf Ritter; wer wartet oder lautlos siegt, auf Bauern.
 - Offen: 1471 mit vollem Vermächtnis bleibt spät leicht (Überlegenheit 3,1), ohne Vermächtnis ist es zäh. Das Verhältnis zählt den Lich mit Grundwerten.
+
+## Armee-Vergleich mit passender Forschung (28.12.2026)
+
+Auftrag Kevin: „Mach mal solche Prüfungen für viele verschiedene Kombinationen aus Einheiten. Natürlich muss die Forschung jeweils zur Armee passen.“
+
+**Aufbau:** 45 Armeen (dazu der Lich allein), je zwei Pfad-Paare, passende Forschung (`tools/test/combo_armies.js`), 12 Orte je Stand (6 Städte, 3 Klöster, 3 mythische Orte), 35, 60 und 100 % des Kommandolimits, zusammen 6.624 Kämpfe. Stand „mitte“: 12 eroberte Orte, 5 Pfadpunkte, Forschung bis Stufe 2, 72 Kommando. Stand „spaet“: 32 Orte, 9 Punkte, alle Forschung, 108 Kommando. Anführer und Pfad Flut erhöhen das Limit wie im Spiel. Es zählt das bessere der beiden Pfad-Paare.
+**Werkzeug:** `node tools/test/combos.js`, Auswertung `python tools/combo_report.py`.
+**Grenzen:** Automatik auf beiden Seiten, Orte gewarnt, also ohne Schleichen (Nachzehrer, Geister und Nachtvogt schneiden zu schlecht ab) und ohne Geschick bei Fähigkeiten. Ein Kampf je Kombination: Abstände unter etwa 10 Punkten sagen wenig. 1471 und die Ahnen fehlen.
+
+**Ergebnis:** Volles Kommando mit Forschung gewinnt 93 % (mitte) und 97 % (spaet) aller Kämpfe, mit 35 % des Kommandos sind es 46 und 65 %. Zu stark für ihr Kommando: Todesritter, Ballisten, Totenlichter. Zu schwach: Grabdruidin, Bogenschütze, Ghul, Moor- und Wasserleiche. Fleischriese mit 6 Kommando liegt in der Mitte. Pfad Bollwerk schlägt in schnellen Armeen Auslese, in Zauberarmeen schlägt Auslese die Hexerei.
+
+### Stand „mitte“
+
+| Armee | Siege % | bei 35/60/100 % Kommando | Überlebende % | Stadt | Kloster | Mythisch | Beste Pfade (Vorsprung) | Kosten voll (Leichen/Knochen/Seelen) | Runden |
+|-|-|-|-|-|-|-|-|-|-|
+| nur Ballisten | 97 | 92/100/100 | 91 | 92 | 100 | 100 | bollwerk+eile (+3) | 126 L / 10500 K / 0 S | 5.8 |
+| Belagerung | 97 | 92/100/100 | 84 | 100 | 100 | 89 | bollwerk+eile (+6) | 75 L / 10800 K / 7 S | 5.1 |
+| nur Todesritter | 94 | 83/100/100 | 94 | 92 | 100 | 89 | bollwerk+eile (+3) | 54 L / 8100 K / 18 S | 7.4 |
+| nur Totenlichter | 92 | 75/100/100 | 88 | 92 | 89 | 89 | flut+bollwerk (+3) | 0 L / 0 K / 102 S | 2.4 |
+| Todesritter und Riesen | 89 | 75/92/100 | 87 | 83 | 100 | 78 | bollwerk+eile (+11) | 297 L / 4050 K / 9 S | 7.7 |
+| Drache und Todesritter | 89 | 75/92/100 | 81 | 83 | 100 | 78 | bollwerk+eile (+0) | 30 L / 13500 K / 22 S | 6.1 |
+| Bollwerk | 89 | 75/92/100 | 74 | 75 | 100 | 89 | bollwerk+eile (+14) | 60 L / 13800 K / 9 S | 9.5 |
+| Hexer hinter Todesrittern | 86 | 58/100/100 | 92 | 75 | 89 | 89 | auslese+bollwerk (+6) | 72 L / 9900 K / 12 S | 5.8 |
+| Todesritter und Knochenschützen | 86 | 75/92/92 | 77 | 83 | 100 | 67 | bollwerk+eile (+8) | 33 L / 11250 K / 11 S | 7.4 |
+| Riesen und Ballisten | 86 | 67/92/100 | 76 | 83 | 100 | 67 | bollwerk+eile (+3) | 369 L / 4500 K / 0 S | 5.4 |
+| Bunt gemischt | 86 | 67/92/100 | 61 | 83 | 89 | 78 | bollwerk+eile (+11) | 60 L / 10050 K / 12 S | 7.4 |
+| Gruftwächter und Knochenschützen | 86 | 58/100/100 | 61 | 75 | 89 | 89 | bollwerk+eile (+17) | 48 L / 17100 K / 3 S | 8.6 |
+| Riesen und Heilerinnen | 83 | 58/92/100 | 67 | 75 | 89 | 78 | bollwerk+eile (+8) | 432 L / 0 K / 9 S | 6.4 |
+| nur Skelette | 81 | 58/83/100 | 62 | 67 | 89 | 78 | flut+bollwerk (+6) | 0 L / 30600 K / 0 S | 3.9 |
+| Riesen und Knochenschützen | 81 | 58/83/100 | 61 | 67 | 89 | 78 | bollwerk+eile (+11) | 315 L / 6750 K / 0 S | 5.6 |
+| Zombiewall mit Schützen | 81 | 58/83/100 | 60 | 67 | 89 | 78 | bollwerk+eile (+3) | 141 L / 6375 K / 1 S | 6.4 |
+| nur Totenjäger | 78 | 50/83/100 | 70 | 58 | 89 | 78 | bollwerk+eile (+11) | 162 L / 5400 K / 18 S | 3.8 |
+| nur Leichenhunde | 78 | 58/75/100 | 66 | 42 | 100 | 89 | flut+bollwerk (+6) | 306 L / 0 K / 0 S | 3.7 |
+| nur Knochenschützen | 78 | 50/83/100 | 62 | 75 | 78 | 67 | bollwerk+eile (+3) | 0 L / 16200 K / 0 S | 6.6 |
+| nur Zombies | 78 | 58/83/92 | 61 | 50 | 100 | 78 | flut+bollwerk (+3) | 306 L / 0 K / 0 S | 6.1 |
+| Schützenlinie | 78 | 42/92/100 | 59 | 75 | 89 | 67 | flut+bollwerk (+0) | 60 L / 18450 K / 0 S | 4.6 |
+| Horde | 78 | 50/83/100 | 54 | 50 | 89 | 89 | flut+bollwerk (+8) | 168 L / 12450 K / 1 S | 4.6 |
+| nur Knochendrachen | 75 | 42/83/100 | 74 | 58 | 89 | 67 | bollwerk+eile (+6) | 0 L / 18000 K / 24 S | 5.7 |
+| nur Fleischriesen | 75 | 50/83/92 | 69 | 67 | 89 | 56 | bollwerk+eile (+6) | 540 L / 0 K / 0 S | 5.8 |
+| Knochenschwarm mit Trommel | 75 | 50/75/100 | 55 | 50 | 89 | 78 | flut+bollwerk (+0) | 0 L / 27525 K / 0 S | 4.0 |
+| Hexer hinter Gruftwächtern | 72 | 50/67/100 | 72 | 50 | 89 | 78 | auslese+bollwerk (+6) | 81 L / 13200 K / 2 S | 6.4 |
+| Hexenzirkel | 72 | 50/67/100 | 68 | 58 | 89 | 67 | auslese+bollwerk (+6) | 87 L / 7050 K / 16 S | 7.2 |
+| Hunde und Ghule | 72 | 50/67/100 | 57 | 42 | 89 | 78 | flut+bollwerk (+0) | 252 L / 0 K / 1 S | 3.6 |
+| nur Knochenreiter | 72 | 42/75/100 | 50 | 50 | 89 | 67 | bollwerk+eile (+14) | 72 L / 18000 K / 0 S | 4.8 |
+| Reiter und Schützen | 72 | 50/67/100 | 47 | 58 | 78 | 67 | bollwerk+eile (+11) | 42 L / 17250 K / 0 S | 4.9 |
+| nur Gruftwächter | 69 | 50/67/92 | 59 | 50 | 89 | 56 | bollwerk+eile (+8) | 72 L / 14400 K / 0 S | 7.5 |
+| nur Geister | 69 | 33/75/100 | 49 | 50 | 89 | 78 | bollwerk+eile (+6) | 0 L / 0 K / 48 S | 4.6 |
+| Geister und Lichter | 69 | 42/67/100 | 45 | 50 | 78 | 78 | bollwerk+eile (+8) | 0 L / 0 K / 54 S | 5.1 |
+| nur Schleuderer | 67 | 25/75/100 | 48 | 58 | 78 | 67 | bollwerk+eile (+3) | 0 L / 16200 K / 0 S | 6.7 |
+| Nachtschar | 67 | 42/58/100 | 26 | 42 | 78 | 78 | bollwerk+eile (+11) | 162 L / 0 K / 18 S | 5.8 |
+| Sumpf | 64 | 42/58/92 | 37 | 42 | 78 | 67 | bollwerk+eile (+6) | 159 L / 750 K / 14 S | 7.8 |
+| Startheer groß | 64 | 33/58/100 | 33 | 42 | 78 | 67 | bollwerk+eile (+8) | 66 L / 8400 K / 0 S | 5.7 |
+| nur Nachzehrer | 64 | 42/58/92 | 30 | 33 | 78 | 78 | bollwerk+eile (+22) | 216 L / 0 K / 0 S | 5.6 |
+| nur Knochenhexer | 61 | 33/50/100 | 57 | 50 | 78 | 56 | auslese+bollwerk (+11) | 72 L / 10800 K / 0 S | 5.2 |
+| nur Wasserleichen | 61 | 42/58/83 | 48 | 42 | 78 | 56 | bollwerk+eile (+8) | 144 L / 0 K / 24 S | 5.8 |
+| nur Moorleichen | 61 | 42/67/75 | 41 | 42 | 78 | 56 | bollwerk+eile (+17) | 216 L / 0 K / 0 S | 7.5 |
+| nur Ghule | 61 | 33/58/92 | 35 | 42 | 78 | 56 | bollwerk+eile (+11) | 108 L / 0 K / 0 S | 6.1 |
+| Reiterei | 61 | 33/67/83 | 32 | 33 | 78 | 78 | bollwerk+eile (+11) | 135 L / 9750 K / 5 S | 5.5 |
+| nur Bogenschützen | 58 | 25/58/92 | 49 | 50 | 78 | 44 | flut+bollwerk (+6) | 0 L / 19125 K / 0 S | 5.3 |
+| nur Grabdruidinnen | 53 | 25/42/92 | 48 | 58 | 78 | 33 | auslese+bollwerk (+25) | 72 L / 3600 K / 24 S | 5.6 |
+| nur Lich | 0 | 0/0/0 | 0 | 0 | 0 | 0 | auslese+bollwerk (+0) | 0 L / 0 K / 0 S | 1.7 |
+
+### Stand „spaet“
+
+| Armee | Siege % | bei 35/60/100 % Kommando | Überlebende % | Stadt | Kloster | Mythisch | Beste Pfade (Vorsprung) | Kosten voll (Leichen/Knochen/Seelen) | Runden |
+|-|-|-|-|-|-|-|-|-|-|
+| nur Todesritter | 100 | 100/100/100 | 100 | 100 | 100 | 100 | auslese+bollwerk (+0) | 81 L / 12150 K / 27 S | 5.9 |
+| nur Ballisten | 100 | 100/100/100 | 96 | 100 | 100 | 100 | bollwerk+eile (+3) | 189 L / 15750 K / 0 S | 3.8 |
+| Hexer hinter Todesrittern | 100 | 100/100/100 | 94 | 100 | 100 | 100 | auslese+bollwerk (+0) | 102 L / 14400 K / 16 S | 5.4 |
+| Drache und Todesritter | 100 | 100/100/100 | 94 | 100 | 100 | 100 | auslese+bollwerk (+0) | 57 L / 17550 K / 31 S | 4.8 |
+| Todesritter und Knochenschützen | 100 | 100/100/100 | 83 | 100 | 100 | 100 | bollwerk+eile (+0) | 48 L / 17100 K / 16 S | 4.3 |
+| nur Totenlichter | 97 | 92/100/100 | 87 | 92 | 100 | 100 | flut+bollwerk (+6) | 0 L / 0 K / 138 S | 2.7 |
+| Belagerung | 97 | 92/100/100 | 87 | 92 | 100 | 100 | bollwerk+eile (+0) | 105 L / 16350 K / 11 S | 3.4 |
+| nur Fleischriesen | 94 | 83/100/100 | 90 | 92 | 100 | 89 | bollwerk+eile (+3) | 810 L / 0 K / 0 S | 4.6 |
+| Todesritter und Riesen | 94 | 83/100/100 | 89 | 92 | 100 | 89 | auslese+bollwerk (+0) | 444 L / 5850 K / 13 S | 6.3 |
+| nur Zombies | 94 | 83/100/100 | 77 | 83 | 100 | 100 | flut+bollwerk (+3) | 414 L / 0 K / 0 S | 5.1 |
+| nur Knochenschützen | 94 | 83/100/100 | 75 | 100 | 78 | 100 | flut+bollwerk (+3) | 0 L / 31050 K / 0 S | 4.8 |
+| Gruftwächter und Knochenschützen | 94 | 83/100/100 | 73 | 92 | 100 | 89 | bollwerk+eile (+6) | 66 L / 24750 K / 3 S | 5.4 |
+| Bunt gemischt | 94 | 83/100/100 | 72 | 92 | 100 | 89 | bollwerk+eile (+0) | 84 L / 15150 K / 16 S | 4.8 |
+| Schützenlinie | 94 | 83/100/100 | 66 | 92 | 100 | 89 | bollwerk+eile (+3) | 66 L / 19350 K / 0 S | 4.0 |
+| nur Knochendrachen | 92 | 75/100/100 | 91 | 83 | 100 | 89 | bollwerk+eile (+0) | 0 L / 27000 K / 36 S | 4.0 |
+| Riesen und Ballisten | 92 | 83/92/100 | 85 | 83 | 100 | 89 | bollwerk+eile (+0) | 603 L / 5250 K / 0 S | 4.1 |
+| Bollwerk | 92 | 75/100/100 | 78 | 83 | 100 | 89 | bollwerk+eile (+0) | 81 L / 20325 K / 11 S | 6.2 |
+| nur Leichenhunde | 92 | 75/100/100 | 76 | 83 | 100 | 89 | flut+bollwerk (+11) | 414 L / 0 K / 0 S | 4.1 |
+| Zombiewall mit Schützen | 92 | 75/100/100 | 74 | 92 | 100 | 78 | flut+bollwerk (+3) | 255 L / 11625 K / 1 S | 5.3 |
+| Hunde und Ghule | 92 | 75/100/100 | 69 | 83 | 100 | 89 | flut+bollwerk (+14) | 333 L / 0 K / 1 S | 4.2 |
+| nur Skelette | 92 | 75/100/100 | 67 | 83 | 100 | 89 | flut+bollwerk (+0) | 0 L / 41400 K / 0 S | 4.3 |
+| nur Totenjäger | 92 | 75/100/100 | 67 | 92 | 89 | 89 | bollwerk+eile (+8) | 243 L / 8100 K / 27 S | 3.6 |
+| Hexenzirkel | 89 | 83/83/100 | 84 | 83 | 100 | 78 | auslese+bollwerk (+0) | 126 L / 10350 K / 23 S | 6.2 |
+| Riesen und Heilerinnen | 89 | 67/100/100 | 76 | 83 | 89 | 89 | bollwerk+eile (+0) | 666 L / 0 K / 12 S | 4.8 |
+| nur Gruftwächter | 89 | 75/92/100 | 76 | 75 | 100 | 89 | bollwerk+eile (+6) | 108 L / 21600 K / 0 S | 4.8 |
+| Riesen und Knochenschützen | 89 | 75/92/100 | 73 | 83 | 100 | 78 | bollwerk+eile (+0) | 495 L / 9450 K / 0 S | 4.2 |
+| Knochenschwarm mit Trommel | 89 | 75/92/100 | 64 | 75 | 100 | 89 | flut+bollwerk (+0) | 0 L / 37425 K / 0 S | 4.1 |
+| Horde | 89 | 67/100/100 | 63 | 75 | 100 | 89 | bollwerk+eile (+3) | 177 L / 13050 K / 1 S | 4.4 |
+| Hexer hinter Gruftwächtern | 86 | 75/83/100 | 80 | 75 | 100 | 78 | auslese+bollwerk (+6) | 117 L / 19500 K / 2 S | 5.6 |
+| nur Schleuderer | 83 | 58/92/100 | 66 | 83 | 78 | 78 | flut+bollwerk (+3) | 0 L / 31050 K / 0 S | 4.8 |
+| Reiter und Schützen | 83 | 58/92/100 | 56 | 67 | 100 | 78 | bollwerk+eile (+8) | 66 L / 25950 K / 0 S | 3.5 |
+| nur Knochenreiter | 81 | 58/83/100 | 64 | 67 | 100 | 67 | bollwerk+eile (+6) | 108 L / 27000 K / 0 S | 3.6 |
+| Geister und Lichter | 81 | 50/92/100 | 56 | 75 | 78 | 78 | bollwerk+eile (+8) | 0 L / 0 K / 81 S | 4.1 |
+| nur Knochenhexer | 78 | 50/83/100 | 72 | 75 | 89 | 56 | auslese+bollwerk (+11) | 108 L / 16200 K / 0 S | 5.7 |
+| Startheer groß | 78 | 50/83/100 | 55 | 58 | 78 | 89 | flut+bollwerk (+0) | 123 L / 16800 K / 0 S | 4.3 |
+| nur Geister | 78 | 50/83/100 | 52 | 67 | 78 | 78 | bollwerk+eile (+8) | 0 L / 0 K / 72 S | 5.6 |
+| nur Wasserleichen | 75 | 42/83/100 | 63 | 58 | 78 | 78 | auslese+bollwerk (+0) | 216 L / 0 K / 36 S | 5.6 |
+| nur Bogenschützen | 75 | 42/83/100 | 55 | 75 | 78 | 56 | flut+bollwerk (+3) | 0 L / 25875 K / 0 S | 5.7 |
+| nur Ghule | 75 | 42/83/100 | 53 | 50 | 78 | 89 | flut+bollwerk (+6) | 207 L / 0 K / 0 S | 4.4 |
+| nur Moorleichen | 72 | 33/83/100 | 58 | 50 | 78 | 78 | auslese+bollwerk (+0) | 324 L / 0 K / 0 S | 5.6 |
+| Sumpf | 72 | 33/83/100 | 46 | 67 | 78 | 56 | bollwerk+eile (+3) | 240 L / 1050 K / 21 S | 5.5 |
+| Reiterei | 72 | 42/75/100 | 43 | 58 | 78 | 67 | bollwerk+eile (+3) | 195 L / 15600 K / 7 S | 3.5 |
+| nur Grabdruidinnen | 69 | 42/67/100 | 65 | 75 | 78 | 33 | auslese+bollwerk (+17) | 108 L / 5400 K / 36 S | 6.1 |
+| Nachtschar | 69 | 33/75/100 | 47 | 50 | 78 | 67 | eile+auslese (+0) | 234 L / 0 K / 26 S | 2.9 |
+| nur Nachzehrer | 67 | 33/75/92 | 38 | 42 | 78 | 67 | bollwerk+eile (+6) | 324 L / 0 K / 0 S | 4.5 |
+| nur Lich | 0 | 0/0/0 | 0 | 0 | 0 | 0 | auslese+bollwerk (+0) | 0 L / 0 K / 0 S | 2.9 |
