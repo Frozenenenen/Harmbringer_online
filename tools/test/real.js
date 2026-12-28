@@ -18,6 +18,7 @@ const REPO = path.join(__dirname, '..', '..'), TD = process.env.THREE_DIR || '/h
     if (MODE === 'kampf') { const mk = (t, n) => Array(n).fill(0).map(() => ({ type: t, hp: DATA.units[t].hp })); c.army = [{ type: 'lich', hp: 60 }, ...mk('ghul', 12), ...mk('skelett', 8), ...mk('bogner', 6), ...mk('leichenhund', 4)]; c.nodeId = AT; await T.Battle.start(T.NODE_BY_ID[AT]); }
     else { const n = T.NODE_BY_ID[AT]; if (window.__dead) { c.owners[AT] = 'UNDEAD'; T.Settlements.sync(); } game.view.cam.lookAtTile(n.q + (window.__off || [6, 3])[0], n.r + (window.__off || [6, 3])[1]); }
   }, [MODE, AT, process.env.OFF ? process.env.OFF.split(',').map(Number) : null]);
+  if (process.env.NUR) await pg.addStyleTag({ content: 'body * { visibility: hidden !important; } canvas { visibility: visible !important; }' });      // NUR=1: only the world, no windows
   for (const d of DS) {
     const ms = await pg.evaluate(async ([d, YAW]) => { const T = window.__T; T.game.view.cam.distance = d; if (YAW != null) T.game.view.cam.yaw = YAW; let t = 0; for (let k = 0; k < 6; k++) { t = performance.now(); window.__frame(performance.now()); if (k === 1) await new Promise(r => setTimeout(r, 2500)); } const g = T.game.view.renderer.info.render; return { d, calls: g.calls, tris: g.triangles }; }, [d, process.env.YAW ? +process.env.YAW : null]);
     console.log(JSON.stringify(ms)); await pg.screenshot({ path: path.join(OUT, `${MODE}_${AT}_${d}.png`), timeout: 90000 });

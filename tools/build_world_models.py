@@ -20,6 +20,7 @@ SKIP |= {"w_brandenburg_a", "w_wernigerode_a", "w_stralsund_a", "k_flechtzaun_a"
 SKIP |= {"blockhaus_c", "stadttor_c", "w_wernigerode_b", "w_paderborn_a", "w_erfurtgate_a", "u_beinhaus_b", "u_totenkapelle_b", "k_barrikade_b", "stadtmauer_a", "stadtmauer_b", "hof_d"}      # second load: slabs of ground, open or broken
 SKIP |= {"k_palisade_a", "k_katapult_a", "k_altar_a", "k_brunnen_a", "k_turmruine_a", "k_mantelwand_a"}      # good, but not used in the game yet
 TURN = {}
+HAND = {"stadthaus"}      # modelled by tools/build_houses.py
 # Share of the own saturation that stays, and warmth of dark surfaces (thatch).
 SAT = {"mauerturm": .7, "stadthaus_e": .6, "hof_c": .5, "w_schwerin": .7, "w_celle": .7, "u_knochenturm": .6, "stadthaus": .68, "stadtkirche": .8, "stadttor": .75, "rathaus": .6, "burg": .75, "huegelgrab": .55, "findling": .5, "grosssteingrab": .7}; WARM = {"hof": (1.2, 1.08, .9), "dorfkirche": (1.12, 1.04, .92), "rathaus": (1.2, 1.14, .84), "hallenhaus": (1.3, 1.17, .92), "salzhaus": (1.25, 1.14, .92), "scheune": (1.25, 1.14, .92), "blockhaus": (1.22, 1.1, .88), "fischerhuette": (1.2, 1.1, .92), "wassermuehle": (1.18, 1.08, .92), "hafenkran": (1.15, 1.06, .92), "fischerboot": (1.4, 1.2, 1.0), "kloster": (1.42, 1.27, 1.02), "huegelgrab": (1.0, 1.04, .86)}
 
@@ -49,7 +50,7 @@ def main(src):
     for f in sorted(glob.glob(os.path.join(src, "3d_obj_*_[a-z]_*.glb"))):
         m = re.match(r"3d_obj_(\w+)_([a-z])_\d+_\.glb$", os.path.basename(f)); more = re.match(r"(\w+)_([a-z])\d?$", m[1])      # hof_c_a = third look of "hof"
         m = [0, more[1], more[2]] if more else [0, m[1], m[2]]; key = m[1] + "_" + m[2]
-        if key in SKIP: continue
+        if key in SKIP or m[1] in HAND: continue
         p, uv, idx, img = load(f)
         t = np.radians(TURN.get(key, 0)); p = p @ np.array([[np.cos(t), 0, -np.sin(t)], [0, 1, 0], [np.sin(t), 0, np.cos(t)]])
         lo, hi = p.min(0), p.max(0); size = (hi - lo).max(); p = (p - [(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2]) / size
@@ -78,6 +79,12 @@ def main(src):
                     "tex": "data:image/jpeg;base64," + base64.b64encode(o.getvalue()).decode()})
         open(os.path.join(folder, key + ".js"), "w").write(f"window.HARMBRINGER_MODEL_IN({json.dumps(d)});\n")
         print(key, "tris", len(tris), "verts", len(V), "size", np.round((hi - lo) / size, 2))
+    write_list()
+
+
+def write_list():
+    """data/world_models.js: every model file with its hash and ground plan."""
+    folder = os.path.join(ROOT, "data", "models")
     out = {}
     for f in sorted(glob.glob(os.path.join(folder, "*.js"))):
         b = open(f, "rb").read(); m = re.match(r"(\w+)_([a-z])\.js$", os.path.basename(f)); out.setdefault(m[1], []).append([m[2], hashlib.sha1(b).hexdigest()[:8], *ground(b)])
