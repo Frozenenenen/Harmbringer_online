@@ -134,7 +134,7 @@ function onHover(ev) {
         extra += `<br>Weg: ${c} von ${cur.def.move} Bewegungspunkten`;
         if (b.state === 'stealth') {
           const path = Pathfinding.path(b.field, b.reach, t) || [t], pv = Stealth.preview(cur, path), loud = Stealth.loudness(cur, path.length - 1);
-          extra += `<br><span class="small">${loud ? (path.length - 1 <= Stealth.sneakSteps(cur) ? 'leise' : 'normal') + ` (Lautstärke ${loud})` : 'lautlos'}${STEALTH.cover[t.floor] ? ` · Deckung −${STEALTH.cover[t.floor]} Sicht` : ''}</span>`;
+          extra += `<br><span class="small">${loud ? (path.length - 1 <= Stealth.sneakSteps(cur) ? 'leise' : 'normal') + ` (Lautstärke ${String(loud).replace('.', ',')})` : 'lautlos'}${STEALTH.cover[t.floor] ? ` · Deckung −${STEALTH.cover[t.floor]} Sicht` : ''}</span>`;
           if (pv.text) extra += `<br><b style="color:${pv.level === 2 ? '#ff6a5a' : pv.level === 1 ? '#ffb040' : '#f0d870'}">${esc(pv.text)}</b>`;
         }
       }

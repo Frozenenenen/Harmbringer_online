@@ -184,7 +184,7 @@ const Base = {
       }).join('');
       return `<h3>${B.name} <span class="small">Stufe ${this.level(k)}</span></h3>${rows}`;
     }).join('');
-    return `<p class="small">Jede Frage hat zwei Antworten, nur eine gilt – sie bestimmt, wie eure Toten kämpfen. Forschen dauert Tage (eine Frage zur Zeit) und läuft weiter, während die Armee unterwegs ist. Umentscheiden kostet erneut. Starke Kampfvorteile haben oft einen Preis: Wer lauter wird oder mehr stinkt, findet Orte häufiger in Aufruhr. Eure Armee zurzeit: Lärm ${Arrival.army(c.army).noise.toFixed(1).replace('.', ',')}, Geruch ${Arrival.army(c.army).scent.toFixed(1).replace('.', ',')} je Untotem.</p>
+    return `<p class="small">Jede Frage hat zwei Antworten, nur eine gilt – sie bestimmt, wie eure Toten kämpfen. Forschen dauert Tage (eine Frage zur Zeit) und läuft weiter, während die Armee unterwegs ist. Umentscheiden kostet erneut. Starke Kampfvorteile haben oft einen Preis: Wer lauter wird oder mehr stinkt, findet Orte häufiger in Aufruhr. Eure Armee zurzeit: Lärm ${Arrival.army(c.army).noise.toFixed(1).replace('.', ',')}, Geruch ${Arrival.army(c.army).scent.toFixed(1).replace('.', ',')} je Untotem, beides × ${Arrival.army(c.army).crowd.toFixed(1).replace('.', ',')} durch die Größe (je Untotem +3 %).</p>
       ${ru ? `<div class="bBusy">Forschung läuft: <b>${esc(ru.name)}</b>, noch ${r.daysLeft} ${r.daysLeft === 1 ? 'Tag' : 'Tage'}.</div>` : ''}${groups}`;
   },
   lichHtml() {

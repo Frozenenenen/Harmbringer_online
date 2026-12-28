@@ -2365,13 +2365,13 @@ Nachts und morgens sind etwa 30–40 % der Gruppen Posten, am Tag die Hälfte. A
 | Sicht nah (bis halbe Sichtweite) | +100 | im Kegel, mit Sichtlinie; zählt auf jedem Schritt des Wegs |
 | Sicht fern | +60 | Sichtweite je Tageszeit; hohes Gras, Sumpf, Moor −2; Heide, Matsch, Friedhof −1; kleine Einheiten −1, große +1/+2, Geister −1 |
 | bleibt in Sicht (Rundenende) | +30 | |
-| Gehör | +40 | Radius = Gehör × Lautstärke ÷ 2. Lautstärke = Wert der Einheit, +1 ab 12 Kreaturen, **−2 beim Schleichen** (höchstens halbe Bewegung) |
-| Geruch (je Runde) | +30 | Radius = Geruch × Wind (1,5 mit, 0,5 gegen) × Geruchswert der Einheit ÷ 3 |
+| Gehör | +40 | Radius = Gehör × Lautstärke ÷ 2. Lautstärke = Wert der Einheit × Menge (je Kreatur im Stapel +3 %), **−2 beim Schleichen** (höchstens halbe Bewegung) |
+| Geruch (je Runde) | +30 | Radius = Geruch × Wind (1,5 mit, 0,5 gegen) × Geruchswert der Einheit × Menge ÷ 3 |
 | Tote gefunden | +60 | gefallene Verteidiger in Sicht; Ghule können sie fressen |
 | Kampflärm | +40 | im Umkreis von mindestens 3 Feldern |
 | Krachen (Tor, Mauer, lauter Zauber) | 100 | |
 
-**Ankunft (25.12.2026).** Ob ein Ort überrascht wird, hängt von der Armee ab (`ARRIVAL`, `Arrival` in `index.html`). Chance auf „In Aufruhr“ in Prozentpunkten: Lärm je Untotem × 11, Geruch × 4, +5 je Verdopplung über 10 Untote, Nacht −15, Morgen −8, Tag +12, Dorf −5, große Stadt +8, wachsame Fraktion +10, Bedrohung × 0,4. Höchstens 95 %. Der allererste Angriff ist immer eine Überraschung.
+**Ankunft (25.12.2026).** Ob ein Ort überrascht wird, hängt von der Armee ab (`ARRIVAL`, `Arrival` in `index.html`). Chance auf „In Aufruhr“ in Prozentpunkten: (Lärm je Untotem × 7,5 + Geruch × 2,75) × Menge, Nacht −15, Morgen −8, Tag +12, Dorf −5, große Stadt +8, wachsame Fraktion +10, Bedrohung × 0,4. Menge (Kevin, 28.12.2026) = 1 + 0,03 je Untotem, also × 1,3 bei 10 und × 1,9 bei 30; Geister zählen nicht mit. Höchstens 95 %. Der allererste Angriff ist immer eine Überraschung.
 
 | Zustand | Wann | Wirkung |
 |-|-|-|
@@ -2379,7 +2379,7 @@ Nachts und morgens sind etwa 30–40 % der Gruppen Posten, am Tag die Hälfte. A
 | In Aufruhr | Würfel nach obiger Chance | alle wach und alarmiert, kein Anschleichen, aber kein Schild und kein Vorsprung |
 | Gewarnt | Bedrohung ab 50 % oder Trupp unterwegs | alarmiert, dazu Schild und früher am Zug |
 
-Beispiel Startarmee gegen ein Dorf: nachts 17 %, tags 44 %. Schattenarmee nachts 0 %, laute Armee mit Kampf-Forschung tags 78 %. Die Ortsinfo zeigt die Chance vorher. Messung: `tools/test/arrival.js`.
+Beispiel Startarmee gegen ein Dorf: nachts 17 %, tags 44 %. Schattenarmee nachts 0 %, 50 Untote tags 65 %, laute Armee mit Kampf-Forschung und 50 Untoten schon nachts 83 %. Die Ortsinfo zeigt die Chance vorher. Messung: `tools/test/arrival.js`.
 
 **Forschung mit Preis (25.12.2026).** Starke Kampfantworten haben einen Nachteil (`price` in `upgrades`), meist Lautstärke oder Geruch. Der Nutzen überwiegt; wer frontal angreift, dem ist der Lärm egal.
 

@@ -15,17 +15,19 @@ const BATTLE_HOURS_PER_ROUND = 2;       // 3 rounds = 6 hours = one time of day
 const DIR_NAMES = ['Norden', 'Nordosten', 'Südosten', 'Süden', 'Südwesten', 'Nordwesten'];   // vectorToDirection: 0 = north, clockwise
 // How conspicuous is the marching army? Its noise, smell and size, the time of day, the place and the
 // threat give the chance that a place is already in uproar when the dead arrive (percent points).
-const ARRIVAL = { base: 0, perNoise: 11, perScent: 4, perDoubling: 5, sizeFrom: 10, time: { NIGHT: -15, MORNING: -8, DAY: 12, EVENING: 0 },
+// Noise and smell grow with the crowd (Kevin, 28.12.2026): 3 % more for every creature, so x 1.3 with 10 and x 1.9 with 30.
+const CROWD = { per: 0.03 }, crowdFactor = n => 1 + CROWD.per * n;
+const ARRIVAL = { base: 0, perNoise: 7.5, perScent: 2.75, time: { NIGHT: -15, MORNING: -8, DAY: 12, EVENING: 0 },
   village: -5, town: 8, watchDoctrine: 10, threat: 0.4, max: 95 };
 const Arrival = {
-  // Mean noise and smell per creature incl. research, skills, artifacts and auras.
+  // Mean noise and smell per creature (times `crowd`, which counts everybody but ghosts) incl. research, skills, artifacts and auras.
   army(list) {
-    const fx = Campaign.effects(); let noise = 0, scent = 0, n = 0; const auras = new Set();
+    const fx = Campaign.effects(); let noise = 0, scent = 0, n = 0, bodies = 0; const auras = new Set();
     let fn = fx.noise || 0, fs = fx.scentPct || 0;
     for (const a of list) { const d = DATA.units[a.type]; if (d && d.aura && AURAS[d.aura] && !auras.has(d.aura)) { auras.add(d.aura); fn += AURAS[d.aura].fx.noise || 0; fs += AURAS[d.aura].fx.scentPct || 0; } }
     for (const a of list) { const d = DATA.units[a.type]; if (!d) continue; const m = Upgrades.mods(a.type); n++;
-      if (!d.spectral) { noise += Math.max(0, (d.noise || 0) + m.noise + fn); scent += Math.max(0, (d.scent || 0) + m.scent) * Math.max(0, 1 + fs); } }
-    return { noise: n ? noise / n : 0, scent: n ? scent / n : 0, n };
+      if (!d.spectral) { bodies++; noise += Math.max(0, (d.noise || 0) + m.noise + fn); scent += Math.max(0, (d.scent || 0) + m.scent) * Math.max(0, 1 + fs); } }
+    return { noise: n ? noise / n : 0, scent: n ? scent / n : 0, n, bodies, crowd: crowdFactor(bodies) };
   },
   warned(node) { const c = game.campaign; return (c.threat[node.faction] || 0) >= 50 || Raids.list().some(r => r.faction === node.faction); },
   odds(node, list, hour = Campaign.hour()) {
@@ -33,7 +35,7 @@ const Arrival = {
     const a = this.army(list), A = ARRIVAL, T = TIMES[Campaign.timeIndex(hour)], D = Doctrine.of(node.faction), parts = [];
     const add = (t, v) => { v = Math.round(v); if (v) parts.push([t, v]); };
     add('Lärm der Armee', A.perNoise * a.noise); add('Geruch der Armee', A.perScent * a.scent);
-    add(`Größe (${a.n} Untote)`, A.perDoubling * Math.max(0, Math.log2(Math.max(1, a.n) / A.sizeFrom)));
+    add(`Größe (${a.bodies} Untote, Lärm und Geruch × ${a.crowd.toFixed(1).replace('.', ',')})`, (A.perNoise * a.noise + A.perScent * a.scent) * (a.crowd - 1));
     add(T.name, A.time[T.key]); add(node.type === 'VILLAGE' ? 'Dorf ohne Wachen' : 'Stadt mit Wachen', node.type === 'VILLAGE' ? A.village : (node.size || 16) >= 32 ? A.town : 0);
     add('Wachsame Fraktion', D && D.watch && (D.watch.posts || D.watch.awake) ? A.watchDoctrine : 0); add('Bedrohung', A.threat * (game.campaign.threat[node.faction] || 0));
     return { pct: Math.max(0, Math.min(A.max, A.base + parts.reduce((x, p) => x + p[1], 0))), parts, army: a };

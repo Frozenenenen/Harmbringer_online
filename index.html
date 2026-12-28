@@ -381,7 +381,7 @@
 <!-- ?v=… forces browsers (GitHub Pages caches 10 min) to load data that matches this index.html.
      tools/make_version.py sets it from the content of each file. -->
 <script src="data/heightmap.js?v=deba3fbd"></script>
-<script src="data/world_data.js?v=9d605a98"></script>
+<script src="data/world_data.js?v=84f16f71"></script>
 <script src="data/era_1471.js?v=1d1a69cc"></script>
 <script src="data/world_objects.js?v=aa62d8ee"></script>
 <script src="data/world_models.js?v=85ba4acc"></script>
@@ -610,7 +610,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 274, "date": "2026-12-28", "changes": [{"date": "28.12. 14:27", "text": "Sichtweite waechst mit dem Zoom: Orte bleiben sichtbar, Nebel des Krieges doppelt so weit mit Horizont; Kopfweide und Rinde verbessert"}, {"date": "28.12. 12:23", "text": "37 Wahrzeichen neu gebaut, Paderborn und Wernigerode dazu, Baeume halten Abstand zu Haeusern"}, {"date": "28.12. 12:15", "text": "Landschaft in 3D: Baeume, Straeucher, Tiere und Kleinkram als Modelle statt Pappe"}, {"date": "28.12. 12:00", "text": "Sockel gegen Luecken am Hang, Huegelgrab, Steinkreis, Grosssteingrab und Ruinen neu gebaut"}, {"date": "28.12. 11:50", "text": "Kirchen, Kloester, Rathaeuser und Burgen neu gebaut"}, {"date": "28.12. 11:45", "text": "Hoefe, Katen, Scheunen, Muehlen und Werkstaetten neu gebaut"}, {"date": "28.12. 11:37", "text": "Stadtmauer, Mauertuerme und Stadttor neu gebaut, Mauer folgt dem Hang"}, {"date": "28.12. 11:24", "text": "Stadthaeuser neu gebaut: klare Formen, Fachwerk und Backstein fuer 1371, ein Zehntel der Dreiecke"}, {"date": "28.12. 01:27", "text": "Keine Schwierigkeitsstufen mehr (Schwer ist Standard), Besatzungen ruesten nach Bedrohung auf"}, {"date": "27.12. 23:47", "text": "Lebende ruesten mit jeder Eroberung auf, Hinterhalte passen zur Armee, Heimsuchungen und Ruhm"}, {"date": "27.12. 23:31", "text": "Balance 1471: Lebende staerker je Vermaechtnis, Orden jagt haeufiger, Automatik bricht Tore, Bot kennt 1471"}, {"date": "27.12. 22:25", "text": "1471: alle Ortsbilder eingebaut"}]};
+const BUILD = {"version": 275, "date": "2026-12-28", "changes": [{"date": "28.12. 14:51", "text": "Mehr Untote sind lauter und stinken mehr (3 Prozent je Kreatur), Rudeltrieb kostet 3 Lautstaerke"}, {"date": "28.12. 14:29", "text": "Sichtweite waechst mit dem Zoom: Orte bleiben sichtbar, Nebel des Krieges doppelt so weit mit Horizont; Kopfweide und Rinde verbessert"}, {"date": "28.12. 12:23", "text": "37 Wahrzeichen neu gebaut, Paderborn und Wernigerode dazu, Baeume halten Abstand zu Haeusern"}, {"date": "28.12. 12:15", "text": "Landschaft in 3D: Baeume, Straeucher, Tiere und Kleinkram als Modelle statt Pappe"}, {"date": "28.12. 12:00", "text": "Sockel gegen Luecken am Hang, Huegelgrab, Steinkreis, Grosssteingrab und Ruinen neu gebaut"}, {"date": "28.12. 11:50", "text": "Kirchen, Kloester, Rathaeuser und Burgen neu gebaut"}, {"date": "28.12. 11:45", "text": "Hoefe, Katen, Scheunen, Muehlen und Werkstaetten neu gebaut"}, {"date": "28.12. 11:37", "text": "Stadtmauer, Mauertuerme und Stadttor neu gebaut, Mauer folgt dem Hang"}, {"date": "28.12. 11:24", "text": "Stadthaeuser neu gebaut: klare Formen, Fachwerk und Backstein fuer 1371, ein Zehntel der Dreiecke"}, {"date": "28.12. 01:27", "text": "Keine Schwierigkeitsstufen mehr (Schwer ist Standard), Besatzungen ruesten nach Bedrohung auf"}, {"date": "27.12. 23:47", "text": "Lebende ruesten mit jeder Eroberung auf, Hinterhalte passen zur Armee, Heimsuchungen und Ruhm"}, {"date": "27.12. 23:31", "text": "Balance 1471: Lebende staerker je Vermaechtnis, Orden jagt haeufiger, Automatik bricht Tore, Bot kennt 1471"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -2981,7 +2981,7 @@ const Base = {
       }).join('');
       return `<h3>${B.name} <span class="small">Stufe ${this.level(k)}</span></h3>${rows}`;
     }).join('');
-    return `<p class="small">Jede Frage hat zwei Antworten, nur eine gilt – sie bestimmt, wie eure Toten kämpfen. Forschen dauert Tage (eine Frage zur Zeit) und läuft weiter, während die Armee unterwegs ist. Umentscheiden kostet erneut. Starke Kampfvorteile haben oft einen Preis: Wer lauter wird oder mehr stinkt, findet Orte häufiger in Aufruhr. Eure Armee zurzeit: Lärm ${Arrival.army(c.army).noise.toFixed(1).replace('.', ',')}, Geruch ${Arrival.army(c.army).scent.toFixed(1).replace('.', ',')} je Untotem.</p>
+    return `<p class="small">Jede Frage hat zwei Antworten, nur eine gilt – sie bestimmt, wie eure Toten kämpfen. Forschen dauert Tage (eine Frage zur Zeit) und läuft weiter, während die Armee unterwegs ist. Umentscheiden kostet erneut. Starke Kampfvorteile haben oft einen Preis: Wer lauter wird oder mehr stinkt, findet Orte häufiger in Aufruhr. Eure Armee zurzeit: Lärm ${Arrival.army(c.army).noise.toFixed(1).replace('.', ',')}, Geruch ${Arrival.army(c.army).scent.toFixed(1).replace('.', ',')} je Untotem, beides × ${Arrival.army(c.army).crowd.toFixed(1).replace('.', ',')} durch die Größe (je Untotem +3 %).</p>
       ${ru ? `<div class="bBusy">Forschung läuft: <b>${esc(ru.name)}</b>, noch ${r.daysLeft} ${r.daysLeft === 1 ? 'Tag' : 'Tage'}.</div>` : ''}${groups}`;
   },
   lichHtml() {
@@ -5944,8 +5944,8 @@ function removeWithLabels(obj) {
 // =============================================================================
 // Stealth 2.0: awareness instead of a switch.
 // Every defender has an awareness value 0..100 (`aw`). Stimuli raise it: seeing an undead
-// (cone, range, line of sight, cover of the ground, size), hearing a move (unit noise, big
-// stacks, sneaking = half movement), smelling the dead (unit scent, wind, once per round),
+// (cone, range, line of sight, cover of the ground, size), hearing a move (unit noise, size
+// of the stack, sneaking = half movement), smelling the dead (unit scent, size of the stack, wind, once per round),
 // finding a body, fighting nearby. 50 = suspicious (walks to the stimulus), 100 = alarmed.
 // Quiet rounds let it sink again. Guards have a role: post (awake, looks outward), patrol
 // (walks a ring), rest (asleep at night: blind, hears and smells half as far).
@@ -5954,7 +5954,7 @@ const STEALTH = {
   suspicious: 50, alarmed: 100, decay: 20,
   sightNear: 100, sightFar: 60, linger: 30, hear: 40, smell: 30, corpse: 60, fight: 40, lure: 60,
   cover: { GRASS_TALL: 2, SWAMP: 2, BOG: 2, HEATHER: 1, MUD: 1, GRAVEYARD_GROUND: 1 },
-  bigStack: 12, sneakNoise: -2, sleepSense: 0.5, noiseDiv: 2, scentDiv: 3, fogSight: 1,
+  sneakNoise: -2, sleepSense: 0.5, noiseDiv: 2, scentDiv: 3, fogSight: 1,
   fightRadius: 3, shoutMin: 3, bellReach: 10, silentLoot: 0.25, bellThreat: 10, flankHours: 1
 };
 // Unit vector of a hex direction (0 = north, clockwise), matching vectorToDirection.
@@ -5990,12 +5990,13 @@ const Stealth = {
   sneakSteps(u) { return Math.ceil(moveOf(u) / 2) + (this.fx().sneakMove || 0); },
   loudness(u, steps) {
     if (!steps) return 0;
-    return Math.max(0, (u.def.noise || 0) + (stackCount(u) >= STEALTH.bigStack ? 1 : 0) + (steps <= this.sneakSteps(u) ? STEALTH.sneakNoise : 0) + (this.fx().noise || 0));
+    const v = (u.def.noise || 0) * crowdFactor(stackCount(u)) + (steps <= this.sneakSteps(u) ? STEALTH.sneakNoise : 0) + (this.fx().noise || 0);
+    return Math.max(0, Math.round(v * 10) / 10);
   },
   hearRange(e, u, steps) { return e.def.hear * Alarm.sense(e) * (e.asleep ? STEALTH.sleepSense : 1) * this.loudness(u, steps) / STEALTH.noiseDiv; },
   smellRange(e, u) {
     if (u.def.spectral || !u.def.scent) return 0;
-    return Weather.smellOf(game.battle, e, u) * Alarm.sense(e) * (e.asleep ? STEALTH.sleepSense : 1) * u.def.scent / STEALTH.scentDiv * (1 + (this.fx().scentPct || 0));
+    return Weather.smellOf(game.battle, e, u) * Alarm.sense(e) * (e.asleep ? STEALTH.sleepSense : 1) * u.def.scent * crowdFactor(stackCount(u)) / STEALTH.scentDiv * (1 + (this.fx().scentPct || 0));
   },
   // What guard `e` gains from unit `u` walking `path` (tiles, last one = where it ends). A path of
   // one tile is "stands there". Sight counts on every step, hearing where the move ends.
@@ -6055,17 +6056,19 @@ const BATTLE_HOURS_PER_ROUND = 2;       // 3 rounds = 6 hours = one time of day
 const DIR_NAMES = ['Norden', 'Nordosten', 'Südosten', 'Süden', 'Südwesten', 'Nordwesten'];   // vectorToDirection: 0 = north, clockwise
 // How conspicuous is the marching army? Its noise, smell and size, the time of day, the place and the
 // threat give the chance that a place is already in uproar when the dead arrive (percent points).
-const ARRIVAL = { base: 0, perNoise: 11, perScent: 4, perDoubling: 5, sizeFrom: 10, time: { NIGHT: -15, MORNING: -8, DAY: 12, EVENING: 0 },
+// Noise and smell grow with the crowd (Kevin, 28.12.2026): 3 % more for every creature, so x 1.3 with 10 and x 1.9 with 30.
+const CROWD = { per: 0.03 }, crowdFactor = n => 1 + CROWD.per * n;
+const ARRIVAL = { base: 0, perNoise: 7.5, perScent: 2.75, time: { NIGHT: -15, MORNING: -8, DAY: 12, EVENING: 0 },
   village: -5, town: 8, watchDoctrine: 10, threat: 0.4, max: 95 };
 const Arrival = {
-  // Mean noise and smell per creature incl. research, skills, artifacts and auras.
+  // Mean noise and smell per creature (times `crowd`, which counts everybody but ghosts) incl. research, skills, artifacts and auras.
   army(list) {
-    const fx = Campaign.effects(); let noise = 0, scent = 0, n = 0; const auras = new Set();
+    const fx = Campaign.effects(); let noise = 0, scent = 0, n = 0, bodies = 0; const auras = new Set();
     let fn = fx.noise || 0, fs = fx.scentPct || 0;
     for (const a of list) { const d = DATA.units[a.type]; if (d && d.aura && AURAS[d.aura] && !auras.has(d.aura)) { auras.add(d.aura); fn += AURAS[d.aura].fx.noise || 0; fs += AURAS[d.aura].fx.scentPct || 0; } }
     for (const a of list) { const d = DATA.units[a.type]; if (!d) continue; const m = Upgrades.mods(a.type); n++;
-      if (!d.spectral) { noise += Math.max(0, (d.noise || 0) + m.noise + fn); scent += Math.max(0, (d.scent || 0) + m.scent) * Math.max(0, 1 + fs); } }
-    return { noise: n ? noise / n : 0, scent: n ? scent / n : 0, n };
+      if (!d.spectral) { bodies++; noise += Math.max(0, (d.noise || 0) + m.noise + fn); scent += Math.max(0, (d.scent || 0) + m.scent) * Math.max(0, 1 + fs); } }
+    return { noise: n ? noise / n : 0, scent: n ? scent / n : 0, n, bodies, crowd: crowdFactor(bodies) };
   },
   warned(node) { const c = game.campaign; return (c.threat[node.faction] || 0) >= 50 || Raids.list().some(r => r.faction === node.faction); },
   odds(node, list, hour = Campaign.hour()) {
@@ -6073,7 +6076,7 @@ const Arrival = {
     const a = this.army(list), A = ARRIVAL, T = TIMES[Campaign.timeIndex(hour)], D = Doctrine.of(node.faction), parts = [];
     const add = (t, v) => { v = Math.round(v); if (v) parts.push([t, v]); };
     add('Lärm der Armee', A.perNoise * a.noise); add('Geruch der Armee', A.perScent * a.scent);
-    add(`Größe (${a.n} Untote)`, A.perDoubling * Math.max(0, Math.log2(Math.max(1, a.n) / A.sizeFrom)));
+    add(`Größe (${a.bodies} Untote, Lärm und Geruch × ${a.crowd.toFixed(1).replace('.', ',')})`, (A.perNoise * a.noise + A.perScent * a.scent) * (a.crowd - 1));
     add(T.name, A.time[T.key]); add(node.type === 'VILLAGE' ? 'Dorf ohne Wachen' : 'Stadt mit Wachen', node.type === 'VILLAGE' ? A.village : (node.size || 16) >= 32 ? A.town : 0);
     add('Wachsame Fraktion', D && D.watch && (D.watch.posts || D.watch.awake) ? A.watchDoctrine : 0); add('Bedrohung', A.threat * (game.campaign.threat[node.faction] || 0));
     return { pct: Math.max(0, Math.min(A.max, A.base + parts.reduce((x, p) => x + p[1], 0))), parts, army: a };
@@ -9140,7 +9143,7 @@ Object.assign(UI, {
       <div class="ucStats">${st(Art.stat('schaden', '⚔'), d.damage + (n > 1 ? ` ×${n}` : ''), `Schaden ${d.damage}${n > 1 ? ` × ${n} = ${d.damage * n}` : ''}, ${POWER_NAMES[d.power]}`)}${st(d.range > 1 ? Art.stat('reichweite', '➶') : Art.stat('nahkampf', '✊'), d.range, 'Reichweite')}${st(Art.stat('bewegung', '👣'), d.move, 'Bewegung')}${st(Art.stat('initiative', '⚡'), d.initiative, 'Initiative')}
         ${st(Art.stat('ruestung', '🛡'), DEFENSE_NAMES[d.defense], 'Rüstung')}${d.magicResist ? st(Art.stat('magieresistenz', '✧'), d.magicResist, 'Magieresistenz (5 % je Punkt)') : ''}${d.soulShield ? st(Art.stat('seelenschild', '⛨'), `${u.shield ?? d.soulShield}/${d.soulShield * u.startCount}`, 'Seelenschild') : ''}</div>
       <div class="ucRow more"><span>Sinne</span> ${Art.stat('auge', '👁')} ${d.sight} · ${Art.stat('ohr', '👂')} ${d.hear} · ${Art.stat('nase', '👃')} ${d.smell}${flags ? ' · ' + flags : ''}</div>
-      ${u.side === 'player' && b.arrival === 'SURPRISE' && b.state === 'stealth' ? `<div class="ucRow more"><span>Schleichen</span> Lautstärke ${Stealth.loudness(u, 99)} (leise bis ${Stealth.sneakSteps(u)} Felder: ${Stealth.loudness(u, 1)}) · Geruch ${d.spectral ? 0 : d.scent}</div>` : ''}
+      ${u.side === 'player' && b.arrival === 'SURPRISE' && b.state === 'stealth' ? `<div class="ucRow more"><span>Schleichen</span> Lautstärke ${String(Stealth.loudness(u, 99)).replace('.', ',')} (leise bis ${Stealth.sneakSteps(u)} Felder: ${String(Stealth.loudness(u, 1)).replace('.', ',')}) · Geruch ${d.spectral ? 0 : (d.scent * crowdFactor(stackCount(u))).toFixed(1).replace('.', ',')}</div>` : ''}
       ${traitHtml(d) ? `<div class="ucRow"><span>Merkmale</span> ${traitHtml(d)}</div>` : ''}
       ${isLeaderUnit(u) ? `<div class="ucRow more"><span>Anführer</span> nimmt ${Math.round(LEADER_GUARD * 100)} % weniger Schaden (Leibwache)</div>` : ''}
       ${Abilities.statusHtml(u) ? `<div class="ucRow"><span>Zustand</span> ${Abilities.statusHtml(u)}</div>` : ''}
@@ -9286,7 +9289,7 @@ function onHover(ev) {
         extra += `<br>Weg: ${c} von ${cur.def.move} Bewegungspunkten`;
         if (b.state === 'stealth') {
           const path = Pathfinding.path(b.field, b.reach, t) || [t], pv = Stealth.preview(cur, path), loud = Stealth.loudness(cur, path.length - 1);
-          extra += `<br><span class="small">${loud ? (path.length - 1 <= Stealth.sneakSteps(cur) ? 'leise' : 'normal') + ` (Lautstärke ${loud})` : 'lautlos'}${STEALTH.cover[t.floor] ? ` · Deckung −${STEALTH.cover[t.floor]} Sicht` : ''}</span>`;
+          extra += `<br><span class="small">${loud ? (path.length - 1 <= Stealth.sneakSteps(cur) ? 'leise' : 'normal') + ` (Lautstärke ${String(loud).replace('.', ',')})` : 'lautlos'}${STEALTH.cover[t.floor] ? ` · Deckung −${STEALTH.cover[t.floor]} Sicht` : ''}</span>`;
           if (pv.text) extra += `<br><b style="color:${pv.level === 2 ? '#ff6a5a' : pv.level === 1 ? '#ffb040' : '#f0d870'}">${esc(pv.text)}</b>`;
         }
       }

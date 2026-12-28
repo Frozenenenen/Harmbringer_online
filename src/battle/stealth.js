@@ -1,8 +1,8 @@
 // =============================================================================
 // Stealth 2.0: awareness instead of a switch.
 // Every defender has an awareness value 0..100 (`aw`). Stimuli raise it: seeing an undead
-// (cone, range, line of sight, cover of the ground, size), hearing a move (unit noise, big
-// stacks, sneaking = half movement), smelling the dead (unit scent, wind, once per round),
+// (cone, range, line of sight, cover of the ground, size), hearing a move (unit noise, size
+// of the stack, sneaking = half movement), smelling the dead (unit scent, size of the stack, wind, once per round),
 // finding a body, fighting nearby. 50 = suspicious (walks to the stimulus), 100 = alarmed.
 // Quiet rounds let it sink again. Guards have a role: post (awake, looks outward), patrol
 // (walks a ring), rest (asleep at night: blind, hears and smells half as far).
@@ -11,7 +11,7 @@ const STEALTH = {
   suspicious: 50, alarmed: 100, decay: 20,
   sightNear: 100, sightFar: 60, linger: 30, hear: 40, smell: 30, corpse: 60, fight: 40, lure: 60,
   cover: { GRASS_TALL: 2, SWAMP: 2, BOG: 2, HEATHER: 1, MUD: 1, GRAVEYARD_GROUND: 1 },
-  bigStack: 12, sneakNoise: -2, sleepSense: 0.5, noiseDiv: 2, scentDiv: 3, fogSight: 1,
+  sneakNoise: -2, sleepSense: 0.5, noiseDiv: 2, scentDiv: 3, fogSight: 1,
   fightRadius: 3, shoutMin: 3, bellReach: 10, silentLoot: 0.25, bellThreat: 10, flankHours: 1
 };
 // Unit vector of a hex direction (0 = north, clockwise), matching vectorToDirection.
@@ -47,12 +47,13 @@ const Stealth = {
   sneakSteps(u) { return Math.ceil(moveOf(u) / 2) + (this.fx().sneakMove || 0); },
   loudness(u, steps) {
     if (!steps) return 0;
-    return Math.max(0, (u.def.noise || 0) + (stackCount(u) >= STEALTH.bigStack ? 1 : 0) + (steps <= this.sneakSteps(u) ? STEALTH.sneakNoise : 0) + (this.fx().noise || 0));
+    const v = (u.def.noise || 0) * crowdFactor(stackCount(u)) + (steps <= this.sneakSteps(u) ? STEALTH.sneakNoise : 0) + (this.fx().noise || 0);
+    return Math.max(0, Math.round(v * 10) / 10);
   },
   hearRange(e, u, steps) { return e.def.hear * Alarm.sense(e) * (e.asleep ? STEALTH.sleepSense : 1) * this.loudness(u, steps) / STEALTH.noiseDiv; },
   smellRange(e, u) {
     if (u.def.spectral || !u.def.scent) return 0;
-    return Weather.smellOf(game.battle, e, u) * Alarm.sense(e) * (e.asleep ? STEALTH.sleepSense : 1) * u.def.scent / STEALTH.scentDiv * (1 + (this.fx().scentPct || 0));
+    return Weather.smellOf(game.battle, e, u) * Alarm.sense(e) * (e.asleep ? STEALTH.sleepSense : 1) * u.def.scent * crowdFactor(stackCount(u)) / STEALTH.scentDiv * (1 + (this.fx().scentPct || 0));
   },
   // What guard `e` gains from unit `u` walking `path` (tiles, last one = where it ends). A path of
   // one tile is "stands there". Sight counts on every step, hearing where the move ends.
