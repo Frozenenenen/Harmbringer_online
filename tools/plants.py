@@ -91,8 +91,12 @@ def willow(seed, H, R, pollard=False):
             for t in np.linspace(.03, 1, 22): s.leaf(i, x + b * t, y - L * t, -np.pi / 2 + g.choice([-1, 1]) * g.uniform(.25, .8), .085, .022, np.array(WILLOW) * g.uniform(.75, 1.15), "oval")
     s.bark((120, 106, 84)); p = Plant(s)
     if pollard:
-        p.tube([(0, 0, -.8), (0, 0, .2), (.1, 0, H * .42), (.1, 0, H * .52)], [.50, .42, .36, .52], 8, True); g = p.g
-        for k in range(16): a = k * 2.4; d = np.array([np.cos(a), np.sin(a), 0]); e = g.uniform(.35, .95); q = d * e * R + [0, 0, H * .46 * (1.25 - .35 * e)]; p.tube([(.1, 0, H * .5), tuple(np.array([.1, 0, H * .5]) + q)], [.05, .015], 3); w = np.array([-d[1], d[0], 0]) * .55; p.card(np.array([.1, 0, H * .53]) + q * .62, w, -q * .5, k % 4, [d * .9 + [0, 0, .4]] * 2 + [d * .4 + [0, 0, .3]] * 2)
+        # Pollard: short thick trunk, knobbly round head from years of cutting, rods all around it.
+        g = p.g; z = H * .40; head = np.array([.12, 0, z + .28]); p.tube([(0, 0, -.8), (0, 0, .15), (.05, 0, z * .5), (.10, 0, z - .15), (.12, 0, z + .12), (.12, 0, z + .42), (.12, 0, z + .66), (.12, 0, z + .74)], [.74, .60, .47, .50, .70, .68, .38, .02], 9)
+        for k in range(7): a = k * .9 + g.uniform(0, .4); d = np.array([np.cos(a), np.sin(a), g.uniform(-.1, .5)]); q = head + d * .50; p.tube([tuple(q - d * .25), tuple(q + d * .10), tuple(q + d * .26), tuple(q + d * .30)], [.24, .27, .17, .01], 6)
+        for k in range(22):
+            a = k * 2.4; e = np.sqrt((k + .5) / 22); d = np.array([np.cos(a), np.sin(a), 0]); b = head + d * .58 * e + [0, 0, .42 * np.sqrt(1 - e * e * .9)]; t = b + (d * (.25 + 1.15 * e) + [0, 0, 1.55 - .75 * e]) / 1.75 * H * .44 * g.uniform(.85, 1.12); u = t - b; p.tube([tuple(b - u * .05), tuple(b + u * .5)], [.045, .015], 3)
+            w = np.array([-d[1], d[0], 0]) * .55; p.card(b + u * .56, w, -u * .5, k % 4, [d * .9 + [0, 0, .4]] * 2 + [d * .4 + [0, 0, .3]] * 2)
         return p
     p.tube([(0, 0, -1), (0, 0, .3), (.2, 0, H * .35), (.3, 0, H * .7)], [.52, .42, .34, .12], 7); B = [((0, 0, H * .74), (R * .66, R * .66, H * .20))] + [((np.cos(a) * R * .58, np.sin(a) * R * .58, H * .58), (R * .42, R * .42, H * .22)) for a in np.arange(0, 6.2, 1.05)]; limbs(p, (.2, 0, H * .36), [b[0] for b in B[1:]], .17); p.crown(B, 74, 1.45, range(4), (0, 0, H * .42), hang=True); return p
 

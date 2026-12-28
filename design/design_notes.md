@@ -2486,15 +2486,16 @@ Alte Spielstände behalten ihre gekauften Verbesserungen (das sind jeweils die A
 
 ### Nebel des Krieges auf der Weltkarte (umgesetzt 15.11.2026)
 
-Jedes Feld der Weltkarte ist in einem von drei Zuständen:
+Jedes Feld der Weltkarte ist in einem von vier Zuständen:
 
 | Zustand | Aussehen | Was man weiß |
 |-|-|-|
 | Nie gesehen | dunkler Schleier, auf der Minimap schwarz | nichts: kein Gelände, keine Orte, keine Bäume und Häuser |
+| Horizont (bis zum Doppelten der Sicht) | sehr dunkel | das nackte Land mit Wäldern und Feldern; Orte bleiben unbekannt |
 | Erkundet, außer Sicht | blass und abgedunkelt | Gelände und Orte (Name, Fraktion, Typ) bleiben bekannt; Besatzung und Gefahr nicht („Außer Sicht“), Trupps der Lebenden sind nicht zu sehen |
 | In Sicht | normal | alles |
 
-**Sicht** haben die Armee des Lichs (auch unterwegs auf der Straße), Expeditionen, das Hügelgrab und jeder eroberte Ort, jeweils 165 Felder weit (`REVEAL_DISTANCE`). Leichenhunde in der Armee sehen 40 Felder weiter, Geister und Totenlichter 60 – das gab es schon, jetzt sieht man es. Wird ein Ort zurückerobert, bleibt sein Umland erkundet, ist aber nicht mehr in Sicht.
+**Sicht** haben die Armee des Lichs (auch unterwegs auf der Straße), Expeditionen, das Hügelgrab und jeder eroberte Ort, jeweils 330 Felder weit (`REVEAL_DISTANCE`; seit 28.12.2026 doppelt so weit, passend zur größeren Zoomstufe). Leichenhunde in der Armee sehen 40 Felder weiter, Geister und Totenlichter 60 – das gab es schon, jetzt sieht man es. Wird ein Ort zurückerobert, bleibt sein Umland erkundet, ist aber nicht mehr in Sicht.
 
 **Erkundetes bleibt:** Das gesehene Land wird als Liste von Kreisen im Spielstand gehalten (`c.explored`, Einträge `[q, r, Radius]`; ein neuer Eintrag etwa alle 24 Felder Weg). Alte Spielstände beginnen mit dem, was Hügelgrab, eroberte Orte und Armee jetzt sehen.
 

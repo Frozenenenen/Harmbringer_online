@@ -52,7 +52,8 @@ class Sheet:
             if tips and g.uniform() < tips[2]: t = np.array(tips[0][g.integers(len(tips[0]))], float) * g.uniform(.85, 1.1); self.leaf(i, *(P[-1] - (P[-1] - P[2]) * .4), np.arctan2(*(P[-1] - P[2])[::-1]), tips[1][0], tips[1][1], t, "round")
 
     def bark(self, color, dark=.55, birch=False, rings=(150, 118, 82)):
-        g = self.rng; x0 = S * SS - self.bw; h, w = S * SS, self.bw; c = np.array(color, np.float32); n = cv2.resize(g.normal(0, 1, (18, 26)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC); f = cv2.resize(g.normal(0, 1, (60, 60)).astype(np.float32), (w, h)); k = 1 + .13 * n + .07 * f; k[np.abs(n) < .14] *= dark; a = c * k[..., None]
+        g = self.rng; x0 = S * SS - self.bw; h, w = S * SS, self.bw; c = np.array(color, np.float32); n = cv2.resize(g.normal(0, 1, (9, 30)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC); f = cv2.resize(g.normal(0, 1, (60, 60)).astype(np.float32), (w, h)); k = (1 + .11 * n + .07 * f) * (1 - (1 - dark) * .75 * np.clip((-n - .55) / .5, 0, 1))      # long cracks between ridges
+        k = k.astype(np.float32); a = c * k[..., None]
         if birch:
             for _ in range(70): X, Y = g.integers(w), g.integers(h); cv2.ellipse(a, (int(X), int(Y)), (int(g.uniform(.05, .22) * w), int(g.uniform(.003, .010) * h)), 0, 0, 360, (52., 48., 44.), -1)
         t = int(self.bw); yy, xx = np.mgrid[0:t, 0:t]; d = np.hypot(xx - t / 2, yy - t / 2) / t * 2; a[-t:] = np.array(rings, np.float32) * (1 + .12 * np.sin(d * 38))[..., None] * np.where(d > .9, .5, 1)[..., None]; self.a[:, x0:, :3] = a; self.a[:, x0:, 3] = 255; self.top = 1 - self.bw / h      # the lowest square shows the rings of a cut

@@ -142,7 +142,7 @@ const Settlements = {
   },
   // List of everything that stands in the places; select() then shows near places as models and far ones as pictures.
   drawSprites(dead) {
-    const v = game.view, w = game.world; if (!v.houses) { v.houses = WorldSprites.field(v.worldRoot, 6000, v.light); v.houses.shade.visible = false; v.houseShade = WorldSprites.field(v.worldRoot, 6000, v.light); v.houseShade.mesh.visible = false; }
+    const v = game.view, w = game.world; if (!v.houses) { v.houses = WorldSprites.field(v.worldRoot, 6000, v.light, true); v.houses.shade.visible = false; v.houseShade = WorldSprites.field(v.worldRoot, 6000, v.light, true); v.houseShade.mesh.visible = false; }
     const S = v.houseShade.data; let n = 0;
     this.items = DATA.nodes.map(node => {
       const c = hexToWorld(node.q, node.r), gone = dead.has(node.id), list = [];
@@ -163,7 +163,7 @@ const Settlements = {
         const layer = WorldSprites.layer(o.far || kind, o.look), model = WorldModels.pick(kind, o.look); if (layer < 0 && !model) return;
         const y = Math.max(w.groundAt(c.x + x, c.z + z), HEX.waterLevel), K = OBJECT_KINDS[kind]; let size = kind === o.kind ? o.size : this.sizeOf(kind) * o.k;
         if (kind !== o.kind && o.box && model) { const n2 = swap(kind, size * 1.3); size = n2.s; yaw += n2.turn; }
-        list.push({ model, layer, sink: SINK[kind] || 0, ...this.lean(kind, c.x + x, c.z + z, yaw), fit: this.MODEL_SCALE[kind] || 1, x: c.x + x, y, z: c.z + z, size, yaw, shade: gone ? 0.6 : 1, flip: h < 0.5 && !['stadtkirche', 'dorfkirche'].includes(kind) ? 1 : 0 });
+        list.push({ loose: LOOSE.has(kind), model, layer, sink: SINK[kind] || 0, ...this.lean(kind, c.x + x, c.z + z, yaw), fit: this.MODEL_SCALE[kind] || 1, x: c.x + x, y, z: c.z + z, size, yaw, shade: gone ? 0.6 : 1, flip: h < 0.5 && !['stadtkirche', 'dorfkirche'].includes(kind) ? 1 : 0 });
         if (n < v.houseShade.capacity) S.set([c.x + x, y, c.z + z, size, 0, 1, 0, K ? K[1] : 1], n++ * 8);
       });
       this.wallPieces(node, c, gone, list);
@@ -172,12 +172,14 @@ const Settlements = {
     v.houseShade.show(n); this.select(true);
   },
   select(force) {
-    if (!this.items) return; const v = game.view, p = v.camera.position, on = GFX.v.models; let change = force; v.houseShade.shade.visible = GFX.v.shadows;
-    for (const it of this.items) { const near = on && Math.hypot(it.x - p.x, it.z - p.z, p.y) < WorldModels.FAR * (it.near ? 1.06 : 1); if (near !== it.near) { it.near = near; change = true; } }
+    if (!this.items) return; const v = game.view, p = v.camera.position, on = GFX.v.models, reach = WorldModels.reach(); let change = force; const small = v.cam.distance > WorldModels.FAR; if (small !== this.small) { this.small = small; change = true; } v.houseShade.shade.visible = GFX.v.shadows;
+    for (const it of this.items) { const near = on && Math.hypot(it.x - p.x, it.z - p.z, p.y) < reach * (it.near ? 1.06 : 1); if (near !== it.near) { it.near = near; change = true; } }
     if (WorldModels.fresh) { WorldModels.fresh = false; change = true; }
     if (!change) return;
     const D = v.houses.data; let n = 0; WorldModels.begin();
     for (const it of this.items) for (const o of it.list) {
+      // Far out trees and small things are pictures; buildings stay models because most of them have no picture.
+      if (small && o.loose && o.layer >= 0) { if (n < v.houses.capacity) D.set([o.x, o.y, o.z, o.size, o.layer, o.shade, o.flip, 0], n++ * 8); continue; }
       if (it.near && o.model && !o.model.state) WorldModels.request(o.model);
       if (it.near && o.model && o.model.state === 2) WorldModels.add(o.model, o.x, o.y - o.sink * o.size, o.z, o.size * o.fit, o.yaw, o.shade, o.tilt, o.roll);
       else if (o.layer >= 0 && n < v.houses.capacity) D.set([o.x, o.y, o.z, o.size, o.layer, o.shade, o.flip, 0], n++ * 8);

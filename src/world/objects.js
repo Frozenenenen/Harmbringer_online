@@ -91,7 +91,7 @@ const WorldSprites = {
   },
   layer(kind, r) { const l = this.layers[kind]; return l ? l[Math.min(l.length - 1, Math.floor(r * l.length))] : -1; },
   // A field of pictures: `capacity` instances, eight numbers each (x, y, z, size | layer, shade, mirrored, shadow).
-  field(scene, capacity, light) {
+  field(scene, capacity, light, places = false) {
     this.quad = this.quad || new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0);
     const buf = new THREE.InstancedInterleavedBuffer(new Float32Array(capacity * 8), 8); buf.setUsage(THREE.DynamicDrawUsage);
     const geo = new THREE.InstancedBufferGeometry(); geo.index = this.quad.index; geo.setAttribute('position', this.quad.attributes.position); geo.setAttribute('uv', this.quad.attributes.uv);
@@ -159,7 +159,8 @@ const WorldSprites = {
 // Buildings as real 3D models (data/world_models.js, built by tools/build_world_models.py), one instanced draw call per model.
 // Used near the camera; places far away stay pictures (Settlements.select).
 const WorldModels = {
-  FAR: 330,                   // camera distance up to which a place is shown in 3D
+  FAR: 330,                   // camera distance up to which a place is shown in 3D; grows when zoomed out (reach)
+  reach() { return Math.max(this.FAR, game.view.cam.distance * 3.6); },
   kinds: {},                  // kind -> [model, ...]
   // Only the list is loaded at the start; a model comes in the first time a place with it is near (until then its picture stands there).
   load() {
@@ -226,7 +227,7 @@ const WorldModels = {
           if (fowOn > 0.5) {
             float fw = texture(wTex, (vec2(vWorld.x * fowMap.x, (vWorld.y - fowMap.z) * fowMap.y) + 0.5) / fowSize).r;
             float fex = smoothstep(0.08, 0.30, fw), fvis = smoothstep(0.62, 0.9, fw);
-            if (fex < 0.02) discard;
+            if (${field ? 'fex < 0.02' : 'fw < 0.23'}) discard;
             float fl = dot(col, vec3(0.3, 0.55, 0.15));
             col = mix(vec3(0.012, 0.014, 0.02), mix(mix(vec3(fl), col, 0.35) * 0.45, col, fvis), fex);
           }

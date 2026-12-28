@@ -2,11 +2,12 @@
 // Fog of war (world map). Every tile is never seen (shroud), seen before (dim memory: the land
 // and its places are known, but nothing that moves and no garrisons) or in sight. Sight comes
 // from the Lich's army (scouts see further), expeditions, the barrow and conquered places,
-// REVEAL_DISTANCE tiles each. What was seen stays known: the explored land is the union of
+// REVEAL_DISTANCE tiles each; twice as far the bare land shows as a dim horizon. What was seen stays known: the explored land is the union of
 // "stamps" [q, r, R] kept in the save (c.explored). One data texture at 1/4 resolution drives
 // terrain, water, vegetation, settlements and the minimap.
 // =============================================================================
-const FOW = { K: 4, soft: 16, explored: 140, seen: 255, knownAt: 60, seenAt: 200, stampStep: 24, every: 0.15 };
+// far, horizon: up to `far` times the sight the bare land shows dimly (level `horizon`, below knownAt: its places stay unknown).
+const FOW = { far: 2, horizon: 56, K: 4, soft: 16, explored: 140, seen: 255, knownAt: 60, seenAt: 200, stampStep: 24, every: 0.15 };
 const Fow = {
   data: null, ex: null, tex: null, overlay: null, sig: '', version: 0, forC: null, exN: 0, W: 0, H: 0,
   // Shared by all patched materials and the terrain shader.
@@ -52,11 +53,11 @@ const Fow = {
   stamp(d, q, r, R, level) {
     const K = FOW.K, ry = ROW_SPACING / COL_SPACING, Rr = R / ry, W = this.W, H = this.H, soft = FOW.soft;
     for (let y = Math.max(0, Math.floor((r - Rr) / K)); y <= Math.min(H - 1, Math.ceil((r + Rr) / K)); y++) {
-      const dy = ((y + 0.5) * K - r) * ry;
-      for (let x = Math.max(0, Math.floor((q - R) / K)); x <= Math.min(W - 1, Math.ceil((q + R) / K)); x++) {
-        const dist = Math.hypot((x + 0.5) * K - q, dy);
-        if (dist >= R) continue;
-        const v = Math.round(level * smoothstep01(Math.min(1, (R - dist) / soft))), i = y * W + x;
+      const dy = ((y + 0.5) * K - r) * ry, half = Math.sqrt(Math.max(0, R * R - dy * dy)), core = Math.sqrt(Math.max(0, (R - soft) ** 2 - dy * dy)) - K;      // inside the core no distance is needed
+      for (let x = Math.max(0, Math.floor((q - half) / K)), end = Math.min(W - 1, Math.ceil((q + half) / K)); x <= end; x++) {
+        const i = y * W + x; if (d[i] >= level) continue;
+        const dx = (x + 0.5) * K - q; let v = level;
+        if (Math.abs(dx) > core) { const dist = Math.hypot(dx, dy); if (dist >= R) continue; v = Math.round(level * smoothstep01(Math.min(1, (R - dist) / soft))); }
         if (v > d[i]) d[i] = v;
       }
     }
@@ -71,7 +72,7 @@ const Fow = {
     if (sig === this.sig && this.forC === c) return false;
     // Explored layer: only new stamps are added (rebuilt for another campaign or a loaded game).
     if (this.forC !== c || this.exN > L.length) { this.ex.fill(0); this.exN = 0; this.forC = c; }
-    for (; this.exN < L.length; this.exN++) this.stamp(this.ex, L[this.exN][0], L[this.exN][1], L[this.exN][2], FOW.explored);
+    for (; this.exN < L.length; this.exN++) { const [q, r, R] = L[this.exN]; this.stamp(this.ex, q, r, R, FOW.explored); this.stamp(this.ex, q, r, R * FOW.far, FOW.horizon); }
     this.sig = sig; this.version++;
     const d = this.data;
     if (this.off) d.fill(255);
@@ -103,7 +104,7 @@ const Fow = {
           vec2 fowT = vec2(vFowPos.x * fowMap.x, (vFowPos.z - fowMap.z) * fowMap.y);
           float fw = texture2D(fowTex, (fowT + 0.5) / fowSize).r;
           float fex = smoothstep(0.08, 0.30, fw), fvis = smoothstep(0.62, 0.9, fw);
-          ${hide ? 'if (fex < 0.5) discard;' : ''}
+          ${hide ? 'if (fw < 0.23) discard;' : ''}
           vec3 fc = gl_FragColor.rgb; float fl = dot(fc, vec3(0.3, 0.55, 0.15));
           fc = mix(mix(vec3(fl), fc, 0.35) * 0.45, fc, fvis);
           gl_FragColor = vec4(mix(vec3(0.012, 0.014, 0.02), fc, fex), mix(1.0, gl_FragColor.a, fex));
