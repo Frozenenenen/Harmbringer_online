@@ -16,6 +16,7 @@ const { open } = require('./harness');
       for (const k of ['all', 'melee', 'ranged', 'siege', 'caster', 'st_stealth', 'st_mass', 'st_elite', 'st_tank', 'st_mobile', 'st_magic']) await win('Rekrutieren ' + k, () => { UI.recruitCat = k; UI.openRecruit(); });
       await win('Inventar', () => { c.inventory = Object.keys(DATA.artifacts); UI.openInventory(); }); await win('Hilfe', () => UI.openHelp()); await win('Rasten', () => UI.openRest()); await win('Chronik', () => UI.openNews());
       await win('Spielstände', () => T.SaveGame.open()); await win('Koop', () => T.Coop.open()); await win('Expedition', () => T.Expeditions.openCreate()); await win('Schlaf', () => UI.sleep()); await win('Ende', () => UI.showEndModal());
+      await win('Startfenster', () => T.showIntro()); if (!body().innerText.includes('Version ' + T.BUILD.version)) out.push('Startfenster: keine Versionsnummer');
       UI.closeModal(); game.mode = 'world'; for (const n of DATA.nodes) { UI.selectNode(n.id); look('Ort ' + n.id, document.getElementById('info')); }
       const enemy = DATA.nodes.find(n => n.type === 'WORLDLY'); await win('Angriffsplan', () => { c.nodeId = enemy.id; c.skills = ['sh1']; UI.attackPlan(enemy); });
       return { year: T.Era.year, n: n0, out };

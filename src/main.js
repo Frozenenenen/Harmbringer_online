@@ -94,7 +94,8 @@ function showIntro() {
     Dreitausend Jahre lag der Lich unter einem Bann, nun ist er zerrissen. Wer ihn dort begrub, weiß er nicht mehr. Noch nicht.</p>
     <p>Über die Heide ziehen Bauern, Mönche und Hansekaufleute, und keiner von ihnen ahnt, was sich unter ihren Füßen regt.
     Erhebe die Toten, nimm Dorf um Dorf und Kloster um Kloster, bis der Brocken dir gehört. Dort brennt ein Feuer, an das du dich erinnerst.</p>`}
-    ${saved ? `<p class="small">Gespeicherter Stand: ${Campaign.dateString(saved.dayCount)}, ${saved.army.length} Untote.</p>` : ''}`, buttons);
+    ${saved ? `<p class="small">Gespeicherter Stand: ${Campaign.dateString(saved.dayCount)}, ${saved.army.length} Untote.</p>` : ''}
+    <p class="small" id="introVersion">Version ${BUILD.version} · ${BUILD.date.split('-').reverse().join('.')}</p>`, buttons);
 }
 
 function startGame(campaign) {
