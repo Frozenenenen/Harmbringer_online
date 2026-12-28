@@ -12,19 +12,19 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from house_kit import pack
-import house_parts, houses_old, houses_things, houses_church, houses_craft, houses_farm, houses_halls, houses_town, houses_walls
+import house_parts, houses_minster, houses_minster2, houses_castle, houses_old, houses_things, houses_church, houses_craft, houses_farm, houses_halls, houses_town, houses_walls
 from build_world_models import ROOT, b64, write_list
 
 SIZE = 768
 FIXED = "stadtmauer"      # keeps its own origin: wall pieces must meet
-MODULES = (houses_town, houses_walls, houses_farm, houses_craft, houses_church, houses_halls, houses_old, houses_things)
+MODULES = (houses_town, houses_walls, houses_farm, houses_craft, houses_church, houses_halls, houses_old, houses_things, houses_minster, houses_minster2, houses_castle)
 
 LOOKS = {n: f for M in MODULES for n, f in vars(M).items() if callable(f) and getattr(f, "__module__", "") == M.__name__ and n[-2] == "_"}
 
 
 def write(key, glb=None):
     house_parts.seed = sum(map(ord, key)) * 100; m = LOOKS[key](); X = np.concatenate([P for P, *_ in m.f]); ground = 0; span = np.ptp(X, 0).max(); FIXED in key or house_parts.footing(m, getattr(m, "deep", .6 if span < 24 else .25) * span)
-    img, V, N, U, T, den = pack(m, SIZE)
+    img, V, N, U, T, den = pack(m, getattr(m, "size", SIZE))
     V, N = V[:, [0, 2, 1]] * [1, 1, -1], N[:, [0, 2, 1]] * [1, 1, -1]; lo, hi = X[:, [0, 2, 1]].min(0) * [1, 0, 0] + [0, 0, -X[:, 1].max()], X.max(0)[[0, 2, 1]] * [1, 1, 0] + [0, 0, -X[:, 1].min()]; size = (hi - lo).max(); V = (V - ([0, 0, 0] if key.startswith(FIXED) else [(lo[0] + hi[0]) / 2, ground, (lo[2] + hi[2]) / 2])) / size
     # The game stores positions with 16 bits, that is 0.4 mm on a house of 14 m.
     o = io.BytesIO(); Image.fromarray(img).save(o, "JPEG", quality=86); kind, v = key.rsplit("_", 1)

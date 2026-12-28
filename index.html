@@ -384,7 +384,7 @@
 <script src="data/world_data.js?v=9d605a98"></script>
 <script src="data/era_1471.js?v=1d1a69cc"></script>
 <script src="data/world_objects.js?v=778f921d"></script>
-<script src="data/world_models.js?v=5ff9deeb"></script>
+<script src="data/world_models.js?v=042ed9b5"></script>
 <script src="data/ground_textures.js?v=13235cc0"></script>
 <script src="data/portraits.js?v=e06dae93"></script>
 <script src="data/ui_art.js?v=d5ec38c9"></script>
@@ -610,7 +610,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 272, "date": "2026-12-28", "changes": [{"date": "28.12. 12:13", "text": "Landschaft in 3D: Baeume, Straeucher, Tiere und Kleinkram als Modelle statt Pappe"}, {"date": "28.12. 12:00", "text": "Sockel gegen Luecken am Hang, Huegelgrab, Steinkreis, Grosssteingrab und Ruinen neu gebaut"}, {"date": "28.12. 11:50", "text": "Kirchen, Kloester, Rathaeuser und Burgen neu gebaut"}, {"date": "28.12. 11:45", "text": "Hoefe, Katen, Scheunen, Muehlen und Werkstaetten neu gebaut"}, {"date": "28.12. 11:37", "text": "Stadtmauer, Mauertuerme und Stadttor neu gebaut, Mauer folgt dem Hang"}, {"date": "28.12. 11:24", "text": "Stadthaeuser neu gebaut: klare Formen, Fachwerk und Backstein fuer 1371, ein Zehntel der Dreiecke"}, {"date": "28.12. 01:27", "text": "Keine Schwierigkeitsstufen mehr (Schwer ist Standard), Besatzungen ruesten nach Bedrohung auf"}, {"date": "27.12. 23:47", "text": "Lebende ruesten mit jeder Eroberung auf, Hinterhalte passen zur Armee, Heimsuchungen und Ruhm"}, {"date": "27.12. 23:31", "text": "Balance 1471: Lebende staerker je Vermaechtnis, Orden jagt haeufiger, Automatik bricht Tore, Bot kennt 1471"}, {"date": "27.12. 22:25", "text": "1471: alle Ortsbilder eingebaut"}, {"date": "27.12. 20:54", "text": "1471: 234 weitere Ortsbilder"}, {"date": "27.12. 16:47", "text": "1471: 249 weitere Ortsbilder, Zinnfiguren für Leichenmörser und Feldschlange"}]};
+const BUILD = {"version": 273, "date": "2026-12-28", "changes": [{"date": "28.12. 12:22", "text": "37 Wahrzeichen neu gebaut, Paderborn und Wernigerode dazu, Baeume halten Abstand zu Haeusern"}, {"date": "28.12. 12:15", "text": "Landschaft in 3D: Baeume, Straeucher, Tiere und Kleinkram als Modelle statt Pappe"}, {"date": "28.12. 12:00", "text": "Sockel gegen Luecken am Hang, Huegelgrab, Steinkreis, Grosssteingrab und Ruinen neu gebaut"}, {"date": "28.12. 11:50", "text": "Kirchen, Kloester, Rathaeuser und Burgen neu gebaut"}, {"date": "28.12. 11:45", "text": "Hoefe, Katen, Scheunen, Muehlen und Werkstaetten neu gebaut"}, {"date": "28.12. 11:37", "text": "Stadtmauer, Mauertuerme und Stadttor neu gebaut, Mauer folgt dem Hang"}, {"date": "28.12. 11:24", "text": "Stadthaeuser neu gebaut: klare Formen, Fachwerk und Backstein fuer 1371, ein Zehntel der Dreiecke"}, {"date": "28.12. 01:27", "text": "Keine Schwierigkeitsstufen mehr (Schwer ist Standard), Besatzungen ruesten nach Bedrohung auf"}, {"date": "27.12. 23:47", "text": "Lebende ruesten mit jeder Eroberung auf, Hinterhalte passen zur Armee, Heimsuchungen und Ruhm"}, {"date": "27.12. 23:31", "text": "Balance 1471: Lebende staerker je Vermaechtnis, Orden jagt haeufiger, Automatik bricht Tore, Bot kennt 1471"}, {"date": "27.12. 22:25", "text": "1471: alle Ortsbilder eingebaut"}, {"date": "27.12. 20:54", "text": "1471: 234 weitere Ortsbilder"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -3816,6 +3816,9 @@ const Settlements = {
       }
     }
     order.filter(o => rank(o) === 3).forEach(settle);
+    // Trees and small things keep clear of the walls of houses (distance to the edges of the rectangle; > 0 = outside).
+    const off = (K, x, z) => { let m = -Infinity, turn = 0; for (let i = 0; i < 4; i++) { const a = K[i], b = K[(i + 1) % 4], c = K[(i + 2) % 4]; turn = Math.sign((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])); m = Math.max(m, -turn * ((b[0] - a[0]) * (z - a[1]) - (b[1] - a[1]) * (x - a[0])) / Math.hypot(b[0] - a[0], b[1] - a[1])); } return m; };
+    for (const o of list) if (LOOSE.has(o.kind) && (done.some(K => off(K, o.x, o.z) < 1.1) || ring && Math.abs(Math.hypot(o.x, o.z) - ring.r) < 1.6)) gone.add(o);
     return this.plans[node.id] = list.filter(o => !gone.has(o));
   },
   // Slope of the ground under a thing along its own x axis (tilt) and z axis (roll).
@@ -3856,7 +3859,7 @@ const Settlements = {
         const layer = WorldSprites.layer(o.far || kind, o.look), model = WorldModels.pick(kind, o.look); if (layer < 0 && !model) return;
         const y = Math.max(w.groundAt(c.x + x, c.z + z), HEX.waterLevel), K = OBJECT_KINDS[kind]; let size = kind === o.kind ? o.size : this.sizeOf(kind) * o.k;
         if (kind !== o.kind && o.box && model) { const n2 = swap(kind, size * 1.3); size = n2.s; yaw += n2.turn; }
-        list.push({ model, layer, sink: SINK[kind] || (kind.startsWith('w_') ? 0.06 : 0), ...this.lean(kind, c.x + x, c.z + z, yaw), fit: this.MODEL_SCALE[kind] || 1, x: c.x + x, y, z: c.z + z, size, yaw, shade: gone ? 0.6 : 1, flip: h < 0.5 && !['stadtkirche', 'dorfkirche'].includes(kind) ? 1 : 0 });
+        list.push({ model, layer, sink: SINK[kind] || 0, ...this.lean(kind, c.x + x, c.z + z, yaw), fit: this.MODEL_SCALE[kind] || 1, x: c.x + x, y, z: c.z + z, size, yaw, shade: gone ? 0.6 : 1, flip: h < 0.5 && !['stadtkirche', 'dorfkirche'].includes(kind) ? 1 : 0 });
         if (n < v.houseShade.capacity) S.set([c.x + x, y, c.z + z, size, 0, 1, 0, K ? K[1] : 1], n++ * 8);
       });
       this.wallPieces(node, c, gone, list);

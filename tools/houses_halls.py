@@ -31,7 +31,7 @@ def rathaus_c():
 
 def ground(m, r, h, color=(112, 122, 80), n=14):
     """Low castle hill with sloping sides."""
-    g = new(m, 6, 6, color); g.rough(.08, .16); P = [np.radians(360 * k / n) for k in range(n)]
+    g = new(m, 6, 6, color); g.rough(.08, .16); m.foot = g; P = [np.radians(360 * k / n) for k in range(n)]
     for i in range(n): a, b = P[i], P[(i + 1) % n]; q = lambda t, R, z: (np.cos(t) * R, np.sin(t) * R, z); m.face([q(a, r + h * 1.4, 0), q(b, r + h * 1.4, 0), q(b, r, h), q(a, r, h)], g, [(3 + 3 * np.cos(a), 3 + 3 * np.sin(a)), (3 + 3 * np.cos(b), 3 + 3 * np.sin(b)), (3 + 2.6 * np.cos(b), 3 + 2.6 * np.sin(b)), (3 + 2.6 * np.cos(a), 3 + 2.6 * np.sin(a))], (np.cos((a + b) / 2), np.sin((a + b) / 2), .8)); m.face([q(a, r, h), q(b, r, h), (0, 0, h)], g, [(3 + 3 * np.cos(a), 3 + 3 * np.sin(a)), (3 + 3 * np.cos(b), 3 + 3 * np.sin(b)), (3, 3)], (0, 0, 1))
 
 

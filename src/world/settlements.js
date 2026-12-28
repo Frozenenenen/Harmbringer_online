@@ -120,6 +120,9 @@ const Settlements = {
       }
     }
     order.filter(o => rank(o) === 3).forEach(settle);
+    // Trees and small things keep clear of the walls of houses (distance to the edges of the rectangle; > 0 = outside).
+    const off = (K, x, z) => { let m = -Infinity, turn = 0; for (let i = 0; i < 4; i++) { const a = K[i], b = K[(i + 1) % 4], c = K[(i + 2) % 4]; turn = Math.sign((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])); m = Math.max(m, -turn * ((b[0] - a[0]) * (z - a[1]) - (b[1] - a[1]) * (x - a[0])) / Math.hypot(b[0] - a[0], b[1] - a[1])); } return m; };
+    for (const o of list) if (LOOSE.has(o.kind) && (done.some(K => off(K, o.x, o.z) < 1.1) || ring && Math.abs(Math.hypot(o.x, o.z) - ring.r) < 1.6)) gone.add(o);
     return this.plans[node.id] = list.filter(o => !gone.has(o));
   },
   // Slope of the ground under a thing along its own x axis (tilt) and z axis (roll).
@@ -160,7 +163,7 @@ const Settlements = {
         const layer = WorldSprites.layer(o.far || kind, o.look), model = WorldModels.pick(kind, o.look); if (layer < 0 && !model) return;
         const y = Math.max(w.groundAt(c.x + x, c.z + z), HEX.waterLevel), K = OBJECT_KINDS[kind]; let size = kind === o.kind ? o.size : this.sizeOf(kind) * o.k;
         if (kind !== o.kind && o.box && model) { const n2 = swap(kind, size * 1.3); size = n2.s; yaw += n2.turn; }
-        list.push({ model, layer, sink: SINK[kind] || (kind.startsWith('w_') ? 0.06 : 0), ...this.lean(kind, c.x + x, c.z + z, yaw), fit: this.MODEL_SCALE[kind] || 1, x: c.x + x, y, z: c.z + z, size, yaw, shade: gone ? 0.6 : 1, flip: h < 0.5 && !['stadtkirche', 'dorfkirche'].includes(kind) ? 1 : 0 });
+        list.push({ model, layer, sink: SINK[kind] || 0, ...this.lean(kind, c.x + x, c.z + z, yaw), fit: this.MODEL_SCALE[kind] || 1, x: c.x + x, y, z: c.z + z, size, yaw, shade: gone ? 0.6 : 1, flip: h < 0.5 && !['stadtkirche', 'dorfkirche'].includes(kind) ? 1 : 0 });
         if (n < v.houseShade.capacity) S.set([c.x + x, y, c.z + z, size, 0, 1, 0, K ? K[1] : 1], n++ * 8);
       });
       this.wallPieces(node, c, gone, list);
