@@ -1,4 +1,5 @@
 """Building blocks shared by all hand-built houses: walls, oak frames, gables, roofs, dormers, round towers, spires. Metres, front to -y."""
+import cv2
 import numpy as np
 from house_kit import Mesh, Panel, WOOD, WOOD_LIGHT
 
@@ -74,15 +75,15 @@ def roof_panel(m, w, h, colors, row=.38, tile=.28):
     return p
 
 
-def slab(m, pts, roof, uv, out, t=.16, edges=()):
+def slab(m, pts, roof, uv, out, t=None, edges=()):
     """Roof surface with thickness: pts lie on the underside, the top is t higher; edges: sides that get a board."""
-    up = [(x, y, z + t) for x, y, z in pts]; m.face(up, roof, uv, out); m.face(pts, m.dark, [(0, 0), (1, 0), (1, 1), (0, 1), (.5, .5), (0, .5)][:len(pts)], [-c for c in out])
+    t = t or m.thick; up = [(x, y, z + t) for x, y, z in pts]; m.face(up, roof, uv, out); m.face(pts, m.dark, [(0, 0), (1, 0), (1, 1), (0, 1), (.5, .5), (0, .5)][:len(pts)], [-c for c in out])
     for i, o, h in edges:
-        a, b = np.array(pts[i], float), np.array(pts[(i + 1) % len(pts)], float); L = min(m.wood.w, np.linalg.norm(b - a)); d = np.array([0, 0, h]); m.face([a - d, b - d, b + [0, 0, t], a + [0, 0, t]], m.wood, [(0, 0), (L, 0), (L, m.wood.h * .9), (0, m.wood.h * .9)], o)
+        a, b = np.array(pts[i], float), np.array(pts[(i + 1) % len(pts)], float); L = min(m.edge.w, np.linalg.norm(b - a)); d = np.array([0, 0, h]); m.face([a - d, b - d, b + [0, 0, t], a + [0, 0, t]], m.edge, [(0, 0), (L, 0), (L, m.edge.h * .9), (0, m.edge.h * .9)], o)
 
 
 def basics(den=60):
-    m = Mesh(); m.den = den; m.wood = new(m, 6, .32, WOOD); m.dark = new(m, 1, 1, (30, 27, 25)); m.wood.rough(.06, .12); m.dark.rough(.05, .05)
+    m = Mesh(); m.den = den; m.thick, m.rw = .16, .16; m.wood = m.edge = new(m, 6, .32, WOOD); m.dark = new(m, 1, 1, (30, 27, 25)); m.wood.rough(.06, .12); m.dark.rough(.05, .05)
     for z in np.arange(.05, .32, .05): m.wood.beam(0, z, 6, z, .035, WOOD)
     m.cap = new(m, 1.2, 1, (134, 128, 116)); m.cap.rough(.05, .08); m.chim = new(m, .9, 1.7); infill(m.chim, "dark"); return m
 
@@ -98,7 +99,7 @@ def saddle(m, x0, x1, ya, yb, e, gh, roof, ov=.35, hip=0., left=True, right=True
         P = [(E, ya, ez), (E, yb, ez)] + ([(Hx, yb, Hz), (c, yb - hd, r), (c, ya + hd, r), (Hx, ya, Hz)] if hip else [(c, yb, r), (c, ya, r)])
         uv = [(y - ya, L(abs(x - E))) for x, y, z in P]; n = len(P)
         slab(m, P, roof, uv, (s * k, 0, 1), edges=[(0, (s, 0, 0), .02), (1, (0, 1, 0), .16), (n - 1, (0, -1, 0), .16)])
-    m.box((c - .16, ya + hd - .05, r), (c + .16, yb - hd + .05, r + .30), m.ridge, "u")      # ridge tiles
+    m.box((c - m.rw, ya + hd - .05, r + m.thick - .16), (c + m.rw, yb - hd + .05, r + m.thick + .14), m.ridge, "u")      # ridge tiles
     if hip:
         w = hip / k; h = np.hypot(hip, hd)
         for y, yy, o in ((ya, ya + hd, -1), (yb, yb - hd, 1)): slab(m, [(c - w, y, r - hip), (c + w, y, r - hip), (c, yy, r)], roof, [(0, 0), (2 * w, 0), (w, h)], (0, o * 1.3, 1), edges=[(0, (0, o, 0), .12)])
@@ -183,3 +184,58 @@ def merlons(m, x0, x1, y0, y1, z, n, p, h=1.5, share=.58):
 
 
 def ball(m, x, y, z, p, r=.28): cone(m, x, y, r, z, r * 1.6, p, 6, True, under=False)
+
+
+STRAW, REED, OLDREED = (156, 136, 104), (144, 126, 100), (130, 119, 99)
+
+
+def thatch(m, w, h, tone=REED, ridge=(128, 104, 82)):
+    """Reed roof: soft combed stalks, thick edge, ridge covered with heather sods. Makes the following roofs of m thick."""
+    p = new(m, w, h, tone); grain = lambda along, across, amount: cv2.resize(p.rng.normal(0, amount, (max(2, int(h * along)), max(8, int(w * across)))).astype(np.float32), (p.W, p.H), interpolation=cv2.INTER_CUBIC)
+    a = 1 + grain(2.2, 26, .075) + grain(5, 45, .06) + grain(.5, .5, .055)      # stalks, their cut ends, weathering
+    x = np.arange(p.W) / p.d; wave = .10 * np.sin(x * 2.3) + .06 * np.sin(x * 5.1 + 1); z = (p.H - np.arange(p.H)) / p.d; a *= 1 - .07 * np.clip(1 - (((z[:, None] + wave[None]) % 1.25) / .3), 0, 1).astype(np.float32)      # uneven courses
+    p.a *= a[..., None]; moss = np.clip(grain(.7, .7, .5) - .35, 0, .5)[..., None]; p.a = p.a * (1 - moss) + np.array([112, 116, 78], np.float32) * a[..., None] * moss
+    p.a[-int(.25 * p.d):] *= .86; m.edge = new(m, 6, .4, tuple(c * .82 for c in tone)); m.edge.rough(.12, .08); m.thick, m.rw = .34, .34; m.ridge = new(m, 6, .68, ridge); m.ridge.rough(.10, .12)
+    for x in np.arange(.4, 6, .8): m.ridge.beam(x, 0, x, .68, .07, (96, 78, 60))
+    return p
+
+
+def boards(m, w, h, color=(134, 116, 96), n=None):
+    p = new(m, w, h); p.planks(0, 0, w, h, color, n or int(w / .24)); p.rough(.04, .08); return p
+
+
+def logs(m, w, h, color=(140, 116, 90), t=.3):
+    """Wall of round logs lying on each other."""
+    p = new(m, w, h, color); y = np.arange(p.H) / p.d; u = (y % t) / t; p.a *= (1.12 - .62 * np.abs(u - .42) ** 1.6 * 2)[:, None, None]; tone = p.rng.normal(1, .09, int(h / t) + 2); p.a *= tone[(y / t).astype(int)][:, None, None]; p.a[u < .10] *= .5; p.rough(.05, .07); return p
+
+
+def bar(m, a, b, t, p=None, ends=False, tb=None):
+    """Timber between two points in space."""
+    p = p or m.wood; a, b = np.array(a, float), np.array(b, float); d = b - a; L = np.linalg.norm(d); d /= L; q = np.cross(d, (0, 0, 1) if abs(d[2]) < .9 else (0, 1, 0)); q /= np.linalg.norm(q); r = np.cross(q, d); q, r = q * t / 2, r * (tb or t) / 2; C = [q + r, r - q, -q - r, q - r]; w = min(L, p.w); h = min(t, p.h)
+    for i in range(4): c, e = C[i], C[(i + 1) % 4]; m.face([a + c, b + c, b + e, a + e], p, [(0, 0), (w, 0), (w, h), (0, h)], c + e)
+    if ends:
+        for P, o in ((a, -d), (b, d)): m.face([P + c for c in C], p, [(0, 0), (h, 0), (h, h), (0, h)], o)
+
+
+def long_house(m, w, d, H, gh, front, side, roof, back=None, hip=0., over=.5, ov=.6):
+    """One-storey house with the long side to the front; front: panel w x H, side: panel d x (H + gh)."""
+    m.turned(90); gabled(m, -d / 2, d / 2, -w / 2, w / 2, [0, H], gh, side, side, front, back or front, roof, jet=0, hip=hip, over=over, ov=ov, beams=False); m.pop()
+
+
+def heads(m, y0, y1, z, along=False):
+    """Crossed gable boards with horse heads, the sign of a Low German farmhouse."""
+    for y in (y0, y1):
+        for s in (-1, 1): q = (lambda x: (y, x)) if along else (lambda x: (x, y)); bar(m, (*q(-s * .5), z - .7), (*q(s * .75), z + .95), .16)
+
+
+def stones(m, w, h, tones=GREY, joint=(84, 82, 76), rh=.4): p = new(m, w, h); p.rows(0, h, rh, rh * 1.5, tones, joint, .09, .4, .04); p.rough(.05, .08); return p
+
+
+def mound(m, r, h, p, n=11, rings=4, seed=3, flat=.25):
+    """Rock or earth heap, a little uneven."""
+    g = np.random.default_rng(seed); R = [[(np.sin(a) * r * (1 - (1 - flat) * k / rings) * g.uniform(.9, 1.08), np.cos(a) * r * (1 - (1 - flat) * k / rings) * g.uniform(.9, 1.08), h * (k / rings) ** .8 * g.uniform(.92, 1.06)) for a in np.linspace(0, 2 * np.pi, n, False)] for k in range(rings + 1)]
+    f = lambda P: m.face(P, p, [(np.clip((x + r) / (2 * r), 0, 1) * p.w, np.clip((y * .5 + z + r * .5) / (r + h), 0, 1) * p.h) for x, y, z in P], (sum(q[0] for q in P), sum(q[1] for q in P), r))
+    for k in range(rings):
+        for i in range(n): a, b, c, d = R[k][i], R[k][(i + 1) % n], R[k + 1][(i + 1) % n], R[k + 1][i]; f([a, b, c]); f([a, c, d])
+    top = np.mean(R[-1], 0)
+    for i in range(n): m.face([R[-1][i], R[-1][(i + 1) % n], top], p, [(0, 0), (1, 0), (.5, 1)], (0, 0, 1))

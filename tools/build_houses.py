@@ -12,12 +12,12 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from house_kit import pack
-import house_parts, houses_town, houses_walls
+import house_parts, houses_craft, houses_farm, houses_town, houses_walls
 from build_world_models import ROOT, b64, write_list
 
 SIZE = 768
 FIXED = "stadtmauer"      # keeps its own origin: wall pieces must meet
-MODULES = (houses_town, houses_walls)
+MODULES = (houses_town, houses_walls, houses_farm, houses_craft)
 
 LOOKS = {n: f for M in MODULES for n, f in vars(M).items() if callable(f) and getattr(f, "__module__", "") == M.__name__ and n[-2] == "_"}
 
