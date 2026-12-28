@@ -28,6 +28,8 @@ const LANDMARKS = {
 };
 // What the undead put up where they rule: ordinary object -> [model, largest size].
 const UNDEAD_OBJECT = { dorfkirche: ['u_gruft', 6.5], kapelle: ['u_opferstein', 4], rathaus: ['u_knochenturm', 9.5], wachturm: ['u_knochenturm', 8], burg: ['u_nekropole', 13], stadttor: ['u_schaedeltor', 7], brunnen: ['u_seelenbrunnen', 3], scheune: ['u_beinhaus', 6], eiche: ['u_galgenbaum', 6], buche: ['u_galgenbaum', 6], ochsenkarren: ['k_belagerungsturm', 6] };
+const SINK = { findling: 0.25, fels: 0.28, klippe: 0.3 };      // share of the size that boulders and rocks stand in the ground
+const LEANING = { steinkreis: 9, grosssteingrab: 4, bergwerk: 3.5, k_zelt: 1.5, k_lagerfeuer: 0.8, karren: 1, holzstapel: 1, zaun: 1.2, ochsenkarren: 1.4 };      // things without walls follow the slope of the ground (measured over this distance)
 const ANIMALS = { kuh: 2.3, schaf: 1.5, pferd: 2.5, ochsenkarren: 3.8, hirsch: 2.2, wolf: 1.8, wildschwein: 1.7 };
 // Objects per tile (expected value) by floor type; `!wood` marks trees that follow the wood pattern (groves and clearings).
 const OBJECT_RULES = {
@@ -182,21 +184,21 @@ const WorldModels = {
   has(kind) { return !!this.kinds[kind]; },
   pick(kind, r) { const l = this.kinds[kind]; return l ? l[Math.min(l.length - 1, Math.floor(r * l.length))] : null; },
   begin() { for (const l of Object.values(this.kinds)) for (const m of l) m.n = 0; },
-  // tilt: rise per length along the model's own x axis (town walls follow the slope).
-  add(m, x, y, z, size, yaw, shade, tilt = 0) {
+  // tilt, roll: rise per length along the model's own x and z axis (town walls, stone circles and animals follow the slope).
+  add(m, x, y, z, size, yaw, shade, tilt = 0, roll = 0) {
     if (!m.mesh) this.mesh(m);
-    if ((m.n + 1) * 7 > m.data.length) return; const o = m.n++ * 7; m.data[o] = x; m.data[o + 1] = y; m.data[o + 2] = z; m.data[o + 3] = size; m.data[o + 4] = yaw; m.data[o + 5] = shade; m.data[o + 6] = tilt;
+    if ((m.n + 1) * 8 > m.data.length) return; const o = m.n++ * 8; m.data[o] = x; m.data[o + 1] = y; m.data[o + 2] = z; m.data[o + 3] = size; m.data[o + 4] = yaw; m.data[o + 5] = shade; m.data[o + 6] = tilt; m.data[o + 7] = roll;
   },
   end() { for (const l of Object.values(this.kinds)) for (const m of l) if (m.mesh) { m.geo.instanceCount = m.n; m.mesh.visible = m.n > 0; m.buf.needsUpdate = true; } },
   mesh(m) {
     const v = game.view, g = m.geo = new THREE.InstancedBufferGeometry(); g.index = m.idx; g.setAttribute('position', m.pos); g.setAttribute('normal', m.nor); g.setAttribute('uv', m.uv);
-    m.data = new Float32Array(1500 * 7); m.buf = new THREE.InstancedInterleavedBuffer(m.data, 7); m.buf.setUsage(THREE.DynamicDrawUsage);
-    g.setAttribute('aPos', new THREE.InterleavedBufferAttribute(m.buf, 4, 0)); g.setAttribute('aTurn', new THREE.InterleavedBufferAttribute(m.buf, 3, 4));
+    m.data = new Float32Array(1500 * 8); m.buf = new THREE.InstancedInterleavedBuffer(m.data, 8); m.buf.setUsage(THREE.DynamicDrawUsage);
+    g.setAttribute('aPos', new THREE.InterleavedBufferAttribute(m.buf, 4, 0)); g.setAttribute('aTurn', new THREE.InterleavedBufferAttribute(m.buf, 4, 4));
     const mat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { map: { value: m.tex }, wTex: Fow.uniforms.fowTex, fowOn: Fow.uniforms.fowOn, fowMap: Fow.uniforms.fowMap, fowSize: Fow.uniforms.fowSize, ...v.light },
-      vertexShader: `in vec4 aPos; in vec3 aTurn; out vec2 vUv, vWorld; out vec3 vN; out float vShade, vDepth, vY;
+      vertexShader: `in vec4 aPos, aTurn; out vec2 vUv, vWorld; out vec3 vN; out float vShade, vDepth, vY;
         void main() {
           float c = cos(aTurn.x), s = sin(aTurn.x); mat2 R = mat2(c, -s, s, c);
-          vec3 p = position; p.y += p.x * aTurn.z; p.xz = R * p.xz; vN = normal; vN.xz = R * vN.xz;
+          vec3 p = position; p.y += p.x * aTurn.z + p.z * aTurn.w; p.xz = R * p.xz; vN = normal; vN.xz = R * vN.xz;
           vec3 w = aPos.xyz + (p - vec3(0.0, 0.015, 0.0)) * aPos.w; vec4 mv = viewMatrix * vec4(w, 1.0);
           vUv = uv; vWorld = aPos.xz; vShade = aTurn.y; vY = position.y; vDepth = -mv.z; gl_Position = projectionMatrix * mv;
         }`,

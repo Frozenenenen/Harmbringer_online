@@ -75,6 +75,20 @@ def roof_panel(m, w, h, colors, row=.38, tile=.28):
     return p
 
 
+def footing(m, depth):
+    """Lets every wall that stands on the ground (z = 0) go `depth` metres further down, so nothing floats on a slope."""
+    foot = getattr(m, "foot", None)
+    if foot is None: foot = new(m, 4, 1.4); foot.rows(0, 1.4, .34, .62, GREY, (84, 82, 76), .10, .35, .04)
+    for P, p, uv, nrm in list(m.f):
+        n = np.cross(P[1] - P[0], P[2] - P[0]); L = np.linalg.norm(n)
+        if L < 1e-9 or abs(n[2]) / L > .97: continue
+        for i in range(len(P)):
+            a, b = P[i], P[(i + 1) % len(P)]; e = np.hypot(*(b - a)[:2])
+            if max(abs(a[2]), abs(b[2])) > .03 or e < .02: continue
+            own = e < .7 or p in getattr(m, "own_foot", ()); q = p if own else foot; w = min(e, foot.w); d = np.array([0, 0, depth]); U = [uv[(i + 1) % len(P)], uv[i], uv[i], uv[(i + 1) % len(P)]] if own else [(w, 0), (0, 0), (0, foot.h), (w, foot.h)]
+            m.f.append((np.array([b - d, a - d, a, b])[::-1], q, U[::-1], None if nrm is None else np.array([nrm[(i + 1) % len(P)], nrm[i], nrm[i], nrm[(i + 1) % len(P)]])[::-1]))
+
+
 def slab(m, pts, roof, uv, out, t=None, edges=()):
     """Roof surface with thickness: pts lie on the underside, the top is t higher; edges: sides that get a board."""
     t = t or m.thick; up = [(x, y, z + t) for x, y, z in pts]; m.face(up, roof, uv, out); m.face(pts, m.dark, [(0, 0), (1, 0), (1, 1), (0, 1), (.5, .5), (0, .5)][:len(pts)], [-c for c in out])

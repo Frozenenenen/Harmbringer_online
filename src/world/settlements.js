@@ -45,7 +45,7 @@ const Settlements = {
     const wild = (n, r) => { for (let i = 0; i < n; i++) { const a = rnd(860 + i) * 6.28; add(['hirsch', 'wolf', 'wildschwein'][Math.floor(rnd(880 + i) * 3)], Math.cos(a) * r, Math.sin(a) * r); } };
     // Nearest water around the place (offset), if there is any within reach.
     const shore = () => { const w = game.world, c = hexToWorld(node.q, node.r); for (const d of [12, 16, 21, 27, 33]) for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283, x = Math.cos(a) * d, z = Math.sin(a) * d; if (w.groundAt(c.x + x, c.z + z) < HEX.waterLevel - 0.2) return [x, z]; } return null; };
-    if (node.type === 'PHYLACTERY') { add('huegelgrab', 0, 0); add('findling', -7, 3); add('findling', 7, 2); add('wacholder', -6, -4); add('wacholder', 6, -5); }
+    if (node.type === 'PHYLACTERY') { add('huegelgrab', 0, 0, 1.15, 0); add('findling', -7, 3); add('findling', 7, 2); add('wacholder', -6, -4); add('wacholder', 6, -5); }
     else if (node.type === 'MYTHIC') { add('steinkreis', 0, 0, 0.8 + size / 80); add('grosssteingrab', 6 + size / 16, 2); if (size >= 32) add('grosssteingrab', -6 - size / 16, -2, 0.8); add('findling', -4, 6); add('findling', 5, -6); if (['brocken', 'hexentanzplatz'].includes(node.id)) add('hexenaltar', 0, -9); trees(4, 9 + size / 10); add('fels', -9 - size / 12, 4, 0.8 + rnd(9) * 0.5); add(rnd(10) < 0.4 ? 'klippe' : 'fels', 8 + size / 12, -7, 0.7 + rnd(10) * 0.5); wild(3, 13 + size / 10); if (node.faction === 'WODAN') { add('k_lagerfeuer', 3, 9 + size / 12); add('k_zelt', 0, 12 + size / 12); add('k_zelt', 6.5, 11 + size / 12); } }
     else if (node.type === 'CHRISTIAN') { add('kloster', 0, 0, size >= 64 ? 1.25 : size >= 32 ? 0.8 : 1); if (size >= 32) add('stadttor', 0, this.wall(node).r, 0.9, 0); const n = size >= 64 ? 26 : size >= 32 ? 12 : 4; spread(n, 6, size >= 64 ? 15.5 : size >= 32 ? 11 : 7.5, size >= 32 ? ['stadthaus', 'hof', 'stadthaus'] : ['hof', 'kate'], 20); trees(5, size >= 64 ? 20 : size >= 32 ? 16 : 9); }
     else if (node.type === 'VILLAGE') { if (rnd(1) < 0.75) add('dorfkirche', 0, -1); const slav = (node.faction === 'SPREEWALD' || ['luebben', 'luckau', 'cottbus'].includes(node.id)), coast = shore();
@@ -120,6 +120,12 @@ const Settlements = {
     order.filter(o => rank(o) === 3).forEach(settle);
     return this.plans[node.id] = list.filter(o => !gone.has(o));
   },
+  // Slope of the ground under a thing along its own x axis (tilt) and z axis (roll).
+  lean(kind, x, z, yaw) {
+    const d = LEANING[kind] || (ANIMALS[kind] ? 0.8 : 0); if (!d) return { tilt: 0, roll: 0 };
+    const w = game.world, c = Math.cos(yaw), s = Math.sin(yaw), at = (u, v) => Math.max(w.groundAt(x + c * u + s * v, z - s * u + c * v), HEX.waterLevel), lim = v => Math.max(-0.6, Math.min(0.6, v / (2 * d)));
+    return { tilt: lim(at(d, 0) - at(-d, 0)), roll: lim(at(0, d) - at(0, -d)) };
+  },
   // Town wall as models between the corners of the ring; from afar the plain ring of build() stands inside them.
   wallPieces(node, c, gone, list) {
     const ring = this.wall(node), w = game.world; if (!ring || !WorldModels.has('stadtmauer')) return;
@@ -152,7 +158,7 @@ const Settlements = {
         const layer = WorldSprites.layer(o.far || kind, o.look), model = WorldModels.pick(kind, o.look); if (layer < 0 && !model) return;
         const y = Math.max(w.groundAt(c.x + x, c.z + z), HEX.waterLevel), K = OBJECT_KINDS[kind]; let size = kind === o.kind ? o.size : this.sizeOf(kind) * o.k;
         if (kind !== o.kind && o.box && model) { const n2 = swap(kind, size * 1.3); size = n2.s; yaw += n2.turn; }
-        list.push({ model, layer, sink: kind === 'findling' ? 0.2 : 0, fit: this.MODEL_SCALE[kind] || 1, x: c.x + x, y, z: c.z + z, size, yaw, shade: gone ? 0.6 : 1, flip: h < 0.5 && !['stadtkirche', 'dorfkirche'].includes(kind) ? 1 : 0 });
+        list.push({ model, layer, sink: SINK[kind] || (kind.startsWith('w_') ? 0.06 : 0), ...this.lean(kind, c.x + x, c.z + z, yaw), fit: this.MODEL_SCALE[kind] || 1, x: c.x + x, y, z: c.z + z, size, yaw, shade: gone ? 0.6 : 1, flip: h < 0.5 && !['stadtkirche', 'dorfkirche'].includes(kind) ? 1 : 0 });
         if (n < v.houseShade.capacity) S.set([c.x + x, y, c.z + z, size, 0, 1, 0, K ? K[1] : 1], n++ * 8);
       });
       this.wallPieces(node, c, gone, list);
@@ -168,7 +174,7 @@ const Settlements = {
     const D = v.houses.data; let n = 0; WorldModels.begin();
     for (const it of this.items) for (const o of it.list) {
       if (it.near && o.model && !o.model.state) WorldModels.request(o.model);
-      if (it.near && o.model && o.model.state === 2) WorldModels.add(o.model, o.x, o.y - o.sink * o.size, o.z, o.size * o.fit, o.yaw, o.shade, o.tilt);
+      if (it.near && o.model && o.model.state === 2) WorldModels.add(o.model, o.x, o.y - o.sink * o.size, o.z, o.size * o.fit, o.yaw, o.shade, o.tilt, o.roll);
       else if (o.layer >= 0 && n < v.houses.capacity) D.set([o.x, o.y, o.z, o.size, o.layer, o.shade, o.flip, 0], n++ * 8);
     }
     v.houses.show(n); WorldModels.end();
