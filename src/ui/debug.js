@@ -25,7 +25,7 @@ const Debug = {
     if (game.battle) return this.battleTools(el);
     const c = game.campaign, extra = c.debugCommand || 0;
     el.innerHTML = `<b>Debug</b> Kommandolimit ${Campaign.commandLimit()} (Zusatz <input type="number" id="dbgCmd" value="${extra}">)
-      <button data-dc="-10">−10</button><button data-dc="10">+10</button><button data-dc="100">+100</button><button data-dc="set">Setzen</button><button data-dc="0">Zurück</button>
+      <button data-dc="-50">−50</button><button data-dc="50">+50</button><button data-dc="500">+500</button><button data-dc="set">Setzen</button><button data-dc="0">Zurück</button>
       <div style="flex-basis:100%"></div><b>Ressourcen</b>
       ${[['corpses', 100], ['bones', 1000], ['souls', 20], ['knowledge', 5]].map(([k, v]) => `<button data-dres="${k}" data-v="${v}" title="+${v} ${RESOURCE_NAMES[k]}">${resIcon(k)}+${v}</button>`).join('')}
       <button data-dres="all" title="Von allem viel">Alles ×10</button>

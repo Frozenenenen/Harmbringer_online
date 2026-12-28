@@ -1294,30 +1294,30 @@ Prozentwert = wie viel des Schadens tatsächlich ankommt.
 | Einheit | Fraktion | Rang / Rolle | Size | HP | En | Ini | Bew | Schaden | Reichw. | Typ | Rüstung | MR / SS | Sinne | Signatur | Spektral/Flug | KP | Kosten |
 |-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
 | Lich | Undead | Unique / Commander | 2 | 60 | 10 | 6 | 3 | 12 | 3 | Soul | Unarmored | 8 / 20 | 5/4/2 | 1/3 | – | +0 | – |
-| Skelett | Undead | CannonFodder / Melee | 1 | 10 | 0 | 5 | 3 | 5 | 1 | Pierce | Light | 0 / 0 | 3/2/0 | 2/1 | – | -1 | 2K |
-| Zombie | Undead | CannonFodder / Melee | 2 | 20 | 0 | 3 | 2 | 6 | 1 | Blunt | Unarmored | 0 / 0 | 2/2/3 | 2/4 | – | -1 | 1L |
-| Ghul | Undead | CannonFodder / Melee | 2 | 18 | 0 | 5 | 3 | 6 | 1 | Rend | Unarmored | 1 / 0 | 3/2/4 | 2/4 | – | -2 | 1L |
-| Todesritter | Undead | Warrior / Tank | 2 | 35 | 3 | 4 | 3 | 10 | 1 | Pierce | Heavy | 3 / 3 | 3/3/1 | 3/2 | – | -4 | 1L 3K 1S |
-| Geist | Undead | Warrior / Scout | 1 | 10 | 0 | 8 | 5 | 8 | 1 | Soul | Unarmored | 4 / 6 | 5/4/0 | 0/0 | Spektral/Flug | -3 | 2S |
-| Balliste | Undead | Machine / Siege | 3 | 25 | 0 | 5 | 1 | 20 | 6 | Siege | Fortified | 0 / 0 | 6/3/1 | 4/1 | – | -5 | 3L 5K |
-| Nekromant | Undead | Commander / Caster | 2 | 18 | 8 | 5 | 3 | 6 | 4 | Soul | Light | 5 / 4 | 4/3/2 | 1/2 | – | +4 | 2L 2S |
-| Fleischriese | Undead | Warrior / Tank | 4 | 70 | 3 | 3 | 3 | 14 | 1 | Blunt | Medium | 1 / 0 | 3/2/2 | 4/4 | – | -6 | 15L |
-| Knochendrache | Undead | Warrior / Tank | 4 | 120 | 4 | 5 | 6 | 18 | 2 | Soul | Heavy | 4 / 4 | 6/4/3 | 4/2 | Flug | -16 | 30K 6S |
-| Nachzehrer | Undead | Warrior / Scout | 1 | 12 | 0 | 6 | 4 | 7 | 1 | Rend | Unarmored | 1 / 0 | 4/3/2 | 1/1 | – | -2 | 2L |
-| Gruftwächter | Undead | Warrior / Tank | 2 | 30 | 0 | 3 | 2 | 7 | 1 | Blunt | Heavy | 2 / 2 | 3/2/1 | 3/2 | – | -3 | 1L 4K |
-| Knochentrommler | Undead | Warrior / Support | 1 | 12 | 0 | 5 | 3 | 3 | 1 | Blunt | Light | 0 / 0 | 3/2/0 | 4/1 | – | -2 | 3K |
-| Knochenhexer | Undead | Warrior / Caster | 2 | 14 | 8 | 5 | 3 | 6 | 4 | Soul | Light | 3 / 2 | 4/3/0 | 1/1 | – | -3 | 1L 3K |
-| Knochenreiter | Undead | Warrior / Scout | 3 | 20 | 0 | 6 | 6 | 7 | 1 | Pierce | Medium | 1 / 0 | 4/3/0 | 3/1 | – | -3 | 1L 5K |
-| Seuchenvogt | Undead | Commander / Commander | 2 | 22 | 4 | 4 | 3 | 7 | 1 | Poison | Light | 3 / 4 | 4/3/2 | 2/3 | – | +5 | 4L 1S |
-| Nachtvogt | Undead | Commander / Scout | 2 | 20 | 4 | 7 | 4 | 8 | 1 | Rend | Light | 3 / 4 | 5/4/2 | 0/1 | – | +4 | 2L 2S |
-| Gruftfürst | Undead | Commander / Tank | 3 | 40 | 4 | 3 | 2 | 10 | 1 | Blunt | Heavy | 4 / 8 | 4/3/1 | 3/2 | – | +6 | 3L 5K 3S |
+| Skelett | Undead | CannonFodder / Melee | 1 | 10 | 0 | 5 | 3 | 5 | 1 | Pierce | Light | 0 / 0 | 3/2/0 | 2/1 | – | -5 | 2K |
+| Zombie | Undead | CannonFodder / Melee | 2 | 20 | 0 | 3 | 2 | 6 | 1 | Blunt | Unarmored | 0 / 0 | 2/2/3 | 2/4 | – | -5 | 1L |
+| Ghul | Undead | CannonFodder / Melee | 2 | 18 | 0 | 5 | 3 | 6 | 1 | Rend | Unarmored | 1 / 0 | 3/2/4 | 2/4 | – | -10 | 1L |
+| Todesritter | Undead | Warrior / Tank | 2 | 35 | 3 | 4 | 3 | 10 | 1 | Pierce | Heavy | 3 / 3 | 3/3/1 | 3/2 | – | -20 | 1L 3K 1S |
+| Geist | Undead | Warrior / Scout | 1 | 10 | 0 | 8 | 5 | 8 | 1 | Soul | Unarmored | 4 / 6 | 5/4/0 | 0/0 | Spektral/Flug | -15 | 2S |
+| Balliste | Undead | Machine / Siege | 3 | 25 | 0 | 5 | 1 | 20 | 6 | Siege | Fortified | 0 / 0 | 6/3/1 | 4/1 | – | -25 | 3L 5K |
+| Nekromant | Undead | Commander / Caster | 2 | 18 | 8 | 5 | 3 | 6 | 4 | Soul | Light | 5 / 4 | 4/3/2 | 1/2 | – | +20 | 2L 2S |
+| Fleischriese | Undead | Warrior / Tank | 4 | 70 | 3 | 3 | 3 | 14 | 1 | Blunt | Medium | 1 / 0 | 3/2/2 | 4/4 | – | -30 | 15L |
+| Knochendrache | Undead | Warrior / Tank | 4 | 120 | 4 | 5 | 6 | 18 | 2 | Soul | Heavy | 4 / 4 | 6/4/3 | 4/2 | Flug | -80 | 30K 6S |
+| Nachzehrer | Undead | Warrior / Scout | 1 | 12 | 0 | 6 | 4 | 7 | 1 | Rend | Unarmored | 1 / 0 | 4/3/2 | 1/1 | – | -10 | 2L |
+| Gruftwächter | Undead | Warrior / Tank | 2 | 30 | 0 | 3 | 2 | 7 | 1 | Blunt | Heavy | 2 / 2 | 3/2/1 | 3/2 | – | -15 | 1L 4K |
+| Knochentrommler | Undead | Warrior / Support | 1 | 12 | 0 | 5 | 3 | 3 | 1 | Blunt | Light | 0 / 0 | 3/2/0 | 4/1 | – | -10 | 3K |
+| Knochenhexer | Undead | Warrior / Caster | 2 | 14 | 8 | 5 | 3 | 6 | 4 | Soul | Light | 3 / 2 | 4/3/0 | 1/1 | – | -15 | 1L 3K |
+| Knochenreiter | Undead | Warrior / Scout | 3 | 20 | 0 | 6 | 6 | 7 | 1 | Pierce | Medium | 1 / 0 | 4/3/0 | 3/1 | – | -15 | 1L 5K |
+| Seuchenvogt | Undead | Commander / Commander | 2 | 22 | 4 | 4 | 3 | 7 | 1 | Poison | Light | 3 / 4 | 4/3/2 | 2/3 | – | +25 | 4L 1S |
+| Nachtvogt | Undead | Commander / Scout | 2 | 20 | 4 | 7 | 4 | 8 | 1 | Rend | Light | 3 / 4 | 5/4/2 | 0/1 | – | +20 | 2L 2S |
+| Gruftfürst | Undead | Commander / Tank | 3 | 40 | 4 | 3 | 2 | 10 | 1 | Blunt | Heavy | 4 / 8 | 4/3/1 | 3/2 | – | +30 | 3L 5K 3S |
 | Ophan | Clergy | Warrior / Tank | 3 | 40 | 3 | 4 | 4 | 10 | 1 | Holy | Divine | 6 / 6 | 6/4/2 | 2/0 | Flug | +0 | – |
 | Cherub | Clergy | Warrior / Caster | 3 | 45 | 4 | 5 | 4 | 12 | 2 | Holy | Divine | 6 / 8 | 8/6/4 | 2/0 | Flug | +0 | – |
 | Seraph | Clergy | Warrior / Caster | 4 | 55 | 6 | 7 | 5 | 14 | 3 | Holy | Divine | 7 / 10 | 8/6/4 | 2/0 | Flug | +0 | – |
-| Bronzezeitlicher Reiterfürst | Undead | Unique / Commander | 3 | 45 | 6 | 7 | 6 | 12 | 1 | Pierce | Medium | 3 / 4 | 6/4/3 | 3/2 | – | +6 | – |
-| Hünenkönig | Undead | Unique / Commander | 3 | 60 | 5 | 5 | 5 | 14 | 1 | Blunt | Heavy | 4 / 4 | 4/3/2 | 4/2 | – | +6 | – |
-| Widukinds Schatten | Undead | Unique / Commander | 2 | 50 | 6 | 6 | 4 | 12 | 1 | Pierce | Medium | 4 / 6 | 5/4/3 | 2/2 | – | +8 | – |
-| Ratsherr von Rungholt | Undead | Unique / Commander | 2 | 35 | 8 | 5 | 3 | 9 | 3 | Soul | Light | 6 / 6 | 5/4/3 | 1/3 | – | +6 | – |
+| Bronzezeitlicher Reiterfürst | Undead | Unique / Commander | 3 | 45 | 6 | 7 | 6 | 12 | 1 | Pierce | Medium | 3 / 4 | 6/4/3 | 3/2 | – | +30 | – |
+| Hünenkönig | Undead | Unique / Commander | 3 | 60 | 5 | 5 | 5 | 14 | 1 | Blunt | Heavy | 4 / 4 | 4/3/2 | 4/2 | – | +30 | – |
+| Widukinds Schatten | Undead | Unique / Commander | 2 | 50 | 6 | 6 | 4 | 12 | 1 | Pierce | Medium | 4 / 6 | 5/4/3 | 2/2 | – | +40 | – |
+| Ratsherr von Rungholt | Undead | Unique / Commander | 2 | 35 | 8 | 5 | 3 | 9 | 3 | Soul | Light | 6 / 6 | 5/4/3 | 1/3 | – | +30 | – |
 | Bauer | Hanse | CannonFodder / Melee | 2 | 10 | 0 | 4 | 3 | 4 | 1 | Pierce | Unarmored | 0 / 0 | 4/3/2 | 2/2 | – | +0 | – |
 | Lüneburger Armbrustschütze | Hanse | CannonFodder / Ranged | 2 | 15 | 0 | 4 | 3 | 9 | 5 | Pierce | Medium | 1 / 0 | 6/3/2 | 2/2 | – | +0 | – |
 | Kleriker | Clergy | Warrior / Support | 2 | 14 | 4 | 5 | 3 | 4 | 2 | Holy | Light | 4 / 6 | 4/3/2 | 1/1 | – | +0 | – |
@@ -1331,16 +1331,16 @@ Prozentwert = wie viel des Schadens tatsächlich ankommt.
 | Der Wode | HeathSpirits | Unique / Melee | 3 | 55 | 8 | 8 | 6 | 12 | 1 | Pierce | Divine | 5 / 6 | 6/5/5 | 4/2 | – | +0 | – |
 | Hügelgrab-Zwergenkönig | HeathSpirits | Unique / Tank | 2 | 50 | 6 | 3 | 2 | 11 | 1 | Blunt | Divine | 6 / 4 | 4/6/4 | 2/1 | – | +0 | – |
 | Die Heidekönigin | Witches | Unique / Caster | 3 | 60 | 10 | 6 | 2 | 10 | 4 | Arcane | Divine | 8 / 10 | 6/5/5 | 1/2 | – | +0 | – |
-| Moorleiche | Undead | Warrior / Tank | 3 | 28 | 2 | 3 | 2 | 8 | 1 | Blunt | Unarmored | 2 / 0 | 3/3/2 | 2/4 | – | -3 | 3L |
-| Totenlicht | Undead | CannonFodder / Scout | 1 | 6 | 0 | 9 | 5 | 3 | 1 | Arcane | Unarmored | 6 / 2 | 6/3/0 | 0/0 | Spektral/Flug | -1 | 1S |
-| Gefallene Schwester | Undead | Warrior / Support | 2 | 14 | 4 | 5 | 3 | 4 | 2 | Soul | Light | 4 / 2 | 4/3/2 | 1/2 | – | -2 | 1L 1S |
-| Grabdruidin | Undead | Warrior / Caster | 2 | 14 | 5 | 6 | 3 | 7 | 4 | Arcane | Light | 5 / 2 | 4/3/4 | 1/3 | – | -3 | 1L 1K 1S |
-| Wasserleiche | Undead | Warrior / Tank | 2 | 26 | 3 | 3 | 3 | 8 | 1 | Blunt | Unarmored | 3 / 2 | 3/2/4 | 2/4 | – | -3 | 2L 1S |
-| Knochenschütze | Undead | CannonFodder / Ranged | 2 | 10 | 0 | 4 | 3 | 8 | 5 | Pierce | Light | 0 / 0 | 5/2/0 | 2/1 | – | -2 | 3K |
-| Totenjäger | Undead | Warrior / Scout | 3 | 22 | 3 | 7 | 6 | 9 | 1 | Pierce | Light | 2 / 0 | 5/4/3 | 3/3 | – | -4 | 3L 2K 1S |
-| Skelett-Bogenschütze | Undead | CannonFodder / Ranged | 1 | 9 | 0 | 4 | 3 | 4 | 4 | Pierce | Light | 0 / 0 | 5/2/1 | 1/1 | – | -2 | 3K |
-| Leichenhund | Undead | CannonFodder / Scout | 1 | 10 | 0 | 7 | 5 | 4 | 1 | Rend | Unarmored | 0 / 0 | 4/4/6 | 1/3 | – | -1 | 1L |
-| Knochenschleuderer | Undead | Warrior / Ranged | 1 | 10 | 0 | 4 | 3 | 6 | 4 | Blunt | Light | 0 / 0 | 5/2/1 | 1/1 | – | -2 | 3K |
+| Moorleiche | Undead | Warrior / Tank | 3 | 28 | 2 | 3 | 2 | 8 | 1 | Blunt | Unarmored | 2 / 0 | 3/3/2 | 2/4 | – | -15 | 3L |
+| Totenlicht | Undead | CannonFodder / Scout | 1 | 6 | 0 | 9 | 5 | 3 | 1 | Arcane | Unarmored | 6 / 2 | 6/3/0 | 0/0 | Spektral/Flug | -5 | 1S |
+| Gefallene Schwester | Undead | Warrior / Support | 2 | 14 | 4 | 5 | 3 | 4 | 2 | Soul | Light | 4 / 2 | 4/3/2 | 1/2 | – | -10 | 1L 1S |
+| Grabdruidin | Undead | Warrior / Caster | 2 | 14 | 5 | 6 | 3 | 7 | 4 | Arcane | Light | 5 / 2 | 4/3/4 | 1/3 | – | -15 | 1L 1K 1S |
+| Wasserleiche | Undead | Warrior / Tank | 2 | 26 | 3 | 3 | 3 | 8 | 1 | Blunt | Unarmored | 3 / 2 | 3/2/4 | 2/4 | – | -15 | 2L 1S |
+| Knochenschütze | Undead | CannonFodder / Ranged | 2 | 10 | 0 | 4 | 3 | 8 | 5 | Pierce | Light | 0 / 0 | 5/2/0 | 2/1 | – | -10 | 3K |
+| Totenjäger | Undead | Warrior / Scout | 3 | 22 | 3 | 7 | 6 | 9 | 1 | Pierce | Light | 2 / 0 | 5/4/3 | 3/3 | – | -20 | 3L 2K 1S |
+| Skelett-Bogenschütze | Undead | CannonFodder / Ranged | 1 | 9 | 0 | 4 | 3 | 4 | 4 | Pierce | Light | 0 / 0 | 5/2/1 | 1/1 | – | -10 | 3K |
+| Leichenhund | Undead | CannonFodder / Scout | 1 | 10 | 0 | 7 | 5 | 4 | 1 | Rend | Unarmored | 0 / 0 | 4/4/6 | 1/3 | – | -5 | 1L |
+| Knochenschleuderer | Undead | Warrior / Ranged | 1 | 10 | 0 | 4 | 3 | 6 | 4 | Blunt | Light | 0 / 0 | 5/2/1 | 1/1 | – | -10 | 3K |
 | Stadtwache | Hanse | Warrior / Melee | 2 | 18 | 0 | 5 | 3 | 6 | 1 | Pierce | Medium | 0 / 0 | 5/3/2 | 2/2 | – | +0 | – |
 | Ritter | Guelphs | Warrior / Tank | 2 | 30 | 0 | 6 | 4 | 9 | 1 | Pierce | Heavy | 1 / 1 | 5/2/2 | 3/2 | – | +0 | – |
 | Stadtballiste | Hanse | Machine / Siege | 3 | 25 | 0 | 5 | 1 | 20 | 6 | Siege | Fortified | 0 / 0 | 6/3/1 | 4/1 | – | +0 | – |
@@ -1362,10 +1362,10 @@ Prozentwert = wie viel des Schadens tatsächlich ankommt.
 | Wattjungfrau | Wattenmeer | Warrior / Caster | 2 | 14 | 4 | 6 | 3 | 6 | 3 | Arcane | Light | 5 / 3 | 6/4/2 | 0/1 | Spektral | +0 | – |
 | Klabautermann | Wattenmeer | Warrior / Support | 1 | 12 | 4 | 7 | 3 | 6 | 1 | Blunt | Light | 4 / 2 | 5/5/3 | 2/1 | – | +0 | – |
 | Blanker Hans | Wattenmeer | Unique / Caster | 4 | 80 | 10 | 5 | 4 | 14 | 3 | Blunt | Divine | 6 / 8 | 7/6/4 | 4/1 | – | +0 | – |
-| Knochenbüchser | Undead | Warrior / Ranged | 1 | 12 | 0 | 4 | 3 | 16 | 5 | Shot | Light | 0 / 0 | 4/2/0 | 3/1 | – | -3 | 5K |
-| Toter Spießknecht | Undead | CannonFodder / Melee | 1 | 18 | 0 | 4 | 3 | 7 | 1 | Pierce | Medium | 0 / 0 | 3/2/1 | 2/2 | – | -2 | 1L 1K |
-| Leichenmörser | Undead | Machine / Siege | 3 | 34 | 0 | 3 | 1 | 30 | 7 | Siege | Fortified | 0 / 0 | 5/2/1 | 5/4 | – | -7 | 6L 6K 2S |
-| Der Kopflose vom Grasbrook | Undead | Unique / Commander | 2 | 55 | 6 | 6 | 4 | 14 | 1 | Rend | Medium | 3 / 4 | 4/4/2 | 3/2 | – | +6 | – |
+| Knochenbüchser | Undead | Warrior / Ranged | 1 | 12 | 0 | 4 | 3 | 16 | 5 | Shot | Light | 0 / 0 | 4/2/0 | 3/1 | – | -15 | 5K |
+| Toter Spießknecht | Undead | CannonFodder / Melee | 1 | 18 | 0 | 4 | 3 | 7 | 1 | Pierce | Medium | 0 / 0 | 3/2/1 | 2/2 | – | -10 | 1L 1K |
+| Leichenmörser | Undead | Machine / Siege | 3 | 34 | 0 | 3 | 1 | 30 | 7 | Siege | Fortified | 0 / 0 | 5/2/1 | 5/4 | – | -35 | 6L 6K 2S |
+| Der Kopflose vom Grasbrook | Undead | Unique / Commander | 2 | 55 | 6 | 6 | 4 | 14 | 1 | Rend | Medium | 3 / 4 | 4/4/2 | 3/2 | – | +30 | – |
 | Büchsenschütze | Hanse | Warrior / Ranged | 1 | 14 | 0 | 4 | 3 | 13 | 5 | Shot | Light | 0 / 0 | 4/2/1 | 3/1 | – | +0 | – |
 | Spießknecht | Hanse | Warrior / Melee | 1 | 20 | 0 | 4 | 3 | 8 | 1 | Pierce | Medium | 0 / 0 | 4/2/1 | 2/2 | – | +0 | – |
 | Feldschlange | Hanse | Machine / Siege | 3 | 28 | 0 | 4 | 1 | 32 | 8 | Shot | Fortified | 0 / 0 | 6/2/1 | 5/1 | – | +0 | – |
@@ -1376,8 +1376,8 @@ Prozentwert = wie viel des Schadens tatsächlich ankommt.
 
 **Neue Lich-Einheiten in Kürze:**
 - **Zombie** – billig, langsam, zäh. Seuchenbiss vergiftet. Der Gegenpol zum Skelett: mehr HP, viel schlechter in Stealth.
-- **Nekromant** – generischer Kommandeur (+4 Kommandopunkte netto). Totenruf verwandelt Leichen auf dem Feld in Skelette – kostet aber Beute.
-- **Fleischriese** – 15 Leichen, 6 Kommandopunkte. Zermalmen trifft drei Felder im Kegel. Stealth praktisch unmöglich.
+- **Nekromant** – generischer Kommandeur (+20 Kommandopunkte netto). Totenruf verwandelt Leichen auf dem Feld in Skelette – kostet aber Beute.
+- **Fleischriese** – 15 Leichen, 30 Kommandopunkte. Zermalmen trifft drei Felder im Kegel. Stealth praktisch unmöglich.
 - **Schwarzer Hund** – nur beschworen (vom Wode), nicht produzierbar.
 
 ### Fähigkeiten (S_AbilityData / DT_Abilities)
@@ -1498,22 +1498,22 @@ Treffer bis Tod = aufrunden((HP + SoulShield) / Schaden)
 <!--GEN:BAL_VALUE:BEGIN-->
 | Einheit | Zähigkeit | Schlagkraft | Kampfwert | KP | Kampfwert/KP |
 |-|-|-|-|-|-|
-| Skelett | 2.5 | 1.65 | 4.1 | 1 | 4.12 |
-| Zombie | 4.2 | 0.96 | 4.0 | 1 | 3.99 |
-| Ghul | 3.7 | 1.67 | 6.1 | 2 | 3.06 |
-| Todesritter | 9.5 | 2.50 | 23.8 | 4 | 5.94 |
-| Geist | 3.8 | 3.89 | 14.9 | 3 | 4.97 |
-| Fleischriese | 15.0 | 1.92 | 28.8 | 6 | 4.79 |
-| Balliste | 9.3 | 3.75 | 35.0 | 5 | 7.00 |
-| Moorleiche | 6.0 | 1.12 | 6.8 | 3 | 2.25 |
-| Totenlicht | 2.0 | 1.41 | 2.8 | 1 | 2.82 |
-| Gefallene Schwester | 3.8 | 1.36 | 5.2 | 2 | 2.60 |
-| Grabdruidin | 4.0 | 2.00 | 8.0 | 3 | 2.67 |
-| Knochenschütze | 2.5 | 1.61 | 4.0 | 2 | 2.01 |
-| Totenjäger | 5.0 | 2.82 | 14.1 | 4 | 3.52 |
+| Skelett | 2.5 | 1.65 | 4.1 | 5 | 0.82 |
+| Zombie | 4.2 | 0.96 | 4.0 | 5 | 0.80 |
+| Ghul | 3.7 | 1.67 | 6.1 | 10 | 0.61 |
+| Todesritter | 9.5 | 2.50 | 23.8 | 20 | 1.19 |
+| Geist | 3.8 | 3.89 | 14.9 | 15 | 0.99 |
+| Fleischriese | 15.0 | 1.92 | 28.8 | 30 | 0.96 |
+| Balliste | 9.3 | 3.75 | 35.0 | 25 | 1.40 |
+| Moorleiche | 6.0 | 1.12 | 6.8 | 15 | 0.45 |
+| Totenlicht | 2.0 | 1.41 | 2.8 | 5 | 0.56 |
+| Gefallene Schwester | 3.8 | 1.36 | 5.2 | 10 | 0.52 |
+| Grabdruidin | 4.0 | 2.00 | 8.0 | 15 | 0.53 |
+| Knochenschütze | 2.5 | 1.61 | 4.0 | 10 | 0.40 |
+| Totenjäger | 5.0 | 2.82 | 14.1 | 20 | 0.70 |
 <!--GEN:BAL_VALUE:END-->
 
-**Zielkorridor:** Kampfwert/KP etwa 3–6. Darunter nur mit klarer Spezialrolle (Balliste: Belagerung, ×1,5 gegen Fortified; Fleischriese: Flächenangriff auf 3 Felder).
+**Zielkorridor:** Kampfwert/KP etwa 0,6–1,2 (seit 28.12.2026 alle Kommando-Zahlen ×5; ältere Notizen rechnen in alten Punkten). Darunter nur mit klarer Spezialrolle (Balliste: Belagerung, ×1,5 gegen Fortified; Fleischriese: Flächenangriff auf 3 Felder).
 
 **Befunde und Korrekturen (01.11.2026):**
 
@@ -2328,7 +2328,7 @@ Stufen:
 - Flieger fliegen über Stadtmauer, Tor und Palisade (nicht über Häuser), Geister gehen hindurch.
 - **Neue Gebäude:** Scheune, Schmiede, Krug, Kornspeicher, Kreuzgang; geschlossene Blöcke ohne Tür (Bergfried, Steinturm) als Hindernisse, die Umwege erzwingen. Mehr Gebäude je Ort.
 - **Kommandeure** (Nekromant, Todesritter, Ahnen) im Kampf: LP ×3 + 2 je erobertem Ort, +10 Seelenschild (18.11.2026 wieder abgeschwächt; vom 11.11. an waren es ×4, +4, +20).
-- **Leibwache:** Lich und Kommandeure nehmen 15 % weniger Schaden (bis 18.11.2026: 35 %). Lich-Bonus (18.11.2026 wieder abgeschwächt, vorher je 6 LP, 0,5 Schaden, 2 Seelenschild): je belegtem Kommando-Punkt +3 LP, +0,25 Schaden, +1 Seelenschild; je erobertem Ort +2 LP, +0,25 Schaden, +0,5 Seelenschild. Grund: Der Balance-Test zeigte einen fast unverwundbaren Lich.
+- **Leibwache:** Lich und Kommandeure nehmen 15 % weniger Schaden (bis 18.11.2026: 35 %). Lich-Bonus (18.11.2026 wieder abgeschwächt, vorher je 6 LP, 0,5 Schaden, 2 Seelenschild): je belegtem Kommando-Punkt +0,6 LP, +0,05 Schaden, +0,2 Seelenschild (seit 28.12.2026 alle Kommando-Zahlen ×5, die Wirkung ist gleich); je erobertem Ort +2 LP, +0,25 Schaden, +0,5 Seelenschild. Grund: Der Balance-Test zeigte einen fast unverwundbaren Lich.
 - **Flieger** sind von Bodenwirkungen (geweihter Boden, Gelände-Fähigkeiten) nicht betroffen.
 - **Geschlossene Gebäude** (Bergfried, Steinturm) sind massive Steinblöcke: unbegehbar für alle (auch Geister und Flieger), sie nehmen die Sicht; niemand wird darin aufgestellt.
 - **Ballisten** (Stadtballiste, Balliste): Initiative 2 → 5, damit sie gegen schnelle Geister zum Zug kommen.
@@ -2448,7 +2448,7 @@ Ziel: Die Armee soll ausdrücken, **wie** man spielen will. Fünf Richtungen, je
 | Pfad | 1 | 2 | 3 | 4 |
 |-|-|-|-|-|
 | Schatten | Windlesen: Angriffsplan mit Seitenwahl und Windanzeige, Lautstärke und Geruch im Rekrutieren | Lautstärke −1, Geruch halb so weit | Überraschung +50 % | Wachen sehen 1 Feld weniger, leise 1 Feld weiter |
-| Flut | +10 Kommando | +25 % Leichen und Knochen | Billige +15 % Schaden und LP | +20 Kommando |
+| Flut | +50 Kommando | +25 % Leichen und Knochen | Billige +15 % Schaden und LP | +100 Kommando |
 | Auslese | Krieger +15 % LP | Krieger +15 % Schaden | Krieger +3 Seelenschild | Krieger +20 % LP und Schaden |
 | Hexerei | +2 Energie | Fähigkeiten +25 % | Abklingzeit −1 | Fähigkeiten +25 %, +1 Energie je Zug |
 | Eile | Reisen +20 % | +1 Initiative | +1 Bewegung | +5 % Schaden je gelaufenem Feld |
@@ -2477,7 +2477,7 @@ Ein Fenster (Knopf „Ausbau“, Taste B, von überall) mit drei Reitern; jeder 
 | Wissensaltar 1 | Was wird aus den Schriften gelernt? | Verbotene Schriften: +5 % Schaden | Anatomie: Überraschung +25 % |
 | Wissensaltar 1 | Was verraten die Schriften über das Land? | Windkunde: Angriffsplan mit Seitenwahl und Windanzeige, Lautstärke und Geruch im Rekrutieren | Wegekunde: Reisen +15 % |
 | Phylakterium 1 | Was nährt das Phylakterium? | Seelenanker: Lich +40 LP | Seelenquell: +2 Energie |
-| Phylakterium 2 | Wonach greift der Lich? | Krone aus Staub: +8 Schaden, +20 Schild | Herrscherwille: +10 Kommando |
+| Phylakterium 2 | Wonach greift der Lich? | Krone aus Staub: +8 Schaden, +20 Schild | Herrscherwille: +50 Kommando |
 
 Alte Spielstände behalten ihre gekauften Verbesserungen (das sind jeweils die Antworten A).
 
@@ -2680,7 +2680,7 @@ Die untoten Versionen **erben die Magien**, werden aber kälter/böser in der Au
 
 ### Expeditionen und Kommandeure (umgesetzt 04.11.2026)
 
-- Mit der **Totenhalle** kann ein Nekromant oder Todesritter aus der Lich-Armee einen eigenen Zug führen (bis 30 Kommando): „Expedition aufstellen“ an einem Rekrutierungsort.
+- Mit der **Totenhalle** kann ein Nekromant oder Todesritter aus der Lich-Armee einen eigenen Zug führen (bis 150 Kommando): „Expedition aufstellen“ an einem Rekrutierungsort.
 - **Befehlsphase:** Sobald es mehr als eine Armee gibt, wählt man die Armee in der Liste unten rechts, gibt ihr per Ortsinfo ein Ziel und startet mit **„Los“** (Taste G). Dann läuft die Zeit für alle gleichzeitig; Angriffe danach über die Ortsinfo („Angreifen (Nekromant-Zug)“).
 - Fällt der Kommandeur, ist der Zug verloren (der Lich lebt weiter). Rückzug: der Kommandeur flieht ins Hügelgrab. „Vereinen“ führt einen Zug zurück in die Lich-Armee.
 - Trupps meiden auch die Orte, an denen Expeditionen stehen; Expeditionen decken die Karte auf.
@@ -2705,7 +2705,7 @@ Die untoten Versionen **erben die Magien**, werden aber kälter/böser in der Au
 - **Wissen** wird nicht verbraucht. Einheiten sind entweder nur an eine Wissensmenge gebunden oder zusätzlich an den Sturz eines Pantheons. **Unbekannte Einheiten bleiben verborgen** – Rekrutieren und Bauen zeigen nur „Nächste Erkenntnis bei X Wissen“ und ob noch Geheimnisse bei ungestürzten Pantheons liegen. Erreicht man die Schwelle, meldet das Spiel die neue Einheit.
 - Nur Wissen: Schleuderer 2, Geist 3, Knochenschütze 4, Fleischriese 5, Gefallene Schwester 6, Todesritter 7, Nekromant 9, Knochenballiste 10.
 - Pantheon + Wissen: Moorleiche (Heide, 3), Totenlicht (Heide, 5), Grabdruidin (Heide, 8), Wasserleiche (Versunkene Städte, 6), Totenjäger (Wilde Jagd, 10), Knochendrache (Wendische Geister, 16). Diese brauchen zusätzlich den **Wissensaltar**.
-- **Gebäude im Hügelgrab** (`buildings` in `world_data.js`, aus `DT_Buildings` auf die Spielwirtschaft umgerechnet): Phylakterium (kürzere Rückkehr nach dem Tod), Knochenwerkstatt, Leichengrube, Seelenzwinger (+12 Kommando je Stufe), Totenhalle, Wissensaltar, Knochenschmiede (nach Eroberung Iberg: Todesritter +2 Seelenschild), Heidealtar (nach Sturz des Heide-Pantheons: Heilung auf Heide). Jede Einheit braucht die Gebäudestufe, die sie erhebt. Ein Bau zur Zeit, er läuft während der Reise weiter.
+- **Gebäude im Hügelgrab** (`buildings` in `world_data.js`, aus `DT_Buildings` auf die Spielwirtschaft umgerechnet): Phylakterium (kürzere Rückkehr nach dem Tod), Knochenwerkstatt, Leichengrube, Seelenzwinger (+60 Kommando je Stufe), Totenhalle, Wissensaltar, Knochenschmiede (nach Eroberung Iberg: Todesritter +2 Seelenschild), Heidealtar (nach Sturz des Heide-Pantheons: Heilung auf Heide). Jede Einheit braucht die Gebäudestufe, die sie erhebt. Ein Bau zur Zeit, er läuft während der Reise weiter.
 
 ### Pantheons, Ley-Knoten und Trupps (umgesetzt 04.11.2026)
 
@@ -2868,16 +2868,16 @@ Einzigartige Ahnen können Vorbilder für generische Varianten werden. Beispiel:
 Ohne Limit würde die Armee unaufhaltsam wachsen und das Spiel zerfallen. Mechanik: **Kombination aus Kommandopunkten, Basis-Upgrades, Anführer-Einheiten und parallelen Expeditionen.**
 
 ### Grundsystem
-- Jede Einheit hat Kommando-Kosten (schwaches Skelett = 1, Elite = 3–4, Fleischriese = 8)
-- Armee-Budget fest pro Expedition (z.B. 15 Punkte Grund-Limit) – das ist das Budget des Lichs selbst; er kostet keine und gibt keine zusätzlichen Punkte (`CommandPoints = 0`)
+- Jede Einheit hat Kommando-Kosten (schwaches Skelett = 5, Elite = 15–20, Fleischriese = 30)
+- Armee-Budget fest pro Expedition (im Spiel 300 Punkte Grund-Limit) – das ist das Budget des Lichs selbst; er kostet keine und gibt keine zusätzlichen Punkte (`CommandPoints = 0`)
 - Basis-Gebäude können das Limit erweitern ("Seelenzwinger" Stufe 1 → 2 → 3)
-- **Rechtfertigt große Einheiten mechanisch:** Fleischriese kostet 15 Leichen zum Bau *und* 6 Kommandopunkte im Feld → echte Investition (ursprünglich 15 KP; die Balancing-Rechnung zeigte, dass er dann klar schlechter als jede Alternative wäre)
+- **Rechtfertigt große Einheiten mechanisch:** Fleischriese kostet 15 Leichen zum Bau *und* 30 Kommandopunkte im Feld → echte Investition (ursprünglich umgerechnet 75 KP; die Balancing-Rechnung zeigte, dass er dann klar schlechter als jede Alternative wäre)
 
 ### Anführer-Einheiten
 
 Anführer sind selbst Kampfeinheiten, die aber **das Kommando-Limit ihrer Gruppe erweitern**.
 
-- Anführer kostet z.B. 4 Kommandopunkte, erhöht Limit um 8 → netto +4 Budget
+- Anführer kostet z.B. 20 Kommandopunkte, erhöht Limit um 40 → netto +20 Budget
 - Je höher die Anführer-Stufe, desto größere Erweiterung
 - **Solange der Anführer lebt.** Fällt er, schrumpft das Budget, übrige Einheiten werden "führerlos" (Debuff? Moralverlust? Desertion?)
 - **Sichtbar:** Befehls-Aura am Boden; Einheiten, die am Anführer hängen, haben eine feine Linie zum Banner bei Hover über den Anführer
@@ -2933,9 +2933,9 @@ Beantwortet die offene Frage „Welche Gebäude-Typen in der Basis konkret?". St
 | Leichengrube | 1 | Start | – | – | Zombie, Ghul, Leichenhund, Nachzehrer | Start |
 | Leichengrube | 2 | 15L 10K | 2 | Leichengrube 1 + Moorwissen | Moorleiche, Wasserleiche, Gruftwächter | Moorleichen, Wasserleichen, Gruftwächter |
 | Leichengrube | 3 | 30L 20K 5S | 4 | Leichengrube 2 | Fleischriese | Fleischriesen |
-| Seelenzwinger | 1 | 10L 10K 3S | 2 | – | Geist | Kommando-Limit 15 → 20 |
-| Seelenzwinger | 2 | 20L 20K 6S | 3 | Seelenzwinger 1 + Irrlicht-Bann | Totenlicht | Limit 25, Totenlichter |
-| Seelenzwinger | 3 | 40L 40K 12S 10E | 5 | Seelenzwinger 2 | – | Limit 30 |
+| Seelenzwinger | 1 | 10L 10K 3S | 2 | – | Geist | Kommando-Limit 75 → 100 |
+| Seelenzwinger | 2 | 20L 20K 6S | 3 | Seelenzwinger 1 + Irrlicht-Bann | Totenlicht | Limit 125, Totenlichter |
+| Seelenzwinger | 3 | 40L 40K 12S 10E | 5 | Seelenzwinger 2 | – | Limit 150 |
 | Totenhalle | 1 | 15L 20K 3S | 3 | – | Todesritter, Nekromant, Nachtvogt, Seuchenvogt | Kommandeure. 1 Ahne pro Expedition |
 | Totenhalle | 2 | 25L 30K 6S | 4 | Totenhalle 1 | Gefallene Schwester, Grabdruidin, Totenjäger, Gruftfürst | Untote Heide-Varianten (jeweils mit Wissen). 2 Ahnen pro Expedition |
 | Wissensaltar | 1 | 5L 5K | 1 | – | – | Wandelt erbeutetes Wissen in Freischaltungen. Voraussetzung für alle untoten Varianten |
@@ -2989,9 +2989,9 @@ Phase 2 nutzt die ersten drei als lineare Mini-Kampagne (Hof → Kirche → Moor
 <!--GEN:ARMIES:BEGIN-->
 | Armee | Zusammensetzung | KP / Limit |
 |-|-|-|
-| Start | Lich, 6× Skelett, 2× Ghul, 3× Zombie | 13 / 15 |
-| Ausgebaut | Lich, Nekromant, 2× Todesritter, 2× Geist, 4× Skelett, 2× Knochenschütze | 22 / 24 (Seelenzwinger 1 + Nekromant) |
-| Stark | Lich, Nekromant, 3× Todesritter, 2× Geist, 2× Totenjäger, 4× Knochenschütze | 34 / 34 (Seelenzwinger 3 + Nekromant) |
+| Start | Lich, 6× Skelett, 2× Ghul, 3× Zombie | 65 / 75 |
+| Ausgebaut | Lich, Nekromant, 2× Todesritter, 2× Geist, 4× Skelett, 2× Knochenschütze | 110 / 120 (Seelenzwinger 1 + Nekromant) |
+| Stark | Lich, Nekromant, 3× Todesritter, 2× Geist, 2× Totenjäger, 4× Knochenschütze | 170 / 170 (Seelenzwinger 3 + Nekromant) |
 <!--GEN:ARMIES:END-->
 
 <!--GEN:ENC_RESULTS:BEGIN-->
@@ -3478,7 +3478,7 @@ Die CSV-Tabellen in `design/data/` sind die Quelle der Wahrheit. Das Spiel liest
 - **Einheiten:** Die Liste `GAME_UNITS` ordnet jeder Spiel-Kennung (`ghul`, `ritter` …) eine Design-Zeile zu und ergänzt Platzhalter-Form, Farbe und Wissens-Voraussetzung. Knochenkosten zählt das Spiel 60-fach.
 - **Regeln:** Schadensmatrix (inkl. Reißen), Leichenqualität je Schadensart, Initiative `2520 / Ini` (eine Runde = 1008 Ticks), MagicResist prozentual, SoulShield als Pool, der jeden Schaden zuerst schluckt und sich im Kampf nicht erneuert.
 - **Stapel (wie Heroes of Might and Magic):** Gleiche Einheiten einer Seite stehen im Kampf als *eine* Figur mit Anzahl (×3). Schaden des Stapels = Einzelschaden × Anzahl (Konter ebenso). Erlittener Schaden wird vom Gesamt-LP abgezogen; es sterben so viele, wie der Schaden hergibt, nur die vorderste Einheit ist angeschlagen (3 × 8 LP, 12 Schaden → 1 tot, 1 mit 4 LP, 1 unversehrt). Heilung flickt nur die vorderste, erweckt keine Toten. SoulShield-Pool = Wert × Anzahl. Jede gefallene Einheit bringt Beute. Auf der Weltkarte bleibt die Armee eine Liste einzelner Untoter (Rekrutierung, Kommando-Punkte).
-- **Mengen ×4 (Stapel-System):** Startarmee Lich + 12 Ghule + 8 Skelette, Besatzungen ×4 (Unikate bleiben einzeln), Startressourcen und Eroberungsbeute ×4 (Wissen unverändert), Kommando-Limit 60 (+12 je mythischem Ort), Bedrohung +4 Einheiten je 25 %. Beute pro Kill bleibt gleich – bei viermal so vielen Gegnern ergibt das von selbst ×4.
+- **Mengen ×4 (Stapel-System):** Startarmee Lich + 12 Ghule + 8 Skelette, Besatzungen ×4 (Unikate bleiben einzeln), Startressourcen und Eroberungsbeute ×4 (Wissen unverändert), Kommando-Limit 60 (+12 je mythischem Ort; seit 28.12.2026 ×5: 300 und +60), Bedrohung +4 Einheiten je 25 %. Beute pro Kill bleibt gleich – bei viermal so vielen Gegnern ergibt das von selbst ×4.
 - **Gegner-Stapel aufteilen:** Eine Einheitenart darf auf bis zu 3 Stapel verteilt werden, jeder Teil behält mindestens 4 Einheiten. Höchstens 8 Stapel, und die nur ab 4 verschiedenen Einheitentypen; darunter höchstens 2 Stapel pro Typ (Dorf: 2 × 8 Bauern statt 1 × 16). Regeln in `world_data.js` → `stacks`. Spieler-Stapel teilen kommt später.
 - **Ziehen und Angreifen in beliebiger Reihenfolge:** Jede Einheit darf pro Zug einmal ziehen und einmal angreifen. Greift sie zuerst an, bleiben danach nur 2/3 ihrer Bewegung (abgerundet, mindestens 1 Feld) – Fernkämpfer können so zurückweichen, aber nicht weit.
 - **Lich wächst mit der Armee:** Zu Kampfbeginn pro belegtem Kommando-Punkt +2 LP, +0,25 Schaden, +0,25 Seelenschild (Startarmee mit 32 Punkten: 104 LP, 16 Schaden, 18 Seelenschild). Der Bonus gilt nur im Kampf; Wunden werden anteilig auf die Kampagnen-LP umgerechnet.

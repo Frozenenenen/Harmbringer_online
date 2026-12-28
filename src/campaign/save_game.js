@@ -61,6 +61,7 @@ const SaveGame = {
       const fresh = Campaign.create();
       // Saves from before the bone rescale (x60) get their bones converted once.
       if ((c.econVersion || 1) < 2 && c.resources) { c.resources.bones = (c.resources.bones || 0) * 60; c.econVersion = 2; }
+      if ((c.econVersion || 1) < 3) { if (c.debugCommand) c.debugCommand *= 5; c.econVersion = 3; }
       c.travel = null;                 // an interrupted journey is not resumed after reloading
       // Places whose faction changed in the data (e.g. mythic places split into own factions) follow the data,
       // unless the undead own them (enemy factions never take places from each other).

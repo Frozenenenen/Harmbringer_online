@@ -59,7 +59,7 @@ Object.assign(UI, {
       const n = Knowledge.next(), have = game.campaign.resources.knowledge || 0;
       return `Wissen\n• Eroberung von Klöstern (ihre Bücher) und mythischen Orten.\n• Artefakt: Lehniner Weissagung (+1 pro Sieg).\nWird nicht verbraucht. Mit wachsendem Wissen erkennt der Lich neue Untote – welche, weiß er erst, wenn es so weit ist.\n${n !== null ? `Nächste Erkenntnis bei ${n} Wissen (noch ${n - have}).` : 'Zurzeit nichts Neues zu erkennen.'}${Knowledge.hiddenInPantheons() ? '\nManches Wissen liegt bei Pantheons, die erst fallen müssen.' : ''}`;
     }
-    return `Kommando\n• Der Lich führt ${ECON.commandLimitBase} Kommando-Punkte.\n• +${ECON.commandLimitPerMythicNode} je eroberter mythischer Ort.\n• Artefakt: Codex von Corvey (+8).\n• Seelenzwinger im Hügelgrab (+12 je Stufe).\n• Anführer im Heer: Nekromant +4, Ahnen +6 bis +8.\nJede Einheit belegt Punkte (Ghul 2, Skelett 1 …). Je mehr belegt, desto stärker der Lich im Kampf.`;
+    return `Kommando\n• Der Lich führt ${ECON.commandLimitBase} Kommando-Punkte.\n• +${ECON.commandLimitPerMythicNode} je eroberter mythischer Ort.\n• Artefakt: Codex von Corvey (+40).\n• Seelenzwinger im Hügelgrab (+60 je Stufe).\n• Anführer im Heer: Nekromant +20, Ahnen +30 bis +40.\nJede Einheit belegt Punkte (Ghul 10, Skelett 5 …). Je mehr belegt, desto stärker der Lich im Kampf.`;
   },
   // What a special place offers (income / buff while owned, artifact on conquest).
   specialText(node) {

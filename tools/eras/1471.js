@@ -117,7 +117,7 @@ window.HARMBRINGER_ERAS[1471] = {
     friesack: { name: "Kugeln der Faulen Grete", artifact: "steinkugel" },
     kremmer_damm: { name: "Moorgräber", income: { corpses: 2 }, text: "Das Moor gibt die Toten von 1412 frisch zurück: +2 Leichen pro Tag." },
     suepplingenburg: { name: "Schatzkammer des Ordens", artifact: "ordensschwert" },
-    koenigshagen: { name: "Leeres Dorf", buff: { commandLimit: 6 }, text: "Platz für viele, die keinen brauchen: +6 Kommando." },
+    koenigshagen: { name: "Leeres Dorf", buff: { commandLimit: 30 }, text: "Platz für viele, die keinen brauchen: +30 Kommando." },
     marienhafe: { name: "Turm der Vitalienbrüder", artifact: "vitalienbecher" },
     faule_mette: { name: "Faule Mette", buff: { gunDamagePct: 0.15 }, text: "Das schwerste Geschütz des Nordens: untote Feuerwaffen +15 % Schaden." },
     uni_rostock: { name: "Universität Rostock", buff: { abilityPct: 0.1 }, text: "Die Magister forschen weiter, nur kälter: Fähigkeiten +10 % Wirkung." },
@@ -131,7 +131,7 @@ window.HARMBRINGER_ERAS[1471] = {
     wunderblut: { name: "Wunderblut von Wilsnack", effect: { healPct: 0.2 }, text: "Drei Hostien, die nicht aufhören zu bluten: nach einem Sieg +20 % mehr Heilung." },
     steinkugel: { name: "Kugel der Faulen Grete", effect: { gunDamagePct: 0.2 }, text: "Ein Stein, der Mauern kennt: untote Feuerwaffen +20 % Schaden." },
     ordensschwert: { name: "Schwert des Großmeisters", effect: { lichDamage: 8, undeadMr: 1 }, text: "Geschmiedet, um ihn zu töten. Es liegt gut in der Hand: Lich +8 Schaden, Untote +1 Magieresistenz." },
-    vitalienbecher: { name: "Becher der Vitalienbrüder", effect: { commandLimit: 8 }, text: "Wer ihn in einem Zug leert, gehört dazu: +8 Kommando." }
+    vitalienbecher: { name: "Becher der Vitalienbrüder", effect: { commandLimit: 40 }, text: "Wer ihn in einem Zug leert, gehört dazu: +40 Kommando." }
   },
   ancestors: { grasbrook: "kopfloser" },
   recruitAt: { WORLDLY: ["totenpikenier", "knochenbuechser", "leichenmoerser"], CHRISTIAN: ["totenpikenier"] },
@@ -147,8 +147,8 @@ window.HARMBRINGER_ERAS[1471] = {
 
   // New buildings and new stages. replace-free: stages are appended to the existing building.
   buildingStages: {
-    phylactery: [{ cost: { corpses: 90, bones: 4800, souls: 20 }, days: 7, lichDeathDays: 1, command: 12, fx: { lichHp: 60 }, text: "Das zweite Herz: +12 Kommando, der Lich +60 Lebenspunkte." }],
-    deadHall: [{ cost: { corpses: 60, bones: 3600, souls: 14 }, days: 6, command: 12, fx: { eliteShield: 2 }, text: "Saal der hundert Jahre: +12 Kommando, Krieger und Maschinen +2 Seelenschild." }]
+    phylactery: [{ cost: { corpses: 90, bones: 4800, souls: 20 }, days: 7, lichDeathDays: 1, command: 60, fx: { lichHp: 60 }, text: "Das zweite Herz: +60 Kommando, der Lich +60 Lebenspunkte." }],
+    deadHall: [{ cost: { corpses: 60, bones: 3600, souls: 14 }, days: 6, command: 60, fx: { eliteShield: 2 }, text: "Saal der hundert Jahre: +60 Kommando, Krieger und Maschinen +2 Seelenschild." }]
   },
   buildings: {
     arsenal: { name: "Zeughaus der Toten", start: 0, requiresAny: ["landwehr", "friesack", "braunschweig", "stralsund"], requiresBuilding: { boneWorkshop: 1 }, levels: [
@@ -161,7 +161,7 @@ window.HARMBRINGER_ERAS[1471] = {
     ossuary: { name: "Beinhaus", start: 0, levels: [
       { cost: { corpses: 24, bones: 1200, souls: 4 }, days: 3, income: { bones: 90 }, text: "Hundert Jahre Knochen, ordentlich gestapelt: +90 Knochen pro Tag." },
       { cost: { corpses: 36, bones: 2400, souls: 8 }, days: 4, income: { corpses: 2 }, text: "Wer hier liegt, liegt nicht lange: +2 Leichen pro Tag." },
-      { cost: { corpses: 60, bones: 3600, souls: 14 }, days: 6, income: { souls: 1 }, command: 12, text: "Tausend Schädel summen: +1 Seele pro Tag, +12 Kommando." } ] }
+      { cost: { corpses: 60, bones: 3600, souls: 14 }, days: 6, income: { souls: 1 }, command: 60, text: "Tausend Schädel summen: +1 Seele pro Tag, +60 Kommando." } ] }
   },
   unitGroups: { guns: ["knochenbuechser", "leichenmoerser"], bone: ["knochenbuechser"], flesh: ["totenpikenier"], ranged: ["knochenbuechser", "leichenmoerser"], leaders: ["kopfloser"], pikes: ["totenpikenier"] },
   groupNames: { guns: "Feuerwaffen", pikes: "Spießknechte" },
@@ -189,7 +189,7 @@ window.HARMBRINGER_ERAS[1471] = {
     { id: "secondBeat", slot: "ph3", building: "phylactery", level: 4, name: "Zweiter Schlag", group: "lich", lichDamage: 10, lichShield: 25, cost: { souls: 24, bones: 5400 }, text: "Der Lich +10 Schaden, +25 Seelenschild." },
     { id: "lentHeart", slot: "ph3", building: "phylactery", level: 4, name: "Geliehenes Herz", group: "lich", fx: { regenPct: 0.04 }, cost: { souls: 24, corpses: 60 }, text: "Alle Untoten heilen jeden Zug 4 % ihrer Lebenspunkte." },
     { id: "oldNames", slot: "dh3", building: "deadHall", level: 3, name: "Alte Namen", group: "leaders", hpPct: 0.2, damagePct: 0.2, cost: { corpses: 60, souls: 14 }, text: "Anführer und Elite +20 % Lebenspunkte und Schaden." },
-    { id: "newNames", slot: "dh3", building: "deadHall", level: 3, name: "Junge Hauptleute", group: "all", ini: 1, fx: { commandLimit: 8 }, cost: { corpses: 60, souls: 14 }, text: "Alle Untoten +1 Initiative, +8 Kommando." }
+    { id: "newNames", slot: "dh3", building: "deadHall", level: 3, name: "Junge Hauptleute", group: "all", ini: 1, fx: { commandLimit: 40 }, cost: { corpses: 60, souls: 14 }, text: "Alle Untoten +1 Initiative, +40 Kommando." }
   ],
   // New paths of the Lich and a fifth step for the old ones.
   skills: {
@@ -205,13 +205,13 @@ window.HARMBRINGER_ERAS[1471] = {
       { id: "le4", name: "Der Knochenkönig", text: "Furcht hält den ganzen Kampf an; +2 Seelen pro Sieg.", fx: { dreadLong: 1, soulsPerVictory: 2 } } ] },
     ahnen: { name: "Alter", icon: "⌛", text: "Er ist älter als ihre Fürsten, ihre Städte und ihr Gott.", steps: [
       { id: "ah1", name: "Dreitausend und eins", text: "Der Lich +60 Lebenspunkte.", fx: { lichHp: 60 } },
-      { id: "ah2", name: "Alle, die je fielen", text: "+15 Kommando.", fx: { commandLimit: 15 } },
+      { id: "ah2", name: "Alle, die je fielen", text: "+75 Kommando.", fx: { commandLimit: 75 } },
       { id: "ah3", name: "Vergessene Worte", text: "Lich und Zauberer +2 Energie, +1 Energie je Zug.", fx: { energy: 2, energyRegen: 1 } },
       { id: "ah4", name: "Zeit heilt", text: "Alle Untoten heilen jeden Zug 5 % ihrer Lebenspunkte.", fx: { regenPct: 0.05 } } ] }
   },
   skillSteps: {
     schatten: { id: "sh5", name: "Hundert Jahre Stille", text: "Alle Untoten noch einmal leiser (Lautstärke −1), Überraschungsschläge +25 %.", fx: { noise: -1, surprisePct: 0.25 } },
-    flut: { id: "fl5", name: "Wüstungen", text: "+20 Kommando, +15 % Leichen aus Kämpfen.", fx: { commandLimit: 20, lootCorpsesPct: 0.15 } },
+    flut: { id: "fl5", name: "Wüstungen", text: "+100 Kommando, +15 % Leichen aus Kämpfen.", fx: { commandLimit: 100, lootCorpsesPct: 0.15 } },
     auslese: { id: "au5", name: "Meisterwerk", text: "Krieger und Maschinen +10 % Lebenspunkte und Schaden.", fx: { eliteHpPct: 0.1, eliteDamagePct: 0.1 } },
     hexerei: { id: "hx5", name: "Gedruckte Formeln", text: "Fähigkeiten +20 % Wirkung.", fx: { abilityPct: 0.2 } },
     eile: { id: "ei5", name: "Neue Straßen", text: "Die Armee reist 25 % schneller.", fx: { travelPct: 0.25 } },

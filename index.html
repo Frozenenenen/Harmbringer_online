@@ -381,8 +381,8 @@
 <!-- ?v=… forces browsers (GitHub Pages caches 10 min) to load data that matches this index.html.
      tools/make_version.py sets it from the content of each file. -->
 <script src="data/heightmap.js?v=deba3fbd"></script>
-<script src="data/world_data.js?v=dc68278b"></script>
-<script src="data/era_1471.js?v=1d1a69cc"></script>
+<script src="data/world_data.js?v=27365698"></script>
+<script src="data/era_1471.js?v=bae031d2"></script>
 <script src="data/world_objects.js?v=aa62d8ee"></script>
 <script src="data/world_models.js?v=f0a2d876"></script>
 <script src="data/ground_textures.js?v=13235cc0"></script>
@@ -610,7 +610,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 280, "date": "2026-12-28", "changes": [{"date": "28.12. 17:38", "text": "Fleischriese kostet 6 Kommando; Armee-Vergleich mit 45 Zusammenstellungen"}, {"date": "28.12. 15:58", "text": "Fleischriese Bewegung 3, Hünenkönig Initiative und Bewegung 5, Rekrutieren zeigt Lautstärke und Geruch mit Windkunde"}, {"date": "28.12. 15:30", "text": "Fleischriese: Initiative 2 -> 3"}, {"date": "28.12. 15:22", "text": "Startfenster zeigt die Versionsnummer"}, {"date": "28.12. 15:16", "text": "Kampffeld mit echten Haeusern, Baeumen und Hindernissen; Staedte haben wieder Haeuser; Ebstorfer Weltkarte deckt die Karte auf"}, {"date": "28.12. 14:53", "text": "Mehr Untote sind lauter und stinken mehr (3 Prozent je Kreatur), Rudeltrieb kostet 3 Lautstaerke"}, {"date": "28.12. 14:29", "text": "Sichtweite waechst mit dem Zoom: Orte bleiben sichtbar, Nebel des Krieges doppelt so weit mit Horizont; Kopfweide und Rinde verbessert"}, {"date": "28.12. 12:23", "text": "37 Wahrzeichen neu gebaut, Paderborn und Wernigerode dazu, Baeume halten Abstand zu Haeusern"}, {"date": "28.12. 12:15", "text": "Landschaft in 3D: Baeume, Straeucher, Tiere und Kleinkram als Modelle statt Pappe"}, {"date": "28.12. 12:00", "text": "Sockel gegen Luecken am Hang, Huegelgrab, Steinkreis, Grosssteingrab und Ruinen neu gebaut"}, {"date": "28.12. 11:50", "text": "Kirchen, Kloester, Rathaeuser und Burgen neu gebaut"}, {"date": "28.12. 11:45", "text": "Hoefe, Katen, Scheunen, Muehlen und Werkstaetten neu gebaut"}]};
+const BUILD = {"version": 281, "date": "2026-12-28", "changes": [{"date": "28.12. 17:51", "text": "Kommando überall mal 5 (Limit, Kosten, Gebäude, Forschung), Wirkung unverändert"}, {"date": "28.12. 17:40", "text": "Fleischriese kostet 6 Kommando; Armee-Vergleich mit 45 Zusammenstellungen"}, {"date": "28.12. 15:58", "text": "Fleischriese Bewegung 3, Hünenkönig Initiative und Bewegung 5, Rekrutieren zeigt Lautstärke und Geruch mit Windkunde"}, {"date": "28.12. 15:30", "text": "Fleischriese: Initiative 2 -> 3"}, {"date": "28.12. 15:22", "text": "Startfenster zeigt die Versionsnummer"}, {"date": "28.12. 15:16", "text": "Kampffeld mit echten Haeusern, Baeumen und Hindernissen; Staedte haben wieder Haeuser; Ebstorfer Weltkarte deckt die Karte auf"}, {"date": "28.12. 14:53", "text": "Mehr Untote sind lauter und stinken mehr (3 Prozent je Kreatur), Rudeltrieb kostet 3 Lautstaerke"}, {"date": "28.12. 14:29", "text": "Sichtweite waechst mit dem Zoom: Orte bleiben sichtbar, Nebel des Krieges doppelt so weit mit Horizont; Kopfweide und Rinde verbessert"}, {"date": "28.12. 12:23", "text": "37 Wahrzeichen neu gebaut, Paderborn und Wernigerode dazu, Baeume halten Abstand zu Haeusern"}, {"date": "28.12. 12:15", "text": "Landschaft in 3D: Baeume, Straeucher, Tiere und Kleinkram als Modelle statt Pappe"}, {"date": "28.12. 12:00", "text": "Sockel gegen Luecken am Hang, Huegelgrab, Steinkreis, Grosssteingrab und Ruinen neu gebaut"}, {"date": "28.12. 11:50", "text": "Kirchen, Kloester, Rathaeuser und Burgen neu gebaut"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -2000,7 +2000,7 @@ const Campaign = {
       conqueredDay: {},       // node id -> day of conquest (dead land grows from there)
       raids: [],              // enemy war parties on the map (Raids)
       won: false,
-      econVersion: 2          // 2 = bone amounts scaled x60
+      econVersion: 3          // 2 = bone amounts scaled x60, 3 = command x5
     };
   },
   // Julian calendar (correct for 1371): every 4th year is a leap year.
@@ -3631,6 +3631,7 @@ const SaveGame = {
       const fresh = Campaign.create();
       // Saves from before the bone rescale (x60) get their bones converted once.
       if ((c.econVersion || 1) < 2 && c.resources) { c.resources.bones = (c.resources.bones || 0) * 60; c.econVersion = 2; }
+      if ((c.econVersion || 1) < 3) { if (c.debugCommand) c.debugCommand *= 5; c.econVersion = 3; }
       c.travel = null;                 // an interrupted journey is not resumed after reloading
       // Places whose faction changed in the data (e.g. mythic places split into own factions) follow the data,
       // unless the undead own them (enemy factions never take places from each other).
@@ -4123,7 +4124,7 @@ const LEADER_GUARD = 0.15;
 const risesAgain = u => u.type === 'lich' || u.def.rank === 'COMMANDER' || u.def.rank === 'UNIQUE';
 const isLeaderUnit = u => u.side === 'player' && (u.type === 'lich' || COMMANDER_TYPES.includes(u.type));
 const commanderHp = (type, won, baseHp = DATA.units[type].hp) => Math.round(baseHp * COMMANDER_BONUS.hpFactor + won * COMMANDER_BONUS.hpPerConquest);
-const EXPEDITION = { commandLimit: 30, requiresBuilding: 'deadHall' };
+const EXPEDITION = { commandLimit: 150, requiresBuilding: 'deadHall' };
 const Expeditions = {
   list() { const c = game.campaign; return c ? (c.expeditions = c.expeditions || []) : []; },
   get(id) { return this.list().find(e => e.id === id); },
@@ -8870,7 +8871,7 @@ Object.assign(UI, {
       const n = Knowledge.next(), have = game.campaign.resources.knowledge || 0;
       return `Wissen\n• Eroberung von Klöstern (ihre Bücher) und mythischen Orten.\n• Artefakt: Lehniner Weissagung (+1 pro Sieg).\nWird nicht verbraucht. Mit wachsendem Wissen erkennt der Lich neue Untote – welche, weiß er erst, wenn es so weit ist.\n${n !== null ? `Nächste Erkenntnis bei ${n} Wissen (noch ${n - have}).` : 'Zurzeit nichts Neues zu erkennen.'}${Knowledge.hiddenInPantheons() ? '\nManches Wissen liegt bei Pantheons, die erst fallen müssen.' : ''}`;
     }
-    return `Kommando\n• Der Lich führt ${ECON.commandLimitBase} Kommando-Punkte.\n• +${ECON.commandLimitPerMythicNode} je eroberter mythischer Ort.\n• Artefakt: Codex von Corvey (+8).\n• Seelenzwinger im Hügelgrab (+12 je Stufe).\n• Anführer im Heer: Nekromant +4, Ahnen +6 bis +8.\nJede Einheit belegt Punkte (Ghul 2, Skelett 1 …). Je mehr belegt, desto stärker der Lich im Kampf.`;
+    return `Kommando\n• Der Lich führt ${ECON.commandLimitBase} Kommando-Punkte.\n• +${ECON.commandLimitPerMythicNode} je eroberter mythischer Ort.\n• Artefakt: Codex von Corvey (+40).\n• Seelenzwinger im Hügelgrab (+60 je Stufe).\n• Anführer im Heer: Nekromant +20, Ahnen +30 bis +40.\nJede Einheit belegt Punkte (Ghul 10, Skelett 5 …). Je mehr belegt, desto stärker der Lich im Kampf.`;
   },
   // What a special place offers (income / buff while owned, artifact on conquest).
   specialText(node) {
@@ -9111,7 +9112,7 @@ Object.assign(UI, {
     const tr = (u, ...ks) => ks.some(k => (u.traits || []).includes(k)), act = u => (u.abilities || []).some(id => DATA.abilities[id] && DATA.abilities[id].trigger === 'ACTIVE');
     const STYLES = [['st_stealth', 'Schleichen', (t, u) => tr(u, 'ASSASSIN') || u.aura === 'SHADOW' || ((u.noise || 0) <= 1 && !siegeDef(t, u)) || (u.abilities || []).some(id => ['LURE', 'FOG'].includes((DATA.abilities[id] || {}).effect))],
       ['st_mass', 'Masse', (t, u) => isFodder(u) || tr(u, 'SWARM', 'DRUM') || u.aura === 'HORDE'],
-      ['st_elite', 'Klasse', (t, u) => isElite(u) && (u.commandPoints || 0) >= 4],
+      ['st_elite', 'Klasse', (t, u) => isElite(u) && (u.commandPoints || 0) >= 20],
       ['st_tank', 'Bollwerk', (t, u) => u.role === 'TANK' || tr(u, 'GUARD', 'REGEN') || u.aura === 'BULWARK'],
       ['st_mobile', 'Beweglich', (t, u) => u.move >= 5 || tr(u, 'CHARGE', 'HITRUN') || u.aura === 'RIDE'],
       ['st_magic', 'Fähigkeiten', (t, u) => act(u) || u.aura === 'SORCERY']];
@@ -9661,7 +9662,7 @@ const Debug = {
     if (game.battle) return this.battleTools(el);
     const c = game.campaign, extra = c.debugCommand || 0;
     el.innerHTML = `<b>Debug</b> Kommandolimit ${Campaign.commandLimit()} (Zusatz <input type="number" id="dbgCmd" value="${extra}">)
-      <button data-dc="-10">−10</button><button data-dc="10">+10</button><button data-dc="100">+100</button><button data-dc="set">Setzen</button><button data-dc="0">Zurück</button>
+      <button data-dc="-50">−50</button><button data-dc="50">+50</button><button data-dc="500">+500</button><button data-dc="set">Setzen</button><button data-dc="0">Zurück</button>
       <div style="flex-basis:100%"></div><b>Ressourcen</b>
       ${[['corpses', 100], ['bones', 1000], ['souls', 20], ['knowledge', 5]].map(([k, v]) => `<button data-dres="${k}" data-v="${v}" title="+${v} ${RESOURCE_NAMES[k]}">${resIcon(k)}+${v}</button>`).join('')}
       <button data-dres="all" title="Von allem viel">Alles ×10</button>

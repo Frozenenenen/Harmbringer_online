@@ -14,7 +14,7 @@ const LEADER_GUARD = 0.15;
 const risesAgain = u => u.type === 'lich' || u.def.rank === 'COMMANDER' || u.def.rank === 'UNIQUE';
 const isLeaderUnit = u => u.side === 'player' && (u.type === 'lich' || COMMANDER_TYPES.includes(u.type));
 const commanderHp = (type, won, baseHp = DATA.units[type].hp) => Math.round(baseHp * COMMANDER_BONUS.hpFactor + won * COMMANDER_BONUS.hpPerConquest);
-const EXPEDITION = { commandLimit: 30, requiresBuilding: 'deadHall' };
+const EXPEDITION = { commandLimit: 150, requiresBuilding: 'deadHall' };
 const Expeditions = {
   list() { const c = game.campaign; return c ? (c.expeditions = c.expeditions || []) : []; },
   get(id) { return this.list().find(e => e.id === id); },

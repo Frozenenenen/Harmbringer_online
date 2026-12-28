@@ -19,7 +19,7 @@ Object.assign(UI, {
     const tr = (u, ...ks) => ks.some(k => (u.traits || []).includes(k)), act = u => (u.abilities || []).some(id => DATA.abilities[id] && DATA.abilities[id].trigger === 'ACTIVE');
     const STYLES = [['st_stealth', 'Schleichen', (t, u) => tr(u, 'ASSASSIN') || u.aura === 'SHADOW' || ((u.noise || 0) <= 1 && !siegeDef(t, u)) || (u.abilities || []).some(id => ['LURE', 'FOG'].includes((DATA.abilities[id] || {}).effect))],
       ['st_mass', 'Masse', (t, u) => isFodder(u) || tr(u, 'SWARM', 'DRUM') || u.aura === 'HORDE'],
-      ['st_elite', 'Klasse', (t, u) => isElite(u) && (u.commandPoints || 0) >= 4],
+      ['st_elite', 'Klasse', (t, u) => isElite(u) && (u.commandPoints || 0) >= 20],
       ['st_tank', 'Bollwerk', (t, u) => u.role === 'TANK' || tr(u, 'GUARD', 'REGEN') || u.aura === 'BULWARK'],
       ['st_mobile', 'Beweglich', (t, u) => u.move >= 5 || tr(u, 'CHARGE', 'HITRUN') || u.aura === 'RIDE'],
       ['st_magic', 'Fähigkeiten', (t, u) => act(u) || u.aura === 'SORCERY']];

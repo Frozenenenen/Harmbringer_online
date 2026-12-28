@@ -23,7 +23,7 @@ const Campaign = {
       conqueredDay: {},       // node id -> day of conquest (dead land grows from there)
       raids: [],              // enemy war parties on the map (Raids)
       won: false,
-      econVersion: 2          // 2 = bone amounts scaled x60
+      econVersion: 3          // 2 = bone amounts scaled x60, 3 = command x5
     };
   },
   // Julian calendar (correct for 1371): every 4th year is a leap year.

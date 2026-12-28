@@ -2,9 +2,9 @@ import copy, sim
 from campaign_data import encounters
 U = sim.load()
 ARMIES = {
- "Start (13/15 KP)": ["Lich"]+["Skeleton"]*6+["Ghoul"]*2+["Zombie"]*3,
- "Ausgebaut (22/24 KP)": ["Lich","Necromancer"]+["DeathKnight"]*2+["Ghost"]*2+["Skeleton"]*4+["BoneArcher"]*2,
- "Stark (34/34 KP)": ["Lich","Necromancer"]+["DeathKnight"]*3+["Ghost"]*2+["DeathHunter"]*2+["BoneArcher"]*4,
+ "Start (65/75 KP)": ["Lich"]+["Skeleton"]*6+["Ghoul"]*2+["Zombie"]*3,
+ "Ausgebaut (110/120 KP)": ["Lich","Necromancer"]+["DeathKnight"]*2+["Ghost"]*2+["Skeleton"]*4+["BoneArcher"]*2,
+ "Stark (170/170 KP)": ["Lich","Necromancer"]+["DeathKnight"]*3+["Ghost"]*2+["DeathHunter"]*2+["BoneArcher"]*4,
 }
 def kp(a): return sum(-U[x]["CommandPoints"] for x in a if U[x]["CommandPoints"] < 0)
 def net(r, e):
