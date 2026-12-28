@@ -64,7 +64,7 @@ const Settlements = {
     if (['goslar', 'mansfeld', 'eisleben', 'harzburg', 'iberg'].includes(node.id)) add('bergwerk', size >= 32 ? -17 : -12, 7);      // ore and copper country
     if (node.id === 'arkona') add('k_saeule', 0, 11, 1.4);
     // Towers at every third corner of the town wall, none beside a gate.
-    const ring = this.wall(node); if (ring) for (let i = 0; i < ring.n; i += 3) { const a = i / ring.n * Math.PI * 2, x = Math.cos(a) * ring.r, z = Math.sin(a) * ring.r; if (!out.some(o => o[0] === 'stadttor' && Math.hypot(o[1] - x, o[2] - z) < 4.6)) add('mauerturm', x, z, hash2(node.q, node.r, 45) < 0.5 ? 1 : 0.76, Math.atan2(x, z)); }
+    const ring = this.wall(node); if (ring) for (let i = 0; i < ring.n; i += 3) { const a = i / ring.n * Math.PI * 2, x = Math.cos(a) * ring.r, z = Math.sin(a) * ring.r; if (!out.some(o => o[0] === 'stadttor' && Math.hypot(o[1] - x, o[2] - z) < 4.6)) add('mauerturm', x, z, hash2(node.q, node.r, 45) < 0.5 ? 1 : 1.04, Math.atan2(x, z)); }
     for (const [kind, , old, x, z] of LANDMARKS[node.id] || []) {
       if (!WorldModels.has(kind)) continue; const i = old ? out.findIndex(o => o[0] === old) : -1;
       if (i >= 0) out[i] = [kind, out[i][1], out[i][2], 1, out[i][4], old]; else if (old) out.unshift([kind, 0, 0, 1, null, old]); else add(kind, x, z);
@@ -120,6 +120,15 @@ const Settlements = {
     order.filter(o => rank(o) === 3).forEach(settle);
     return this.plans[node.id] = list.filter(o => !gone.has(o));
   },
+  // Town wall as models between the corners of the ring; from afar the plain ring of build() stands inside them.
+  wallPieces(node, c, gone, list) {
+    const ring = this.wall(node), w = game.world; if (!ring || !WorldModels.has('stadtmauer')) return;
+    const at = i => { const a = i / ring.n * Math.PI * 2, x = c.x + Math.cos(a) * ring.r, z = c.z + Math.sin(a) * ring.r; return [x, Math.max(w.groundAt(x, z), HEX.waterLevel), z]; };
+    for (let i = 0; i < ring.n; i++) {
+      const A = at(i + 1), B = at(i), dx = B[0] - A[0], dz = B[2] - A[2], len = Math.hypot(dx, dz), x = (A[0] + B[0]) / 2, z = (A[2] + B[2]) / 2;      // seen from outside A is left, B right
+      list.push({ model: WorldModels.pick('stadtmauer', i % 4 === 2 ? 0.99 : 0), layer: -1, sink: 0, fit: 1, x, y: (A[1] + B[1]) / 2, z, size: len, yaw: Math.atan2(x - c.x, z - c.z), tilt: (B[1] - A[1]) / len, shade: gone ? 0.6 : 1, flip: 0 });
+    }
+  },
   // List of everything that stands in the places; select() then shows near places as models and far ones as pictures.
   drawSprites(dead) {
     const v = game.view, w = game.world; if (!v.houses) { v.houses = WorldSprites.field(v.worldRoot, 6000, v.light); v.houses.shade.visible = false; v.houseShade = WorldSprites.field(v.worldRoot, 6000, v.light); v.houseShade.mesh.visible = false; }
@@ -146,6 +155,7 @@ const Settlements = {
         list.push({ model, layer, sink: kind === 'findling' ? 0.2 : 0, fit: this.MODEL_SCALE[kind] || 1, x: c.x + x, y, z: c.z + z, size, yaw, shade: gone ? 0.6 : 1, flip: h < 0.5 && !['stadtkirche', 'dorfkirche'].includes(kind) ? 1 : 0 });
         if (n < v.houseShade.capacity) S.set([c.x + x, y, c.z + z, size, 0, 1, 0, K ? K[1] : 1], n++ * 8);
       });
+      this.wallPieces(node, c, gone, list);
       return { x: c.x, z: c.z, list, near: false };
     });
     v.houseShade.show(n); this.select(true);
@@ -158,7 +168,7 @@ const Settlements = {
     const D = v.houses.data; let n = 0; WorldModels.begin();
     for (const it of this.items) for (const o of it.list) {
       if (it.near && o.model && !o.model.state) WorldModels.request(o.model);
-      if (it.near && o.model && o.model.state === 2) WorldModels.add(o.model, o.x, o.y - o.sink * o.size, o.z, o.size * o.fit, o.yaw, o.shade);
+      if (it.near && o.model && o.model.state === 2) WorldModels.add(o.model, o.x, o.y - o.sink * o.size, o.z, o.size * o.fit, o.yaw, o.shade, o.tilt);
       else if (o.layer >= 0 && n < v.houses.capacity) D.set([o.x, o.y, o.z, o.size, o.layer, o.shade, o.flip, 0], n++ * 8);
     }
     v.houses.show(n); WorldModels.end();

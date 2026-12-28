@@ -182,20 +182,21 @@ const WorldModels = {
   has(kind) { return !!this.kinds[kind]; },
   pick(kind, r) { const l = this.kinds[kind]; return l ? l[Math.min(l.length - 1, Math.floor(r * l.length))] : null; },
   begin() { for (const l of Object.values(this.kinds)) for (const m of l) m.n = 0; },
-  add(m, x, y, z, size, yaw, shade) {
+  // tilt: rise per length along the model's own x axis (town walls follow the slope).
+  add(m, x, y, z, size, yaw, shade, tilt = 0) {
     if (!m.mesh) this.mesh(m);
-    if ((m.n + 1) * 6 > m.data.length) return; const o = m.n++ * 6; m.data[o] = x; m.data[o + 1] = y; m.data[o + 2] = z; m.data[o + 3] = size; m.data[o + 4] = yaw; m.data[o + 5] = shade;
+    if ((m.n + 1) * 7 > m.data.length) return; const o = m.n++ * 7; m.data[o] = x; m.data[o + 1] = y; m.data[o + 2] = z; m.data[o + 3] = size; m.data[o + 4] = yaw; m.data[o + 5] = shade; m.data[o + 6] = tilt;
   },
   end() { for (const l of Object.values(this.kinds)) for (const m of l) if (m.mesh) { m.geo.instanceCount = m.n; m.mesh.visible = m.n > 0; m.buf.needsUpdate = true; } },
   mesh(m) {
     const v = game.view, g = m.geo = new THREE.InstancedBufferGeometry(); g.index = m.idx; g.setAttribute('position', m.pos); g.setAttribute('normal', m.nor); g.setAttribute('uv', m.uv);
-    m.data = new Float32Array(1500 * 6); m.buf = new THREE.InstancedInterleavedBuffer(m.data, 6); m.buf.setUsage(THREE.DynamicDrawUsage);
-    g.setAttribute('aPos', new THREE.InterleavedBufferAttribute(m.buf, 4, 0)); g.setAttribute('aTurn', new THREE.InterleavedBufferAttribute(m.buf, 2, 4));
+    m.data = new Float32Array(1500 * 7); m.buf = new THREE.InstancedInterleavedBuffer(m.data, 7); m.buf.setUsage(THREE.DynamicDrawUsage);
+    g.setAttribute('aPos', new THREE.InterleavedBufferAttribute(m.buf, 4, 0)); g.setAttribute('aTurn', new THREE.InterleavedBufferAttribute(m.buf, 3, 4));
     const mat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { map: { value: m.tex }, wTex: Fow.uniforms.fowTex, fowOn: Fow.uniforms.fowOn, fowMap: Fow.uniforms.fowMap, fowSize: Fow.uniforms.fowSize, ...v.light },
-      vertexShader: `in vec4 aPos; in vec2 aTurn; out vec2 vUv, vWorld; out vec3 vN; out float vShade, vDepth, vY;
+      vertexShader: `in vec4 aPos; in vec3 aTurn; out vec2 vUv, vWorld; out vec3 vN; out float vShade, vDepth, vY;
         void main() {
           float c = cos(aTurn.x), s = sin(aTurn.x); mat2 R = mat2(c, -s, s, c);
-          vec3 p = position; p.xz = R * p.xz; vN = normal; vN.xz = R * vN.xz;
+          vec3 p = position; p.y += p.x * aTurn.z; p.xz = R * p.xz; vN = normal; vN.xz = R * vN.xz;
           vec3 w = aPos.xyz + (p - vec3(0.0, 0.015, 0.0)) * aPos.w; vec4 mv = viewMatrix * vec4(w, 1.0);
           vUv = uv; vWorld = aPos.xz; vShade = aTurn.y; vY = position.y; vDepth = -mv.z; gl_Position = projectionMatrix * mv;
         }`,

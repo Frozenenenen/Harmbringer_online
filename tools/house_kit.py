@@ -105,6 +105,16 @@ class Panel:
             x, y, l, b = self.rng.integers(self.W), self.rng.integers(self.H), int(self.rng.uniform(.4, 1.8) * self.d), max(1, int(self.rng.uniform(.05, .2) * self.d)); m[y:y + l, x:x + b] *= 1 - k * self.rng.uniform(.3, 1)
         self.a *= cv2.GaussianBlur(m, (0, 0), .05 * self.d)[..., None]
 
+    def lancet(self, x, z, w, h, stone=(150, 138, 118), panes=(58, 72, 84), bars=1):
+        """Pointed church window with tracery bars."""
+        def shape(g):
+            r = w * 1.05; t = np.linspace(0, np.arccos((r - w / 2) / r), 9); top = z + h - r * np.sin(t[-1])
+            L = [(x + w - r - g + (r + 2 * g) * np.cos(a) - 0, top + (r + 2 * g) * np.sin(a)) for a in t]; R = [(2 * (x + w / 2) - a, b) for a, b in L[::-1]]
+            return np.array([self.px(*p) for p in [(x - g, z - g), (x + w + g, z - g)] + L + R], np.int32)
+        cv2.fillPoly(self.a, [shape(.16)], tuple(c * .6 for c in stone), cv2.LINE_AA); cv2.fillPoly(self.a, [shape(.12)], stone, cv2.LINE_AA); m = np.zeros((self.H, self.W), np.uint8); cv2.fillPoly(m, [shape(0)], 1)
+        yy, xx = np.nonzero(m); s = max(3, .16 * self.d); lead = (((xx + yy) % s) < s * .16) | (((xx - yy) % s) < s * .16); c = np.array(panes, np.float32) * self.rng.normal(1, .05) * (1.25 - .5 * (yy - yy.min()) / (np.ptp(yy) + 1))[:, None]; self.a[yy, xx] = np.where(lead[:, None], (28, 27, 27), c)
+        for i in range(1, bars + 1): self.rect(x + w * i / (bars + 1) - .04, z, .08, h * .74, stone)
+
     def done(self, den):
         return cv2.resize(np.clip(self.a, 0, 255), (max(2, int(round(self.w * den))), max(2, int(round(self.h * den)))), interpolation=cv2.INTER_AREA)
 
@@ -120,11 +130,11 @@ class Mesh:
 
     def pop(self): self.M.pop()
 
-    def face(self, pts, panel, uv, out):
+    def face(self, pts, panel, uv, out, nrm=None):
         """pts: corners; uv: metres on the panel from its lower left corner; out: rough direction the face looks to."""
         P = np.array(pts, float); c, s, dx, dy = self.M[-1]; R = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1.]]); n = np.cross(P[1] - P[0], P[2] - P[0]); uv = list(uv)
-        if n @ np.array(out, float) < 0: P = P[::-1]; uv = uv[::-1]
-        self.f.append((P @ R + [dx, dy, 0], panel, uv))
+        if n @ np.array(out, float) < 0: P = P[::-1]; uv = uv[::-1]; nrm = nrm and nrm[::-1]
+        self.f.append((P @ R + [dx, dy, 0], panel, uv, None if nrm is None else np.array(nrm, float) @ R))
 
     def box(self, a, b, panel, skip=""):
         """Box between two corners; skip: letters of sides nobody sees (l r f b t u)."""
@@ -153,9 +163,9 @@ def pack(mesh, size, den=60):
     for p in mesh.panels:
         a = p.done(den); X, Y = p.at; h, w = a.shape[:2]; b = cv2.copyMakeBorder(a, pad, pad, pad, pad, cv2.BORDER_REPLICATE); img[Y - pad:Y + h + pad, X - pad:X + w + pad] = b; p.out = (w, h)
     V, N, U, T = [], [], [], []
-    for P, p, uv in mesh.f:
+    for P, p, uv, nrm in mesh.f:
         n = np.cross(P[1] - P[0], P[2] - P[0]); n = n / (np.linalg.norm(n) + 1e-12); i = len(V)
-        for q, (u, v) in zip(P, uv):
-            V.append(q); N.append(n); w, h = p.out; U.append(((p.at[0] + .5 + np.clip(u / p.w, 0, 1) * (w - 1)) / size, (p.at[1] + .5 + (1 - np.clip(v / p.h, 0, 1)) * (h - 1)) / size))
+        for a, (q, (u, v)) in enumerate(zip(P, uv)):
+            V.append(q); N.append(n if nrm is None else nrm[a]); w, h = p.out; U.append(((p.at[0] + .5 + np.clip(u / p.w, 0, 1) * (w - 1)) / size, (p.at[1] + .5 + (1 - np.clip(v / p.h, 0, 1)) * (h - 1)) / size))
         T += [(i, i + k, i + k + 1) for k in range(1, len(P) - 1)]
     return np.clip(img, 0, 255).astype(np.uint8), np.array(V), np.array(N), np.array(U), np.array(T), den

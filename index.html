@@ -384,7 +384,7 @@
 <script src="data/world_data.js?v=9d605a98"></script>
 <script src="data/era_1471.js?v=1d1a69cc"></script>
 <script src="data/world_objects.js?v=f28c883f"></script>
-<script src="data/world_models.js?v=9e2f329f"></script>
+<script src="data/world_models.js?v=0e91434d"></script>
 <script src="data/ground_textures.js?v=13235cc0"></script>
 <script src="data/portraits.js?v=e06dae93"></script>
 <script src="data/ui_art.js?v=d5ec38c9"></script>
@@ -610,7 +610,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 267, "date": "2026-12-28", "changes": [{"date": "28.12. 11:22", "text": "Stadthaeuser neu gebaut: klare Formen, Fachwerk und Backstein fuer 1371, ein Zehntel der Dreiecke"}, {"date": "28.12. 01:27", "text": "Keine Schwierigkeitsstufen mehr (Schwer ist Standard), Besatzungen ruesten nach Bedrohung auf"}, {"date": "27.12. 23:47", "text": "Lebende ruesten mit jeder Eroberung auf, Hinterhalte passen zur Armee, Heimsuchungen und Ruhm"}, {"date": "27.12. 23:31", "text": "Balance 1471: Lebende staerker je Vermaechtnis, Orden jagt haeufiger, Automatik bricht Tore, Bot kennt 1471"}, {"date": "27.12. 22:25", "text": "1471: alle Ortsbilder eingebaut"}, {"date": "27.12. 20:54", "text": "1471: 234 weitere Ortsbilder"}, {"date": "27.12. 16:47", "text": "1471: 249 weitere Ortsbilder, Zinnfiguren für Leichenmörser und Feldschlange"}, {"date": "27.12. 14:56", "text": "Umbau: Quellcode in src/ aufgeteilt, gemeinsamer Testlauf, Ortsfenster nach dem Start sofort bekannt"}, {"date": "27.12. 13:30", "text": "1471: 219 Ortsbilder, Einheiten- und Gebäudebilder, acht Zinnfiguren"}, {"date": "27.12. 10:52", "text": "Arbeitsstand nachgeführt"}, {"date": "27.12. 10:52", "text": "1471: Symbole, Wappen, Artefakte und Pappfiguren der neuen Einheiten"}, {"date": "27.12. 10:46", "text": "New Game+ 1471 spielbar: 15 neue Orte, Orden vom Grabe, Büchsen und Spieße, neue Forschung, Gebäude und Pfade"}]};
+const BUILD = {"version": 268, "date": "2026-12-28", "changes": [{"date": "28.12. 11:35", "text": "Stadtmauer, Mauertuerme und Stadttor neu gebaut, Mauer folgt dem Hang"}, {"date": "28.12. 11:24", "text": "Stadthaeuser neu gebaut: klare Formen, Fachwerk und Backstein fuer 1371, ein Zehntel der Dreiecke"}, {"date": "28.12. 01:27", "text": "Keine Schwierigkeitsstufen mehr (Schwer ist Standard), Besatzungen ruesten nach Bedrohung auf"}, {"date": "27.12. 23:47", "text": "Lebende ruesten mit jeder Eroberung auf, Hinterhalte passen zur Armee, Heimsuchungen und Ruhm"}, {"date": "27.12. 23:31", "text": "Balance 1471: Lebende staerker je Vermaechtnis, Orden jagt haeufiger, Automatik bricht Tore, Bot kennt 1471"}, {"date": "27.12. 22:25", "text": "1471: alle Ortsbilder eingebaut"}, {"date": "27.12. 20:54", "text": "1471: 234 weitere Ortsbilder"}, {"date": "27.12. 16:47", "text": "1471: 249 weitere Ortsbilder, Zinnfiguren für Leichenmörser und Feldschlange"}, {"date": "27.12. 14:56", "text": "Umbau: Quellcode in src/ aufgeteilt, gemeinsamer Testlauf, Ortsfenster nach dem Start sofort bekannt"}, {"date": "27.12. 13:30", "text": "1471: 219 Ortsbilder, Einheiten- und Gebäudebilder, acht Zinnfiguren"}, {"date": "27.12. 10:52", "text": "Arbeitsstand nachgeführt"}, {"date": "27.12. 10:52", "text": "1471: Symbole, Wappen, Artefakte und Pappfiguren der neuen Einheiten"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -1616,20 +1616,21 @@ const WorldModels = {
   has(kind) { return !!this.kinds[kind]; },
   pick(kind, r) { const l = this.kinds[kind]; return l ? l[Math.min(l.length - 1, Math.floor(r * l.length))] : null; },
   begin() { for (const l of Object.values(this.kinds)) for (const m of l) m.n = 0; },
-  add(m, x, y, z, size, yaw, shade) {
+  // tilt: rise per length along the model's own x axis (town walls follow the slope).
+  add(m, x, y, z, size, yaw, shade, tilt = 0) {
     if (!m.mesh) this.mesh(m);
-    if ((m.n + 1) * 6 > m.data.length) return; const o = m.n++ * 6; m.data[o] = x; m.data[o + 1] = y; m.data[o + 2] = z; m.data[o + 3] = size; m.data[o + 4] = yaw; m.data[o + 5] = shade;
+    if ((m.n + 1) * 7 > m.data.length) return; const o = m.n++ * 7; m.data[o] = x; m.data[o + 1] = y; m.data[o + 2] = z; m.data[o + 3] = size; m.data[o + 4] = yaw; m.data[o + 5] = shade; m.data[o + 6] = tilt;
   },
   end() { for (const l of Object.values(this.kinds)) for (const m of l) if (m.mesh) { m.geo.instanceCount = m.n; m.mesh.visible = m.n > 0; m.buf.needsUpdate = true; } },
   mesh(m) {
     const v = game.view, g = m.geo = new THREE.InstancedBufferGeometry(); g.index = m.idx; g.setAttribute('position', m.pos); g.setAttribute('normal', m.nor); g.setAttribute('uv', m.uv);
-    m.data = new Float32Array(1500 * 6); m.buf = new THREE.InstancedInterleavedBuffer(m.data, 6); m.buf.setUsage(THREE.DynamicDrawUsage);
-    g.setAttribute('aPos', new THREE.InterleavedBufferAttribute(m.buf, 4, 0)); g.setAttribute('aTurn', new THREE.InterleavedBufferAttribute(m.buf, 2, 4));
+    m.data = new Float32Array(1500 * 7); m.buf = new THREE.InstancedInterleavedBuffer(m.data, 7); m.buf.setUsage(THREE.DynamicDrawUsage);
+    g.setAttribute('aPos', new THREE.InterleavedBufferAttribute(m.buf, 4, 0)); g.setAttribute('aTurn', new THREE.InterleavedBufferAttribute(m.buf, 3, 4));
     const mat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { map: { value: m.tex }, wTex: Fow.uniforms.fowTex, fowOn: Fow.uniforms.fowOn, fowMap: Fow.uniforms.fowMap, fowSize: Fow.uniforms.fowSize, ...v.light },
-      vertexShader: `in vec4 aPos; in vec2 aTurn; out vec2 vUv, vWorld; out vec3 vN; out float vShade, vDepth, vY;
+      vertexShader: `in vec4 aPos; in vec3 aTurn; out vec2 vUv, vWorld; out vec3 vN; out float vShade, vDepth, vY;
         void main() {
           float c = cos(aTurn.x), s = sin(aTurn.x); mat2 R = mat2(c, -s, s, c);
-          vec3 p = position; p.xz = R * p.xz; vN = normal; vN.xz = R * vN.xz;
+          vec3 p = position; p.y += p.x * aTurn.z; p.xz = R * p.xz; vN = normal; vN.xz = R * vN.xz;
           vec3 w = aPos.xyz + (p - vec3(0.0, 0.015, 0.0)) * aPos.w; vec4 mv = viewMatrix * vec4(w, 1.0);
           vUv = uv; vWorld = aPos.xz; vShade = aTurn.y; vY = position.y; vDepth = -mv.z; gl_Position = projectionMatrix * mv;
         }`,
@@ -3701,7 +3702,7 @@ const Settlements = {
     if (['goslar', 'mansfeld', 'eisleben', 'harzburg', 'iberg'].includes(node.id)) add('bergwerk', size >= 32 ? -17 : -12, 7);      // ore and copper country
     if (node.id === 'arkona') add('k_saeule', 0, 11, 1.4);
     // Towers at every third corner of the town wall, none beside a gate.
-    const ring = this.wall(node); if (ring) for (let i = 0; i < ring.n; i += 3) { const a = i / ring.n * Math.PI * 2, x = Math.cos(a) * ring.r, z = Math.sin(a) * ring.r; if (!out.some(o => o[0] === 'stadttor' && Math.hypot(o[1] - x, o[2] - z) < 4.6)) add('mauerturm', x, z, hash2(node.q, node.r, 45) < 0.5 ? 1 : 0.76, Math.atan2(x, z)); }
+    const ring = this.wall(node); if (ring) for (let i = 0; i < ring.n; i += 3) { const a = i / ring.n * Math.PI * 2, x = Math.cos(a) * ring.r, z = Math.sin(a) * ring.r; if (!out.some(o => o[0] === 'stadttor' && Math.hypot(o[1] - x, o[2] - z) < 4.6)) add('mauerturm', x, z, hash2(node.q, node.r, 45) < 0.5 ? 1 : 1.04, Math.atan2(x, z)); }
     for (const [kind, , old, x, z] of LANDMARKS[node.id] || []) {
       if (!WorldModels.has(kind)) continue; const i = old ? out.findIndex(o => o[0] === old) : -1;
       if (i >= 0) out[i] = [kind, out[i][1], out[i][2], 1, out[i][4], old]; else if (old) out.unshift([kind, 0, 0, 1, null, old]); else add(kind, x, z);
@@ -3757,6 +3758,15 @@ const Settlements = {
     order.filter(o => rank(o) === 3).forEach(settle);
     return this.plans[node.id] = list.filter(o => !gone.has(o));
   },
+  // Town wall as models between the corners of the ring; from afar the plain ring of build() stands inside them.
+  wallPieces(node, c, gone, list) {
+    const ring = this.wall(node), w = game.world; if (!ring || !WorldModels.has('stadtmauer')) return;
+    const at = i => { const a = i / ring.n * Math.PI * 2, x = c.x + Math.cos(a) * ring.r, z = c.z + Math.sin(a) * ring.r; return [x, Math.max(w.groundAt(x, z), HEX.waterLevel), z]; };
+    for (let i = 0; i < ring.n; i++) {
+      const A = at(i + 1), B = at(i), dx = B[0] - A[0], dz = B[2] - A[2], len = Math.hypot(dx, dz), x = (A[0] + B[0]) / 2, z = (A[2] + B[2]) / 2;      // seen from outside A is left, B right
+      list.push({ model: WorldModels.pick('stadtmauer', i % 4 === 2 ? 0.99 : 0), layer: -1, sink: 0, fit: 1, x, y: (A[1] + B[1]) / 2, z, size: len, yaw: Math.atan2(x - c.x, z - c.z), tilt: (B[1] - A[1]) / len, shade: gone ? 0.6 : 1, flip: 0 });
+    }
+  },
   // List of everything that stands in the places; select() then shows near places as models and far ones as pictures.
   drawSprites(dead) {
     const v = game.view, w = game.world; if (!v.houses) { v.houses = WorldSprites.field(v.worldRoot, 6000, v.light); v.houses.shade.visible = false; v.houseShade = WorldSprites.field(v.worldRoot, 6000, v.light); v.houseShade.mesh.visible = false; }
@@ -3783,6 +3793,7 @@ const Settlements = {
         list.push({ model, layer, sink: kind === 'findling' ? 0.2 : 0, fit: this.MODEL_SCALE[kind] || 1, x: c.x + x, y, z: c.z + z, size, yaw, shade: gone ? 0.6 : 1, flip: h < 0.5 && !['stadtkirche', 'dorfkirche'].includes(kind) ? 1 : 0 });
         if (n < v.houseShade.capacity) S.set([c.x + x, y, c.z + z, size, 0, 1, 0, K ? K[1] : 1], n++ * 8);
       });
+      this.wallPieces(node, c, gone, list);
       return { x: c.x, z: c.z, list, near: false };
     });
     v.houseShade.show(n); this.select(true);
@@ -3795,7 +3806,7 @@ const Settlements = {
     const D = v.houses.data; let n = 0; WorldModels.begin();
     for (const it of this.items) for (const o of it.list) {
       if (it.near && o.model && !o.model.state) WorldModels.request(o.model);
-      if (it.near && o.model && o.model.state === 2) WorldModels.add(o.model, o.x, o.y - o.sink * o.size, o.z, o.size * o.fit, o.yaw, o.shade);
+      if (it.near && o.model && o.model.state === 2) WorldModels.add(o.model, o.x, o.y - o.sink * o.size, o.z, o.size * o.fit, o.yaw, o.shade, o.tilt);
       else if (o.layer >= 0 && n < v.houses.capacity) D.set([o.x, o.y, o.z, o.size, o.layer, o.shade, o.flip, 0], n++ * 8);
     }
     v.houses.show(n); WorldModels.end();

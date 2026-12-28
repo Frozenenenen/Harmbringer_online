@@ -20,7 +20,7 @@ SKIP |= {"w_brandenburg_a", "w_wernigerode_a", "w_stralsund_a", "k_flechtzaun_a"
 SKIP |= {"blockhaus_c", "stadttor_c", "w_wernigerode_b", "w_paderborn_a", "w_erfurtgate_a", "u_beinhaus_b", "u_totenkapelle_b", "k_barrikade_b", "stadtmauer_a", "stadtmauer_b", "hof_d"}      # second load: slabs of ground, open or broken
 SKIP |= {"k_palisade_a", "k_katapult_a", "k_altar_a", "k_brunnen_a", "k_turmruine_a", "k_mantelwand_a"}      # good, but not used in the game yet
 TURN = {}
-HAND = {"stadthaus"}      # modelled by tools/build_houses.py
+HAND = {"stadthaus", "stadtmauer", "mauerturm", "stadttor"}      # modelled by tools/build_houses.py
 # Share of the own saturation that stays, and warmth of dark surfaces (thatch).
 SAT = {"mauerturm": .7, "stadthaus_e": .6, "hof_c": .5, "w_schwerin": .7, "w_celle": .7, "u_knochenturm": .6, "stadthaus": .68, "stadtkirche": .8, "stadttor": .75, "rathaus": .6, "burg": .75, "huegelgrab": .55, "findling": .5, "grosssteingrab": .7}; WARM = {"hof": (1.2, 1.08, .9), "dorfkirche": (1.12, 1.04, .92), "rathaus": (1.2, 1.14, .84), "hallenhaus": (1.3, 1.17, .92), "salzhaus": (1.25, 1.14, .92), "scheune": (1.25, 1.14, .92), "blockhaus": (1.22, 1.1, .88), "fischerhuette": (1.2, 1.1, .92), "wassermuehle": (1.18, 1.08, .92), "hafenkran": (1.15, 1.06, .92), "fischerboot": (1.4, 1.2, 1.0), "kloster": (1.42, 1.27, 1.02), "huegelgrab": (1.0, 1.04, .86)}
 
