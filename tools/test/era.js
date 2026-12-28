@@ -19,7 +19,7 @@ const REPO = path.join(__dirname, '..', '..'), OUT = process.argv[2];
     return { year: T.Era.year, units: Object.values(T.DATA.units).filter(u => u.era).length, nodes: T.DATA.nodes.length, end: document.getElementById('modalBody').innerText.slice(-160) }; });
   console.log('1371', a);
   await pg.evaluate(() => window.__T.UI.sleep()); await shot('schlafen');
-  await Promise.all([pg.waitForNavigation(), pg.evaluate(() => window.__T.Era.nextRound(window.__T.game.campaign, 'normal'))]); await ready();
+  await Promise.all([pg.waitForNavigation(), pg.evaluate(() => window.__T.Era.nextRound(window.__T.game.campaign))]); await ready();
   const b = await pg.evaluate(() => { const T = window.__T, c = T.game.campaign, D = T.DATA, w = T.game.world;
     const water = D.nodes.filter(n => D.floorTypes[w.floorKeyAt(n.q, n.r)].water).map(n => n.id + ':' + w.floorKeyAt(n.q, n.r));
     const miss = []; for (const n of D.nodes) { for (const t in n.garrison) if (!D.units[t]) miss.push(n.id + ' ' + t); if (n.special && !D.specials[n.special]) miss.push(n.id + ' special'); if (!D.factions[n.faction]) miss.push(n.id + ' ' + n.faction); }
@@ -35,7 +35,7 @@ const REPO = path.join(__dirname, '..', '..'), OUT = process.argv[2];
   const vet = await pg.evaluate(() => { const T = window.__T, c = T.game.campaign, n = T.NODE_BY_ID.celle, keep = c.legacyPower;
     const at = p => { c.legacyPower = p; return [T.Campaign.garrisonFor(n).length, Math.round(T.Campaign.foeStrength(n))]; };
     const none = at(0), full = at(25); c.legacyPower = keep; return { keep, none, full }; });
-  console.log('Veteranen', JSON.stringify(vet)); if (!(vet.full[0] > vet.none[0] && vet.full[1] > vet.none[1])) errs.push('Veteranen ohne Wirkung');
+  console.log('Veteranen', JSON.stringify(vet)); if (!(vet.full[1] > vet.none[1])) errs.push('Veteranen ohne Wirkung');
   // Hunter: comes, catches up, can be evaded.
   const h = await pg.evaluate(async () => { const T = window.__T, c = T.game.campaign; T.UI.closeModal(); c.nodeId = 'undeloh'; c.owners.undeloh = 'UNDEAD'; c.army.push(...Array(60).fill(0).map(() => ({ type: 'ghul', hp: 18 })));
     let day = null; for (let i = 0; i < 60; i++) { T.Campaign.passDays(1); if (c.hunted) { day = c.dayCount; break; } }

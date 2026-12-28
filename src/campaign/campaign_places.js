@@ -1,17 +1,17 @@
 // Campaign: garrisons, recovery, attacks on places.
 Object.assign(Campaign, {
-  // Garrison incl. threat reinforcements: +1 of the most common unit per full reinforcementPer %.
+  // The garrison of a place: men by doctrine, reinforcements and better weapons by threat (Arms).
   garrisonFor(node) {
     const list = [];
-    const more = 1 + Era.veterans('units');
-    for (const [type, n] of Object.entries(node.garrison)) for (let i = 0, k = DATA.units[type].rank === 'UNIQUE' ? n : Math.round(n * more); i < k; i++) list.push(type);
+    for (const [type, n] of Object.entries(node.garrison)) for (let i = 0; i < n; i++) list.push(type);
     if (!list.length) return list;
     list.splice(0, list.length, ...Doctrine.garrison(node.faction, list));
     const threat = game.campaign.threat[node.faction] || 0;
-    const extra = Math.floor(threat / THREAT.reinforcementPer);
+    const extra = node.encounter ? 0 : Math.floor(threat / THREAT.reinforcementPer);
     let best = null, bestN = -1;
     for (const [type, n] of Object.entries(node.garrison)) if (n > bestN) { best = type; bestN = n; }
-    for (let i = 0; i < extra * (THREAT.reinforcementUnits || 1); i++) list.push(best);
+    list.splice(0, list.length, ...Arms.list(node.faction, list));
+    for (let i = 0; i < extra * (THREAT.reinforcementUnits || 1); i++) list.push(Arms.reinforcement(node.faction, best));
     // Ley-Bund: the pantheon seat grows with every living member.
     const pid = Pantheons.memberOf(node);
     if (pid && DATA.pantheons[pid].seat === node.id) for (let i = 0; i < (Pantheons.living(pid).length - 1) * LEY.seatBonusPerMember; i++) list.push(best);
@@ -21,7 +21,6 @@ Object.assign(Campaign, {
     let rest = list.filter(t => DATA.units[t].rank !== 'UNIQUE');
     // A fallen pantheon leaves its factions weakened.
     if (Pantheons.fallenFaction(node.faction)) rest = rest.filter((t, i) => (i % 10) < LEY.fallenGarrison * 10);
-    if (!node.encounter) rest = Muster.grow(rest, Muster.factor(node));
     // Fear (1471): some of them would rather go home.
     const flee = node.type === 'MYTHIC' ? 0 : Era.desertion();
     if (flee) rest = rest.filter((t, i) => (i % 20) >= flee * 20);
@@ -49,7 +48,7 @@ Object.assign(Campaign, {
     const c = game.campaign, press = Era.threatFactor();
     for (const f of ENEMY_FACTIONS) {
       if (!this.isLiving(f)) continue;
-      c.threat[f] = Math.min(100, c.threat[f] + (f !== node.faction ? THREAT.attackOtherFaction : node.type === 'VILLAGE' ? THREAT.attackOwnVillage : THREAT.attackOwnNode) * (DIFF().threat || 1) * press);
+      c.threat[f] = Math.min(100, c.threat[f] + (f !== node.faction ? THREAT.attackOtherFaction : node.type === 'VILLAGE' ? THREAT.attackOwnVillage : THREAT.attackOwnNode) * LIVING().threat * press);
     }
   },
   healAtPhylactery() {

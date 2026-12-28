@@ -29,11 +29,11 @@ Object.assign(Campaign, {
     const L = this.lichStats(), base = DATA.units.lich;
     return game.campaign.army.reduce((s, a) => s + this.unitStrength(a.type === 'lich' ? { ...base, hp: L.hp, damage: L.damage, soulShield: L.shield } : DATA.units[a.type]), 0);
   },
-  // The garrison of a place as it fights: with the values of its doctrine and of the difficulty.
+  // The garrison of a place as it fights: with the values of its doctrine and of all living.
   // A swarm fights as one stack and hits harder the bigger it is.
   foeStrength(node) {
     const list = this.garrisonFor(node), D = Doctrine.of(node.faction), counts = {}; for (const t of list) counts[t] = (counts[t] || 0) + 1;
-    const taken = 1 + (((D && D.fx) || {}).damageTakenPct || 0) * DIFF().doctrine;
+    const taken = 1 + (((D && D.fx) || {}).damageTakenPct || 0);
     return Object.entries(counts).reduce((sum, [t, n]) => {
       const u = DATA.units[t], m = Doctrine.mods(D, t), swarm = m.traits.includes('SWARM') || (u.traits || []).includes('SWARM');
       const mod = { ...u, hp: u.hp * (1 + m.hpPct) / Math.max(0.5, taken), damage: u.damage * (1 + m.damagePct) * (swarm ? 1 + Math.min(TRAITS.swarmMax, TRAITS.swarmPer * Math.max(0, n - TRAITS.swarmFrom)) : 1),

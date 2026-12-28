@@ -34,6 +34,7 @@ const Battle = {
     this.starting = false;
     const thr0 = { ...c.threat };
     const warned = !node.encounter && this.arrivalState === 'WARNED', uproar = !node.encounter && this.arrivalState === 'UPROAR';
+    const garrison = Campaign.garrisonFor(node).map(type => ({ type, hp: DATA.units[type].hp }));     // before this attack raises the threat
     if (!node.encounter) Campaign.registerAttack(node);
     const field = new Battlefield(node);
     const origin = NODE_BY_ID[c.prevNodeId] && c.prevNodeId !== node.id ? NODE_BY_ID[c.prevNodeId] : PHYLACTERY;
@@ -54,7 +55,6 @@ const Battle = {
     this.applyAuras(b);
     this.applyArmyEffects(b);
     this.applyLichBonus(b); this.applyCommanderBonus(b);
-    const garrison = Campaign.garrisonFor(node).map(type => ({ type, hp: DATA.units[type].hp }));
     const Dn = Doctrine.of(node.faction);      // swarms fight as one big heap
     for (const g of splitStacks(groupByType(garrison), t => Doctrine.mods(Dn, t).traits.includes('SWARM'))) b.units.push(this.makeStack(g.type, 'enemy', node.faction, g.hps));
     Doctrine.apply(b);

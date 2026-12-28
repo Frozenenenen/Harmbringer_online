@@ -2523,28 +2523,26 @@ So wie der Lich sich für Masse, Tempo oder Schleichen entscheidet, neigt jede F
 
 Daten: `factions[*].doctrine` in `data/world_data.js` (Felder dort im Kommentar erklärt). Code: `Doctrine` (`garrison`, `apply`, `applyTo`, `ambush`, `raid`), dazu `Campaign.garrisonFor`, `Alarm.assign` (Wache), `Abilities.damageMul`/`heal`/`afterHit`, `Raids.speed`, `EnemyAI` (Zielwahl, Ausweichen nach dem Schlag). Schwärme der Gegner bleiben ein Stapel (`splitStacks(groups, whole)`).
 
-### Schwierigkeitsstufen (umgesetzt 16.11.2026)
+### Wie die Lebenden kämpfen (28.12.2026, vorher „Schwierigkeitsstufen“)
 
-Drei Stufen, wählbar bei „Erwachen“ und „Neues Spiel“, änderbar im Menü (gilt ab dem nächsten Kampf). **Mittel ist der Normalstand**, auf den das Spiel abgestimmt wird. Die Stufe ändert vor allem, wie klug die Lebenden kämpfen und welche Regeln gelten; Werte ändern sich nur wenig.
+Es gibt keine Stufen mehr (Kevin, 28.12.2026: „Mit den Heimsuchungen brauchen wir die Schwierigkeitsstufen nicht mehr. Mach Schwer zum Standard“). Es gelten immer die Regeln der alten Stufe Schwer, alte Spielstände werden umgestellt. Wer es härter will, nimmt Heimsuchungen.
 
-| | Leicht | Mittel | Schwer |
-|-|-|-|-|
-| Zielwahl der Gegner | schlagen auf den Nächstbesten; kein Todesstoß-Suchen, kein Jagen des Lichs | suchen den Todesstoß und den Lich; Doktrin-Ziele | bündeln zusätzlich Angriffe auf Angeschlagene, jagen den Lich stärker |
-| Schützen | nutzen weder Reichweite noch Deckung | nutzen Reichweite und Deckung | weichen außerdem vor Nahkämpfern zurück |
-| Fähigkeiten | jede zweite Gelegenheit | immer | immer |
-| Argwohn der Wachen | ×0,8; sinkt um 30 je ruhiger Runde | ×1; sinkt um 20 | ×1,15; sinkt um 12 |
-| Wer ruft sofort | niemand (alle erst im nächsten Zug) | Posten und Streifen | jeder, der wach ist |
-| Tote gefunden | +40 Argwohn | +60 | Alarm |
-| Posten / Streifen | 10 %-Punkte weniger Posten | Normal | 10 %-Punkte mehr Posten, eine Streife mehr |
-| Glocke | gibt es nicht | einer läuft zur Glocke | dazu **Entsatz**: 2 Runden nach dem Läuten kommt Verstärkung (40 % der größten Truppe) am Feldrand an |
-| Doktrinen | halbe Boni, keine Merkmale, keine Zusatztruppen, kein Hinterhalt | voll | voll |
-| Werte der Lebenden | −10 % LP, −10 % Schaden | – | +20 % LP, +15 % Schaden |
-| Trupps | 40 % seltener, 15 % kleiner | Normal | 30 % häufiger, 15 % größer |
-| Bedrohung steigt | ×0,75 | ×1 | ×1,25 |
-| Rückzug kostet | 15 % | 25 % | 35 % |
-| Wirtschaft | Startvorräte ×1,5, Beute aus Kämpfen +15 % | Normal | Normal |
+- **Gegner:** suchen den Todesstoß und den Lich, bündeln Angriffe auf Angeschlagene; Schützen nutzen Reichweite und Deckung und weichen vor Nahkämpfern zurück. +20 % LP, +15 % Schaden, Doktrinen voll.
+- **Wachen:** Argwohn ×1,15, sinkt um 12 je ruhiger Runde; jeder, der wach ist, ruft sofort; ein Totenfund bedeutet Alarm; 10 %-Punkte mehr Posten, eine Streife mehr. Zwei Runden nach der Glocke kommt Entsatz (40 % der größten Truppe).
+- **Weltkarte:** Trupps 30 % häufiger und 15 % größer, Bedrohung steigt ×1,25, Rückzug kostet 35 % jeder Truppe.
 
-Daten: `difficulty` in `data/world_data.js`. Code: `DIFF()`, `Difficulty`. Die Automatik der eigenen Untoten (nach dem Tod des Lichs) spielt immer wie „Mittel“.
+Daten: `living` in `data/world_data.js` (`automatic` = die eigenen Untoten, wenn das Spiel sie nach dem Tod des Lichs führt). Code: `LIVING()`, `Relief`.
+
+### Rüstung nach Bedrohung (28.12.2026)
+
+Besatzungen wachsen nicht von allein (Kevin, 28.12.2026). Je höher die **Bedrohung der Fraktion**, desto mehr Bauern werden durch besser Bewaffnete ersetzt, die Zahl der Männer bleibt dabei gleich. Sinkt die Bedrohung, rüsten sie wieder ab. Lautlose Siege erhöhen die Bedrohung nicht und halten die Gegner schwach.
+
+- **Leichter Schritt** (ab 0 %, bei 80 % vollständig): Bauer → Stadtwache, Kleriker und Heideschwester → Mönch, Druide → Hexe, Wodansrabe → Sachsenkrieger, Lutki → Wassermann, Ertrunkener → Klabautermann. 1471: Bauer → Spießknecht, Armbrust → Büchse, beim Orden Bauer → Grabbruder.
+- **Schwerer Schritt** (ab 30 %, bei 100 % höchstens 70 %): Stadtwache → Ritter, Mönch → Ophan, Hexe → Druidin, Irrlicht → Moorgeist, Sachsenkrieger → Wilder Jäger, Wassermann → Mittagsfrau, Klabautermann → Wattjungfrau. 1471: Spießknecht → Ritter, Balliste → Feldschlange, Grabbruder → Grabritter.
+- **Verstärkung** wie bisher: je volle 25 % Bedrohung vier Mann, aber keine Bauern mehr.
+- Trupps ziehen mit denselben Waffen aus. Der eigene Angriff rüstet den angegriffenen Ort nicht mehr sofort auf: Es kämpft die Besatzung, die das Ortsfenster zeigt.
+
+Daten: `arms` in `data/world_data.js` und `tools/eras/1471.js`. Code: `Arms`. Ortsfenster: Zeile „Rüstung“.
 
 ### Story-Bilder (umgesetzt 18.11.2026)
 
@@ -3184,10 +3182,10 @@ Start: nach dem Sieg am Brocken „Hundert Jahre schlafen (1471)“, zum Testen 
 - **Gebäude:** Zeughaus der Toten, Knochenpresse, Beinhaus; Hügelgrab Stufe 4, Totenhalle Stufe 3.
 - **Forschung:** 9 neue Fragen mit 18 Antworten.
 - **Pfade:** Pulver, Legende, Alter; jeder der sechs alten Pfade bekommt eine fünfte Stufe.
-- **Heimsuchungen (28.12.2026, in jeder Epoche):** Beim Start eines neuen Spiels wählbar, Daten `afflictions`, Code `Affliction`: Volles Aufgebot 3, Wache Glocken 2, Geweihte Erde 2, Magere Ernte 3, Kurze Nächte 1, Rachsüchtige Trupps 3, Kaltes Grab 2, Brüchiges Phylakterium 4, Eiliger Orden 2 (nur ab 1471). Die Zahl ist der zusätzliche Ruhm beim Sieg.
-- **Ruhm (28.12.2026):** gilt über alle Feldzüge (`localStorage` `harmbringer_meta`, wird mit „Als Datei sichern“ mitgegeben), Daten `glory`, Code `Glory`, Fenster im Menü. Sieg 10, je Runde New Game+ 5 und die Heimsuchungen, mal 0,5 / 1 / 1,5 nach der leichtesten gespielten Stufe; Pantheon 2, Orden 4, vollständiger Name 2. Jede Tat zählt je Feldzug einmal. Ränge ab 6, 15, 30, 50, 80 schalten ein anderes Startgefolge frei (Moor, Schützen, Schatten, Reiter, Altes Gefolge), gleich stark wie das übliche: mehr Abwechslung, kein Vorteil.
+- **Heimsuchungen (28.12.2026, in jeder Epoche):** Beim Start eines neuen Spiels wählbar, Daten `afflictions`, Code `Affliction`: Volle Rüstkammern 3 (Bewaffnung wie bei 25 Punkten mehr Bedrohung), Wache Glocken 2 (schneller Läufer, Entsatz nach einer Runde), Geweihte Erde 2, Magere Ernte 3, Kurze Nächte 1, Rachsüchtige Trupps 3, Kaltes Grab 2, Brüchiges Phylakterium 4, Eiliger Orden 2 (nur ab 1471). Die Zahl ist der zusätzliche Ruhm beim Sieg.
+- **Ruhm (28.12.2026):** gilt über alle Feldzüge (`localStorage` `harmbringer_meta`, wird mit „Als Datei sichern“ mitgegeben), Daten `glory`, Code `Glory`, Fenster im Menü. Sieg 15, je Runde New Game+ 5, dazu die Heimsuchungen; Pantheon 2, Orden 4, vollständiger Name 2. Jede Tat zählt je Feldzug einmal. Ränge ab 6, 15, 30, 50, 80 schalten ein anderes Startgefolge frei (Moor, Schützen, Schatten, Reiter, Altes Gefolge), gleich stark wie das übliche: mehr Abwechslung, kein Vorteil.
 - **Noch nicht gebaut:** andere Startgräber, Lich-Ursprünge, Auswahl beim Vermächtnis.
-- **Balance (gemessen 27.12.2026, `design/balance_bericht.md` Abschnitt 8):** Die Lebenden erinnern sich. Je mitgebrachter Forschung und Pfadstufe haben sie 1,2 % mehr Männer und 2,2 % mehr Lebenspunkte und Schaden (`veterans`), im Ortsfenster als „Gewarnt“ sichtbar. So ist 1471 mit und ohne Vermächtnis etwa so schwer wie 1371.
+- **Balance (gemessen 27.12.2026, `design/balance_bericht.md` Abschnitt 8):** Die Lebenden erinnern sich. Je mitgebrachter Forschung und Pfadstufe haben sie 2,2 % mehr Lebenspunkte und Schaden (`veterans`), im Ortsfenster als „Gewarnt“ sichtbar. So ist 1471 mit und ohne Vermächtnis etwa so schwer wie 1371.
 
 Der Rest dieses Kapitels ist der ursprüngliche Entwurf; wo er abweicht, gilt die Liste oben.
 
@@ -3222,7 +3220,7 @@ Das ist der Kern: Nicht nur mehr Lebenspunkte, die Welt reagiert anders.
 
 ### 3. Heimsuchungen: freiwillige Erschwernisse
 
-Vor dem Start schaltet der Spieler Heimsuchungen ein, wie die „Hitze“ in Hades oder die „Aufstiege“ in Slay the Spire. Jede bringt **Ruhm** (Punkte am Ende, Freischaltungen). Sie gelten zusätzlich zur Schwierigkeitsstufe.
+Vor dem Start schaltet der Spieler Heimsuchungen ein, wie die „Hitze“ in Hades oder die „Aufstiege“ in Slay the Spire. Jede bringt **Ruhm** (Punkte am Ende, Freischaltungen). Schwierigkeitsstufen gibt es seit dem 28.12.2026 nicht mehr.
 
 | Heimsuchung | Wirkung | Ruhm |
 |-|-|-|

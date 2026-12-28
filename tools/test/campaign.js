@@ -2,17 +2,17 @@
 // rekrutiert, reist und greift an. Die Kämpfe spielt die Automatik des Spiels (wie nach dem Tod
 // des Lichs), also ohne Schleichen und ohne menschliches Geschick: Die Ergebnisse sind eher zu
 // vorsichtig als zu günstig.
-// Aufruf: node tools/test/campaign.js <stil> [Tage 150] [Mindestverhältnis 1.0] [Saat 1] [easy|normal|hard] [1371|1471] [voll|halb|leer]
+// Aufruf: node tools/test/campaign.js <stil> [Tage 150] [Mindestverhältnis 1.0] [Saat 1] [1371|1471] [voll|halb|leer]
 // Stile: gemischt, masse, klasse, schatten, eile, bollwerk, hexerei; nur 1471: pulver, legende
 // voll/halb/leer = Vermächtnis aus 1371
 // Ausgabe: JSON-Zeilen (battle / day), am Ende eine Zusammenfassung auf stderr.
 const { open } = require('./harness');
-const [STYLE = 'gemischt', D = 150, MR = 1, SD = 1, LEVEL = 'normal', ERA = '1371', LEGACY = 'voll'] = process.argv.slice(2), DAYS = +D, MINRATIO = +MR, SEED = +SD;
+const [STYLE = 'gemischt', D = 150, MR = 1, SD = 1, ERA = '1371', LEGACY = 'voll'] = process.argv.slice(2), DAYS = +D, MINRATIO = +MR, SEED = +SD;
 (async () => {
-  const { br, pg, errs } = await open({ fast: true, seed: SEED * 7919 + 13, order: ERA !== '1371' ? { action: 'new', era: +ERA, ngLevel: 1, difficulty: LEVEL } : null });
+  const { br, pg, errs } = await open({ fast: true, seed: SEED * 7919 + 13, order: ERA !== '1371' ? { action: 'new', era: +ERA, ngLevel: 1 } : null });
   pg.on('console', m => { if (m.text().startsWith('ROW ')) console.log(m.text().slice(4)); });
-  const res = await pg.evaluate(async ([STYLE, DAYS, MINRATIO, SEED, LEVEL, LEGACY]) => {
-    const { Difficulty, Fow, Battle, Campaign, Base, Upgrades, Skills, Recruitment, Knowledge, Stranded, game, newGame, DATA, Figures, NODE_BY_ID, PHYLACTERY, Narrator, UI, Sfx, SaveGame, stackCount, hexDistance, startTravel, Era, Hunter, Raids, Story, ENEMY_FACTIONS } = window.__T;
+  const res = await pg.evaluate(async ([STYLE, DAYS, MINRATIO, SEED, LEGACY]) => {
+    const { Fow, Battle, Campaign, Base, Upgrades, Skills, Recruitment, Knowledge, Stranded, game, newGame, DATA, Figures, NODE_BY_ID, PHYLACTERY, Narrator, UI, Sfx, SaveGame, stackCount, hexDistance, startTravel, Era, Hunter, Raids, Story, ENEMY_FACTIONS } = window.__T;
     // Seeded randomness so that runs can be repeated.
     let seed = SEED * 7919 + 13; Math.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
     Story.on = Story.gain = Story.memory = Story.beforeBattle = async () => {};
@@ -36,7 +36,6 @@ const [STYLE = 'gemischt', D = 150, MR = 1, SD = 1, LEVEL = 'normal', ERA = '137
       for (const st of Object.values(STYLES)) st.paths = st.paths.filter(p => DATA.skills[p]);
     }
     const ST = STYLES[STYLE]; if (!ST) return { err: 'unbekannter Stil ' + STYLE };
-    Difficulty.set(LEVEL, true);
     // What a victory in 1371 leaves behind: two paths learned and a third begun, every old question answered, buildings one stage below the end.
     if (Era.data && LEGACY !== 'leer') {
       const E = Era.data, old = DATA.upgrades.filter(u => !E.upgrades.some(x => x.id === u.id)), slots = [...new Set(old.map(u => u.slot))], half = LEGACY === 'halb';
@@ -180,11 +179,11 @@ const [STYLE = 'gemischt', D = 150, MR = 1, SD = 1, LEVEL = 'normal', ERA = '137
     snapshot();
     out.end = { day: c.dayCount, owned: conquered(), won: !!c.won, idleBreak: idle > 40, res: { ...c.resources }, cmd: Campaign.commandUsed() + '/' + Campaign.commandLimit(), army: (() => { const k = {}; for (const u of c.army) k[u.type] = (k[u.type] || 0) + 1; return k; })(),
       skills: Skills.owned(), research: Upgrades.owned(), buildings: { ...Base.levels() }, knowledge: c.resources.knowledge, known: DATA.nodes.filter(n => Campaign.isRevealed(n)).length, threat: c.threat };
-    return out; }, [STYLE, DAYS, MINRATIO, SEED, LEVEL, LEGACY]);
+    return out; }, [STYLE, DAYS, MINRATIO, SEED, LEGACY]);
   if (res.err) { console.error(res.err); await br.close(); return; }
   const B = res.battles, at = d => { const x = res.days.filter(y => y.day <= d).pop(); return res.end.day < d ? '–' : x ? x.owned : 0; };
   const wins = B.filter(b => b.result === 'victory');
-  console.error(`\n${STYLE} [${LEVEL}, ${ERA}${ERA !== '1371' ? ' ' + LEGACY : ''}] (Mindestverhältnis ${MINRATIO}, Saat ${SEED}): Tag ${res.end.day}, ${res.end.owned} Orte${res.end.won ? ', GEWONNEN' : ''}${res.end.idleBreak ? ', Stillstand' : ''}`);
+  console.error(`\n${STYLE} [${ERA}${ERA !== '1371' ? ' ' + LEGACY : ''}] (Mindestverhältnis ${MINRATIO}, Saat ${SEED}): Tag ${res.end.day}, ${res.end.owned} Orte${res.end.won ? ', GEWONNEN' : ''}${res.end.idleBreak ? ', Stillstand' : ''}`);
   console.error(`  Orte an Tag 10/20/40/60/100/150: ${[10, 20, 40, 60, 100, 150].map(at).join(' / ')}`);
   console.error(`  Kämpfe ${B.length} (${B.filter(b => b.kind === 'unterwegs').length} unterwegs), Siege ${wins.length} (${Math.round(wins.length / Math.max(1, B.length) * 100)} %), übrige Armee nach Sieg ${(wins.reduce((s, b) => s + b.left, 0) / Math.max(1, wins.length)).toFixed(2)}, Lich gefallen ${res.lichDeaths}×, Orte verloren ${res.lost}, Wartetage ${res.stall}, Rekrutierungswege ${res.trips || 0}, Jagd: ${B.filter(b => b.kind === 'jagd').length} Kämpfe (${B.filter(b => b.kind === 'jagd' && b.result === 'victory').length} Siege), ${res.evaded || 0}× ausgewichen`);
   console.error(`  Ende: Kommando ${res.end.cmd}, Vorräte ${JSON.stringify(res.end.res)}, Wissen ${res.end.knowledge}, Pfade ${res.end.skills.length}, Forschung ${res.end.research.length}, Gebäude ${JSON.stringify(res.end.buildings)}`);

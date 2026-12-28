@@ -225,7 +225,7 @@ Object.assign(UI, {
         <tr><td>Besatzung</td><td>${garrison}${enemy && Campaign.recovery(node) < 1 ? `<br><span class="small">${(c.weakened || {})[node.id] && !(c.retaken || {})[node.id] ? 'Ein Trupp ist ausgezogen, die Besatzung füllt sich auf' : 'Zurückerobert, erholt sich'}: ${Math.round(Campaign.recovery(node) * 100)} % (voll in ${Math.ceil((1 - Campaign.recovery(node)) / (1 - DATA.recovery.startShare) * Campaign.recoveryDays(node))} Tagen)</span>` : ''}${enemy && (c.plundered || {})[node.id] && Object.keys(node.garrison).some(t => DATA.units[t].rank === 'UNIQUE') ? '<br><span class="small">Der Anführer ist gefallen und kehrt nicht zurück.</span>' : ''}</td></tr>
         ${enemy ? `<tr><td>Beute</td><td>${this.rewardText(node)}</td></tr>` : ''}
         ${node.special ? `<tr><td>Besonderheit</td><td>${this.specialText(node)}</td></tr>` : ''}
-        ${Song.infoRow(node)}${Muster.infoRow(node)}${Era.infoRow(node)}
+        ${Song.infoRow(node)}${Arms.infoRow(node)}${Era.infoRow(node)}
         ${TrueName.infoRow(node)}
         ${Pantheons.infoRow(node)}
         ${Garrisons.infoRow(node)}

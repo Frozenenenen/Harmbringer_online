@@ -17,14 +17,14 @@ world/scene.js
 campaign/campaign.js
 campaign/campaign_army.js
 campaign/campaign_places.js
-campaign/muster.js
+campaign/arms.js
 campaign/glory.js
 campaign/pantheons.js
 campaign/raids.js
 campaign/hunter.js
 campaign/garrisons.js
 campaign/base.js
-campaign/difficulty.js
+campaign/living.js
 campaign/doctrine.js
 campaign/skills.js
 campaign/recruitment.js

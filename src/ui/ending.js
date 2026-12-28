@@ -27,12 +27,12 @@ Object.assign(UI, {
       <tr><td>Eroberte Orte</td><td>${conquered} von ${DATA.nodes.length - 1}</td></tr><tr><td>Datum</td><td>${Campaign.dateString(c.dayCount)}</td></tr>
       <tr><td>Ruhm</td><td><b>+${glory}</b> (insgesamt ${Glory.total()}, ${esc(Glory.rank().name)})</td></tr></table>`,
       [{ label: Era.later() ? `Hundert Jahre schlafen (${Era.later()})` : `Noch einmal erwachen (${Era.year}, Runde ${Era.level + 1})`, primary: true, keepOpen: true, action: () => this.sleep() },
-        { label: 'Neues Spiel', keepOpen: true, action: () => Difficulty.choose('Neues Spiel: Wie schwer?', key => { newGame(key); if (Era.year === Era.BASE) Difficulty.set(key, true); }, Difficulty.key(), Era.BASE) },
+        { label: 'Neues Spiel', keepOpen: true, action: () => Glory.choose('Neues Spiel', Era.BASE, 'Erwachen', newGame, () => this.showEndModal()) },
         ...(TrueName.complete() ? [{ label: 'Anders entscheiden', action: () => this.chooseEnding() }] : []),
         ...(named ? [] : [{ label: 'Weiter umherziehen', action: () => { game.mode = 'world'; } }])]);
   },
 
-  // New Game+: what stays, what is lost, then the choice of difficulty.
+  // New Game+: what stays, what is lost, then the choice of afflictions.
   sleep() {
     const c = game.campaign, L = Era.legacy(c), y = Era.later() || Era.year, list = (a, f) => a.length ? a.map(f).join(', ') : 'nichts';
     this.modal(`${Art.window('sieg_brocken')}<h2>Hundert Jahre schlafen</h2>
@@ -40,6 +40,6 @@ Object.assign(UI, {
       <h3>Das nimmt er mit</h3><ul><li><b>Alle Forschungen</b> (${L.upgrades.length}) und <b>alle Pfade</b> (${L.skills.length} Stufen)</li><li><b>${L.knowledge} Wissen</b> und die erkundete Karte</li>
         <li>Getragene Artefakte: ${list(L.artifacts, a => esc(DATA.artifacts[a].name))}</li><li>Die Gebäude, um eine Stufe verfallen</li>${L.nameKnown ? '<li>Seinen Namen</li>' : ''}</ul>
       <h3>Das ist verloren</h3><p>Das Heer, die Vorräte und alle eroberten Orte.</p>`,
-      [{ label: 'Zurück', keepOpen: true, action: () => this.showEndModal() }, { label: 'Schlafen', primary: true, keepOpen: true, action: () => Difficulty.choose(`${y}: Wie schwer?`, key => Era.nextRound(c, key), Difficulty.key(), y) }]);
+      [{ label: 'Zurück', keepOpen: true, action: () => this.showEndModal() }, { label: 'Schlafen', primary: true, keepOpen: true, action: () => Glory.choose(`Das Jahr ${y}`, y, 'Schlafen', () => Era.nextRound(c), () => this.sleep()) }]);
   },
 });

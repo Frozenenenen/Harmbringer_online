@@ -29,7 +29,7 @@ Object.assign(UI, {
     const chip = (k, v, lbl, cls = '') => `<span class="chip ${cls}" title="${tip(k)}">${Art.icon(RES_ART[k], resIcon(k, 18), 26)}<b>${v}</b> <span class="lbl">${lbl}</span></span>`;
     $('resources').innerHTML = chip('corpses', r.corpses, 'Leichen') + chip('bones', r.bones, 'Knochen') + chip('souls', r.souls, 'Seelen')
       + chip('knowledge', r.knowledge, 'Wissen') + chip('command', `${used}/${lim}`, 'Kommando', used >= lim ? 'full' : '');
-    this.buildBadge(); this.todo(); this.newsBadge(); { const bd = $('btnDifficulty'); if (bd) bd.textContent = 'Schwierigkeit: ' + DIFF().name; } if (Coop.role) Coop.clockText();
+    this.buildBadge(); this.todo(); this.newsBadge(); if (Coop.role) Coop.clockText();
     // Threat: one chip (mini bars + the highest faction), the full list on click.
     const list = ENEMY_FACTIONS.map(f => ({ f, v: Math.round(c.threat[f] || 0), living: Campaign.isLiving(f) })).sort((x, y) => (y.living - x.living) || (y.v - x.v));
     const top = list.find(x => x.living), warned = list.filter(x => x.living && x.v >= 50);

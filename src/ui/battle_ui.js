@@ -60,7 +60,7 @@ Object.assign(UI, {
     const wd = this.canWithdrawCached !== undefined && this.cwRound === b.round && this.cwContact === !!b.contact ? this.canWithdrawCached : (this.cwRound = b.round, this.cwContact = !!b.contact, this.canWithdrawCached = Battle.canWithdraw());
     $('btnRetreat').innerHTML = Art.icon(wd ? 'act_abziehen' : 'act_rueckzug', '', 20) + ' ' + (wd ? 'Abziehen' : 'Rückzug') + '<kbd>R</kbd>';
     $('btnRetreat').title = wd ? 'Abziehen (R): Die ganze Armee verlässt das Feld ohne Verluste – möglich, solange nicht gekämpft wurde oder kein Gegner erreichbar ist. Keine Beute.'
-      : 'Rückzug (R): Zu Beginn des nächsten Lich-Zugs löst sich die Armee vom Feind und bleibt vor dem Ort stehen. Ein Viertel jeder Truppe fällt als Nachhut, Lich und Kommandeure entkommen. Keine Beute, der Ort bleibt in Feindeshand. Bis dahin wird weiter gekämpft.';
+      : 'Rückzug (R): Zu Beginn des nächsten Lich-Zugs löst sich die Armee vom Feind und bleibt vor dem Ort stehen. Gut ein Drittel jeder Truppe fällt als Nachhut, Lich und Kommandeure entkommen. Keine Beute, der Ort bleibt in Feindeshand. Bis dahin wird weiter gekämpft.';
     // The chronicle takes the space left of the action buttons.
     document.body.style.setProperty('--logRight', ($('battleButtons').offsetWidth + 26) + 'px');
     if (cur && cur.alive) {

@@ -3,36 +3,33 @@
 // asks for a different answer – as the undead choose between mass, speed or stealth.
 const Doctrine = {
   of(f) { return (DATA.factions[f] && DATA.factions[f].doctrine) || null; },
-  // Summed changes for one unit type. The difficulty scales the bonuses (easy: half) and adds its own.
+  // Summed changes for one unit type. On top come the values of all living and of the veterans.
   mods(D, type) {
-    const m = { hpPct: 0, damagePct: 0, ini: 0, move: 0, mr: 0, range: 0, shield: 0, sight: 0, hear: 0, energy: 0, curseOnHit: 0, traits: [] }, G = DIFF(), k = G.doctrine;
+    const m = { hpPct: 0, damagePct: 0, ini: 0, move: 0, mr: 0, range: 0, shield: 0, sight: 0, hear: 0, energy: 0, curseOnHit: 0, traits: [] }, G = LIVING();
     if (D) for (const src of [D.all, (D.units || {})[type]]) if (src) for (const [key, v] of Object.entries(src)) {
-      if (key === 'traits') { if (k >= 1) m.traits.push(...v); }
-      else if (key === 'hpPct' || key === 'damagePct' || key === 'curseOnHit') m[key] += v * k;
-      else m[key] = (m[key] || 0) + (k >= 1 ? v : Math.trunc(v * k));
+      if (key === 'traits') m.traits.push(...v);
+      else m[key] = (m[key] || 0) + v;
     }
-    m.hpPct += (G.enemyHpPct || 0) + Era.veterans('stats'); m.damagePct += (G.enemyDamagePct || 0) + Era.veterans('stats');
+    m.hpPct += G.hpPct + Era.veterans('stats'); m.damagePct += G.damagePct + Era.veterans('stats');
     return m;
   },
   // Garrison (list of unit types) in the faction's composition; leaders are never multiplied.
-  // Easy: the faction keeps its shape, but nobody gets more men than the place has by itself.
   garrison(f, list) {
     const D = this.of(f); if (!D || !D.garrison) return list;
-    const cap = DIFF().doctrineGarrison ? Infinity : 1;
     const counts = {}; for (const t of list) counts[t] = (counts[t] || 0) + 1;
-    return Object.entries(counts).flatMap(([t, n]) => Array(Math.max(1, Math.round(n * Math.min(cap, DATA.units[t].rank === 'UNIQUE' ? 1 : D.garrison[t] ?? D.garrison['*'] ?? 1)))).fill(t));
+    return Object.entries(counts).flatMap(([t, n]) => Array(Math.max(1, Math.round(n * (DATA.units[t].rank === 'UNIQUE' ? 1 : D.garrison[t] ?? D.garrison['*'] ?? 1)))).fill(t));
   },
-  raid(f, key) { const D = this.of(f), G = DIFF().raid || {}; return ((D && D.raid && D.raid[key]) || 1) * (G[key] || 1); },
+  raid(f, key) { const D = this.of(f), G = LIVING().raid; return ((D && D.raid && D.raid[key]) || 1) * (G[key] || 1); },
   // Battle start: the defenders get the values and traits of their doctrine.
   apply(b) {
-    const D = this.of(b.node.faction), k = DIFF().doctrine; b.doctrine = D;
-    b.efx = Object.fromEntries(Object.entries((D && D.fx) || {}).map(([key, v]) => [key, v * k]));
+    const D = this.of(b.node.faction); b.doctrine = D;
+    b.efx = { ...((D && D.fx) || {}) };
     for (const u of b.units) if (u.side === 'enemy') this.applyTo(u, D);
     if (!D) return;
     Battle.log(`${DATA.factions[b.node.faction].name} – ${D.name} (${D.style}): ${D.text}`, 'hit');
   },
   applyTo(u, D) {
-    const m = this.mods(D, u.type), base = u.def, n = stackCount(u), tr = m.traits.filter(t => !(base.traits || []).includes(t));   // D may be null (difficulty only)
+    const m = this.mods(D, u.type), base = u.def, n = stackCount(u), tr = m.traits.filter(t => !(base.traits || []).includes(t));   // D may be null (values of all living only)
     if (!tr.length && !Object.entries(m).some(([k, v]) => k !== 'traits' && v)) return;
     u.def = { ...base, hp: Math.round(base.hp * (1 + m.hpPct)), damage: Math.round(base.damage * (1 + m.damagePct)), initiative: base.initiative + m.ini, move: base.move + m.move,
       magicResist: base.magicResist + m.mr, range: base.range + (base.range > 1 ? m.range : 0), soulShield: (base.soulShield || 0) + m.shield, sight: base.sight + m.sight, hear: base.hear + m.hear,
@@ -43,7 +40,7 @@ const Doctrine = {
   // appear behind the undead army.
   ambush(b) {
     const D = b.doctrine, A = D && D.ambush;
-    if (!A || !DIFF().ambush || b.ambushed || b.round < 2 || (b.arrival === 'SURPRISE' && !b.firstAlarm)) return;
+    if (!A || b.ambushed || b.round < 2 || (b.arrival === 'SURPRISE' && !b.firstAlarm)) return;
     b.ambushed = true;
     const f = b.field, pl = Battle.alive('player'); if (!pl.length) return;
     const cd = t => hexDistance(t.q, t.r, f.cq, f.cr);

@@ -18,8 +18,7 @@ const SIEGE_EDGES = {
   palisade: { name: 'Palisade',   hp: 40,  other: 0.5 },
   house:    { name: 'Hauswand',   hp: 50,  other: 0 }
 };
-const RETREAT_LOSS = 0.25;      // reference (normal); the difficulty sets the real share: retreatLoss()
-const retreatLoss = () => DIFF().retreatLoss ?? RETREAT_LOSS;
+const retreatLoss = () => LIVING().retreatLoss;
 // Servants who survived their fallen Lich (c.stranded: { nodeId: [{type, hp}] }); the Lich picks them up there.
 const Stranded = {
   all() { const c = game.campaign; return c ? (c.stranded = c.stranded || {}) : {}; },

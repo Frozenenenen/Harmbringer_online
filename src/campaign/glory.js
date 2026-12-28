@@ -7,8 +7,8 @@ const Affliction = {
   available(year = Era.year) { return Object.entries(DATA.afflictions).filter(([, a]) => !a.era || a.era <= year); },
   valid(list) { return [...new Set(Array.isArray(list) ? list : [])].filter(id => typeof id === 'string' && Object.hasOwn(DATA.afflictions, id)); },
   glory(list = this.list()) { return this.valid(list).reduce((s, id) => s + DATA.afflictions[id].glory, 0); },
-  // Difficulty rules with the afflictions laid over them (see DIFF).
-  over(D) { return this.on('bells') ? { ...D, watch: { ...D.watch, shoutNow: 'all', bell: true } } : D; },
+  // The rules of the living with the afflictions laid over them (see LIVING).
+  over(D) { const a = this.on('bells'); return a ? { ...D, watch: { ...D.watch, relief: a.relief, reliefShare: a.reliefShare } } : D; },
   // Hours in which the night begins and ends on the map.
   night() { const a = this.on('nights'); return a ? { from: a.from, to: a.to } : { from: 22, to: 4 }; },
   // How close the army has to be to keep a war party at bay.
@@ -25,13 +25,13 @@ const Affliction = {
 };
 const Glory = {
   KEY: 'harmbringer_meta', setup: { afflictions: [], escort: 'usual' },
-  // Profile: { runs: { id: { year, level, difficulty, days, won, afflictions, got: { reason: points } } } }
+  // Profile: { runs: { id: { year, level, days, won, afflictions, got: { reason: points } } } }
   clean(raw) {
     const P = { runs: {} };
     for (const [id, r] of Object.entries((raw && raw.runs) || {}).slice(-200)) {
       if (!/^[a-z0-9]{4,24}$/.test(id) || !r || typeof r.got !== 'object') continue;
       const got = {}; for (const [k, v] of Object.entries(r.got || {})) if (/^[a-zA-Z_]{1,40}$/.test(k) && Number.isFinite(+v)) got[k] = Math.max(0, Math.min(200, Math.round(+v)));
-      P.runs[id] = { year: Math.round(+r.year) || 1371, level: Math.round(+r.level) || 0, difficulty: DATA.difficulty[r.difficulty] ? r.difficulty : 'normal', days: Math.round(+r.days) || 0, won: !!r.won, afflictions: Affliction.valid(r.afflictions), got };
+      P.runs[id] = { year: Math.round(+r.year) || 1371, level: Math.round(+r.level) || 0, days: Math.round(+r.days) || 0, won: !!r.won, afflictions: Affliction.valid(r.afflictions), got };
     }
     return P;
   },
@@ -51,7 +51,7 @@ const Glory = {
   total(P = this.read()) { return Object.values(P.runs).reduce((s, r) => s + this.sum(r), 0); },
   rank(n = this.total()) { return DATA.glory.ranks.filter(r => n >= r.from).pop(); },
   escorts(n = this.total()) { return ['usual', ...DATA.glory.ranks.filter(r => r.escort && n >= r.from).map(r => r.escort)]; },
-  // Called for every new campaign (Difficulty.set with fresh): writes the chosen rules into it.
+  // Called for every new campaign (newGame and the start after a change of epoch): writes the chosen rules into it.
   begin(c) {
     const S = this.setup, E = DATA.glory.escorts;
     c.runId = Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
@@ -61,15 +61,13 @@ const Glory = {
     }
     this.setup = { afflictions: [], escort: 'usual' };
   },
-  // The easiest level a campaign was ever played on counts for its glory.
-  noteDifficulty(c, key) { const o = Object.keys(DATA.difficulty); if (!c.easiest || o.indexOf(key) < o.indexOf(c.easiest)) c.easiest = key; },
   // Points for a deed, once per campaign. Loading an older save and doing it again gives nothing new.
   earn(reason, points, text) {
     const c = game.campaign; if (!c || Coop.role === 'guest' || points <= 0) return 0;
     c.runId = c.runId || Date.now().toString(36);
     const P = this.read(), before = this.total(P), r = P.runs[c.runId] = P.runs[c.runId] || { got: {} };
     const had = r.got[reason] || 0; r.got[reason] = Math.max(had, points);
-    Object.assign(r, { year: Era.year, level: Era.level, difficulty: c.easiest || Difficulty.key(), days: c.dayCount, won: !!(r.won || c.won), afflictions: this.valid(c) });
+    Object.assign(r, { year: Era.year, level: Era.level, days: c.dayCount, won: !!(r.won || c.won), afflictions: this.valid(c) });
     this.write(P);
     const gain = r.got[reason] - had, now = before + gain, R = this.rank(now);
     if (gain) UI.news(`Ruhm +${gain}: ${text}`, 'world');
@@ -85,16 +83,20 @@ const Glory = {
     if (TrueName.complete() && !c.nameKnown) this.earn('name', G.name, 'Der Lich kennt seinen Namen wieder.');
   },
   victoryPoints(c) {
-    const G = DATA.glory; return Math.round((G.victory + G.perRound * Era.level + Affliction.glory(c.afflictions || [])) * (G.difficulty[c.easiest || Difficulty.key()] || 1));
+    const G = DATA.glory; return G.victory + G.perRound * Era.level + Affliction.glory(c.afflictions || []);
   },
   victory() { const c = game.campaign, n = this.victoryPoints(c); this.check(); this.earn('victory', n, 'Der Brocken ist gefallen.'); return n; },
   // ---- windows --------------------------------------------------------------------------------
-  // Choices above the difficulty cards of a new game.
+  // The start of a new game: afflictions and company, then onStart(). onBack: what the other button does (default: just close).
+  choose(title, year, label, onStart, onBack) {
+    UI.modal(`<h2>${title}</h2>${this.setupHtml(year)}`, [{ label: 'Zurück', keepOpen: !!onBack, action: () => onBack && onBack() }, { label, primary: true, action: () => onStart() }]);
+    this.bindSetup();
+  },
   setupHtml(year) {
     this.setup = { afflictions: [], escort: 'usual' };
     const E = DATA.glory.escorts, mine = this.escorts(), army = a => Object.entries(a).map(([t, n]) => `${n} ${esc(DATA.units[t].name)}`).join(', ');
-    return `<details class="setup"><summary><b>Heimsuchungen</b> <span id="setupGlory" class="small">freiwillige Erschwernisse für mehr Ruhm</span></summary><div class="setupList">
-      ${Affliction.available(year).map(([id, a]) => `<label><input type="checkbox" data-aff="${id}"> <span><b>${esc(a.name)}</b> +${a.glory}<br><span class="small">${esc(a.text)}</span></span></label>`).join('')}</div></details>
+    return `<div class="setup"><p><b>Heimsuchungen</b> <span id="setupGlory" class="small">freiwillige Erschwernisse für mehr Ruhm</span></p><div class="setupList">
+      ${Affliction.available(year).map(([id, a]) => `<label><input type="checkbox" data-aff="${id}"> <span><b>${esc(a.name)}</b> +${a.glory}<br><span class="small">${esc(a.text)}</span></span></label>`).join('')}</div></div>
       ${mine.length > 1 ? `<p><label><b>Gefolge beim Erwachen</b> <select id="setupEscort">${mine.map(k => `<option value="${k}">${esc(E[k].name)}: ${army(E[k].army)}</option>`).join('')}</select></label></p>` : ''}`;
   },
   bindSetup() {
@@ -110,9 +112,9 @@ const Glory = {
     UI.modal(`<h2>Ruhm: ${n}</h2><p><b>${esc(now.name)}.</b> ${esc(now.text)}</p>
       ${next ? `<p class="small">Nächster Rang bei ${next.from}: ${esc(next.name)}.</p>` : ''}
       <h3>In diesem Feldzug</h3><p>${on.length ? on.map(id => `<b>${esc(DATA.afflictions[id].name)}</b>: ${esc(DATA.afflictions[id].text)}`).join('<br>') : 'Keine Heimsuchungen. Sie werden beim Start eines neuen Spiels gewählt.'}</p>
-      <p class="small">Der Sieg am Brocken bringt ${this.victoryPoints(c)} Ruhm, jedes ganz eroberte Pantheon ${DATA.glory.pantheon}, sein vollständiger Name ${DATA.glory.name}${Hunter.def() ? `, der Fall des Ordens ${DATA.glory.order}` : ''}. Beim Sieg zählt die leichteste Stufe, auf der gespielt wurde.</p>
+      <p class="small">Der Sieg am Brocken bringt ${this.victoryPoints(c)} Ruhm, jedes ganz eroberte Pantheon ${DATA.glory.pantheon}, sein vollständiger Name ${DATA.glory.name}${Hunter.def() ? `, der Fall des Ordens ${DATA.glory.order}` : ''}.</p>
       <h3>Freigeschaltet</h3><p>${R.filter(r => r.escort).map(r => `<span class="${n >= r.from ? '' : 'small'}">${r.from}: ${n >= r.from ? `<b>${esc(DATA.glory.escorts[r.escort].name)}</b> beim Erwachen` : 'noch verschlossen'}</span>`).join('<br>')}</p>
-      ${runs.length ? `<h3>Feldzüge</h3><table>${runs.map(r => `<tr><td>${r.year}${r.level > 1 ? `, Runde ${r.level}` : ''}, ${esc(DATA.difficulty[r.difficulty].name)}</td><td>${r.won ? 'Sieg' : 'offen'}, Tag ${r.days}${r.afflictions.length ? `, ${r.afflictions.length} Heimsuchungen` : ''}</td><td><b>+${this.sum(r)}</b></td></tr>`).join('')}</table>` : ''}`,
+      ${runs.length ? `<h3>Feldzüge</h3><table>${runs.map(r => `<tr><td>${r.year}${r.level > 1 ? `, Runde ${r.level}` : ''}</td><td>${r.won ? 'Sieg' : 'offen'}, Tag ${r.days}${r.afflictions.length ? `, ${r.afflictions.length} Heimsuchungen` : ''}</td><td><b>+${this.sum(r)}</b></td></tr>`).join('')}</table>` : ''}`,
       [{ label: 'Schließen', primary: true }]);
   }
 };

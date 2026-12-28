@@ -2,9 +2,8 @@
 Object.assign(Battle, {
   // Corpses, bones, souls and the fixed reward of the place; a silent victory brings more.
   victoryLoot(b, c, node, fx) {
-    const lootK = DIFF().loot || 1;
-    const corpses = Math.floor(b.kills.reduce((s, k) => s + ECON.corpsesPerKill * k.quality, 0) * (1 + (fx.lootCorpsesPct || 0)) * lootK * (Affliction.on('lean') ? DATA.afflictions.lean.corpses : 1));
-    const bones = Math.floor(b.kills.length * ECON.bonesPerKill * (1 + (fx.lootBonesPct || 0)) * lootK);
+    const corpses = Math.floor(b.kills.reduce((s, k) => s + ECON.corpsesPerKill * k.quality, 0) * (1 + (fx.lootCorpsesPct || 0)) * (Affliction.on('lean') ? DATA.afflictions.lean.corpses : 1));
+    const bones = Math.floor(b.kills.length * ECON.bonesPerKill * (1 + (fx.lootBonesPct || 0)));
     const souls = b.kills.filter(k => k.soul).length * ECON.soulsPerSoulKill + (fx.soulsPerVictory || 0);
     const knowledgeBonus = fx.knowledgePerVictory || 0;
     // Burnt earth: a place plundered before yields only half of its fixed reward each time.
@@ -170,7 +169,7 @@ Object.assign(Battle, {
     } else if (b.expedition) {
       c.army = this.survivors(retreatLoss());
       { const r = this.risen(c.army); c.army = [...r, ...c.army]; }
-      html = `<h2>Rückzug</h2><p>${esc(Expeditions.name(b.expedition))} zieht sich zurück und bleibt vor ${esc(node.name)} stehen. Ein Viertel der Truppen bleibt auf dem Feld (die Nachhut), der Kommandeur entkommt. Keine Beute.</p>`;
+      html = `<h2>Rückzug</h2><p>${esc(Expeditions.name(b.expedition))} zieht sich zurück und bleibt vor ${esc(node.name)} stehen. Gut ein Drittel der Truppen bleibt auf dem Feld (die Nachhut), der Kommandeur entkommt. Keine Beute.</p>`;
     } else if (result === 'defeat') {
       c.travel = null;
       c.army = [{ type: 'lich', hp: DATA.units.lich.hp }];
@@ -182,7 +181,7 @@ Object.assign(Battle, {
       // Retreat: the army gets away, a quarter of every stack stays behind as rearguard.
       c.travel = null;
       c.army = this.survivors(retreatLoss());
-      html = `<h2>Rückzug</h2><p>Die Armee löst sich vom Feind und bleibt ${node.encounter ? 'am Weg' : 'vor ' + esc(node.name)} stehen. Ein Viertel der Truppen fällt als Nachhut, Lich und Kommandeure entkommen. Keine Beute.</p>`;
+      html = `<h2>Rückzug</h2><p>Die Armee löst sich vom Feind und bleibt ${node.encounter ? 'am Weg' : 'vor ' + esc(node.name)} stehen. Gut ein Drittel der Truppen fällt als Nachhut, Lich und Kommandeure entkommen. Keine Beute.</p>`;
       // The Lich fell before the retreat: if any undead got away, he rises among them.
       const risen = this.risen(c.army);
       if (risen.length) { c.army = [...risen, ...c.army]; html += this.risenText(risen); }

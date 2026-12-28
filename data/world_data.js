@@ -310,19 +310,6 @@ window.HARMBRINGER_DATA = {
   // ---------------------------------------------------------------------------
   // Factions (names match Enums.Faction; ASKANIER is an addition Kevin allowed)
   // ---------------------------------------------------------------------------
-  // Difficulty: "normal" is the reference the game is balanced for. Not only values change – the
-  // level decides how well the living fight and which rules apply.
-  //   enemyHpPct / enemyDamagePct: all living units
-  //   doctrine: share of the factions' doctrine bonuses (traits and watch rules only at 1); doctrineGarrison: extra men by doctrine; ambush: heath spirits' ambush
-  //   ai: aim (weight of the expected damage; low = hits whoever is near), kill (bonus for a finishing blow), leader (bonus for Lich and leaders),
-  //       focus (bonus for wounded stacks), cover (archers use range and cover), kite (archers step away from blades), ability (chance to use an ability), doctrine (faction's choice of targets)
-  //   watch: gain (factor on all suspicion), decay (per quiet round), shoutNow ("none" | "watch" = posts and patrols | "all" = everyone awake),
-  //          bell, relief (rounds after the bell until relief arrives; 0 = none), reliefShare (of the largest troop), patrols / posts (extra), corpse (suspicion for a body found)
-  //   raid: chance, strength; threat (factor on threat gained); retreatLoss; loot (corpses and bones from kills); startRes (start stores)
-  // Story pictures: full-screen images with narrated text (Story in index.html). Each scene plays once
-  // per campaign. on: start | firstConquest | lichDeath | firstRaid | alliance | pantheonFall | finale |
-  // battle (before a fight; at: node id, or type/minSize/faction as a rule). Images: assets/story/<img>,
-  // prompts in design/ui_bilder.md. A missing image shows a drawn placeholder with the title.
   story: {
     intro: { on: "start", title: "Das Erwachen", slides: [
       { img: "intro_kalkberg.jpg", title: "Lüneburg, im Jahr 1371",
@@ -1049,23 +1036,18 @@ window.HARMBRINGER_DATA = {
       { img: "ort_dresden.jpg", title: "Dresden",
         text: "Dresden hat eine steinerne Brücke über die Elbe, eine der längsten im Reich. Die Händler zahlen Brückenzoll und ziehen nach Böhmen. Heute zieht etwas in die andere Richtung." } ] }
   },
-  difficulty: {
-    easy: { name: "Leicht", text: "Die Lebenden sind arglos und kämpfen ungeordnet: Sie schlagen auf den Nächstbesten, suchen weder den Lich noch Deckung und zaubern seltener. Wachen brauchen länger, bis sie sicher sind, und rufen erst in ihrem nächsten Zug. Keine Glocke, kein Hinterhalt; Doktrinen wirken halb und bringen keine Zusatztruppen. Weniger Trupps, die Bedrohung steigt langsamer, mehr Startvorräte und Beute, Rückzug kostet 15 %.",
-      enemyHpPct: -0.1, enemyDamagePct: -0.1, doctrine: 0.5, doctrineGarrison: false, ambush: false,
-      ai: { aim: 0.3, kill: 0, leader: 0, focus: 0, cover: false, kite: false, ability: 0.5, doctrine: false },
-      watch: { gain: 0.8, decay: 30, shoutNow: "none", bell: false, relief: 0, reliefShare: 0, patrols: 0, posts: -0.1, corpse: 40 },
-      raid: { chance: 0.6, strength: 0.85 }, threat: 0.75, retreatLoss: 0.15, muster: 0.5, ambushSize: 0.75, loot: 1.15, startRes: 1.5 },
-    normal: { name: "Mittel", text: "Der Normalstand. Jede Fraktion kämpft nach ihrer Doktrin, Posten und Streifen rufen sofort, einer läuft zur Glocke, die Lebenden suchen den Todesstoß und den Lich. Rückzug kostet 25 %.",
-      enemyHpPct: 0, enemyDamagePct: 0, doctrine: 1, doctrineGarrison: true, ambush: true,
-      ai: { aim: 1, kill: 30, leader: 15, focus: 0, cover: true, kite: false, ability: 1, doctrine: true },
-      watch: { gain: 1, decay: 20, shoutNow: "watch", bell: true, relief: 0, reliefShare: 0, patrols: 0, posts: 0, corpse: 60 },
-      raid: { chance: 1, strength: 1 }, threat: 1, retreatLoss: 0.25, muster: 1, ambushSize: 1, loot: 1, startRes: 1 },
-    hard: { name: "Schwer", text: "Die Lebenden kämpfen klug: Sie bündeln ihre Angriffe auf Angeschlagene und auf den Lich, Schützen weichen vor Klingen zurück. Jede wache Wache ruft sofort, gefundene Tote bedeuten Alarm, Argwohn legt sich nur langsam, eine Streife mehr. Läutet die Glocke, trifft zwei Runden später Entsatz ein. Mehr und stärkere Trupps, die Bedrohung steigt schneller, Rückzug kostet 35 %. Dazu +20 % Lebenspunkte und +15 % Schaden.",
-      enemyHpPct: 0.2, enemyDamagePct: 0.15, doctrine: 1, doctrineGarrison: true, ambush: true,
-      ai: { aim: 1, kill: 40, leader: 25, focus: 20, cover: true, kite: true, ability: 1, doctrine: true },
-      watch: { gain: 1.15, decay: 12, shoutNow: "all", bell: true, relief: 2, reliefShare: 0.4, patrols: 1, posts: 0.1, corpse: 100 },
-      raid: { chance: 1.3, strength: 1.15 }, threat: 1.25, retreatLoss: 0.35, muster: 1.3, ambushSize: 1.2, loot: 1, startRes: 1 }
+  // How the living fight (read through LIVING(); the old level "hard", the only one since 28.12.2026, afflictions come on top):
+  //   hpPct, damagePct (all living); ai: aim (1 = always the best target), weights kill / leader / focus, cover and kite (archers), ability (chance), doctrine (targets of the faction);
+  //   watch: gain and decay of suspicion, corpse (suspicion from a found body), posts (extra share), patrols (extra), relief (rounds after the bell), reliefShare (of the largest troop);
+  //   raid: chance, strength; threat (factor on threat gained); retreatLoss (share of every stack left behind).
+  living: {
+    hpPct: 0.2, damagePct: 0.15,
+    ai: { aim: 1, kill: 40, leader: 25, focus: 20, cover: true, kite: true, ability: 1, doctrine: true },
+    watch: { gain: 1.15, decay: 12, relief: 2, reliefShare: 0.4, patrols: 1, posts: 0.1, corpse: 100 },
+    raid: { chance: 1.3, strength: 1.15 }, threat: 1.25, retreatLoss: 0.35
   },
+  // The undead when the game plays them itself (after the fall of the Lich).
+  automatic: { aim: 1, kill: 30, leader: 15, focus: 0, cover: true, kite: false, ability: 1, doctrine: true },
 
   // Factions. doctrine = how a faction tends to fight (its identity), mirroring the player's playstyles:
   //   name, style (short label), text (shown to the player),
@@ -1549,8 +1531,8 @@ window.HARMBRINGER_DATA = {
 
   // Afflictions: optional rules for a harder campaign, chosen at its start (Glory). Each adds glory to the victory.
   afflictions: {
-    levy:     { name: "Volles Aufgebot", glory: 3, muster: 1.5, text: "Die Lebenden stellen nach jeder Eroberung noch mehr Männer auf." },
-    bells:    { name: "Wache Glocken", glory: 2, text: "Jede Wache ruft sofort, und wer zur Glocke rennt, ist doppelt so schnell." },
+    levy:     { name: "Volle Rüstkammern", glory: 3, threat: 25, text: "Die Lebenden sind bewaffnet, als wäre ihre Bedrohung 25 Punkte höher." },
+    bells:    { name: "Wache Glocken", glory: 2, relief: 1, reliefShare: 0.7, text: "Wer zur Glocke rennt, ist doppelt so schnell. Läutet sie, kommt der Entsatz schon nach einer Runde und fast doppelt so stark." },
     hallowed: { name: "Geweihte Erde", glory: 2, radius: 2, text: "Um jede Kirche und Kapelle liegt geweihter Boden, in Klöstern reicht er weiter." },
     lean:     { name: "Magere Ernte", glory: 3, corpses: 0.75, text: "Ein Viertel weniger Leichen aus Kämpfen." },
     nights:   { name: "Kurze Nächte", glory: 1, from: 23, to: 3, text: "Die Nacht dauert nur noch von 23 bis 3 Uhr." },
@@ -1561,7 +1543,7 @@ window.HARMBRINGER_DATA = {
   },
   // Glory: earned over all campaigns, kept outside the saves. Ranks unlock companions for the start (same strength as the usual ones).
   glory: {
-    victory: 10, perRound: 5, difficulty: { easy: 0.5, normal: 1, hard: 1.5 }, pantheon: 2, order: 4, name: 2,
+    victory: 15, perRound: 5, pantheon: 2, order: 4, name: 2,
     ranks: [
       { from: 0,  name: "Namenloser", text: "Niemand schreibt über ihn. Die Pfarrer halten das leere Dorf für ein Werk der Pest." },
       { from: 6,  name: "Grabherr", escort: "moor", text: "Ein Mönch in Ebstorf notiert am Rand einer Rechnung: „Es gehen wieder welche um, und einer führt sie.“" },
@@ -1586,15 +1568,22 @@ window.HARMBRINGER_DATA = {
   // dangerous place passed; their number grows with the danger. At most one per journey.
   encounters: { baseChance: 0.03, chancePerDanger: 0.04, maxChance: 0.6, passRadius: 30,
                 danger: { VILLAGE: 0.5, 16: 1, 32: 2, 64: 3 }, unitsBase: 8, unitsPerDanger: 6, maxUnits: 64, size: 16,
-                // Strength of an ambush as a share of the army (Muster.fitAmbush); the enemy strikes first, so 0.7 is hard.
-                minShare: 0.35, maxShare: 0.7, maxPerType: 160 },
+                // Strength of an ambush as a share of the army (Arms.fitAmbush); the enemy strikes first, so more than 0.8 is deadly.
+                minShare: 0.42, maxShare: 0.84, maxPerType: 160 },
 
-  // The living arm themselves (Muster): garrison size = base + perConquest x conquered places + perDay x days, at most max.
-  // Towns already have strong garrisons and take only a share of it (bySize).
-  // Difficulty scales the part above 1 (difficulty.*.muster); war parties take raidShare of it.
-  muster: { base: 1.3, perConquest: 0.055, perDay: 0.003, max: 4.5, raidShare: 0.8,
-            calmAfter: 5, calmPerDay: 0.04, calmMin: 0.55,      // quiet weeks: from the 6th day without a conquest men go home again
-            bySize: { 16: 1, 32: 0.45, 64: 0.35 } },
+  // The living arm themselves (Arms): with the threat of its faction a share of every type moves up to a better armed one.
+  // steps: from which threat on, where it is complete, largest share. The number of men stays the same.
+  arms: {
+    steps: { light: { from: 0, full: 0.8, max: 1 }, heavy: { from: 0.3, full: 1, max: 0.7 } },
+    ladder: {
+      bauer: { to: "stadtwache", kind: "light" }, stadtwache: { to: "ritter", kind: "heavy" },
+      kleriker: { to: "moench", kind: "light" }, heideschwester: { to: "moench", kind: "light" }, moench: { to: "ophan", kind: "heavy" },
+      druide: { to: "hexe", kind: "light" }, hexe: { to: "druidin", kind: "heavy" }, irrlicht: { to: "moorgeist", kind: "heavy" },
+      wodansrabe: { to: "sachsenkrieger", kind: "light" }, sachsenkrieger: { to: "wilder_jaeger", kind: "heavy" },
+      lutki: { to: "wassermann", kind: "light" }, wassermann: { to: "mittagsfrau", kind: "heavy" },
+      ertrunkener: { to: "klabautermann", kind: "light" }, klabautermann: { to: "wattjungfrau", kind: "heavy" }
+    }
+  },
 
   // Buildings in the barrow (from design/data/DT_Buildings.csv, scaled to the game economy:
   // corpses x1.5, bones x60). levels[0] is level 1. A unit needs a building level that
@@ -1792,6 +1781,6 @@ window.HARMBRINGER_DATA = {
     attackOtherFaction: 5,   // every other living faction
     dailyDecay: 0.05,        // 5 % of the current value per day (source: design notes)
     reinforcementPer: 25,    // per full 25 % threat of the defending faction ...
-    reinforcementUnits: 4    // ... this many extra units of its most numerous type
+    reinforcementUnits: 4    // ... this many extra men (no peasants, see arms)
   }
 };

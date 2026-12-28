@@ -18,13 +18,12 @@ const Alarm = {
   },
   // Raise awareness by a stimulus at `at` (the guard will look and walk there).
   raise(e, gain, sense, who, at, exact) {
-    const b = game.battle, G = DIFF().watch; if (!e.alive || e.alert === 'alarmed' || !(gain > 0)) return;
-    if (!exact) gain *= G.gain;                                   // the difficulty makes guards duller or sharper
+    const b = game.battle, G = LIVING().watch; if (!e.alive || e.alert === 'alarmed' || !(gain > 0)) return;
+    if (!exact) gain *= G.gain;                                   // how sharp the guards are
     e.aw = Math.min(STEALTH.alarmed, (e.aw || 0) + gain); e.stim = b.round;
     if (at) e.lookAt = { q: at.q, r: at.r };
-    // Who shouts the moment he is sure (the others need their next turn): nobody (easy), guards on
-    // watch – post and patrol (normal) – or everyone who is awake (hard).
-    const onWatch = !e.asleep && (G.shoutNow === 'all' || (G.shoutNow === 'watch' && (e.role === 'post' || e.role === 'patrol')));
+    // Everyone who is awake shouts the moment he is sure; a sleeper needs his next turn.
+    const onWatch = !e.asleep;
     if (e.aw >= STEALTH.alarmed) { this.set(e, 'alarmed', `${e.def.name} ${who ? 'entdeckt ' + who : 'ist alarmiert'} (${sense})!`); if (onWatch && e.alive && !e.shouted) this.shout(e); }
     else if (e.aw >= STEALTH.suspicious && e.alert === 'unaware') this.set(e, 'suspicious', `${e.def.name} wird misstrauisch (${sense}).`);
     else BattleView.updateHp(e);
@@ -58,7 +57,7 @@ const Alarm = {
       const t = f.tiles[i];
       if (!t || (hexDistance(e.q, e.r, t.q, t.r) > 1 && !Stealth.sees(f, e, t.q, t.r))) continue;
       (e.found = e.found || new Set()).add(i);
-      this.raise(e, DIFF().watch.corpse, 'Tote gefunden', null, t, true);
+      this.raise(e, LIVING().watch.corpse, 'Tote gefunden', null, t, true);
       if (e.alert === 'alarmed') return;
     }
   },
@@ -105,7 +104,7 @@ const Alarm = {
     for (const o of this.enemies()) if (o !== e && o.alert !== 'alarmed' && hexDistance(o.q, o.r, e.q, e.r) <= r) { o.lookAt = { q: e.q, r: e.r }; this.set(o, 'alarmed'); woke++; }
     Battle.log(`${e.def.name} schlägt Alarm${woke ? ` – ${woke} ${woke === 1 ? 'Gruppe wacht' : 'Gruppen wachen'} auf` : ' – niemand hört es'}.`, 'hit');
     Sfx.horn();
-    if (DIFF().watch.bell && !b.bell && !b.bellRunner && e.def.rank !== 'MACHINE' && this.enemies().some(o => o.alert !== 'alarmed')) {
+    if (!b.bell && !b.bellRunner && e.def.rank !== 'MACHINE' && this.enemies().some(o => o.alert !== 'alarmed')) {
       const spot = this.bellSpots(b.field).filter(t => hexDistance(t.q, t.r, e.q, e.r) <= STEALTH.bellReach).sort((x, y) => hexDistance(x.q, x.r, e.q, e.r) - hexDistance(y.q, y.r, e.q, e.r))[0];
       if (spot) {
         b.bellRunner = e; e.bellAt = spot; BattleView.updateHp(e);
@@ -194,7 +193,7 @@ const Alarm = {
     const cd = t => hexDistance(t.q, t.r, f.cq, f.cr);
     const onWall = e => { const t = f.get(e.q, e.r); return !!(t && (t.walkway || t.tower || (t.building !== null && f.buildings[t.building] && ['tower', 'walltower'].includes(f.buildings[t.building].key)))); };
     const free = es.filter(e => e.def.rank !== 'UNIQUE' && e.def.rank !== 'MACHINE' && !onWall(e) && e.def.move >= 2);
-    const W0 = (DIFF().doctrine >= 1 && b.doctrine && b.doctrine.watch) || {}, G = DIFF().watch;          // the faction's way of keeping watch, sharpened or dulled by the difficulty
+    const W0 = (b.doctrine && b.doctrine.watch) || {}, G = LIVING().watch;          // the faction's way of keeping watch, sharpened by the general rules
     const W = { patrols: (W0.patrols || 0) + (G.patrols || 0), posts: (W0.posts || 0) + (G.posts || 0), awake: W0.awake || 0 };
     const nPatrol = Math.min(free.length ? free.length - 1 : 0, Math.max(0, (night ? (es.length >= 3 ? 1 : 0) : Math.min(2, Math.floor(es.length / 3))) + (es.length >= 2 ? W.patrols : 0)));
     const nPost = Math.max(0, Math.min(free.length - nPatrol, Math.max(1, Math.round(es.length * ((night ? 0.3 : day ? 0.5 : 0.4) + W.posts)))));
@@ -251,7 +250,7 @@ const Alarm = {
       if (e.alert === 'alarmed') continue;
       if ((e.aw || 0) > before) { e.stim = b.round - 1; continue; }      // counts for the round that just ended
       if (recent || !(e.aw > 0)) continue;
-      e.aw = Math.max(0, e.aw - DIFF().watch.decay);
+      e.aw = Math.max(0, e.aw - LIVING().watch.decay);
       if (e.alert === 'suspicious' && e.aw < STEALTH.suspicious) {
         e.alert = 'unaware'; e.lookAt = null;
         e.away = !!e.home && hexDistance(e.q, e.r, e.home.q, e.home.r) > 0;

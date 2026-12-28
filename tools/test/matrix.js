@@ -1,14 +1,14 @@
 // Reihenkämpfe: jede Fraktion gegen mehrere Armee-Typen, vom Spiel selbst gespielt (Automatik wie
 // nach dem Tod des Lichs). Misst Siegquote und Verluste, mit und ohne Doktrin der Fraktion.
-// Aufruf: node tools/test/matrix.js [Verhältnis 1.3] [Stunde 12] [Orte je Fraktion 3] [Teil k/n, z. B. 1/2] [Fraktionen, Komma oder -] [easy|normal|hard] [fair|-] [1371|1471]
+// Aufruf: node tools/test/matrix.js [Verhältnis 1.3] [Stunde 12] [Orte je Fraktion 3] [Teil k/n, z. B. 1/2] [Fraktionen, Komma oder -] [fair|-] [1371|1471]
 // Ausgabe: eine JSON-Zeile je Kampf, am Ende eine Tabelle. Armee-Stärke = Verhältnis × Stärke der
 // Besatzung ohne Doktrin (Campaign.strength), alle Verteidiger sind gewarnt (kein Schleichen).
 const { open } = require('./harness');
-const RATIO = +(process.argv[2] || 1.3), HOUR = +(process.argv[3] || 12), PER = +(process.argv[4] || 3), PART = (process.argv[5] || '1/1').split('/').map(Number), ONLY = process.argv[6] && process.argv[6] !== '-' ? process.argv[6].split(',') : null, LEVEL = process.argv[7] || 'normal', FAIR = process.argv[8] === 'fair', ERA = +(process.argv[9] || 1371);   // fair: army sized against the garrison with its doctrine (Campaign.foeStrength), only fights with doctrine
+const RATIO = +(process.argv[2] || 1.3), HOUR = +(process.argv[3] || 12), PER = +(process.argv[4] || 3), PART = (process.argv[5] || '1/1').split('/').map(Number), ONLY = process.argv[6] && process.argv[6] !== '-' ? process.argv[6].split(',') : null, FAIR = process.argv[7] === 'fair', ERA = +(process.argv[8] || 1371);   // fair: army sized against the garrison with its doctrine (Campaign.foeStrength), only fights with doctrine
 (async () => {
-  const { br, pg, errs } = await open({ fast: true, order: ERA !== 1371 ? { action: 'new', era: ERA, ngLevel: 1, difficulty: LEVEL } : null });
+  const { br, pg, errs } = await open({ fast: true, order: ERA !== 1371 ? { action: 'new', era: ERA, ngLevel: 1 } : null });
   pg.on('console', m => { if (m.text().startsWith('ROW ')) console.log(m.text().slice(4)); });
-  const res = await pg.evaluate(async ([RATIO, HOUR, PER, PART, ONLY, LEVEL, FAIR]) => {
+  const res = await pg.evaluate(async ([RATIO, HOUR, PER, PART, ONLY, FAIR]) => {
     const { Battle, Campaign, game, newGame, DATA, Figures, Narrator, UI, Sfx, stackCount, SaveGame, Era, Story } = window.__T;
     Story.on = Story.gain = Story.memory = Story.beforeBattle = async () => {};
     const fresh = () => { if (!Era.data) return newGame(); UI.closeModal(); if (game.battle) Battle.exit(); game.campaign = Campaign.create(); game.mode = 'world'; }; fresh();
@@ -48,7 +48,7 @@ const RATIO = +(process.argv[2] || 1.3), HOUR = +(process.argv[3] || 12), PER = 
     for (let j = 0; j < jobs.length; j++) {
       if (j % PART[1] !== PART[0] - 1) continue;
       const { f, node, a, doc } = jobs[j];
-      fresh(); const c = game.campaign; c.hour = HOUR; c.nodeId = node.id; c.debugNoFog = true; c.difficulty = LEVEL;
+      fresh(); const c = game.campaign; c.hour = HOUR; c.nodeId = node.id; c.debugNoFog = true;
       setDoctrine(false); const raw = Campaign.strength(Campaign.garrisonFor(node)); setDoctrine(doc);
       c.threat[f] = 60;                                                    // warned: a plain fight
       c.army = build(ARMIES[a], (FAIR ? Campaign.foeStrength(node) : raw) * RATIO);
@@ -68,7 +68,7 @@ const RATIO = +(process.argv[2] || 1.3), HOUR = +(process.argv[3] || 12), PER = 
       console.log('ROW ' + JSON.stringify(rec)); out.push(rec);
     }
     setDoctrine(true);
-    return out; }, [RATIO, HOUR, PER, PART, ONLY, LEVEL, FAIR]);
+    return out; }, [RATIO, HOUR, PER, PART, ONLY, FAIR]);
   // Summary: per faction win rate and army left, with and without doctrine.
   const F = {}; for (const r of res) { const k = r.f; F[k] = F[k] || { on: [], off: [] }; F[k][r.doc ? 'on' : 'off'].push(r); }
   const avg = (l, f) => l.length ? l.reduce((s, r) => s + f(r), 0) / l.length : 0;

@@ -136,3 +136,21 @@ Kevin: „Das Spiel ist offensichtlich noch zu leicht. Die Zufallskämpfe sind d
 - **Ruhe:** Fällt fünf Tage kein Ort, gehen täglich 4 % wieder heim, bis 55 % übrig sind. Ohne das kam der Bot nach einer schweren Niederlage kaum wieder hoch.
 - **Hinterhalte:** 35–70 % der eigenen Stärke (Leicht × 0,75, Schwer × 1,2).
 - **1471:** Grundwert 1,05 statt 1,3; ohne Vermächtnis nur die halbe Zusatzstärke (`levyMin`).
+
+## 10. Bewaffnung nach Bedrohung, nur noch Schwer (28.12.2026)
+
+Ersetzt das Aufgebot aus Abschnitt 9 (galt nur in Version 265). Kevin: Besatzungen sollen nicht allgemein mitwachsen, sondern mit der Bedrohung, und dann vor allem mit schwerer Bewaffneten statt Bauern. Die Regeln der alten Stufe Schwer gelten immer, Hinterhalte haben 42–84 % der eigenen Stärke.
+
+Beispiel Soltau: Bedrohung 0 % 13 Bauern (Stärke 300), 50 % 5 Bauern, 14 Wachen, 2 Ritter (935), 100 % 20 Wachen, 9 Ritter (1732).
+
+Bot, 100 Tage, ein Lauf je Stil (1371 sieben Stile, 1471 je drei):
+
+| Lauf | Tag 10 | 20 | 40 | 60 | 100 | Siege | Rest |
+|-|-|-|-|-|-|-|-|
+| 1371 | 4,7 | 8,4 | 14,0 | 19,6 | 27,0 | 99 % | 0,93 |
+| 1471 volles Vermächtnis | 6,0 | 9,0 | 17,7 | 25,7 | 34,0 | 100 % | 0,98 |
+| 1471 ohne Vermächtnis | 3,7 | 4,7 | 7,7 | 11,3 | 19,3 | 100 % | 0,84 |
+
+- Überlegenheit an Orten in 1371 (Median): Tag 11–30 1,6, Tag 31–60 1,6, ab 61 2,7 (vor Version 265: 3,4 / 3,1 / 5,4). Kein Lauf bleibt stecken.
+- Die Bedrohung folgt dem Tempo: Wer schnell erobert, trifft auf Ritter; wer wartet oder lautlos siegt, auf Bauern.
+- Offen: 1471 mit vollem Vermächtnis bleibt spät leicht (Überlegenheit 3,1), ohne Vermächtnis ist es zäh. Das Verhältnis zählt den Lich mit Grundwerten.

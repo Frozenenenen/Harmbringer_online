@@ -13,8 +13,8 @@ const EnemyAI = {
     if (u.alert === 'suspicious') { await Alarm.investigate(u); return; }
     if (u.alert === 'alarmed' && !u.shouted) Alarm.shout(u);
     if (b.bellRunner === u && !b.bell && await Alarm.runToBell(u)) return;
-    // How well this side fights: the living follow the difficulty, the undead automatic is always "normal".
-    const A = u.side === 'enemy' ? DIFF().ai : DATA.difficulty.normal.ai;
+    // How well this side fights: see the data (living, automatic).
+    const A = u.side === 'enemy' ? LIVING().ai : DATA.automatic;
     // 0. Abilities (spells, buffs, summons) from where the unit stands.
     if (Math.random() < A.ability && await Abilities.aiUse(u)) return;
 

@@ -295,9 +295,8 @@ function initInput() {
   $('btnSound').textContent = Sfx.muted ? 'Ton: aus (M)' : 'Ton: an (M)';
   $('btnSaves').onclick = () => { if (game.mode === 'world') SaveGame.open(); else UI.toast('Spielstände gibt es auf der Weltkarte.', 3.5, false); };
   $('btnNewGame').onclick = () => UI.modal('<h2>Neues Spiel?</h2><p>Der gespeicherte Stand wird gelöscht.</p>',
-    [{ label: 'Abbrechen' }, { label: 'Neues Spiel', primary: true, keepOpen: true, action: () => Difficulty.choose('Neues Spiel: Wie schwer?', key => { newGame(key); if (Era.year === Era.BASE) Difficulty.set(key, true); }, Difficulty.key(), Era.BASE) }]);
+    [{ label: 'Abbrechen' }, { label: 'Neues Spiel', primary: true, keepOpen: true, action: () => Glory.choose('Neues Spiel', Era.BASE, 'Erwachen', newGame) }]);
   $('btnGlory').onclick = () => { UI.show('menuPop', false); Glory.open(); };
-  $('btnDifficulty').onclick = () => { UI.show('menuPop', false); Difficulty.choose('Schwierigkeit ändern', key => { Difficulty.set(key, false); UI.toast(`Schwierigkeit: ${DIFF().name} (gilt ab dem nächsten Kampf).`, 4); }, Difficulty.key()); };
 }
 function toggleEdges() {
   game.showEdges = !game.showEdges;

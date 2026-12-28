@@ -289,10 +289,8 @@
   .nodeLabel.village { font-size: 12px; padding: 0 4px; }
   .nodeLabel.unknown { color: #555; background: rgba(200,200,200,.7); }
   .nodeLabel.faded { opacity: .72; }
-  .setup { margin: 8px 0; } .setup summary { cursor: pointer; } .setupList { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 8px 0; } .setupList label { display: flex; gap: 8px; align-items: flex-start; line-height: 1.3; }
+  .setup { margin: 8px 0; } .setupList { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 8px 0; } .setupList label { display: flex; gap: 8px; align-items: flex-start; line-height: 1.3; }
   #setupEscort { max-width: 100%; font: inherit; } @media (max-width: 760px) { .setupList { grid-template-columns: 1fr; } }
-  .diffCards { display: flex; gap: 10px; } .diffCard { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; text-align: left; padding: 10px 12px; margin: 0; white-space: normal; line-height: 1.35; } .diffCard b { display: block; font-size: 19px; margin-bottom: 4px; }
-  .diffCard span { font-size: 13px; } .diffCard.on { border: 2px solid #c9a227; background: rgba(201,162,39,.14); } @media (max-width: 760px) { .diffCards { flex-direction: column; } }
   .doctrine { font-size: 14px; margin: 2px 0 4px; cursor: help; } .doctrine .small { font-size: 12px; }
   .nodeLabel.selected { outline: 2px solid var(--gold); }
   .nodeLabel[data-danger="low"] { border-left: 5px solid #4a9a3a; } .nodeLabel[data-danger="mid"] { border-left: 5px solid #d0a020; } .nodeLabel[data-danger="high"] { border-left: 5px solid #c0302a; }
@@ -383,8 +381,8 @@
 <!-- ?v=… forces browsers (GitHub Pages caches 10 min) to load data that matches this index.html.
      tools/make_version.py sets it from the content of each file. -->
 <script src="data/heightmap.js?v=deba3fbd"></script>
-<script src="data/world_data.js?v=98d0e5f4"></script>
-<script src="data/era_1471.js?v=887c7cda"></script>
+<script src="data/world_data.js?v=9d605a98"></script>
+<script src="data/era_1471.js?v=1d1a69cc"></script>
 <script src="data/world_objects.js?v=f28c883f"></script>
 <script src="data/world_models.js?v=e61cbe7c"></script>
 <script src="data/ground_textures.js?v=13235cc0"></script>
@@ -420,7 +418,7 @@
     <div id="timeDelta"></div>
   </div>
   <div id="threatPop" class="panel hidden"><h3>Bedrohung</h3><div id="threats"></div>
-    <p class="small">Oberer Balken: Bedrohung. Unterer, roter Balken: wie viele Truppen der Fraktion noch leben (alle Orte und Trupps, gemessen am Anfang). Die Bedrohung steigt durch Angriffe auf Orte der Fraktion. Ab 50 % sind ihre Orte gewarnt: alle Wachen sofort alarmiert. Hohe Bedrohung schickt mehr Trupps aus.</p></div>
+    <p class="small">Oberer Balken: Bedrohung. Unterer, roter Balken: wie viele Truppen der Fraktion noch leben (alle Orte und Trupps, gemessen am Anfang). Je höher die Bedrohung, desto mehr Bauern werden durch schwer Bewaffnete ersetzt. Die Bedrohung steigt durch Angriffe auf Orte der Fraktion. Ab 50 % sind ihre Orte gewarnt: alle Wachen sofort alarmiert. Hohe Bedrohung schickt mehr Trupps aus.</p></div>
   <div id="menuPop" class="panel hidden">
     <button id="btnSound" title="Ton an/aus (Taste M)">Ton: aus</button>
     <label id="volRow" title="Lautstärke"><span class="small">Lautstärke</span> <input id="volume" type="range" min="0" max="150" step="5" value="100"></label>
@@ -432,7 +430,6 @@
     <button id="btnCoop" title="Koop-Kampagne zu zweit: eröffnen oder beitreten">Koop-Spiel</button>
     <button id="btnDebugMenu" title="Debug-Fenster (F3)">Debug</button>
     <button id="btnGlory" title="Ruhm über alle Feldzüge, Ränge, aktive Heimsuchungen">Ruhm</button>
-    <button id="btnDifficulty" title="Schwierigkeit ändern (gilt ab dem nächsten Kampf)">Schwierigkeit: Mittel</button>
     <button id="btnNewGame" title="Spielstand löschen und neu beginnen">Neues Spiel</button>
   </div>
 </div>
@@ -466,7 +463,7 @@
 <div id="battleButtons" class="hidden">
   <div id="abilityBar"></div>
   <button id="btnEndTurn" class="primary" title="Zug beenden (Leertaste)">Zug beenden<kbd>␣</kbd></button>
-  <button id="btnRetreat" title="Rückzug (R): Zu Beginn des nächsten Lich-Zugs löst sich die Armee vom Feind und bleibt vor dem Ort stehen. Ein Viertel jeder Truppe fällt als Nachhut, Lich und Kommandeure entkommen. Keine Beute, der Ort bleibt in Feindeshand. Bis dahin wird weiter gekämpft.">Rückzug<kbd>R</kbd></button>
+  <button id="btnRetreat" title="Rückzug (R): Zu Beginn des nächsten Lich-Zugs löst sich die Armee vom Feind und bleibt vor dem Ort stehen. Gut ein Drittel jeder Truppe fällt als Nachhut, Lich und Kommandeure entkommen. Keine Beute, der Ort bleibt in Feindeshand. Bis dahin wird weiter gekämpft.">Rückzug<kbd>R</kbd></button>
   <button id="btnEdges" class="icon" title="Feldkanten ein/aus (T)">⬡</button>
   <button id="btnTokens" class="icon" title="Token-Modus: automatisch / an / aus (K)">◉</button>
   <button id="btnBattleHelp" class="icon" title="Steuerung und Tastenkürzel">?</button>
@@ -536,7 +533,7 @@ const Era = {
   fits(c) { return (c.era || this.BASE) === this.year && (c.ngLevel || 0) === this.level; },
   later() { return Object.keys(window.HARMBRINGER_ERAS || {}).map(Number).filter(y => y > this.year).sort((a, b) => a - b)[0] || null; },
   apply(E) {
-    Object.assign(DATA.muster, E.muster);
+    Object.assign(DATA.arms.ladder, E.arms.ladder); DATA.arms.factions = E.arms.factions;
     const D = DATA, by = id => D.nodes.find(n => n.id === id);
     D.map.startDate.year = E.year; D.economy.startResources = { ...E.startResources };
     Object.assign(D.factions, E.factions); Object.assign(D.specials, E.specials); Object.assign(D.artifacts, E.artifacts); Object.assign(D.ancestors, E.ancestors);
@@ -573,14 +570,12 @@ const Era = {
   threatFactor() { return (1 + (this.data ? this.data.press.threatPer * this.pressTowns().length : 0)) * Math.max(0.25, 1 + (Campaign.effects().threatPct || 0)); },
   // How well the living are prepared (share of more men / of better values): grows with what the Lich brought along.
   veterans(key) { const c = game.campaign, V = this.data && this.data.veterans; return V && c ? V[key] * (c.legacyPower ?? (c.legacySkills || 0) * 2) : 0; },
-  // Without a legacy to fear the living levy fewer men.
-  levyShare() { const V = this.data && this.data.veterans, c = game.campaign; return V ? Math.min(1, V.levyMin + (1 - V.levyMin) * (c.legacyPower ?? (c.legacySkills || 0) * 2) / V.levyFull) : 1; },
   desertion() { return this.data ? DATA.upgrades.reduce((s, u) => s + (u.fx && u.fx.desertPct && Upgrades.has(u.id) ? u.fx.desertPct : 0), 0) + Skills.all().reduce((s, k) => s + (k.fx && k.fx.desertPct && Skills.has(k.id) ? k.fx.desertPct : 0), 0) : 0; },
   infoRow(node) {
     if (!this.data) return '';
     const row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`, H = this.data.hunter;
     return (this.data.press.nodes.includes(node.id) ? row('Druckerei', Campaign.isEnemy(node) ? `Ihre Flugblätter lassen die Bedrohung überall ${Math.round(this.data.press.threatPer * 100)} % schneller steigen.` : 'Die Presse steht still.') : '')
-      + (Campaign.isEnemy(node) && this.veterans('stats') > 0 ? row('Gewarnt', `Sie wissen, was er kann: Lebenspunkte und Schaden +${Math.round(this.veterans('stats') * 100)} %, mehr Männer.`) : '')
+      + (Campaign.isEnemy(node) && this.veterans('stats') > 0 ? row('Gewarnt', `Sie wissen, was er kann: Lebenspunkte und Schaden +${Math.round(this.veterans('stats') * 100)} %.`) : '')
       + (node.id === H.seat && Campaign.isEnemy(node) ? row('Orden vom Grabe', 'Von hier zieht der Jagdzug aus, der den Lich verfolgt. Fällt die Burg, endet die Jagd.') : '');
   },
   // What the Lich takes along into the next round: all research and paths, his knowledge (capped), the explored
@@ -601,9 +596,9 @@ const Era = {
   },
   // Restart the page with an order for the next start.
   go(order) { if (order.action === 'new') order.setup = Glory.setup; try { localStorage.setItem(this.NEXT, JSON.stringify(order)); } catch (e) { UI.toast('Der Browser erlaubt kein Speichern, der Zeitsprung geht hier nicht.', 5); return; } location.reload(); },
-  nextRound(c, difficulty) {
+  nextRound(c) {
     const era = this.later() || this.year;
-    this.go({ action: 'new', era, ngLevel: era === this.year ? this.level + 1 : 1, difficulty, legacy: this.legacy(c) });
+    this.go({ action: 'new', era, ngLevel: era === this.year ? this.level + 1 : 1, legacy: this.legacy(c) });
   },
   open(raw) { try { localStorage.setItem('harmbringer_save_v1', raw); } catch (e) { return; } const c = JSON.parse(raw); this.go({ action: 'load', era: c.era || this.BASE, ngLevel: c.ngLevel || 0 }); },
   finished() { return this.read('hb_finished') === true; },
@@ -615,7 +610,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 265, "date": "2026-12-27", "changes": [{"date": "27.12. 23:45", "text": "Lebende ruesten mit jeder Eroberung auf, Hinterhalte passen zur Armee, Heimsuchungen und Ruhm"}, {"date": "27.12. 23:31", "text": "Balance 1471: Lebende staerker je Vermaechtnis, Orden jagt haeufiger, Automatik bricht Tore, Bot kennt 1471"}, {"date": "27.12. 22:25", "text": "1471: alle Ortsbilder eingebaut"}, {"date": "27.12. 20:54", "text": "1471: 234 weitere Ortsbilder"}, {"date": "27.12. 16:47", "text": "1471: 249 weitere Ortsbilder, Zinnfiguren für Leichenmörser und Feldschlange"}, {"date": "27.12. 14:56", "text": "Umbau: Quellcode in src/ aufgeteilt, gemeinsamer Testlauf, Ortsfenster nach dem Start sofort bekannt"}, {"date": "27.12. 13:30", "text": "1471: 219 Ortsbilder, Einheiten- und Gebäudebilder, acht Zinnfiguren"}, {"date": "27.12. 10:52", "text": "Arbeitsstand nachgeführt"}, {"date": "27.12. 10:52", "text": "1471: Symbole, Wappen, Artefakte und Pappfiguren der neuen Einheiten"}, {"date": "27.12. 10:46", "text": "New Game+ 1471 spielbar: 15 neue Orte, Orden vom Grabe, Büchsen und Spieße, neue Forschung, Gebäude und Pfade"}, {"date": "27.12. 07:11", "text": "66 weitere Ortsbilder neu, 32 Bilder zur Geschichte von 1471 (New Game+)"}, {"date": "27.12. 05:24", "text": "Alle 535 Story-Bilder neu"}]};
+const BUILD = {"version": 266, "date": "2026-12-28", "changes": [{"date": "28.12. 01:25", "text": "Keine Schwierigkeitsstufen mehr (Schwer ist Standard), Besatzungen ruesten nach Bedrohung auf"}, {"date": "27.12. 23:47", "text": "Lebende ruesten mit jeder Eroberung auf, Hinterhalte passen zur Armee, Heimsuchungen und Ruhm"}, {"date": "27.12. 23:31", "text": "Balance 1471: Lebende staerker je Vermaechtnis, Orden jagt haeufiger, Automatik bricht Tore, Bot kennt 1471"}, {"date": "27.12. 22:25", "text": "1471: alle Ortsbilder eingebaut"}, {"date": "27.12. 20:54", "text": "1471: 234 weitere Ortsbilder"}, {"date": "27.12. 16:47", "text": "1471: 249 weitere Ortsbilder, Zinnfiguren für Leichenmörser und Feldschlange"}, {"date": "27.12. 14:56", "text": "Umbau: Quellcode in src/ aufgeteilt, gemeinsamer Testlauf, Ortsfenster nach dem Start sofort bekannt"}, {"date": "27.12. 13:30", "text": "1471: 219 Ortsbilder, Einheiten- und Gebäudebilder, acht Zinnfiguren"}, {"date": "27.12. 10:52", "text": "Arbeitsstand nachgeführt"}, {"date": "27.12. 10:52", "text": "1471: Symbole, Wappen, Artefakte und Pappfiguren der neuen Einheiten"}, {"date": "27.12. 10:46", "text": "New Game+ 1471 spielbar: 15 neue Orte, Orden vom Grabe, Büchsen und Spieße, neue Forschung, Gebäude und Pfade"}, {"date": "27.12. 07:11", "text": "66 weitere Ortsbilder neu, 32 Bilder zur Geschichte von 1471 (New Game+)"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -2041,7 +2036,7 @@ const Campaign = {
     const garrison = {};
     for (const [t, n] of pool) garrison[t] = Math.max(1, Math.round(total * n / sum));
     const name = src ? `Hinterhalt bei ${src.name}` : 'Überfall auf der Straße';
-    return Muster.fitAmbush({ id: 'encounter', name, q, r, type: 'ENCOUNTER', faction, size: E.size, garrison, encounter: true,
+    return Arms.fitAmbush({ id: 'encounter', name, q, r, type: 'ENCOUNTER', faction, size: E.size, garrison, encounter: true,
       desc: `${passed.length} unbesiegte Orte passiert.` });
   },
   // Special places the undead own (for income, buffs and the inventory screen).
@@ -2082,11 +2077,11 @@ Object.assign(Campaign, {
     const L = this.lichStats(), base = DATA.units.lich;
     return game.campaign.army.reduce((s, a) => s + this.unitStrength(a.type === 'lich' ? { ...base, hp: L.hp, damage: L.damage, soulShield: L.shield } : DATA.units[a.type]), 0);
   },
-  // The garrison of a place as it fights: with the values of its doctrine and of the difficulty.
+  // The garrison of a place as it fights: with the values of its doctrine and of all living.
   // A swarm fights as one stack and hits harder the bigger it is.
   foeStrength(node) {
     const list = this.garrisonFor(node), D = Doctrine.of(node.faction), counts = {}; for (const t of list) counts[t] = (counts[t] || 0) + 1;
-    const taken = 1 + (((D && D.fx) || {}).damageTakenPct || 0) * DIFF().doctrine;
+    const taken = 1 + (((D && D.fx) || {}).damageTakenPct || 0);
     return Object.entries(counts).reduce((sum, [t, n]) => {
       const u = DATA.units[t], m = Doctrine.mods(D, t), swarm = m.traits.includes('SWARM') || (u.traits || []).includes('SWARM');
       const mod = { ...u, hp: u.hp * (1 + m.hpPct) / Math.max(0.5, taken), damage: u.damage * (1 + m.damagePct) * (swarm ? 1 + Math.min(TRAITS.swarmMax, TRAITS.swarmPer * Math.max(0, n - TRAITS.swarmFrom)) : 1),
@@ -2134,18 +2129,18 @@ Object.assign(Campaign, {
 // ##### src/campaign/campaign_places.js #####
 // Campaign: garrisons, recovery, attacks on places.
 Object.assign(Campaign, {
-  // Garrison incl. threat reinforcements: +1 of the most common unit per full reinforcementPer %.
+  // The garrison of a place: men by doctrine, reinforcements and better weapons by threat (Arms).
   garrisonFor(node) {
     const list = [];
-    const more = 1 + Era.veterans('units');
-    for (const [type, n] of Object.entries(node.garrison)) for (let i = 0, k = DATA.units[type].rank === 'UNIQUE' ? n : Math.round(n * more); i < k; i++) list.push(type);
+    for (const [type, n] of Object.entries(node.garrison)) for (let i = 0; i < n; i++) list.push(type);
     if (!list.length) return list;
     list.splice(0, list.length, ...Doctrine.garrison(node.faction, list));
     const threat = game.campaign.threat[node.faction] || 0;
-    const extra = Math.floor(threat / THREAT.reinforcementPer);
+    const extra = node.encounter ? 0 : Math.floor(threat / THREAT.reinforcementPer);
     let best = null, bestN = -1;
     for (const [type, n] of Object.entries(node.garrison)) if (n > bestN) { best = type; bestN = n; }
-    for (let i = 0; i < extra * (THREAT.reinforcementUnits || 1); i++) list.push(best);
+    list.splice(0, list.length, ...Arms.list(node.faction, list));
+    for (let i = 0; i < extra * (THREAT.reinforcementUnits || 1); i++) list.push(Arms.reinforcement(node.faction, best));
     // Ley-Bund: the pantheon seat grows with every living member.
     const pid = Pantheons.memberOf(node);
     if (pid && DATA.pantheons[pid].seat === node.id) for (let i = 0; i < (Pantheons.living(pid).length - 1) * LEY.seatBonusPerMember; i++) list.push(best);
@@ -2155,7 +2150,6 @@ Object.assign(Campaign, {
     let rest = list.filter(t => DATA.units[t].rank !== 'UNIQUE');
     // A fallen pantheon leaves its factions weakened.
     if (Pantheons.fallenFaction(node.faction)) rest = rest.filter((t, i) => (i % 10) < LEY.fallenGarrison * 10);
-    if (!node.encounter) rest = Muster.grow(rest, Muster.factor(node));
     // Fear (1471): some of them would rather go home.
     const flee = node.type === 'MYTHIC' ? 0 : Era.desertion();
     if (flee) rest = rest.filter((t, i) => (i % 20) >= flee * 20);
@@ -2183,7 +2177,7 @@ Object.assign(Campaign, {
     const c = game.campaign, press = Era.threatFactor();
     for (const f of ENEMY_FACTIONS) {
       if (!this.isLiving(f)) continue;
-      c.threat[f] = Math.min(100, c.threat[f] + (f !== node.faction ? THREAT.attackOtherFaction : node.type === 'VILLAGE' ? THREAT.attackOwnVillage : THREAT.attackOwnNode) * (DIFF().threat || 1) * press);
+      c.threat[f] = Math.min(100, c.threat[f] + (f !== node.faction ? THREAT.attackOtherFaction : node.type === 'VILLAGE' ? THREAT.attackOwnVillage : THREAT.attackOwnNode) * LIVING().threat * press);
     }
   },
   healAtPhylactery() {
@@ -2195,32 +2189,36 @@ Object.assign(Campaign, {
     if (res.knowledge) Knowledge.discover();
   },
 });
-// ##### src/campaign/muster.js #####
-// The living arm themselves: garrisons grow with every place the Lich takes (and slowly with time),
-// so a growing army keeps meeting resistance. Ambushes are sized to the army instead of growing without limit.
-const Muster = {
-  // Garrison size as a multiple of the hand-written values.
-  factor(node) {
-    const c = game.campaign, M = DATA.muster; if (!c || !M) return 1;
-    const won = DATA.nodes.filter(n => Campaign.isConquered(n)).length;
-    const levy = Affliction.on('levy');
-    return 1 + (Math.min(M.max, M.base + M.perConquest * won + M.perDay * c.dayCount) - 1) * (DIFF().muster ?? 1) * (levy ? levy.muster : 1) * this.calm() * Era.levyShare() * ((node && M.bySize[node.size]) || 1);
+// ##### src/campaign/arms.js #####
+// The living arm themselves by their threat (Kevin, 28.12.2026): garrisons do not grow by themselves, but the more
+// a faction fears the Lich, the more of its peasants give way to guards and its guards to knights (data: arms).
+const Arms = {
+  // Threat that counts for the weapons of a faction, 0..1.
+  level(f) { const a = Affliction.on('levy'); return Math.min(1, ((game.campaign.threat[f] || 0) + (a ? a.threat : 0)) / 100); },
+  // Share of a type that has moved up: "light" steps start at once, "heavy" ones only at a higher threat.
+  share(kind, level) { const S = DATA.arms.steps[kind]; return Math.max(0, Math.min(1, (level - S.from) / (S.full - S.from))) * S.max; },
+  step(f, type) { const A = DATA.arms; return ((A.factions || {})[f] || {})[type] || A.ladder[type] || null; },
+  // Rearms a troop { type: number } of faction f; the number of men stays the same.
+  counts(f, troop, level = this.level(f)) {
+    const out = { ...troop };
+    // In the order of the ladder, so that a peasant can become a guard and that guard a knight.
+    for (const type of [...new Set([...Object.keys(DATA.arms.ladder), ...Object.keys((DATA.arms.factions || {})[f] || {})])]) {
+      const S = out[type] && this.step(f, type); if (!S) continue;
+      const k = Math.round(out[type] * this.share(S.kind, level)); if (!k) continue;
+      out[type] -= k; if (!out[type]) delete out[type]; out[S.to] = (out[S.to] || 0) + k;
+    }
+    return out;
   },
-  // Share of the levy still under arms: weeks without a conquest send men home, so a beaten army can recover.
-  quietDays() { const c = game.campaign; return c.dayCount - Math.max(0, ...Object.values(c.conqueredDay || {})); },
-  calm() { const M = DATA.muster; return Math.max(M.calmMin, 1 - M.calmPerDay * Math.max(0, this.quietDays() - M.calmAfter)); },
-  // Applies the factor to a list of unit types (leaders excluded by the caller).
-  grow(list, f) {
-    if (f <= 1) return list;
-    const counts = {}; for (const t of list) counts[t] = (counts[t] || 0) + 1;
-    return Object.entries(counts).flatMap(([t, n]) => Array(Math.round(n * f)).fill(t));
+  list(f, list) {
+    const troop = {}; for (const t of list) troop[t] = (troop[t] || 0) + 1;
+    return Object.entries(this.counts(f, troop)).flatMap(([t, n]) => Array(n).fill(t));
   },
-  // War parties grow half as fast, or no place far from the army could ever be held.
-  raidFactor() { return 1 + (this.factor(NODE_BY_ID.lueneburg) - 1) * DATA.muster.raidShare; },
+  // Men sent as reinforcements are no peasants.
+  reinforcement(f, type) { const S = this.step(f, type); return S && S.kind === 'light' ? S.to : type; },
   // Sizes an ambush so that its strength stays between two shares of the army on the road.
   fitAmbush(node) {
-    const E = DATA.encounters, own = Campaign.ownStrength(), k = Campaign.foeStrength(node) / Math.max(1, own), d = DIFF().ambushSize || 1;
-    const want = Math.min(E.maxShare * d, Math.max(E.minShare * d, k)); if (Math.abs(want - k) < 0.01) return node;
+    const E = DATA.encounters, own = Campaign.ownStrength(), k = Campaign.foeStrength(node) / Math.max(1, own);
+    const want = Math.min(E.maxShare, Math.max(E.minShare, k)); if (Math.abs(want - k) < 0.01) return node;
     for (const t of Object.keys(node.garrison)) node.garrison[t] = Math.max(1, Math.min(E.maxPerType, Math.round(node.garrison[t] * want / k)));
     // Many single fighters can still be too much for a tiny army: drop the rarest types.
     const types = Object.keys(node.garrison).sort((a, b) => node.garrison[b] - node.garrison[a]);
@@ -2228,8 +2226,10 @@ const Muster = {
     return node;
   },
   infoRow(node) {
-    const f = this.factor(node); if (!Campaign.isEnemy(node) || node.encounter || f < 1.05) return '';
-    return `<tr><td>Gerüstet</td><td>Besatzung ${Math.round((f - 1) * 100)} % größer. Mit jedem Ort, den der Lich nimmt, stellen die Lebenden mehr Männer auf.${this.calm() < 1 ? ` Seit ${this.quietDays()} Tagen fiel kein Ort mehr, die ersten gehen wieder heim.` : ' Bleibt es länger ruhig, gehen viele wieder heim.'}</td></tr>`;
+    if (!Campaign.isEnemy(node) || node.encounter) return '';
+    const v = Math.round(this.level(node.faction) * 100); if (v < 10) return '';
+    const mood = v < 35 ? 'Die ersten Bauern tauschen die Mistgabel gegen Spieß und Harnisch.' : v < 70 ? 'Viele Bauern sind durch Bewaffnete ersetzt, die ersten schweren Kämpfer sind da.' : 'Fast nur noch schwer Bewaffnete stehen hier.';
+    return `<tr><td>Rüstung</td><td>Bedrohung ${v} %: ${node.type === 'MYTHIC' ? 'Die Mächtigen dieser Region sind erwacht.' : mood} <span class="small">Sinkt die Bedrohung, rüsten sie wieder ab.</span></td></tr>`;
   },
 };
 // ##### src/campaign/glory.js #####
@@ -2242,8 +2242,8 @@ const Affliction = {
   available(year = Era.year) { return Object.entries(DATA.afflictions).filter(([, a]) => !a.era || a.era <= year); },
   valid(list) { return [...new Set(Array.isArray(list) ? list : [])].filter(id => typeof id === 'string' && Object.hasOwn(DATA.afflictions, id)); },
   glory(list = this.list()) { return this.valid(list).reduce((s, id) => s + DATA.afflictions[id].glory, 0); },
-  // Difficulty rules with the afflictions laid over them (see DIFF).
-  over(D) { return this.on('bells') ? { ...D, watch: { ...D.watch, shoutNow: 'all', bell: true } } : D; },
+  // The rules of the living with the afflictions laid over them (see LIVING).
+  over(D) { const a = this.on('bells'); return a ? { ...D, watch: { ...D.watch, relief: a.relief, reliefShare: a.reliefShare } } : D; },
   // Hours in which the night begins and ends on the map.
   night() { const a = this.on('nights'); return a ? { from: a.from, to: a.to } : { from: 22, to: 4 }; },
   // How close the army has to be to keep a war party at bay.
@@ -2260,13 +2260,13 @@ const Affliction = {
 };
 const Glory = {
   KEY: 'harmbringer_meta', setup: { afflictions: [], escort: 'usual' },
-  // Profile: { runs: { id: { year, level, difficulty, days, won, afflictions, got: { reason: points } } } }
+  // Profile: { runs: { id: { year, level, days, won, afflictions, got: { reason: points } } } }
   clean(raw) {
     const P = { runs: {} };
     for (const [id, r] of Object.entries((raw && raw.runs) || {}).slice(-200)) {
       if (!/^[a-z0-9]{4,24}$/.test(id) || !r || typeof r.got !== 'object') continue;
       const got = {}; for (const [k, v] of Object.entries(r.got || {})) if (/^[a-zA-Z_]{1,40}$/.test(k) && Number.isFinite(+v)) got[k] = Math.max(0, Math.min(200, Math.round(+v)));
-      P.runs[id] = { year: Math.round(+r.year) || 1371, level: Math.round(+r.level) || 0, difficulty: DATA.difficulty[r.difficulty] ? r.difficulty : 'normal', days: Math.round(+r.days) || 0, won: !!r.won, afflictions: Affliction.valid(r.afflictions), got };
+      P.runs[id] = { year: Math.round(+r.year) || 1371, level: Math.round(+r.level) || 0, days: Math.round(+r.days) || 0, won: !!r.won, afflictions: Affliction.valid(r.afflictions), got };
     }
     return P;
   },
@@ -2286,7 +2286,7 @@ const Glory = {
   total(P = this.read()) { return Object.values(P.runs).reduce((s, r) => s + this.sum(r), 0); },
   rank(n = this.total()) { return DATA.glory.ranks.filter(r => n >= r.from).pop(); },
   escorts(n = this.total()) { return ['usual', ...DATA.glory.ranks.filter(r => r.escort && n >= r.from).map(r => r.escort)]; },
-  // Called for every new campaign (Difficulty.set with fresh): writes the chosen rules into it.
+  // Called for every new campaign (newGame and the start after a change of epoch): writes the chosen rules into it.
   begin(c) {
     const S = this.setup, E = DATA.glory.escorts;
     c.runId = Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
@@ -2296,15 +2296,13 @@ const Glory = {
     }
     this.setup = { afflictions: [], escort: 'usual' };
   },
-  // The easiest level a campaign was ever played on counts for its glory.
-  noteDifficulty(c, key) { const o = Object.keys(DATA.difficulty); if (!c.easiest || o.indexOf(key) < o.indexOf(c.easiest)) c.easiest = key; },
   // Points for a deed, once per campaign. Loading an older save and doing it again gives nothing new.
   earn(reason, points, text) {
     const c = game.campaign; if (!c || Coop.role === 'guest' || points <= 0) return 0;
     c.runId = c.runId || Date.now().toString(36);
     const P = this.read(), before = this.total(P), r = P.runs[c.runId] = P.runs[c.runId] || { got: {} };
     const had = r.got[reason] || 0; r.got[reason] = Math.max(had, points);
-    Object.assign(r, { year: Era.year, level: Era.level, difficulty: c.easiest || Difficulty.key(), days: c.dayCount, won: !!(r.won || c.won), afflictions: this.valid(c) });
+    Object.assign(r, { year: Era.year, level: Era.level, days: c.dayCount, won: !!(r.won || c.won), afflictions: this.valid(c) });
     this.write(P);
     const gain = r.got[reason] - had, now = before + gain, R = this.rank(now);
     if (gain) UI.news(`Ruhm +${gain}: ${text}`, 'world');
@@ -2320,16 +2318,20 @@ const Glory = {
     if (TrueName.complete() && !c.nameKnown) this.earn('name', G.name, 'Der Lich kennt seinen Namen wieder.');
   },
   victoryPoints(c) {
-    const G = DATA.glory; return Math.round((G.victory + G.perRound * Era.level + Affliction.glory(c.afflictions || [])) * (G.difficulty[c.easiest || Difficulty.key()] || 1));
+    const G = DATA.glory; return G.victory + G.perRound * Era.level + Affliction.glory(c.afflictions || []);
   },
   victory() { const c = game.campaign, n = this.victoryPoints(c); this.check(); this.earn('victory', n, 'Der Brocken ist gefallen.'); return n; },
   // ---- windows --------------------------------------------------------------------------------
-  // Choices above the difficulty cards of a new game.
+  // The start of a new game: afflictions and company, then onStart(). onBack: what the other button does (default: just close).
+  choose(title, year, label, onStart, onBack) {
+    UI.modal(`<h2>${title}</h2>${this.setupHtml(year)}`, [{ label: 'Zurück', keepOpen: !!onBack, action: () => onBack && onBack() }, { label, primary: true, action: () => onStart() }]);
+    this.bindSetup();
+  },
   setupHtml(year) {
     this.setup = { afflictions: [], escort: 'usual' };
     const E = DATA.glory.escorts, mine = this.escorts(), army = a => Object.entries(a).map(([t, n]) => `${n} ${esc(DATA.units[t].name)}`).join(', ');
-    return `<details class="setup"><summary><b>Heimsuchungen</b> <span id="setupGlory" class="small">freiwillige Erschwernisse für mehr Ruhm</span></summary><div class="setupList">
-      ${Affliction.available(year).map(([id, a]) => `<label><input type="checkbox" data-aff="${id}"> <span><b>${esc(a.name)}</b> +${a.glory}<br><span class="small">${esc(a.text)}</span></span></label>`).join('')}</div></details>
+    return `<div class="setup"><p><b>Heimsuchungen</b> <span id="setupGlory" class="small">freiwillige Erschwernisse für mehr Ruhm</span></p><div class="setupList">
+      ${Affliction.available(year).map(([id, a]) => `<label><input type="checkbox" data-aff="${id}"> <span><b>${esc(a.name)}</b> +${a.glory}<br><span class="small">${esc(a.text)}</span></span></label>`).join('')}</div></div>
       ${mine.length > 1 ? `<p><label><b>Gefolge beim Erwachen</b> <select id="setupEscort">${mine.map(k => `<option value="${k}">${esc(E[k].name)}: ${army(E[k].army)}</option>`).join('')}</select></label></p>` : ''}`;
   },
   bindSetup() {
@@ -2345,9 +2347,9 @@ const Glory = {
     UI.modal(`<h2>Ruhm: ${n}</h2><p><b>${esc(now.name)}.</b> ${esc(now.text)}</p>
       ${next ? `<p class="small">Nächster Rang bei ${next.from}: ${esc(next.name)}.</p>` : ''}
       <h3>In diesem Feldzug</h3><p>${on.length ? on.map(id => `<b>${esc(DATA.afflictions[id].name)}</b>: ${esc(DATA.afflictions[id].text)}`).join('<br>') : 'Keine Heimsuchungen. Sie werden beim Start eines neuen Spiels gewählt.'}</p>
-      <p class="small">Der Sieg am Brocken bringt ${this.victoryPoints(c)} Ruhm, jedes ganz eroberte Pantheon ${DATA.glory.pantheon}, sein vollständiger Name ${DATA.glory.name}${Hunter.def() ? `, der Fall des Ordens ${DATA.glory.order}` : ''}. Beim Sieg zählt die leichteste Stufe, auf der gespielt wurde.</p>
+      <p class="small">Der Sieg am Brocken bringt ${this.victoryPoints(c)} Ruhm, jedes ganz eroberte Pantheon ${DATA.glory.pantheon}, sein vollständiger Name ${DATA.glory.name}${Hunter.def() ? `, der Fall des Ordens ${DATA.glory.order}` : ''}.</p>
       <h3>Freigeschaltet</h3><p>${R.filter(r => r.escort).map(r => `<span class="${n >= r.from ? '' : 'small'}">${r.from}: ${n >= r.from ? `<b>${esc(DATA.glory.escorts[r.escort].name)}</b> beim Erwachen` : 'noch verschlossen'}</span>`).join('<br>')}</p>
-      ${runs.length ? `<h3>Feldzüge</h3><table>${runs.map(r => `<tr><td>${r.year}${r.level > 1 ? `, Runde ${r.level}` : ''}, ${esc(DATA.difficulty[r.difficulty].name)}</td><td>${r.won ? 'Sieg' : 'offen'}, Tag ${r.days}${r.afflictions.length ? `, ${r.afflictions.length} Heimsuchungen` : ''}</td><td><b>+${this.sum(r)}</b></td></tr>`).join('')}</table>` : ''}`,
+      ${runs.length ? `<h3>Feldzüge</h3><table>${runs.map(r => `<tr><td>${r.year}${r.level > 1 ? `, Runde ${r.level}` : ''}</td><td>${r.won ? 'Sieg' : 'offen'}, Tag ${r.days}${r.afflictions.length ? `, ${r.afflictions.length} Heimsuchungen` : ''}</td><td><b>+${this.sum(r)}</b></td></tr>`).join('')}</table>` : ''}`,
       [{ label: 'Schließen', primary: true }]);
   }
 };
@@ -2499,7 +2501,7 @@ const Raids = {
       if (Campaign.recovery(o) < 1) continue;                    // only places at full strength send troops
       const chance = (pid ? RAIDS.mythicChance : RAIDS.chanceBase + RAIDS.chancePerThreat * (c.threat[o.faction] || 0)) * (alliance && !pid ? 2 : 1) * Doctrine.raid(o.faction, 'chance') * (Affliction.on('vengeful') ? DATA.afflictions.vengeful.chance : 1);
       if (Math.random() >= chance) continue;
-      const t = this.pickTarget(o.q, o.r, taken, pid || null, Campaign.strength(Object.entries(o.garrison).filter(([u]) => DATA.units[u].rank !== 'UNIQUE').flatMap(([u, n]) => Array(Math.round(n * RAIDS.strength * Muster.raidFactor())).fill(u))));
+      const t = this.pickTarget(o.q, o.r, taken, pid || null, Campaign.strength(Object.entries(Arms.counts(o.faction, o.garrison)).filter(([u]) => DATA.units[u].rank !== 'UNIQUE').flatMap(([u, n]) => Array(Math.round(n * RAIDS.strength)).fill(u))));
       if (!t) continue;
       taken.add(t.id);
       const p = this.create(o, t); if (pid) p.region = pid;
@@ -2513,8 +2515,8 @@ const Raids = {
   speed(p) { return RAIDS.tilesPerDay * Doctrine.raid(p.faction, 'speed'); },
   create(o, t) {
     const garrison = {};
-    const types = Object.entries(o.garrison).filter(([u]) => DATA.units[u].rank !== 'UNIQUE');
-    const strength = RAIDS.strength * Muster.raidFactor() * (game.campaign.alliance ? 1.5 : 1) * Doctrine.raid(o.faction, 'strength');
+    const types = Object.entries(Arms.counts(o.faction, o.garrison)).filter(([u]) => DATA.units[u].rank !== 'UNIQUE');
+    const strength = RAIDS.strength * (game.campaign.alliance ? 1.5 : 1) * Doctrine.raid(o.faction, 'strength');
     for (const [u, n] of types) { const k = Math.round(n * strength); if (k > 0) garrison[u] = k; }
     let total = Object.values(garrison).reduce((a, b) => a + b, 0);
     if (total < RAIDS.minUnits && types.length) garrison[types[0][0]] = (garrison[types[0][0]] || 0) + RAIDS.minUnits - total;
@@ -2640,7 +2642,7 @@ const Hunter = {
   },
   create() {
     const H = this.def(), o = NODE_BY_ID[H.seat], mix = { grabritter: 2, grabbruder: 5, buechsenschuetze: 2 }, c = game.campaign;
-    // Measured as they will fight (doctrine, difficulty, legacy), so the danger stays what the numbers say.
+    // Measured as they will fight (doctrine, legacy), so the danger stays what the numbers say.
     const unit = Campaign.foeStrength({ garrison: Object.fromEntries(Object.entries(mix).map(([t, n]) => [t, n * 10])), faction: H.faction, encounter: true }) / 10;
     const k = Math.max(1, Campaign.ownStrength() * Math.min(H.strengthMax, H.strengthOfArmy + H.growPer * (c.hunts || 0)) / unit), garrison = {};
     for (const [t, n] of Object.entries(mix)) garrison[t] = Math.max(1, Math.round(n * k));
@@ -2953,33 +2955,14 @@ const Base = {
   }
 };
 const GROUP_NAMES = { bone: 'Knochen-Untote', flesh: 'Fleisch-Untote', spirit: 'Geister', leaders: 'Anführer und Elite', ranged: 'Fernkämpfer', ...(Era.data ? Era.data.groupNames : {}) };
-// ##### src/campaign/difficulty.js #####
-// Difficulty (data: difficulty). "normal" is the reference; "easy" switches mechanics off and lets
-// the living fight carelessly, "hard" adds mechanics (relief after the bell, focus fire, archers
-// who fall back, guards who all shout at once). Read through DIFF() everywhere.
-const DIFF = () => Affliction.over(DATA.difficulty[(game.campaign && game.campaign.difficulty) || 'normal'] || DATA.difficulty.normal);
-const Difficulty = {
-  key() { return (game.campaign && DATA.difficulty[game.campaign.difficulty]) ? game.campaign.difficulty : 'normal'; },
-  // Choose for a campaign; fresh = a new game (start stores follow the level).
-  set(key, fresh) {
-    const c = game.campaign; if (!c || !DATA.difficulty[key]) return;
-    c.difficulty = key;
-    if (fresh) Glory.begin(c);
-    Glory.noteDifficulty(c, key);
-    if (fresh) for (const k of Object.keys(c.resources)) c.resources[k] = Math.round((ECON.startResources[k] || 0) * (DATA.difficulty[key].startRes || 1));
-    SaveGame.save(); UI.updateHeader();
-  },
-  // The three levels as cards; onPick(key) after the choice. year: a new game in that epoch, with afflictions to choose.
-  choose(title, onPick, current, year = 0) {
-    const cards = Object.entries(DATA.difficulty).map(([k, d]) => `<button class="diffCard ${k === current ? 'on' : ''}" data-diff="${k}"><b>${esc(d.name)}</b><span>${esc(d.text)}</span></button>`).join('');
-    UI.modal(`<h2>${title}</h2><p class="small">Die Stufe ändert nicht nur Werte: Sie bestimmt, wie klug die Lebenden kämpfen und welche Regeln gelten. Sie lässt sich später im Menü ändern (gilt ab dem nächsten Kampf).</p>${year ? Glory.setupHtml(year) : ''}<div class="diffCards">${cards}</div>`,
-      current ? [{ label: 'Abbrechen' }] : []);
-    if (year) Glory.bindSetup();
-    document.querySelectorAll('#modalBody [data-diff]').forEach(b => b.onclick = () => { UI.closeModal(); onPick(b.dataset.diff); });
-  },
-  // Hard: some rounds after the bell, relief from the next village arrives at the far edge of the field.
-  relief(b) {
-    const D = DIFF();
+// ##### src/campaign/living.js #####
+// How the living fight and keep watch (data: living), with the chosen afflictions laid over it.
+// There are no levels of difficulty: who wants it harder takes afflictions (glory.js).
+const LIVING = () => Affliction.over(DATA.living);
+const Relief = {
+  // Some rounds after the bell, relief from the next village arrives at the far edge of the field.
+  check(b) {
+    const D = LIVING();
     if (!D.watch.relief || !b.bell || b.relieved || b.node.encounter) return;
     if (b.reliefAt === undefined) { b.reliefAt = b.round + D.watch.relief; Battle.log(`Die Glocke ruft Hilfe herbei: Entsatz trifft in ${D.watch.relief} Runden ein.`, 'hit'); return; }
     if (b.round < b.reliefAt) return;
@@ -3005,36 +2988,33 @@ const Difficulty = {
 // asks for a different answer – as the undead choose between mass, speed or stealth.
 const Doctrine = {
   of(f) { return (DATA.factions[f] && DATA.factions[f].doctrine) || null; },
-  // Summed changes for one unit type. The difficulty scales the bonuses (easy: half) and adds its own.
+  // Summed changes for one unit type. On top come the values of all living and of the veterans.
   mods(D, type) {
-    const m = { hpPct: 0, damagePct: 0, ini: 0, move: 0, mr: 0, range: 0, shield: 0, sight: 0, hear: 0, energy: 0, curseOnHit: 0, traits: [] }, G = DIFF(), k = G.doctrine;
+    const m = { hpPct: 0, damagePct: 0, ini: 0, move: 0, mr: 0, range: 0, shield: 0, sight: 0, hear: 0, energy: 0, curseOnHit: 0, traits: [] }, G = LIVING();
     if (D) for (const src of [D.all, (D.units || {})[type]]) if (src) for (const [key, v] of Object.entries(src)) {
-      if (key === 'traits') { if (k >= 1) m.traits.push(...v); }
-      else if (key === 'hpPct' || key === 'damagePct' || key === 'curseOnHit') m[key] += v * k;
-      else m[key] = (m[key] || 0) + (k >= 1 ? v : Math.trunc(v * k));
+      if (key === 'traits') m.traits.push(...v);
+      else m[key] = (m[key] || 0) + v;
     }
-    m.hpPct += (G.enemyHpPct || 0) + Era.veterans('stats'); m.damagePct += (G.enemyDamagePct || 0) + Era.veterans('stats');
+    m.hpPct += G.hpPct + Era.veterans('stats'); m.damagePct += G.damagePct + Era.veterans('stats');
     return m;
   },
   // Garrison (list of unit types) in the faction's composition; leaders are never multiplied.
-  // Easy: the faction keeps its shape, but nobody gets more men than the place has by itself.
   garrison(f, list) {
     const D = this.of(f); if (!D || !D.garrison) return list;
-    const cap = DIFF().doctrineGarrison ? Infinity : 1;
     const counts = {}; for (const t of list) counts[t] = (counts[t] || 0) + 1;
-    return Object.entries(counts).flatMap(([t, n]) => Array(Math.max(1, Math.round(n * Math.min(cap, DATA.units[t].rank === 'UNIQUE' ? 1 : D.garrison[t] ?? D.garrison['*'] ?? 1)))).fill(t));
+    return Object.entries(counts).flatMap(([t, n]) => Array(Math.max(1, Math.round(n * (DATA.units[t].rank === 'UNIQUE' ? 1 : D.garrison[t] ?? D.garrison['*'] ?? 1)))).fill(t));
   },
-  raid(f, key) { const D = this.of(f), G = DIFF().raid || {}; return ((D && D.raid && D.raid[key]) || 1) * (G[key] || 1); },
+  raid(f, key) { const D = this.of(f), G = LIVING().raid; return ((D && D.raid && D.raid[key]) || 1) * (G[key] || 1); },
   // Battle start: the defenders get the values and traits of their doctrine.
   apply(b) {
-    const D = this.of(b.node.faction), k = DIFF().doctrine; b.doctrine = D;
-    b.efx = Object.fromEntries(Object.entries((D && D.fx) || {}).map(([key, v]) => [key, v * k]));
+    const D = this.of(b.node.faction); b.doctrine = D;
+    b.efx = { ...((D && D.fx) || {}) };
     for (const u of b.units) if (u.side === 'enemy') this.applyTo(u, D);
     if (!D) return;
     Battle.log(`${DATA.factions[b.node.faction].name} – ${D.name} (${D.style}): ${D.text}`, 'hit');
   },
   applyTo(u, D) {
-    const m = this.mods(D, u.type), base = u.def, n = stackCount(u), tr = m.traits.filter(t => !(base.traits || []).includes(t));   // D may be null (difficulty only)
+    const m = this.mods(D, u.type), base = u.def, n = stackCount(u), tr = m.traits.filter(t => !(base.traits || []).includes(t));   // D may be null (values of all living only)
     if (!tr.length && !Object.entries(m).some(([k, v]) => k !== 'traits' && v)) return;
     u.def = { ...base, hp: Math.round(base.hp * (1 + m.hpPct)), damage: Math.round(base.damage * (1 + m.damagePct)), initiative: base.initiative + m.ini, move: base.move + m.move,
       magicResist: base.magicResist + m.mr, range: base.range + (base.range > 1 ? m.range : 0), soulShield: (base.soulShield || 0) + m.shield, sight: base.sight + m.sight, hear: base.hear + m.hear,
@@ -3045,7 +3025,7 @@ const Doctrine = {
   // appear behind the undead army.
   ambush(b) {
     const D = b.doctrine, A = D && D.ambush;
-    if (!A || !DIFF().ambush || b.ambushed || b.round < 2 || (b.arrival === 'SURPRISE' && !b.firstAlarm)) return;
+    if (!A || b.ambushed || b.round < 2 || (b.arrival === 'SURPRISE' && !b.firstAlarm)) return;
     b.ambushed = true;
     const f = b.field, pl = Battle.alive('player'); if (!pl.length) return;
     const cd = t => hexDistance(t.q, t.r, f.cq, f.cr);
@@ -3561,10 +3541,9 @@ const SaveGame = {
     if (c.research && !(DATA.upgrades.some(u => u.id === c.research.id))) c.research = null;
     if (c.research) c.research = { id: c.research.id, daysLeft: Math.max(1, Math.min(30, num(c.research.daysLeft, 1))) };
     if ('explored' in c) c.explored = (Array.isArray(c.explored) ? c.explored : []).slice(0, 6000).map(e => Array.isArray(e) ? [Math.round(num(e[0], 0)), Math.round(num(e[1], 0)), Math.max(1, Math.min(600, Math.round(num(e[2], 1))))] : null).filter(Boolean);
-    if (!DATA.difficulty[c.difficulty]) c.difficulty = 'normal';
+    delete c.difficulty; delete c.easiest;      // levels of difficulty, until version 265
     if ('afflictions' in c) c.afflictions = Affliction.valid(c.afflictions);
     if (c.runId && !/^[a-z0-9]{4,24}$/.test(c.runId)) delete c.runId;
-    if (c.easiest && !DATA.difficulty[c.easiest]) delete c.easiest;
     if ('skills' in c) c.skills = [...new Set((Array.isArray(c.skills) ? c.skills : []).filter(id => Skills.all().some(x => x.id === id)))];
     if (c.buildings && typeof c.buildings === 'object') for (const k of Object.keys(c.buildings)) { if (!DATA.baseBuildings[k]) delete c.buildings[k]; else c.buildings[k] = Math.min(num(c.buildings[k]), DATA.baseBuildings[k].levels.length); }
     if (Array.isArray(c.raids)) c.raids = c.raids.filter(r => r && DATA.factions[r.faction] && NODE_BY_ID[r.targetId] && r.garrison && typeof r.garrison === 'object')
@@ -3581,7 +3560,7 @@ const SaveGame = {
       if (!s) return null;
       const raw = JSON.parse(s);
       // A save of another epoch needs other data: it is only described here, startGame reloads the page for it.
-      if (raw && Array.isArray(raw.army) && raw.owners && !Era.fits(raw)) return { foreign: s, era: Math.round(+raw.era) || Era.BASE, ngLevel: Math.round(+raw.ngLevel) || 0, dayCount: Math.round(+raw.dayCount) || 0, army: raw.army, owners: raw.owners, difficulty: raw.difficulty };
+      if (raw && Array.isArray(raw.army) && raw.owners && !Era.fits(raw)) return { foreign: s, era: Math.round(+raw.era) || Era.BASE, ngLevel: Math.round(+raw.ngLevel) || 0, dayCount: Math.round(+raw.dayCount) || 0, army: raw.army, owners: raw.owners };
       const c = this.sanitize(raw);
       if (!c || !Array.isArray(c.army) || !c.owners || !NODE_BY_ID[c.nodeId]) return null;
       // Fill in fields that may be missing in older saves.
@@ -4765,8 +4744,7 @@ const SIEGE_EDGES = {
   palisade: { name: 'Palisade',   hp: 40,  other: 0.5 },
   house:    { name: 'Hauswand',   hp: 50,  other: 0 }
 };
-const RETREAT_LOSS = 0.25;      // reference (normal); the difficulty sets the real share: retreatLoss()
-const retreatLoss = () => DIFF().retreatLoss ?? RETREAT_LOSS;
+const retreatLoss = () => LIVING().retreatLoss;
 // Servants who survived their fallen Lich (c.stranded: { nodeId: [{type, hp}] }); the Lich picks them up there.
 const Stranded = {
   all() { const c = game.campaign; return c ? (c.stranded = c.stranded || {}) : {}; },
@@ -6347,13 +6325,12 @@ const Alarm = {
   },
   // Raise awareness by a stimulus at `at` (the guard will look and walk there).
   raise(e, gain, sense, who, at, exact) {
-    const b = game.battle, G = DIFF().watch; if (!e.alive || e.alert === 'alarmed' || !(gain > 0)) return;
-    if (!exact) gain *= G.gain;                                   // the difficulty makes guards duller or sharper
+    const b = game.battle, G = LIVING().watch; if (!e.alive || e.alert === 'alarmed' || !(gain > 0)) return;
+    if (!exact) gain *= G.gain;                                   // how sharp the guards are
     e.aw = Math.min(STEALTH.alarmed, (e.aw || 0) + gain); e.stim = b.round;
     if (at) e.lookAt = { q: at.q, r: at.r };
-    // Who shouts the moment he is sure (the others need their next turn): nobody (easy), guards on
-    // watch – post and patrol (normal) – or everyone who is awake (hard).
-    const onWatch = !e.asleep && (G.shoutNow === 'all' || (G.shoutNow === 'watch' && (e.role === 'post' || e.role === 'patrol')));
+    // Everyone who is awake shouts the moment he is sure; a sleeper needs his next turn.
+    const onWatch = !e.asleep;
     if (e.aw >= STEALTH.alarmed) { this.set(e, 'alarmed', `${e.def.name} ${who ? 'entdeckt ' + who : 'ist alarmiert'} (${sense})!`); if (onWatch && e.alive && !e.shouted) this.shout(e); }
     else if (e.aw >= STEALTH.suspicious && e.alert === 'unaware') this.set(e, 'suspicious', `${e.def.name} wird misstrauisch (${sense}).`);
     else BattleView.updateHp(e);
@@ -6387,7 +6364,7 @@ const Alarm = {
       const t = f.tiles[i];
       if (!t || (hexDistance(e.q, e.r, t.q, t.r) > 1 && !Stealth.sees(f, e, t.q, t.r))) continue;
       (e.found = e.found || new Set()).add(i);
-      this.raise(e, DIFF().watch.corpse, 'Tote gefunden', null, t, true);
+      this.raise(e, LIVING().watch.corpse, 'Tote gefunden', null, t, true);
       if (e.alert === 'alarmed') return;
     }
   },
@@ -6434,7 +6411,7 @@ const Alarm = {
     for (const o of this.enemies()) if (o !== e && o.alert !== 'alarmed' && hexDistance(o.q, o.r, e.q, e.r) <= r) { o.lookAt = { q: e.q, r: e.r }; this.set(o, 'alarmed'); woke++; }
     Battle.log(`${e.def.name} schlägt Alarm${woke ? ` – ${woke} ${woke === 1 ? 'Gruppe wacht' : 'Gruppen wachen'} auf` : ' – niemand hört es'}.`, 'hit');
     Sfx.horn();
-    if (DIFF().watch.bell && !b.bell && !b.bellRunner && e.def.rank !== 'MACHINE' && this.enemies().some(o => o.alert !== 'alarmed')) {
+    if (!b.bell && !b.bellRunner && e.def.rank !== 'MACHINE' && this.enemies().some(o => o.alert !== 'alarmed')) {
       const spot = this.bellSpots(b.field).filter(t => hexDistance(t.q, t.r, e.q, e.r) <= STEALTH.bellReach).sort((x, y) => hexDistance(x.q, x.r, e.q, e.r) - hexDistance(y.q, y.r, e.q, e.r))[0];
       if (spot) {
         b.bellRunner = e; e.bellAt = spot; BattleView.updateHp(e);
@@ -6523,7 +6500,7 @@ const Alarm = {
     const cd = t => hexDistance(t.q, t.r, f.cq, f.cr);
     const onWall = e => { const t = f.get(e.q, e.r); return !!(t && (t.walkway || t.tower || (t.building !== null && f.buildings[t.building] && ['tower', 'walltower'].includes(f.buildings[t.building].key)))); };
     const free = es.filter(e => e.def.rank !== 'UNIQUE' && e.def.rank !== 'MACHINE' && !onWall(e) && e.def.move >= 2);
-    const W0 = (DIFF().doctrine >= 1 && b.doctrine && b.doctrine.watch) || {}, G = DIFF().watch;          // the faction's way of keeping watch, sharpened or dulled by the difficulty
+    const W0 = (b.doctrine && b.doctrine.watch) || {}, G = LIVING().watch;          // the faction's way of keeping watch, sharpened by the general rules
     const W = { patrols: (W0.patrols || 0) + (G.patrols || 0), posts: (W0.posts || 0) + (G.posts || 0), awake: W0.awake || 0 };
     const nPatrol = Math.min(free.length ? free.length - 1 : 0, Math.max(0, (night ? (es.length >= 3 ? 1 : 0) : Math.min(2, Math.floor(es.length / 3))) + (es.length >= 2 ? W.patrols : 0)));
     const nPost = Math.max(0, Math.min(free.length - nPatrol, Math.max(1, Math.round(es.length * ((night ? 0.3 : day ? 0.5 : 0.4) + W.posts)))));
@@ -6580,7 +6557,7 @@ const Alarm = {
       if (e.alert === 'alarmed') continue;
       if ((e.aw || 0) > before) { e.stim = b.round - 1; continue; }      // counts for the round that just ended
       if (recent || !(e.aw > 0)) continue;
-      e.aw = Math.max(0, e.aw - DIFF().watch.decay);
+      e.aw = Math.max(0, e.aw - LIVING().watch.decay);
       if (e.alert === 'suspicious' && e.aw < STEALTH.suspicious) {
         e.alert = 'unaware'; e.lookAt = null;
         e.away = !!e.home && hexDistance(e.q, e.r, e.home.q, e.home.r) > 0;
@@ -6755,6 +6732,7 @@ const Battle = {
     this.starting = false;
     const thr0 = { ...c.threat };
     const warned = !node.encounter && this.arrivalState === 'WARNED', uproar = !node.encounter && this.arrivalState === 'UPROAR';
+    const garrison = Campaign.garrisonFor(node).map(type => ({ type, hp: DATA.units[type].hp }));     // before this attack raises the threat
     if (!node.encounter) Campaign.registerAttack(node);
     const field = new Battlefield(node);
     const origin = NODE_BY_ID[c.prevNodeId] && c.prevNodeId !== node.id ? NODE_BY_ID[c.prevNodeId] : PHYLACTERY;
@@ -6775,7 +6753,6 @@ const Battle = {
     this.applyAuras(b);
     this.applyArmyEffects(b);
     this.applyLichBonus(b); this.applyCommanderBonus(b);
-    const garrison = Campaign.garrisonFor(node).map(type => ({ type, hp: DATA.units[type].hp }));
     const Dn = Doctrine.of(node.faction);      // swarms fight as one big heap
     for (const g of splitStacks(groupByType(garrison), t => Doctrine.mods(Dn, t).traits.includes('SWARM'))) b.units.push(this.makeStack(g.type, 'enemy', node.faction, g.hps));
     Doctrine.apply(b);
@@ -7095,7 +7072,7 @@ Object.assign(Battle, {
     b.round++;
     this.log(`— Runde ${b.round} —`);
     UI.roundBanner(b.round);
-    Doctrine.ambush(b); Difficulty.relief(b);
+    Doctrine.ambush(b); Relief.check(b);
     Alarm.roundEnd();
     Abilities.roundEnd();
     Song.roundEnd();
@@ -7644,9 +7621,8 @@ Object.assign(Battle, {
 Object.assign(Battle, {
   // Corpses, bones, souls and the fixed reward of the place; a silent victory brings more.
   victoryLoot(b, c, node, fx) {
-    const lootK = DIFF().loot || 1;
-    const corpses = Math.floor(b.kills.reduce((s, k) => s + ECON.corpsesPerKill * k.quality, 0) * (1 + (fx.lootCorpsesPct || 0)) * lootK * (Affliction.on('lean') ? DATA.afflictions.lean.corpses : 1));
-    const bones = Math.floor(b.kills.length * ECON.bonesPerKill * (1 + (fx.lootBonesPct || 0)) * lootK);
+    const corpses = Math.floor(b.kills.reduce((s, k) => s + ECON.corpsesPerKill * k.quality, 0) * (1 + (fx.lootCorpsesPct || 0)) * (Affliction.on('lean') ? DATA.afflictions.lean.corpses : 1));
+    const bones = Math.floor(b.kills.length * ECON.bonesPerKill * (1 + (fx.lootBonesPct || 0)));
     const souls = b.kills.filter(k => k.soul).length * ECON.soulsPerSoulKill + (fx.soulsPerVictory || 0);
     const knowledgeBonus = fx.knowledgePerVictory || 0;
     // Burnt earth: a place plundered before yields only half of its fixed reward each time.
@@ -7812,7 +7788,7 @@ Object.assign(Battle, {
     } else if (b.expedition) {
       c.army = this.survivors(retreatLoss());
       { const r = this.risen(c.army); c.army = [...r, ...c.army]; }
-      html = `<h2>Rückzug</h2><p>${esc(Expeditions.name(b.expedition))} zieht sich zurück und bleibt vor ${esc(node.name)} stehen. Ein Viertel der Truppen bleibt auf dem Feld (die Nachhut), der Kommandeur entkommt. Keine Beute.</p>`;
+      html = `<h2>Rückzug</h2><p>${esc(Expeditions.name(b.expedition))} zieht sich zurück und bleibt vor ${esc(node.name)} stehen. Gut ein Drittel der Truppen bleibt auf dem Feld (die Nachhut), der Kommandeur entkommt. Keine Beute.</p>`;
     } else if (result === 'defeat') {
       c.travel = null;
       c.army = [{ type: 'lich', hp: DATA.units.lich.hp }];
@@ -7824,7 +7800,7 @@ Object.assign(Battle, {
       // Retreat: the army gets away, a quarter of every stack stays behind as rearguard.
       c.travel = null;
       c.army = this.survivors(retreatLoss());
-      html = `<h2>Rückzug</h2><p>Die Armee löst sich vom Feind und bleibt ${node.encounter ? 'am Weg' : 'vor ' + esc(node.name)} stehen. Ein Viertel der Truppen fällt als Nachhut, Lich und Kommandeure entkommen. Keine Beute.</p>`;
+      html = `<h2>Rückzug</h2><p>Die Armee löst sich vom Feind und bleibt ${node.encounter ? 'am Weg' : 'vor ' + esc(node.name)} stehen. Gut ein Drittel der Truppen fällt als Nachhut, Lich und Kommandeure entkommen. Keine Beute.</p>`;
       // The Lich fell before the retreat: if any undead got away, he rises among them.
       const risen = this.risen(c.army);
       if (risen.length) { c.army = [...risen, ...c.army]; html += this.risenText(risen); }
@@ -8169,8 +8145,8 @@ const EnemyAI = {
     if (u.alert === 'suspicious') { await Alarm.investigate(u); return; }
     if (u.alert === 'alarmed' && !u.shouted) Alarm.shout(u);
     if (b.bellRunner === u && !b.bell && await Alarm.runToBell(u)) return;
-    // How well this side fights: the living follow the difficulty, the undead automatic is always "normal".
-    const A = u.side === 'enemy' ? DIFF().ai : DATA.difficulty.normal.ai;
+    // How well this side fights: see the data (living, automatic).
+    const A = u.side === 'enemy' ? LIVING().ai : DATA.automatic;
     // 0. Abilities (spells, buffs, summons) from where the unit stands.
     if (Math.random() < A.ability && await Abilities.aiUse(u)) return;
 
@@ -8460,7 +8436,7 @@ Object.assign(UI, {
     const chip = (k, v, lbl, cls = '') => `<span class="chip ${cls}" title="${tip(k)}">${Art.icon(RES_ART[k], resIcon(k, 18), 26)}<b>${v}</b> <span class="lbl">${lbl}</span></span>`;
     $('resources').innerHTML = chip('corpses', r.corpses, 'Leichen') + chip('bones', r.bones, 'Knochen') + chip('souls', r.souls, 'Seelen')
       + chip('knowledge', r.knowledge, 'Wissen') + chip('command', `${used}/${lim}`, 'Kommando', used >= lim ? 'full' : '');
-    this.buildBadge(); this.todo(); this.newsBadge(); { const bd = $('btnDifficulty'); if (bd) bd.textContent = 'Schwierigkeit: ' + DIFF().name; } if (Coop.role) Coop.clockText();
+    this.buildBadge(); this.todo(); this.newsBadge(); if (Coop.role) Coop.clockText();
     // Threat: one chip (mini bars + the highest faction), the full list on click.
     const list = ENEMY_FACTIONS.map(f => ({ f, v: Math.round(c.threat[f] || 0), living: Campaign.isLiving(f) })).sort((x, y) => (y.living - x.living) || (y.v - x.v));
     const top = list.find(x => x.living), warned = list.filter(x => x.living && x.v >= 50);
@@ -8809,7 +8785,7 @@ Object.assign(UI, {
         <tr><td>Besatzung</td><td>${garrison}${enemy && Campaign.recovery(node) < 1 ? `<br><span class="small">${(c.weakened || {})[node.id] && !(c.retaken || {})[node.id] ? 'Ein Trupp ist ausgezogen, die Besatzung füllt sich auf' : 'Zurückerobert, erholt sich'}: ${Math.round(Campaign.recovery(node) * 100)} % (voll in ${Math.ceil((1 - Campaign.recovery(node)) / (1 - DATA.recovery.startShare) * Campaign.recoveryDays(node))} Tagen)</span>` : ''}${enemy && (c.plundered || {})[node.id] && Object.keys(node.garrison).some(t => DATA.units[t].rank === 'UNIQUE') ? '<br><span class="small">Der Anführer ist gefallen und kehrt nicht zurück.</span>' : ''}</td></tr>
         ${enemy ? `<tr><td>Beute</td><td>${this.rewardText(node)}</td></tr>` : ''}
         ${node.special ? `<tr><td>Besonderheit</td><td>${this.specialText(node)}</td></tr>` : ''}
-        ${Song.infoRow(node)}${Muster.infoRow(node)}${Era.infoRow(node)}
+        ${Song.infoRow(node)}${Arms.infoRow(node)}${Era.infoRow(node)}
         ${TrueName.infoRow(node)}
         ${Pantheons.infoRow(node)}
         ${Garrisons.infoRow(node)}
@@ -8966,12 +8942,12 @@ Object.assign(UI, {
       <tr><td>Eroberte Orte</td><td>${conquered} von ${DATA.nodes.length - 1}</td></tr><tr><td>Datum</td><td>${Campaign.dateString(c.dayCount)}</td></tr>
       <tr><td>Ruhm</td><td><b>+${glory}</b> (insgesamt ${Glory.total()}, ${esc(Glory.rank().name)})</td></tr></table>`,
       [{ label: Era.later() ? `Hundert Jahre schlafen (${Era.later()})` : `Noch einmal erwachen (${Era.year}, Runde ${Era.level + 1})`, primary: true, keepOpen: true, action: () => this.sleep() },
-        { label: 'Neues Spiel', keepOpen: true, action: () => Difficulty.choose('Neues Spiel: Wie schwer?', key => { newGame(key); if (Era.year === Era.BASE) Difficulty.set(key, true); }, Difficulty.key(), Era.BASE) },
+        { label: 'Neues Spiel', keepOpen: true, action: () => Glory.choose('Neues Spiel', Era.BASE, 'Erwachen', newGame, () => this.showEndModal()) },
         ...(TrueName.complete() ? [{ label: 'Anders entscheiden', action: () => this.chooseEnding() }] : []),
         ...(named ? [] : [{ label: 'Weiter umherziehen', action: () => { game.mode = 'world'; } }])]);
   },
 
-  // New Game+: what stays, what is lost, then the choice of difficulty.
+  // New Game+: what stays, what is lost, then the choice of afflictions.
   sleep() {
     const c = game.campaign, L = Era.legacy(c), y = Era.later() || Era.year, list = (a, f) => a.length ? a.map(f).join(', ') : 'nichts';
     this.modal(`${Art.window('sieg_brocken')}<h2>Hundert Jahre schlafen</h2>
@@ -8979,7 +8955,7 @@ Object.assign(UI, {
       <h3>Das nimmt er mit</h3><ul><li><b>Alle Forschungen</b> (${L.upgrades.length}) und <b>alle Pfade</b> (${L.skills.length} Stufen)</li><li><b>${L.knowledge} Wissen</b> und die erkundete Karte</li>
         <li>Getragene Artefakte: ${list(L.artifacts, a => esc(DATA.artifacts[a].name))}</li><li>Die Gebäude, um eine Stufe verfallen</li>${L.nameKnown ? '<li>Seinen Namen</li>' : ''}</ul>
       <h3>Das ist verloren</h3><p>Das Heer, die Vorräte und alle eroberten Orte.</p>`,
-      [{ label: 'Zurück', keepOpen: true, action: () => this.showEndModal() }, { label: 'Schlafen', primary: true, keepOpen: true, action: () => Difficulty.choose(`${y}: Wie schwer?`, key => Era.nextRound(c, key), Difficulty.key(), y) }]);
+      [{ label: 'Zurück', keepOpen: true, action: () => this.showEndModal() }, { label: 'Schlafen', primary: true, keepOpen: true, action: () => Glory.choose(`Das Jahr ${y}`, y, 'Schlafen', () => Era.nextRound(c), () => this.sleep()) }]);
   },
 });
 // ##### src/ui/battle_ui.js #####
@@ -9045,7 +9021,7 @@ Object.assign(UI, {
     const wd = this.canWithdrawCached !== undefined && this.cwRound === b.round && this.cwContact === !!b.contact ? this.canWithdrawCached : (this.cwRound = b.round, this.cwContact = !!b.contact, this.canWithdrawCached = Battle.canWithdraw());
     $('btnRetreat').innerHTML = Art.icon(wd ? 'act_abziehen' : 'act_rueckzug', '', 20) + ' ' + (wd ? 'Abziehen' : 'Rückzug') + '<kbd>R</kbd>';
     $('btnRetreat').title = wd ? 'Abziehen (R): Die ganze Armee verlässt das Feld ohne Verluste – möglich, solange nicht gekämpft wurde oder kein Gegner erreichbar ist. Keine Beute.'
-      : 'Rückzug (R): Zu Beginn des nächsten Lich-Zugs löst sich die Armee vom Feind und bleibt vor dem Ort stehen. Ein Viertel jeder Truppe fällt als Nachhut, Lich und Kommandeure entkommen. Keine Beute, der Ort bleibt in Feindeshand. Bis dahin wird weiter gekämpft.';
+      : 'Rückzug (R): Zu Beginn des nächsten Lich-Zugs löst sich die Armee vom Feind und bleibt vor dem Ort stehen. Gut ein Drittel jeder Truppe fällt als Nachhut, Lich und Kommandeure entkommen. Keine Beute, der Ort bleibt in Feindeshand. Bis dahin wird weiter gekämpft.';
     // The chronicle takes the space left of the action buttons.
     document.body.style.setProperty('--logRight', ($('battleButtons').offsetWidth + 26) + 'px');
     if (cur && cur.alive) {
@@ -9387,9 +9363,8 @@ function initInput() {
   $('btnSound').textContent = Sfx.muted ? 'Ton: aus (M)' : 'Ton: an (M)';
   $('btnSaves').onclick = () => { if (game.mode === 'world') SaveGame.open(); else UI.toast('Spielstände gibt es auf der Weltkarte.', 3.5, false); };
   $('btnNewGame').onclick = () => UI.modal('<h2>Neues Spiel?</h2><p>Der gespeicherte Stand wird gelöscht.</p>',
-    [{ label: 'Abbrechen' }, { label: 'Neues Spiel', primary: true, keepOpen: true, action: () => Difficulty.choose('Neues Spiel: Wie schwer?', key => { newGame(key); if (Era.year === Era.BASE) Difficulty.set(key, true); }, Difficulty.key(), Era.BASE) }]);
+    [{ label: 'Abbrechen' }, { label: 'Neues Spiel', primary: true, keepOpen: true, action: () => Glory.choose('Neues Spiel', Era.BASE, 'Erwachen', newGame) }]);
   $('btnGlory').onclick = () => { UI.show('menuPop', false); Glory.open(); };
-  $('btnDifficulty').onclick = () => { UI.show('menuPop', false); Difficulty.choose('Schwierigkeit ändern', key => { Difficulty.set(key, false); UI.toast(`Schwierigkeit: ${DIFF().name} (gilt ab dem nächsten Kampf).`, 4); }, Difficulty.key()); };
 }
 function toggleEdges() {
   game.showEdges = !game.showEdges;
@@ -9438,7 +9413,7 @@ const Debug = {
       SaveGame.save(); UI.updateHeader(); UI.renderInfo(); this.tools(true);
     });
     $('dbgRecruit').onclick = () => { if (game.mode !== 'world') return; Recruitment.remote = true; UI.openRecruit(); };
-    $('dbgEra').onclick = () => Era.nextRound(c, Difficulty.key());
+    $('dbgEra').onclick = () => Era.nextRound(c);
     $('dbgFog').onclick = () => { c.debugNoFog = !c.debugNoFog; Fow.sig = ''; SaveGame.save(); this.tools(true); };
     const apply = v => { c.debugCommand = v; SaveGame.save(); UI.updateHeader(); UI.renderInfo(); this.tools(true); };
     el.querySelectorAll('[data-dc]').forEach(b => b.onclick = () => {
@@ -9575,11 +9550,11 @@ function frame(now) {
   v.labelRenderer.render(v.scene, v.camera);
 }
 
-function newGame(difficulty) {
-  if (Era.year !== Era.BASE) return Era.go({ action: 'new', era: Era.BASE, ngLevel: 0, difficulty });
+function newGame() {
+  if (Era.year !== Era.BASE) return Era.go({ action: 'new', era: Era.BASE, ngLevel: 0 });
   SaveGame.clear();
   if (game.battle) Battle.exit();
-  game.campaign = Campaign.create();
+  game.campaign = Campaign.create(); Glory.begin(game.campaign);
   game.mode = 'world'; UI.selectedRaid = null; UI.activeArmy = 'lich';
   UI.closeModal();
   WorldView.placeArmy();
@@ -9597,11 +9572,11 @@ function showIntro() {
   const buttons = [];
   if (saved) buttons.push({ label: 'Fortsetzen', action: () => startGame(saved) });
   buttons.push({ label: 'Spielstände …', action: () => setTimeout(() => SaveGame.open(true), 0) });
-  buttons.push({ label: 'Erwachen', primary: true, keepOpen: true, action: () => Difficulty.choose('Wie schwer soll es werden?', key => { if (Era.data) return Era.go({ action: 'new', era: Era.year, ngLevel: Era.level, difficulty: key }); SaveGame.clear(); startGame(Campaign.create()); Difficulty.set(key, true); Story.on('start').then(() => setTimeout(() => { Narrator.speak('lich', LICH_LINES.awaken, 'awaken');
+  buttons.push({ label: 'Erwachen', primary: true, keepOpen: true, action: () => Glory.choose('Erwachen', Era.year, 'Erwachen', () => { if (Era.data) return Era.go({ action: 'new', era: Era.year, ngLevel: Era.level }); newGame(); Story.on('start').then(() => setTimeout(() => { Narrator.speak('lich', LICH_LINES.awaken, 'awaken');
     Narrator.hint('Klicke auf der Karte ein nahes Dorf an, zum Beispiel Undeloh, und wähle „Hierher ziehen“. Die Farbe links am Ortsnamen zeigt die Gefahr: grün, gelb, rot.', 'start');
-    Narrator.hint('Kamera: W/A/S/D oder Maus an den Rand, rechte Maustaste drehen, Mausrad zoomen. H springt zum Hügelgrab, F3 zeigt das Debug-Fenster.', 'camera'); }, 1200)); }, null, Era.year) });
-  if (Era.data) buttons.push({ label: 'Neues Spiel (1371)', keepOpen: true, action: () => Difficulty.choose('Neues Spiel: Wie schwer?', key => newGame(key), null, Era.BASE) });
-  else if (Era.finished() && Era.later()) buttons.push({ label: `Feldzug ${Era.later()}`, keepOpen: true, action: () => Difficulty.choose(`${Era.later()}: Wie schwer?`, key => Era.go({ action: 'new', era: Era.later(), ngLevel: 1, difficulty: key }), null, Era.later()) });
+    Narrator.hint('Kamera: W/A/S/D oder Maus an den Rand, rechte Maustaste drehen, Mausrad zoomen. H springt zum Hügelgrab, F3 zeigt das Debug-Fenster.', 'camera'); }, 1200)); }, showIntro) });
+  if (Era.data) buttons.push({ label: 'Neues Spiel (1371)', keepOpen: true, action: () => Glory.choose('Neues Spiel (1371)', Era.BASE, 'Erwachen', newGame, showIntro) });
+  else if (Era.finished() && Era.later()) buttons.push({ label: `Feldzug ${Era.later()}`, keepOpen: true, action: () => Glory.choose(`Feldzug ${Era.later()}`, Era.later(), 'Erwachen', () => Era.go({ action: 'new', era: Era.later(), ngLevel: 1 }), showIntro) });
   UI.modal(`${Art.window('erwachen')}<h2>Harmbringer</h2>
     ${Era.data ? Era.data.introText : `<p>Mai 1371. Unter dem Wilseder Berg, in einem Hügelgrab aus der Bronzezeit, öffnet ein Toter die Augen.
     Dreitausend Jahre lag der Lich unter einem Bann, nun ist er zerrissen. Wer ihn dort begrub, weiß er nicht mehr. Noch nicht.</p>
@@ -9649,7 +9624,7 @@ async function boot() {
   if (nx && nx.action === 'load') { const c = SaveGame.load(); if (c) return startGame(c); }
   if (nx && nx.action === 'new') {
     if (nx.setup) Glory.setup = nx.setup;
-    SaveGame.clear(); startGame(Campaign.create()); Difficulty.set(nx.difficulty || 'normal', true); Era.grant(game.campaign, nx.legacy); SaveGame.save(); UI.updateHeader(); WorldView.refresh(); UI.selectNode(PHYLACTERY.id);
+    SaveGame.clear(); { const c = Campaign.create(); Glory.begin(c); startGame(c); } Era.grant(game.campaign, nx.legacy); SaveGame.save(); UI.updateHeader(); WorldView.refresh(); UI.selectNode(PHYLACTERY.id);
     return void Story.on('start').then(() => setTimeout(() => Narrator.speak('lich', Era.data ? LICH_LINES.awakenAgain : LICH_LINES.awaken, 'awaken'), 1200));
   }
   showIntro();

@@ -39,7 +39,7 @@ const Debug = {
       SaveGame.save(); UI.updateHeader(); UI.renderInfo(); this.tools(true);
     });
     $('dbgRecruit').onclick = () => { if (game.mode !== 'world') return; Recruitment.remote = true; UI.openRecruit(); };
-    $('dbgEra').onclick = () => Era.nextRound(c, Difficulty.key());
+    $('dbgEra').onclick = () => Era.nextRound(c);
     $('dbgFog').onclick = () => { c.debugNoFog = !c.debugNoFog; Fow.sig = ''; SaveGame.save(); this.tools(true); };
     const apply = v => { c.debugCommand = v; SaveGame.save(); UI.updateHeader(); UI.renderInfo(); this.tools(true); };
     el.querySelectorAll('[data-dc]').forEach(b => b.onclick = () => {

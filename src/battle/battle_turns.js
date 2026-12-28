@@ -63,7 +63,7 @@ Object.assign(Battle, {
     b.round++;
     this.log(`— Runde ${b.round} —`);
     UI.roundBanner(b.round);
-    Doctrine.ambush(b); Difficulty.relief(b);
+    Doctrine.ambush(b); Relief.check(b);
     Alarm.roundEnd();
     Abilities.roundEnd();
     Song.roundEnd();

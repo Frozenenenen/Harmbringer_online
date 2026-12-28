@@ -13,8 +13,8 @@
 <!-- ?v=… forces browsers (GitHub Pages caches 10 min) to load data that matches this index.html.
      tools/make_version.py sets it from the content of each file. -->
 <script src="data/heightmap.js?v=deba3fbd"></script>
-<script src="data/world_data.js?v=98d0e5f4"></script>
-<script src="data/era_1471.js?v=887c7cda"></script>
+<script src="data/world_data.js?v=9d605a98"></script>
+<script src="data/era_1471.js?v=1d1a69cc"></script>
 <script src="data/world_objects.js?v=f28c883f"></script>
 <script src="data/world_models.js?v=e61cbe7c"></script>
 <script src="data/ground_textures.js?v=13235cc0"></script>
@@ -50,7 +50,7 @@
     <div id="timeDelta"></div>
   </div>
   <div id="threatPop" class="panel hidden"><h3>Bedrohung</h3><div id="threats"></div>
-    <p class="small">Oberer Balken: Bedrohung. Unterer, roter Balken: wie viele Truppen der Fraktion noch leben (alle Orte und Trupps, gemessen am Anfang). Die Bedrohung steigt durch Angriffe auf Orte der Fraktion. Ab 50 % sind ihre Orte gewarnt: alle Wachen sofort alarmiert. Hohe Bedrohung schickt mehr Trupps aus.</p></div>
+    <p class="small">Oberer Balken: Bedrohung. Unterer, roter Balken: wie viele Truppen der Fraktion noch leben (alle Orte und Trupps, gemessen am Anfang). Je höher die Bedrohung, desto mehr Bauern werden durch schwer Bewaffnete ersetzt. Die Bedrohung steigt durch Angriffe auf Orte der Fraktion. Ab 50 % sind ihre Orte gewarnt: alle Wachen sofort alarmiert. Hohe Bedrohung schickt mehr Trupps aus.</p></div>
   <div id="menuPop" class="panel hidden">
     <button id="btnSound" title="Ton an/aus (Taste M)">Ton: aus</button>
     <label id="volRow" title="Lautstärke"><span class="small">Lautstärke</span> <input id="volume" type="range" min="0" max="150" step="5" value="100"></label>
@@ -62,7 +62,6 @@
     <button id="btnCoop" title="Koop-Kampagne zu zweit: eröffnen oder beitreten">Koop-Spiel</button>
     <button id="btnDebugMenu" title="Debug-Fenster (F3)">Debug</button>
     <button id="btnGlory" title="Ruhm über alle Feldzüge, Ränge, aktive Heimsuchungen">Ruhm</button>
-    <button id="btnDifficulty" title="Schwierigkeit ändern (gilt ab dem nächsten Kampf)">Schwierigkeit: Mittel</button>
     <button id="btnNewGame" title="Spielstand löschen und neu beginnen">Neues Spiel</button>
   </div>
 </div>
@@ -96,7 +95,7 @@
 <div id="battleButtons" class="hidden">
   <div id="abilityBar"></div>
   <button id="btnEndTurn" class="primary" title="Zug beenden (Leertaste)">Zug beenden<kbd>␣</kbd></button>
-  <button id="btnRetreat" title="Rückzug (R): Zu Beginn des nächsten Lich-Zugs löst sich die Armee vom Feind und bleibt vor dem Ort stehen. Ein Viertel jeder Truppe fällt als Nachhut, Lich und Kommandeure entkommen. Keine Beute, der Ort bleibt in Feindeshand. Bis dahin wird weiter gekämpft.">Rückzug<kbd>R</kbd></button>
+  <button id="btnRetreat" title="Rückzug (R): Zu Beginn des nächsten Lich-Zugs löst sich die Armee vom Feind und bleibt vor dem Ort stehen. Gut ein Drittel jeder Truppe fällt als Nachhut, Lich und Kommandeure entkommen. Keine Beute, der Ort bleibt in Feindeshand. Bis dahin wird weiter gekämpft.">Rückzug<kbd>R</kbd></button>
   <button id="btnEdges" class="icon" title="Feldkanten ein/aus (T)">⬡</button>
   <button id="btnTokens" class="icon" title="Token-Modus: automatisch / an / aus (K)">◉</button>
   <button id="btnBattleHelp" class="icon" title="Steuerung und Tastenkürzel">?</button>

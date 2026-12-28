@@ -9,10 +9,11 @@ window.HARMBRINGER_ERAS[1471] = {
   legacy: { knowledgeMax: 16, buildingLoss: 1, artifacts: 3 },
   // Garrisons: factor on all numbers (leaders excepted), then a share of one type becomes another. minSize: smallest place.
   growth: { VILLAGE: 1.1, WORLDLY: 1.2, CHRISTIAN: 1.15, MYTHIC: 1.1 },
-  // The living remember: for every research answer and path step the Lich brings along their garrisons grow and fight better.
-  // Garrisons are bigger from the start (growth), so the levy adds less at the beginning (Muster).
-  muster: { base: 1.05 },
-  veterans: { units: 0.012, stats: 0.022, levyMin: 0.5, levyFull: 25 },
+  // The living remember: for every research answer and path step the Lich brings along they fight better.
+  // Who takes whose place when the threat rises (Arms), on top of the ladder of 1371.
+  arms: { ladder: { bauer: { to: "spiessknecht", kind: "light" }, spiessknecht: { to: "ritter", kind: "heavy" }, armbrust: { to: "buechsenschuetze", kind: "light" }, balliste: { to: "feldschlange", kind: "heavy" }, grabbruder: { to: "grabritter", kind: "heavy" } },
+    factions: { ORDEN: { bauer: { to: "grabbruder", kind: "light" }, stadtwache: { to: "grabritter", kind: "heavy" }, spiessknecht: { to: "grabritter", kind: "heavy" } } } },
+  veterans: { stats: 0.022 },
   loopGrowth: 0.2,                       // every further round in the same epoch
   swaps: [
     { from: "armbrust", to: "buechsenschuetze", share: 0.5, minSize: 16 },

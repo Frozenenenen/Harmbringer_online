@@ -18,7 +18,7 @@ const Era = {
   fits(c) { return (c.era || this.BASE) === this.year && (c.ngLevel || 0) === this.level; },
   later() { return Object.keys(window.HARMBRINGER_ERAS || {}).map(Number).filter(y => y > this.year).sort((a, b) => a - b)[0] || null; },
   apply(E) {
-    Object.assign(DATA.muster, E.muster);
+    Object.assign(DATA.arms.ladder, E.arms.ladder); DATA.arms.factions = E.arms.factions;
     const D = DATA, by = id => D.nodes.find(n => n.id === id);
     D.map.startDate.year = E.year; D.economy.startResources = { ...E.startResources };
     Object.assign(D.factions, E.factions); Object.assign(D.specials, E.specials); Object.assign(D.artifacts, E.artifacts); Object.assign(D.ancestors, E.ancestors);
@@ -55,14 +55,12 @@ const Era = {
   threatFactor() { return (1 + (this.data ? this.data.press.threatPer * this.pressTowns().length : 0)) * Math.max(0.25, 1 + (Campaign.effects().threatPct || 0)); },
   // How well the living are prepared (share of more men / of better values): grows with what the Lich brought along.
   veterans(key) { const c = game.campaign, V = this.data && this.data.veterans; return V && c ? V[key] * (c.legacyPower ?? (c.legacySkills || 0) * 2) : 0; },
-  // Without a legacy to fear the living levy fewer men.
-  levyShare() { const V = this.data && this.data.veterans, c = game.campaign; return V ? Math.min(1, V.levyMin + (1 - V.levyMin) * (c.legacyPower ?? (c.legacySkills || 0) * 2) / V.levyFull) : 1; },
   desertion() { return this.data ? DATA.upgrades.reduce((s, u) => s + (u.fx && u.fx.desertPct && Upgrades.has(u.id) ? u.fx.desertPct : 0), 0) + Skills.all().reduce((s, k) => s + (k.fx && k.fx.desertPct && Skills.has(k.id) ? k.fx.desertPct : 0), 0) : 0; },
   infoRow(node) {
     if (!this.data) return '';
     const row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`, H = this.data.hunter;
     return (this.data.press.nodes.includes(node.id) ? row('Druckerei', Campaign.isEnemy(node) ? `Ihre Flugblätter lassen die Bedrohung überall ${Math.round(this.data.press.threatPer * 100)} % schneller steigen.` : 'Die Presse steht still.') : '')
-      + (Campaign.isEnemy(node) && this.veterans('stats') > 0 ? row('Gewarnt', `Sie wissen, was er kann: Lebenspunkte und Schaden +${Math.round(this.veterans('stats') * 100)} %, mehr Männer.`) : '')
+      + (Campaign.isEnemy(node) && this.veterans('stats') > 0 ? row('Gewarnt', `Sie wissen, was er kann: Lebenspunkte und Schaden +${Math.round(this.veterans('stats') * 100)} %.`) : '')
       + (node.id === H.seat && Campaign.isEnemy(node) ? row('Orden vom Grabe', 'Von hier zieht der Jagdzug aus, der den Lich verfolgt. Fällt die Burg, endet die Jagd.') : '');
   },
   // What the Lich takes along into the next round: all research and paths, his knowledge (capped), the explored
@@ -83,9 +81,9 @@ const Era = {
   },
   // Restart the page with an order for the next start.
   go(order) { if (order.action === 'new') order.setup = Glory.setup; try { localStorage.setItem(this.NEXT, JSON.stringify(order)); } catch (e) { UI.toast('Der Browser erlaubt kein Speichern, der Zeitsprung geht hier nicht.', 5); return; } location.reload(); },
-  nextRound(c, difficulty) {
+  nextRound(c) {
     const era = this.later() || this.year;
-    this.go({ action: 'new', era, ngLevel: era === this.year ? this.level + 1 : 1, difficulty, legacy: this.legacy(c) });
+    this.go({ action: 'new', era, ngLevel: era === this.year ? this.level + 1 : 1, legacy: this.legacy(c) });
   },
   open(raw) { try { localStorage.setItem('harmbringer_save_v1', raw); } catch (e) { return; } const c = JSON.parse(raw); this.go({ action: 'load', era: c.era || this.BASE, ngLevel: c.ngLevel || 0 }); },
   finished() { return this.read('hb_finished') === true; },

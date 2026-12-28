@@ -35,10 +35,9 @@ const SaveGame = {
     if (c.research && !(DATA.upgrades.some(u => u.id === c.research.id))) c.research = null;
     if (c.research) c.research = { id: c.research.id, daysLeft: Math.max(1, Math.min(30, num(c.research.daysLeft, 1))) };
     if ('explored' in c) c.explored = (Array.isArray(c.explored) ? c.explored : []).slice(0, 6000).map(e => Array.isArray(e) ? [Math.round(num(e[0], 0)), Math.round(num(e[1], 0)), Math.max(1, Math.min(600, Math.round(num(e[2], 1))))] : null).filter(Boolean);
-    if (!DATA.difficulty[c.difficulty]) c.difficulty = 'normal';
+    delete c.difficulty; delete c.easiest;      // levels of difficulty, until version 265
     if ('afflictions' in c) c.afflictions = Affliction.valid(c.afflictions);
     if (c.runId && !/^[a-z0-9]{4,24}$/.test(c.runId)) delete c.runId;
-    if (c.easiest && !DATA.difficulty[c.easiest]) delete c.easiest;
     if ('skills' in c) c.skills = [...new Set((Array.isArray(c.skills) ? c.skills : []).filter(id => Skills.all().some(x => x.id === id)))];
     if (c.buildings && typeof c.buildings === 'object') for (const k of Object.keys(c.buildings)) { if (!DATA.baseBuildings[k]) delete c.buildings[k]; else c.buildings[k] = Math.min(num(c.buildings[k]), DATA.baseBuildings[k].levels.length); }
     if (Array.isArray(c.raids)) c.raids = c.raids.filter(r => r && DATA.factions[r.faction] && NODE_BY_ID[r.targetId] && r.garrison && typeof r.garrison === 'object')
@@ -55,7 +54,7 @@ const SaveGame = {
       if (!s) return null;
       const raw = JSON.parse(s);
       // A save of another epoch needs other data: it is only described here, startGame reloads the page for it.
-      if (raw && Array.isArray(raw.army) && raw.owners && !Era.fits(raw)) return { foreign: s, era: Math.round(+raw.era) || Era.BASE, ngLevel: Math.round(+raw.ngLevel) || 0, dayCount: Math.round(+raw.dayCount) || 0, army: raw.army, owners: raw.owners, difficulty: raw.difficulty };
+      if (raw && Array.isArray(raw.army) && raw.owners && !Era.fits(raw)) return { foreign: s, era: Math.round(+raw.era) || Era.BASE, ngLevel: Math.round(+raw.ngLevel) || 0, dayCount: Math.round(+raw.dayCount) || 0, army: raw.army, owners: raw.owners };
       const c = this.sanitize(raw);
       if (!c || !Array.isArray(c.army) || !c.owners || !NODE_BY_ID[c.nodeId]) return null;
       // Fill in fields that may be missing in older saves.
