@@ -143,7 +143,7 @@ function onHover(ev) {
     }
     // With a unit on the tile its card shows everything (ground included); the cursor keeps only the attack preview.
     if (t.unit && t.unit.alive) { const k = extra.indexOf('<br><b>'); if (k >= 0 && /angreifen|Angriff/.test(extra)) showTip(ev, extra.slice(k + 4)); else tip.classList.add('hidden'); }
-    else if (t.solid) showTip(ev, `<b>${b.field.buildings[t.building].name}</b><br>Massiv: unbegehbar, versperrt die Sicht.`);
+    else if (t.solid) showTip(ev, `<b>${t.building !== null ? b.field.buildings[t.building].name : t.prop.name}</b><br>${t.low ? 'Unbegehbar, aber man sieht und schießt darüber hinweg.' : 'Unbegehbar, versperrt die Sicht.'}`);
     else showTip(ev, groundTip(t.floor, t.level, extra));
   } else if (p) {
     showTip(ev, groundTip(game.world.floorKeyAt(p.q, p.r), game.world.levelAt(p.q, p.r), '<br><i>außerhalb des Kampffelds</i>'));

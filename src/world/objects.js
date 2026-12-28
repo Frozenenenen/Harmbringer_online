@@ -173,7 +173,7 @@ const WorldModels = {
     const bytes = t => { const b = atob(t), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };
     const im = new Image(); im.src = d.tex; await im.decode();
     const tex = new THREE.Texture(im); tex.flipY = false; tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 8; tex.needsUpdate = true;
-    Object.assign(m, { tex, leaf: !!d.leaf, pos: new THREE.BufferAttribute(new Int16Array(bytes(d.pos)), 3, true), nor: new THREE.BufferAttribute(new Int8Array(bytes(d.nor)), 3, true),
+    Object.assign(m, { tex, leaf: !!d.leaf, size: d.m || 1, pos: new THREE.BufferAttribute(new Int16Array(bytes(d.pos)), 3, true), nor: new THREE.BufferAttribute(new Int8Array(bytes(d.nor)), 3, true),
       uv: new THREE.BufferAttribute(new Uint16Array(bytes(d.uv)), 2, true), idx: new THREE.BufferAttribute(new Uint16Array(bytes(d.idx)), 1), state: 2 });
     this.fresh = true; for (const f of m.wait || []) f(); m.wait = null;
   },
@@ -184,6 +184,8 @@ const WorldModels = {
       if (!m.solo) {
         const g = new THREE.BufferGeometry(); g.setIndex(m.idx); g.setAttribute('position', m.pos); g.setAttribute('normal', m.nor); g.setAttribute('uv', m.uv);
         const t = m.tex.clone(); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; m.solo = [g, new THREE.MeshStandardMaterial({ map: t, roughness: 0.95, alphaTest: m.leaf ? 0.4 : 0, side: m.leaf ? THREE.DoubleSide : THREE.FrontSide })];
+        // Leaves: both sides are lit like the outside of the crown; the length of the normal is the shade inside it.
+        if (m.leaf) { m.solo[1].onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n        normal = normalize(vNormal); nonPerturbedNormal = normal; { float in1 = clamp(length(vNormal), 0.0, 1.0); diffuseColor.rgb *= in1 * in1 * 1.15; }'); }; m.solo[1].customProgramCacheKey = () => 'leaf'; }
       }
       const o = new THREE.Mesh(m.solo[0], m.solo[1]); o.castShadow = o.receiveShadow = true; cb(o);
     };

@@ -68,6 +68,7 @@ const Fow = {
     this.init();
     const src = this.sources();
     for (const s of src) this.note(s.q, s.r, s.R);
+    for (const n of Campaign.ownedSpecials()) if (DATA.specials[n.special].reveal) this.note(n.q, n.r, DATA.specials[n.special].reveal);      // a map found there
     const L = c.explored, sig = (this.off ? 'off|' : '') + src.map(s => `${s.q >> 2},${s.r >> 2},${s.R}`).join(';') + '|' + L.length;
     if (sig === this.sig && this.forC === c) return false;
     // Explored layer: only new stamps are added (rebuilt for another campaign or a loaded game).

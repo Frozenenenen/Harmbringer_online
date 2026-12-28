@@ -623,6 +623,10 @@ Die Schnittstelle Kampagne → Kampf wird um zwei Werte erweitert:
 
 ## Schlachtfeld-Bausteine
 
+**Umgesetzt (28.12.2026, Kevin: „Richtige Gebäude … mehr Objekte … auch mal Bäume“).** Häuser haben einen rechteckigen Grundriss aus ganzen Feldern (`buildings[*].size`, Kate 2×2, Haus 2×3, Langhaus 2×4, Gutshof, Krug und Scheune 3×4, Gildehalle und Kreuzgang 3×5, Kirche 3×6, Bergfried 3×3), gerade oder gedreht. Türen (`doors`: Wand und Stelle) öffnen die Kanten, sonst sind Außenkanten Wände, die Belagerungswaffen einreißen. Die gerade Wand läuft mitten durch das Zickzack der Feldkanten. Dach und Wände verschwinden bis auf einen niedrigen Rest, wenn jemand im Haus ist, die gerade ziehende Einheit hineinkann, das Haus eine Einheit verdeckt oder die Maus darauf zeigt; Bäume und Steintürme werden dann durchsichtig.
+
+**Hindernisse** (`SCENERY` in `src/battle/scenery.js`): Bäume, Büsche, Findlinge, Brunnen, Karren, Heuhaufen sperren 1 Feld, umgestürzte Bäume 2, Felsen und alte Eichen 3. Hohe versperren die Sicht (gut zum Anschleichen), über niedrige (Findling, Stamm, Karren, Brunnen) sieht und schießt man hinweg. Nichts wird so gestellt, dass Felder abgeschnitten werden. Je Ort 50 bis 85 Hindernisse auf 900 bis 1.600 Feldern. Test: `tools/test/battlefields.js`; Balance gegen vorher gemessen: 42 % statt 39 % Siege in 462 Bot-Kämpfen.
+
 Schlachtfelder sind nicht starr nxn, sondern **Container mit beliebiger Form** (Rechteck, L-förmig, mit Lücken). Sie werden aus **vorgefertigten Bausteinen** komponiert: Häuser, Türme, Mauern, Kultstätten.
 
 ### Prinzip
@@ -2498,6 +2502,8 @@ Jedes Feld der Weltkarte ist in einem von vier Zuständen:
 **Sicht** haben die Armee des Lichs (auch unterwegs auf der Straße), Expeditionen, das Hügelgrab und jeder eroberte Ort, jeweils 330 Felder weit (`REVEAL_DISTANCE`; seit 28.12.2026 doppelt so weit, passend zur größeren Zoomstufe). Leichenhunde in der Armee sehen 40 Felder weiter, Geister und Totenlichter 60 – das gab es schon, jetzt sieht man es. Wird ein Ort zurückerobert, bleibt sein Umland erkundet, ist aber nicht mehr in Sicht.
 
 **Erkundetes bleibt:** Das gesehene Land wird als Liste von Kreisen im Spielstand gehalten (`c.explored`, Einträge `[q, r, Radius]`; ein neuer Eintrag etwa alle 24 Felder Weg). Alte Spielstände beginnen mit dem, was Hügelgrab, eroberte Orte und Armee jetzt sehen.
+
+**Weltkarte der Nonnen (Kevin, 28.12.2026):** Wer Kloster Ebstorf erobert, findet die Ebstorfer Weltkarte: 700 Felder um das Kloster gelten als erkundet, rund 70 % aller Orte (`specials.ebstorf_karte`, Wert `reveal`).
 
 **Folgen fürs Spiel:** Unbekannte Orte stehen nicht mehr als graue „?“ auf der Karte – man findet sie, indem man an den Rand des Bekannten zieht oder erobert. Reisen geht zu jedem bekannten Ort, auch außer Sicht. Der Kampf selbst hat keinen Nebel.
 

@@ -259,6 +259,7 @@ window.HARMBRINGER_DATA = {
   // conquering them gives an artifact. Effect keys are explained at "artifacts".
   // ---------------------------------------------------------------------------
   specials: {
+    ebstorf_karte:    { name: "Weltkarte der Nonnen", reveal: 700, text: "Eine Karte, groß wie eine Scheunenwand: Sie deckt den größten Teil des Landes und seiner Orte auf." },
     lueneburg_saline: { name: "Saline", income: { corpses: 2 }, text: "Salz hält Leichen frisch: +2 Leichen pro Tag." },
     luebeck_kontor:   { name: "Kontor der Hanse", buff: { travelPct: 0.2 }, text: "Die Handelswege der Hanse: Reisen 20 % schneller." },
     segeberg_kalk:    { name: "Kalkberg", income: { bones: 60 }, text: "Kalkbrüche bleichen Gebeine: +60 Knochen pro Tag." },
@@ -1115,7 +1116,7 @@ window.HARMBRINGER_DATA = {
       garrison: { moench: 8, priester: 4 } },
     { id: "walsrode",      name: "Kloster Walsrode",  q: 687,  r: 829, type: "CHRISTIAN", faction: "CLERGY",   size: 16,
       garrison: { moench: 8, priester: 4, bauer: 8 } },
-    { id: "ebstorf",       name: "Kloster Ebstorf",   q: 910,  r: 760, type: "CHRISTIAN", faction: "CLERGY",   size: 16,
+    { id: "ebstorf",       name: "Kloster Ebstorf",   q: 910,  r: 760, type: "CHRISTIAN", faction: "CLERGY",   size: 16, special: "ebstorf_karte",
       garrison: { moench: 8, priester: 8, bauer: 8 } },
     { id: "uelzen",        name: "Uelzen",            q: 948,  r: 785, type: "WORLDLY",   faction: "HANSE",    size: 16,
       garrison: { bauer: 12, stadtwache: 8 } },
@@ -1462,32 +1463,34 @@ window.HARMBRINGER_DATA = {
   // WALL_TRANSPARENT (block movement and melee, not sight or missiles). wall: edge type of the outer walls.
   // ---------------------------------------------------------------------------
   buildings: {
-    hut:       { name: "Kate",        tiles: [[]],                                   floor: "WOOD_FLOOR",  doors: 1, windows: 0 },
-    house:     { name: "Haus",        tiles: [[], [0], [1]],                         floor: "STONE_FLOOR", doors: 1, windows: 1 },
-    longhouse: { name: "Langhaus",    tiles: [[], [0], [0, 0], [0, 0, 0]],           floor: "WOOD_FLOOR",  doors: 2, windows: 0 },
-    manor:     { name: "Gutshof",     tiles: [[], [0], [1], [0, 1]],                 floor: "STONE_FLOOR", doors: 1, windows: 2 },
-    hall:      { name: "Gildehalle",  tiles: [[], [0], [0, 0], [0, 0, 2], [0, 0, 2, 2]], floor: "STONE_FLOOR", doors: 2, windows: 2 },
-    tower:     { name: "Wachturm",    tiles: [[]],                                   floor: "STONE_FLOOR", doors: 1, windows: 0, wall: "WALL_TRANSPARENT" },
-    chapel:    { name: "Kapelle",     tiles: [[], [0]],                              floor: "STONE_FLOOR", doors: 1, windows: 1 },
-    church:    { name: "Kirche",      tiles: [[], [0], [1], [2], [3], [4], [5]],     floor: "STONE_FLOOR", doors: 2, windows: 2 },
-    barn:      { name: "Scheune",     tiles: [[], [0], [0, 0]],                      floor: "WOOD_FLOOR",  doors: 2, windows: 0 },
-    smithy:    { name: "Schmiede",    tiles: [[], [1]],                              floor: "STONE_FLOOR", doors: 1, windows: 1 },
-    inn:       { name: "Krug",        tiles: [[], [0], [1], [2]],                    floor: "WOOD_FLOOR",  doors: 2, windows: 2 },
-    granary:   { name: "Kornspeicher",tiles: [[], [0], [0, 1]],                      floor: "WOOD_FLOOR",  doors: 1, windows: 0 },
+    // size: tiles across and along the ridge. doors: [wall, place along it 0..1]; walls f front, b back (gables), l left, r right.
+    // Models: tools/houses_battle.py (reads this table, one line of JSON each). low: wall that stays while the roof is taken off.
+    hut: {"name": "Kate", "size": [2, 2], "floor": "WOOD_FLOOR", "doors": [["l", 0.5]], "windows": 0, "low": "lime"},
+    house: {"name": "Haus", "size": [2, 3], "floor": "WOOD_FLOOR", "doors": [["l", 0.5]], "windows": 1, "low": "lime"},
+    longhouse: {"name": "Langhaus", "size": [2, 4], "floor": "WOOD_FLOOR", "doors": [["f", 0.5], ["l", 0.625]], "windows": 1, "low": "lime"},
+    manor: {"name": "Gutshof", "size": [3, 4], "floor": "STONE_FLOOR", "doors": [["l", 0.375], ["r", 0.625]], "windows": 2, "low": "lime"},
+    hall: {"name": "Gildehalle", "size": [3, 5], "floor": "STONE_FLOOR", "doors": [["f", 0.5], ["l", 0.7]], "windows": 2, "low": "brick"},
+    chapel: {"name": "Kapelle", "size": [2, 3], "floor": "STONE_FLOOR", "doors": [["f", 0.5]], "windows": 1, "low": "brick"},
+    church: {"name": "Kirche", "size": [3, 6], "floor": "STONE_FLOOR", "doors": [["f", 0.5], ["l", 0.5833]], "windows": 2, "low": "brick"},
+    barn: {"name": "Scheune", "size": [3, 4], "floor": "WOOD_FLOOR", "doors": [["f", 0.5], ["b", 0.5]], "windows": 0, "low": "wood"},
+    smithy: {"name": "Schmiede", "size": [2, 3], "floor": "STONE_FLOOR", "doors": [["l", 0.5]], "windows": 1, "low": "field"},
+    inn: {"name": "Krug", "size": [3, 4], "floor": "WOOD_FLOOR", "doors": [["l", 0.375], ["f", 0.5]], "windows": 2, "low": "lime"},
+    granary: {"name": "Kornspeicher", "size": [2, 3], "floor": "WOOD_FLOOR", "doors": [["f", 0.5]], "windows": 0, "low": "wood"},
+    cloister: {"name": "Kreuzgang", "size": [3, 5], "floor": "STONE_FLOOR", "doors": [["l", 0.3], ["r", 0.7]], "windows": 3, "low": "brick"},
+    tower: {"name": "Wachturm", "size": [1, 1], "floor": "STONE_FLOOR", "doors": [["f", 0.5]], "windows": 0, "low": "wood", "wall": "WALL_TRANSPARENT", "open": true},
     // Closed blocks: no door, a solid obstacle to walk around.
-    keep:      { name: "Bergfried",   tiles: [[], [0], [1]],                         floor: "STONE_FLOOR", doors: 0, windows: 0 },
-    stonetower:{ name: "Steinturm",   tiles: [[]],                                   floor: "STONE_FLOOR", doors: 0, windows: 0 },
-    cloister:  { name: "Kreuzgang",   tiles: [[], [0], [1], [2], [3]],               floor: "STONE_FLOOR", doors: 2, windows: 3 }
+    keep: {"name": "Bergfried", "size": [3, 3], "floor": "STONE_FLOOR", "doors": [], "windows": 0},
+    stonetower: {"name": "Steinturm", "size": [1, 1], "floor": "STONE_FLOOR", "doors": [], "windows": 0}
   },
   // Which buildings appear where. count = fixed number, countPer16 = per 16 tiles of field edge.
   // first: placed before the random mix. mix: [building, weight].
   buildingSets: {
-    VILLAGE:   { count: 4, fences: 2, mix: [["hut", 3], ["house", 3], ["longhouse", 2], ["barn", 2], ["smithy", 1], ["granary", 1], ["chapel", 1]] },
-    WORLDLY:   { countPer16: 5, fencesPer16: 2, mix: [["house", 4], ["longhouse", 2], ["manor", 2], ["hall", 2], ["tower", 1], ["hut", 1], ["inn", 2], ["smithy", 2], ["granary", 1], ["keep", 1], ["stonetower", 2]],
+    VILLAGE:   { count: 5, fences: 3, mix: [["hut", 3], ["house", 3], ["longhouse", 2], ["barn", 2], ["smithy", 1], ["granary", 1], ["chapel", 1]] },
+    WORLDLY:   { countPer16: 5, max: 9, fencesPer16: 2, mix: [["house", 4], ["longhouse", 2], ["manor", 2], ["hall", 2], ["tower", 1], ["hut", 1], ["inn", 2], ["smithy", 2], ["granary", 1], ["keep", 1], ["stonetower", 2]],
                  // Fields of at least this size get a city wall with walkway, towers and closed gates;
                  // smaller towns a palisade with open gaps.
                  cityWallMinSize: 32, cityWallRadius: 9, gates: 4, palisadeRadius: 6, palisadeGaps: 3 },
-    CHRISTIAN: { countPer16: 4, fencesPer16: 2, first: "church", mix: [["house", 3], ["hut", 2], ["longhouse", 1], ["chapel", 1], ["cloister", 2], ["barn", 1], ["stonetower", 1]],
+    CHRISTIAN: { countPer16: 4, max: 8, fencesPer16: 2, first: "church", mix: [["house", 3], ["hut", 2], ["longhouse", 1], ["chapel", 1], ["cloister", 2], ["barn", 1], ["stonetower", 1]],
                  holyRadius: 3, graveyardRadius: 2 }
   },
 

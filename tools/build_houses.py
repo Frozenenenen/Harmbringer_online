@@ -12,23 +12,23 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from house_kit import pack
-import house_parts, houses_minster, houses_minster2, houses_castle, houses_old, houses_things, houses_church, houses_craft, houses_farm, houses_halls, houses_town, houses_walls
+import house_parts, houses_battle, houses_minster, houses_minster2, houses_castle, houses_old, houses_things, houses_church, houses_craft, houses_farm, houses_halls, houses_town, houses_walls
 from build_world_models import ROOT, b64, write_list
 
 SIZE = 768
-FIXED = "stadtmauer"      # keeps its own origin: wall pieces must meet
-MODULES = (houses_town, houses_walls, houses_farm, houses_craft, houses_church, houses_halls, houses_old, houses_things, houses_minster, houses_minster2, houses_castle)
+FIXED = ("stadtmauer", "b_", "bw_")      # keeps its own origin: wall pieces must meet
+MODULES = (houses_town, houses_walls, houses_farm, houses_craft, houses_church, houses_halls, houses_old, houses_things, houses_minster, houses_minster2, houses_castle, houses_battle)
 
-LOOKS = {n: f for M in MODULES for n, f in vars(M).items() if callable(f) and getattr(f, "__module__", "") == M.__name__ and n[-2] == "_"}
+LOOKS = {n: f for M in MODULES for n, f in vars(M).items() if callable(f) and getattr(f, "__module__", "") == M.__name__ and n[-2] == "_" and n[0] != "_"}
 
 
 def write(key, glb=None):
-    house_parts.seed = sum(map(ord, key)) * 100; m = LOOKS[key](); X = np.concatenate([P for P, *_ in m.f]); ground = 0; span = np.ptp(X, 0).max(); FIXED in key or house_parts.footing(m, getattr(m, "deep", .6 if span < 24 else .25) * span)
+    house_parts.seed = sum(map(ord, key)) * 100; m = LOOKS[key](); X = np.concatenate([P for P, *_ in m.f]); ground = 0; span = np.ptp(X, 0).max(); key.startswith("stadtmauer") or house_parts.footing(m, getattr(m, "deep", .6 if span < 24 else .25) * span)
     img, V, N, U, T, den = pack(m, getattr(m, "size", SIZE))
     V, N = V[:, [0, 2, 1]] * [1, 1, -1], N[:, [0, 2, 1]] * [1, 1, -1]; lo, hi = X[:, [0, 2, 1]].min(0) * [1, 0, 0] + [0, 0, -X[:, 1].max()], X.max(0)[[0, 2, 1]] * [1, 1, 0] + [0, 0, -X[:, 1].min()]; size = (hi - lo).max(); V = (V - ([0, 0, 0] if key.startswith(FIXED) else [(lo[0] + hi[0]) / 2, ground, (lo[2] + hi[2]) / 2])) / size
     # The game stores positions with 16 bits, that is 0.4 mm on a house of 14 m.
     o = io.BytesIO(); Image.fromarray(img).save(o, "JPEG", quality=86); kind, v = key.rsplit("_", 1)
-    d = {"kind": kind, "v": v, "h": round(float(V[:, 1].max()), 3), "tris": len(T), "pos": b64(np.round(V * 32767).astype("<i2")), "nor": b64(np.round(N * 127).astype("i1")), "uv": b64(np.round(U * 65535).astype("<u2")), "idx": b64(T.astype("<u2")), "tex": "data:image/jpeg;base64," + base64.b64encode(o.getvalue()).decode()}
+    d = {"kind": kind, "v": v, "h": round(float(V[:, 1].max()), 3), "tris": len(T), "m": round(float(size), 3), "pos": b64(np.round(V * 32767).astype("<i2")), "nor": b64(np.round(N * 127).astype("i1")), "uv": b64(np.round(U * 65535).astype("<u2")), "idx": b64(T.astype("<u2")), "tex": "data:image/jpeg;base64," + base64.b64encode(o.getvalue()).decode()}
     path = os.path.join(ROOT, "data", "models", key + ".js"); open(path, "w").write(f"window.HARMBRINGER_MODEL_IN({json.dumps(d)});\n")
     print(key, len(T), "triangles,", os.path.getsize(path) // 1024, "KB,", round(den, 1), "px per metre, size", np.round((hi - lo), 1))
     if glb: write_glb(os.path.join(glb, key + ".glb"), V, N, U, T, o.getvalue())

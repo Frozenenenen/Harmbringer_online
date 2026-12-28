@@ -84,7 +84,7 @@ class Battlefield {
     if (set) {
       const count = set.count ?? set.countPer16 * size / 16;
       const fences = set.fences ?? set.fencesPer16 * size / 16;
-      this.placeBuildings(set, count, Math.floor(size / 3));
+      this.placeBuildings(set, Math.min(count, set.max || 99), Math.floor(size / 2) - 1);
       if (type === 'CHRISTIAN') this.consecrate(set); else if (Affliction.on('hallowed')) this.hallow();
       this.placeFences(fences);
     }
@@ -106,6 +106,7 @@ class Battlefield {
     if (this.node.id === 'rungholt' || (this.node.type === 'MYTHIC' && this.node.faction === 'WATTENMEER' && this.node.id !== 'vineta'))
       for (const t of this.tiles) if (t && t.floor === 'DEEP_WATER') { const x = this.rng(); t.floor = x < 0.88 ? 'WATT' : x < 0.95 ? 'MUD' : 'SHALLOW_WATER'; }
     this.connectLand();
+    this.placeScenery();
   }
   // Marsh towns lie just below sea level and would stand in shallow water: behind the dikes the land is dry.
   // Water stays along the open sea (next to deep water) and as small ponds; mythic places get tidal flats.
@@ -159,82 +160,6 @@ class Battlefield {
     let x = this.rng() * sum;
     for (const [k, w] of mix) { x -= w; if (x < 0) return k; }
     return mix[mix.length - 1][0];
-  }
-
-  // Tiles of a building template at an anchor, rotated by rot * 60 degrees (null if off the field).
-  shapeTiles(tpl, anchor, rot) {
-    const out = [];
-    for (const path of tpl.tiles) {
-      let q = anchor.q, r = anchor.r;
-      for (const d of path) [q, r] = neighbor(q, r, (d + rot) % 6);
-      const t = this.get(q, r);
-      if (!t || out.includes(t)) return null;
-      out.push(t);
-    }
-    return out;
-  }
-
-  // Tries to place one building of the given template. Returns true on success.
-  tryBuilding(key, radius) {
-    const tpl = DATA.buildings[key];
-    const anchor = this.randomTileWithin(radius), rot = Math.floor(this.rng() * 6);
-    const parts = this.shapeTiles(tpl, anchor, rot);
-    if (!parts) return false;
-    if (parts.some(t => t.building !== null || this.isWater(t) || t.walkway || t.stair)) return false;
-    const levels = parts.map(t => t.level);
-    if (Math.max(...levels) - Math.min(...levels) >= 2) return false;
-    // Must not touch another building, and no wall (e.g. the city wall) may run through it.
-    for (const t of parts) for (let e = 0; e < 6; e++) {
-      const n = this.neighborTile(t, e);
-      if (n && n.building !== null) return false;
-      if (n && parts.includes(n) && t.edges[e] !== 'OPEN') return false;
-    }
-    // Outward edges and door candidates (a walkable tile outside the building).
-    const outward = [];
-    for (const t of parts) for (let e = 0; e < 6; e++) {
-      const n = this.neighborTile(t, e);
-      if (n && parts.includes(n)) continue;
-      outward.push({ t, e, n });
-    }
-    const candidates = outward.filter(o => o.n && o.t.edges[o.e] === 'OPEN' && this.walkable(o.n) && !this.isWater(o.n) && Math.abs(o.n.level - o.t.level) < 2);
-    if (candidates.length < tpl.doors) return false;
-    // Doors: spread over different tiles where possible.
-    const doors = [];
-    for (let i = 0; i < tpl.doors; i++) {
-      const pool = candidates.filter(c => !doors.includes(c) && !doors.some(d => d.t === c.t));
-      const from = pool.length ? pool : candidates.filter(c => !doors.includes(c));
-      doors.push(from[Math.floor(this.rng() * from.length)]);
-    }
-    const id = this.buildings.length;
-    for (const t of parts) { t.building = id; t.floor = tpl.floor; }
-    const wall = tpl.wall || 'WALL';
-    for (const o of outward) if (!doors.includes(o)) { this.setEdge(o.t, o.e, wall); this.setEdgeInfo(o.t, o.e, 'house'); }
-    for (const d of doors) { this.setEdge(d.t, d.e, 'OPEN'); this.setEdgeInfo(d.t, d.e, null); }
-    // Windows: some outer walls become transparent.
-    const walls = outward.filter(o => !doors.includes(o) && o.n && o.t.edges[o.e] === 'WALL');
-    for (let i = 0; i < (tpl.windows || 0) && walls.length; i++) {
-      const w = walls.splice(Math.floor(this.rng() * walls.length), 1)[0];
-      this.setEdge(w.t, w.e, 'WALL_TRANSPARENT');
-    }
-    this.buildings.push({ id, key, name: tpl.name, tiles: parts, doors });
-    // Closed blocks (no door) are solid: nobody can enter, nobody can see through.
-    if (!doors.length) for (const t of parts) { t.solid = true; for (let e = 0; e < 6; e++) this.setEdgeInfo(t, e, null); }
-    return true;
-  }
-
-  placeBuildings(set, count, innerRadius) {
-    // The "first" building (the church) is tried close to the center first.
-    if (set.first) {
-      let ok = false;
-      for (let a = 0; a < 120 && !ok; a++) ok = this.tryBuilding(set.first, a < 60 ? 3 : innerRadius);
-    }
-    let fails = 0;
-    while (this.buildings.length < count && fails < 30) {
-      const key = this.pickWeighted(set.mix);
-      let ok = false;
-      for (let a = 0; a < 25 && !ok; a++) ok = this.tryBuilding(key, innerRadius);
-      if (!ok) fails++;
-    }
   }
 
   // Affliction: a circle of holy ground around the church of every other place.
@@ -312,6 +237,7 @@ class Battlefield {
   }
   // Palisade: a wooden ring with a few open gaps; any unit can hack it down.
   placePalisade(radius, gaps) {
+    this.palisade = radius;
     const { tiles, inGap } = this.ring(radius, gaps, 1.3 / radius);
     for (const t of tiles) {
       if (this.isWater(t) || inGap(t) || t.building !== null) continue;

@@ -53,7 +53,7 @@ def main(src):
     for f in sorted(glob.glob(os.path.join(src, "3d_obj_*_[a-z]_*.glb"))):
         m = re.match(r"3d_obj_(\w+)_([a-z])_\d+_\.glb$", os.path.basename(f)); more = re.match(r"(\w+)_([a-z])\d?$", m[1])      # hof_c_a = third look of "hof"
         m = [0, more[1], more[2]] if more else [0, m[1], m[2]]; key = m[1] + "_" + m[2]
-        if key in SKIP or m[1] in HAND: continue
+        if key in SKIP or m[1] in HAND or m[1].startswith(("b_", "bw_")): continue
         p, uv, idx, img = load(f)
         t = np.radians(TURN.get(key, 0)); p = p @ np.array([[np.cos(t), 0, -np.sin(t)], [0, 1, 0], [np.sin(t), 0, np.cos(t)]])
         lo, hi = p.min(0), p.max(0); size = (hi - lo).max(); p = (p - [(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2]) / size

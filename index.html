@@ -381,10 +381,10 @@
 <!-- ?v=… forces browsers (GitHub Pages caches 10 min) to load data that matches this index.html.
      tools/make_version.py sets it from the content of each file. -->
 <script src="data/heightmap.js?v=deba3fbd"></script>
-<script src="data/world_data.js?v=84f16f71"></script>
+<script src="data/world_data.js?v=5230553c"></script>
 <script src="data/era_1471.js?v=1d1a69cc"></script>
 <script src="data/world_objects.js?v=aa62d8ee"></script>
-<script src="data/world_models.js?v=85ba4acc"></script>
+<script src="data/world_models.js?v=f0a2d876"></script>
 <script src="data/ground_textures.js?v=13235cc0"></script>
 <script src="data/portraits.js?v=e06dae93"></script>
 <script src="data/ui_art.js?v=d5ec38c9"></script>
@@ -610,7 +610,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 275, "date": "2026-12-28", "changes": [{"date": "28.12. 14:51", "text": "Mehr Untote sind lauter und stinken mehr (3 Prozent je Kreatur), Rudeltrieb kostet 3 Lautstaerke"}, {"date": "28.12. 14:29", "text": "Sichtweite waechst mit dem Zoom: Orte bleiben sichtbar, Nebel des Krieges doppelt so weit mit Horizont; Kopfweide und Rinde verbessert"}, {"date": "28.12. 12:23", "text": "37 Wahrzeichen neu gebaut, Paderborn und Wernigerode dazu, Baeume halten Abstand zu Haeusern"}, {"date": "28.12. 12:15", "text": "Landschaft in 3D: Baeume, Straeucher, Tiere und Kleinkram als Modelle statt Pappe"}, {"date": "28.12. 12:00", "text": "Sockel gegen Luecken am Hang, Huegelgrab, Steinkreis, Grosssteingrab und Ruinen neu gebaut"}, {"date": "28.12. 11:50", "text": "Kirchen, Kloester, Rathaeuser und Burgen neu gebaut"}, {"date": "28.12. 11:45", "text": "Hoefe, Katen, Scheunen, Muehlen und Werkstaetten neu gebaut"}, {"date": "28.12. 11:37", "text": "Stadtmauer, Mauertuerme und Stadttor neu gebaut, Mauer folgt dem Hang"}, {"date": "28.12. 11:24", "text": "Stadthaeuser neu gebaut: klare Formen, Fachwerk und Backstein fuer 1371, ein Zehntel der Dreiecke"}, {"date": "28.12. 01:27", "text": "Keine Schwierigkeitsstufen mehr (Schwer ist Standard), Besatzungen ruesten nach Bedrohung auf"}, {"date": "27.12. 23:47", "text": "Lebende ruesten mit jeder Eroberung auf, Hinterhalte passen zur Armee, Heimsuchungen und Ruhm"}, {"date": "27.12. 23:31", "text": "Balance 1471: Lebende staerker je Vermaechtnis, Orden jagt haeufiger, Automatik bricht Tore, Bot kennt 1471"}]};
+const BUILD = {"version": 276, "date": "2026-12-28", "changes": [{"date": "28.12. 15:14", "text": "Kampffeld mit echten Haeusern, Baeumen und Hindernissen; Staedte haben wieder Haeuser; Ebstorfer Weltkarte deckt die Karte auf"}, {"date": "28.12. 14:53", "text": "Mehr Untote sind lauter und stinken mehr (3 Prozent je Kreatur), Rudeltrieb kostet 3 Lautstaerke"}, {"date": "28.12. 14:29", "text": "Sichtweite waechst mit dem Zoom: Orte bleiben sichtbar, Nebel des Krieges doppelt so weit mit Horizont; Kopfweide und Rinde verbessert"}, {"date": "28.12. 12:23", "text": "37 Wahrzeichen neu gebaut, Paderborn und Wernigerode dazu, Baeume halten Abstand zu Haeusern"}, {"date": "28.12. 12:15", "text": "Landschaft in 3D: Baeume, Straeucher, Tiere und Kleinkram als Modelle statt Pappe"}, {"date": "28.12. 12:00", "text": "Sockel gegen Luecken am Hang, Huegelgrab, Steinkreis, Grosssteingrab und Ruinen neu gebaut"}, {"date": "28.12. 11:50", "text": "Kirchen, Kloester, Rathaeuser und Burgen neu gebaut"}, {"date": "28.12. 11:45", "text": "Hoefe, Katen, Scheunen, Muehlen und Werkstaetten neu gebaut"}, {"date": "28.12. 11:37", "text": "Stadtmauer, Mauertuerme und Stadttor neu gebaut, Mauer folgt dem Hang"}, {"date": "28.12. 11:24", "text": "Stadthaeuser neu gebaut: klare Formen, Fachwerk und Backstein fuer 1371, ein Zehntel der Dreiecke"}, {"date": "28.12. 01:27", "text": "Keine Schwierigkeitsstufen mehr (Schwer ist Standard), Besatzungen ruesten nach Bedrohung auf"}, {"date": "27.12. 23:47", "text": "Lebende ruesten mit jeder Eroberung auf, Hinterhalte passen zur Armee, Heimsuchungen und Ruhm"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -1106,6 +1106,7 @@ const Fow = {
     this.init();
     const src = this.sources();
     for (const s of src) this.note(s.q, s.r, s.R);
+    for (const n of Campaign.ownedSpecials()) if (DATA.specials[n.special].reveal) this.note(n.q, n.r, DATA.specials[n.special].reveal);      // a map found there
     const L = c.explored, sig = (this.off ? 'off|' : '') + src.map(s => `${s.q >> 2},${s.r >> 2},${s.R}`).join(';') + '|' + L.length;
     if (sig === this.sig && this.forC === c) return false;
     // Explored layer: only new stamps are added (rebuilt for another campaign or a loaded game).
@@ -1608,7 +1609,7 @@ const WorldModels = {
     const bytes = t => { const b = atob(t), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };
     const im = new Image(); im.src = d.tex; await im.decode();
     const tex = new THREE.Texture(im); tex.flipY = false; tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 8; tex.needsUpdate = true;
-    Object.assign(m, { tex, leaf: !!d.leaf, pos: new THREE.BufferAttribute(new Int16Array(bytes(d.pos)), 3, true), nor: new THREE.BufferAttribute(new Int8Array(bytes(d.nor)), 3, true),
+    Object.assign(m, { tex, leaf: !!d.leaf, size: d.m || 1, pos: new THREE.BufferAttribute(new Int16Array(bytes(d.pos)), 3, true), nor: new THREE.BufferAttribute(new Int8Array(bytes(d.nor)), 3, true),
       uv: new THREE.BufferAttribute(new Uint16Array(bytes(d.uv)), 2, true), idx: new THREE.BufferAttribute(new Uint16Array(bytes(d.idx)), 1), state: 2 });
     this.fresh = true; for (const f of m.wait || []) f(); m.wait = null;
   },
@@ -1619,6 +1620,8 @@ const WorldModels = {
       if (!m.solo) {
         const g = new THREE.BufferGeometry(); g.setIndex(m.idx); g.setAttribute('position', m.pos); g.setAttribute('normal', m.nor); g.setAttribute('uv', m.uv);
         const t = m.tex.clone(); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; m.solo = [g, new THREE.MeshStandardMaterial({ map: t, roughness: 0.95, alphaTest: m.leaf ? 0.4 : 0, side: m.leaf ? THREE.DoubleSide : THREE.FrontSide })];
+        // Leaves: both sides are lit like the outside of the crown; the length of the normal is the shade inside it.
+        if (m.leaf) { m.solo[1].onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n        normal = normalize(vNormal); nonPerturbedNormal = normal; { float in1 = clamp(length(vNormal), 0.0, 1.0); diffuseColor.rgb *= in1 * in1 * 1.15; }'); }; m.solo[1].customProgramCacheKey = () => 'leaf'; }
       }
       const o = new THREE.Mesh(m.solo[0], m.solo[1]); o.castShadow = o.receiveShadow = true; cb(o);
     };
@@ -5160,7 +5163,7 @@ class Battlefield {
     if (set) {
       const count = set.count ?? set.countPer16 * size / 16;
       const fences = set.fences ?? set.fencesPer16 * size / 16;
-      this.placeBuildings(set, count, Math.floor(size / 3));
+      this.placeBuildings(set, Math.min(count, set.max || 99), Math.floor(size / 2) - 1);
       if (type === 'CHRISTIAN') this.consecrate(set); else if (Affliction.on('hallowed')) this.hallow();
       this.placeFences(fences);
     }
@@ -5182,6 +5185,7 @@ class Battlefield {
     if (this.node.id === 'rungholt' || (this.node.type === 'MYTHIC' && this.node.faction === 'WATTENMEER' && this.node.id !== 'vineta'))
       for (const t of this.tiles) if (t && t.floor === 'DEEP_WATER') { const x = this.rng(); t.floor = x < 0.88 ? 'WATT' : x < 0.95 ? 'MUD' : 'SHALLOW_WATER'; }
     this.connectLand();
+    this.placeScenery();
   }
   // Marsh towns lie just below sea level and would stand in shallow water: behind the dikes the land is dry.
   // Water stays along the open sea (next to deep water) and as small ponds; mythic places get tidal flats.
@@ -5235,82 +5239,6 @@ class Battlefield {
     let x = this.rng() * sum;
     for (const [k, w] of mix) { x -= w; if (x < 0) return k; }
     return mix[mix.length - 1][0];
-  }
-
-  // Tiles of a building template at an anchor, rotated by rot * 60 degrees (null if off the field).
-  shapeTiles(tpl, anchor, rot) {
-    const out = [];
-    for (const path of tpl.tiles) {
-      let q = anchor.q, r = anchor.r;
-      for (const d of path) [q, r] = neighbor(q, r, (d + rot) % 6);
-      const t = this.get(q, r);
-      if (!t || out.includes(t)) return null;
-      out.push(t);
-    }
-    return out;
-  }
-
-  // Tries to place one building of the given template. Returns true on success.
-  tryBuilding(key, radius) {
-    const tpl = DATA.buildings[key];
-    const anchor = this.randomTileWithin(radius), rot = Math.floor(this.rng() * 6);
-    const parts = this.shapeTiles(tpl, anchor, rot);
-    if (!parts) return false;
-    if (parts.some(t => t.building !== null || this.isWater(t) || t.walkway || t.stair)) return false;
-    const levels = parts.map(t => t.level);
-    if (Math.max(...levels) - Math.min(...levels) >= 2) return false;
-    // Must not touch another building, and no wall (e.g. the city wall) may run through it.
-    for (const t of parts) for (let e = 0; e < 6; e++) {
-      const n = this.neighborTile(t, e);
-      if (n && n.building !== null) return false;
-      if (n && parts.includes(n) && t.edges[e] !== 'OPEN') return false;
-    }
-    // Outward edges and door candidates (a walkable tile outside the building).
-    const outward = [];
-    for (const t of parts) for (let e = 0; e < 6; e++) {
-      const n = this.neighborTile(t, e);
-      if (n && parts.includes(n)) continue;
-      outward.push({ t, e, n });
-    }
-    const candidates = outward.filter(o => o.n && o.t.edges[o.e] === 'OPEN' && this.walkable(o.n) && !this.isWater(o.n) && Math.abs(o.n.level - o.t.level) < 2);
-    if (candidates.length < tpl.doors) return false;
-    // Doors: spread over different tiles where possible.
-    const doors = [];
-    for (let i = 0; i < tpl.doors; i++) {
-      const pool = candidates.filter(c => !doors.includes(c) && !doors.some(d => d.t === c.t));
-      const from = pool.length ? pool : candidates.filter(c => !doors.includes(c));
-      doors.push(from[Math.floor(this.rng() * from.length)]);
-    }
-    const id = this.buildings.length;
-    for (const t of parts) { t.building = id; t.floor = tpl.floor; }
-    const wall = tpl.wall || 'WALL';
-    for (const o of outward) if (!doors.includes(o)) { this.setEdge(o.t, o.e, wall); this.setEdgeInfo(o.t, o.e, 'house'); }
-    for (const d of doors) { this.setEdge(d.t, d.e, 'OPEN'); this.setEdgeInfo(d.t, d.e, null); }
-    // Windows: some outer walls become transparent.
-    const walls = outward.filter(o => !doors.includes(o) && o.n && o.t.edges[o.e] === 'WALL');
-    for (let i = 0; i < (tpl.windows || 0) && walls.length; i++) {
-      const w = walls.splice(Math.floor(this.rng() * walls.length), 1)[0];
-      this.setEdge(w.t, w.e, 'WALL_TRANSPARENT');
-    }
-    this.buildings.push({ id, key, name: tpl.name, tiles: parts, doors });
-    // Closed blocks (no door) are solid: nobody can enter, nobody can see through.
-    if (!doors.length) for (const t of parts) { t.solid = true; for (let e = 0; e < 6; e++) this.setEdgeInfo(t, e, null); }
-    return true;
-  }
-
-  placeBuildings(set, count, innerRadius) {
-    // The "first" building (the church) is tried close to the center first.
-    if (set.first) {
-      let ok = false;
-      for (let a = 0; a < 120 && !ok; a++) ok = this.tryBuilding(set.first, a < 60 ? 3 : innerRadius);
-    }
-    let fails = 0;
-    while (this.buildings.length < count && fails < 30) {
-      const key = this.pickWeighted(set.mix);
-      let ok = false;
-      for (let a = 0; a < 25 && !ok; a++) ok = this.tryBuilding(key, innerRadius);
-      if (!ok) fails++;
-    }
   }
 
   // Affliction: a circle of holy ground around the church of every other place.
@@ -5388,6 +5316,7 @@ class Battlefield {
   }
   // Palisade: a wooden ring with a few open gaps; any unit can hack it down.
   placePalisade(radius, gaps) {
+    this.palisade = radius;
     const { tiles, inGap } = this.ring(radius, gaps, 1.3 / radius);
     for (const t of tiles) {
       if (this.isWater(t) || inGap(t) || t.building !== null) continue;
@@ -5425,6 +5354,145 @@ class Battlefield {
     }
   }
 }
+// ##### src/battle/buildings.js #####
+// =============================================================================
+// Buildings of a battlefield: real houses with a rectangular floor plan of w x l tiles, straight (g, ridge
+// north to south) or turned (d). A tile belongs to the house when at least half of it is covered; walls are
+// edges of tiles, doors open edges. The straight wall runs through the middle of the zigzag of the edges.
+// =============================================================================
+Object.assign(Battlefield.prototype, {
+  // Tiles and geometry of a building with its corner tile at (q, r); null if off the field.
+  floorPlan(tpl, q, r, turned, flip) {
+    const [w, l] = tpl.size, cols = turned ? l : w, rows = turned ? w : l, tiles = [];
+    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { const t = this.get(q + i, r + j); if (!t) return null; tiles.push(t); }
+    const a = hexToWorld(q, r), b = hexToWorld(q + 1, r), lo = cols > 1 ? Math.min(a.z, b.z) : a.z, x = a.x + (cols - 1) * COL_SPACING / 2, z = lo + (rows - 1) * ROW_SPACING / 2 + (cols > 1 ? INRADIUS / 2 : 0);
+    // Local axes: u across the ridge, v along it, v = -1 at the front gable (points south in a straight house).
+    const s = flip ? -1 : 1, U = turned ? { x: 0, z: s } : { x: s, z: 0 }, V = turned ? { x: -s, z: 0 } : { x: 0, z: -s };
+    return { tiles, x, z, hx: cols * COL_SPACING / 2, hz: rows * ROW_SPACING / 2, U, V, turned, flip, half: turned ? [w * ROW_SPACING / 2, l * COL_SPACING / 2] : [w * COL_SPACING / 2, l * ROW_SPACING / 2] };
+  },
+  // Wall (north, south, west or east) an outer edge of the plan belongs to.
+  wallOf(plan, t, d) {
+    const p = hexToWorld(t.q, t.r), e = edgeDirection(d), dx = p.x - plan.x, dz = p.z - plan.z;
+    if (Math.abs(e.x) > 0.3 && Math.abs(Math.abs(dx) - (plan.hx - COL_SPACING / 2)) < 0.1 && e.x * dx >= -1e-6) return e.x > 0 ? 'E' : 'W';
+    return dz > 0 || (Math.abs(dz) < 1.4 && e.z > 0) ? 'S' : 'N';
+  },
+  // Edges that open for the doors of the template, or null if one of them is blocked.
+  doorEdges(tpl, plan, outward) {
+    const doors = [];
+    for (const [side, at] of tpl.doors) {
+      const u = side === 'l' ? -1 : side === 'r' ? 1 : (at * 2 - 1), v = side === 'f' ? -1 : side === 'b' ? 1 : (at * 2 - 1), [hu, hv] = plan.half;
+      const x = plan.x + plan.U.x * u * hu + plan.V.x * v * hv, z = plan.z + plan.U.z * u * hu + plan.V.z * v * hv, n = side === 'l' ? { x: -plan.U.x, z: -plan.U.z } : side === 'r' ? plan.U : side === 'f' ? { x: -plan.V.x, z: -plan.V.z } : plan.V;
+      const wall = Math.abs(n.x) > 0.5 ? (n.x > 0 ? 'E' : 'W') : n.z > 0 ? 'S' : 'N', off = o => { const p = hexToWorld(o.t.q, o.t.r); return wall === 'E' || wall === 'W' ? Math.abs(p.z - z) : Math.abs(p.x - x); };
+      const near = outward.filter(o => o.wall === wall && (wall === 'E' || wall === 'W' || Math.abs(edgeDirection(o.e).x) < 0.3)), min = Math.min(...near.map(off)), own = near.filter(o => off(o) < min + 0.2);
+      const free = own.filter(o => o.n && o.t.edges[o.e] === 'OPEN' && this.walkable(o.n) && !this.isWater(o.n) && Math.abs(o.n.level - plan.level) < 2);
+      if (!free.length) return null;
+      doors.push(...free);
+      (plan.doors = plan.doors || []).push({ x, z, wall });
+    }
+    return doors;
+  },
+  tryBuilding(key, radius) {
+    const tpl = DATA.buildings[key], anchor = this.randomTileWithin(radius), [w, l] = tpl.size, turned = w !== l && this.rng() < 0.5, flip = this.rng() < 0.5;
+    const plan = this.floorPlan(tpl, anchor.q - Math.floor((turned ? l : w) / 2), anchor.r - Math.floor((turned ? w : l) / 2), turned, flip);
+    if (!plan) return false;
+    const parts = plan.tiles, inside = new Set(parts);
+    if (parts.some(t => t.building !== null || this.isWater(t) || t.walkway || t.stair || t.gate)) return false;
+    const levels = parts.map(t => t.level); if (Math.max(...levels) - Math.min(...levels) >= 2) return false;
+    const y = parts.reduce((s, t) => s + t.y, 0) / parts.length; plan.level = Math.round(y);
+    // Free ground all round: no other building, no wall through the plan, room at the town wall and its gates.
+    const outward = [];
+    for (const t of parts) for (let e = 0; e < 6; e++) {
+      const n = this.neighborTile(t, e); if (n && inside.has(n)) { if (t.edges[e] !== 'OPEN') return false; continue; }
+      if (n && (n.building !== null || n.walkway || n.stair || n.gate || t.edges[e] !== 'OPEN')) return false;
+      outward.push({ t, e, n, wall: this.wallOf(plan, t, e) });
+    }
+    const ring = this.cityWall || this.palisade;
+    if (ring) { const d = parts.map(t => hexDistance(t.q, t.r, this.cq, this.cr)); if (Math.max(...d) > ring - 2 && (this.cityWall || Math.min(...d) < ring + 2)) return false; }
+    const doors = this.doorEdges(tpl, plan, outward); if (!doors) return false;
+    const id = this.buildings.length, wall = tpl.wall || 'WALL', open = new Set(doors);
+    for (const t of parts) { t.skin = t.floor; t.building = id; t.floor = tpl.floor; t.y = y; t.level = plan.level; }
+    for (const o of outward) if (!open.has(o)) { this.setEdge(o.t, o.e, wall); this.setEdgeInfo(o.t, o.e, 'house'); }
+    const walls = outward.filter(o => !open.has(o) && o.n && o.t.edges[o.e] === 'WALL');
+    for (let i = 0; i < (tpl.windows || 0) && walls.length; i++) { const o = walls.splice(Math.floor(this.rng() * walls.length), 1)[0]; this.setEdge(o.t, o.e, 'WALL_TRANSPARENT'); }
+    this.buildings.push({ id, key, name: tpl.name, tiles: parts, doors, plan, y, outward, look: this.rng() });
+    // Closed blocks (no door) are solid: nobody can enter, nobody can see through.
+    if (!doors.length) for (const t of parts) { t.solid = true; for (let e = 0; e < 6; e++) this.setEdgeInfo(t, e, null); }
+    return true;
+  },
+  placeBuildings(set, count, innerRadius) {
+    const houses = () => this.buildings.filter(b => b.key !== 'walltower').length;      // towers of the town wall are no houses
+    // The "first" building (the church) is tried close to the center first.
+    if (set.first) { let ok = false; for (let a = 0; a < 160 && !ok; a++) ok = this.tryBuilding(set.first, a < 80 ? 3 : innerRadius); }
+    let fails = 0;
+    while (houses() < count && fails < 30) {
+      const key = this.pickWeighted(set.mix); let ok = false;
+      if (['keep', 'stonetower'].includes(key) && this.buildings.filter(b => b.key === key).length >= (key === 'keep' ? 1 : 2)) { fails += 0.5; continue; }
+      for (let a = 0; a < 25 && !ok; a++) ok = this.tryBuilding(key, innerRadius);
+      if (!ok) fails++;
+    }
+  }
+});
+// ##### src/battle/scenery.js #####
+// =============================================================================
+// Scenery of a battlefield: trees, boulders, wells, carts ... that block tiles (Kevin, 28.12.2026: more things, one
+// tile or more depending on size), and small plants without effect. High things block the sight, low ones do not.
+// Nothing ever closes a way: a thing is only placed where the free tiles around it stay connected without it.
+// =============================================================================
+const SCENERY = {
+  // Share of the tiles of a floor that carry an obstacle, and which.
+  share: { GRASS_TALL: 0.12, GRASS_SHORT: 0.045, HEATHER: 0.05, BOG: 0.05, SWAMP: 0.08, WET_EARTH: 0.05, SAND: 0.03, DRY_EARTH: 0.03, GRAVEL: 0.08, RAW_STONE: 0.10, PAGAN_GROUND: 0.05, MUD: 0.03, GRAVEYARD_GROUND: 0.04 },
+  kinds: {
+    GRASS_TALL: { kiefer: 3, fichte: 3, eiche: 2, buche: 3, birke: 1, busch: 1, stamm: 1, stumpf: 0.6, alteiche: 0.25, findling: 0.4, holzstapel: 0.2 },
+    GRASS_SHORT: { eiche: 2, birke: 1.5, buche: 1, apfelbaum: 1.5, weide: 0.7, busch: 2, findling: 0.7, stamm: 0.5, heuhaufen: 0.8, alteiche: 0.15 },
+    HEATHER: { wacholder: 4, birke: 1.5, kiefer: 1.5, findling: 1.5, fels: 0.3, bienenkoerbe: 0.3, totstamm: 0.4 },
+    BOG: { birke: 2, toteiche: 1.5, stamm: 1, busch: 1, erle: 1 }, SWAMP: { erle: 4, weide: 1, toteiche: 0.7, stamm: 1 }, WET_EARTH: { kopfweide: 3, erle: 2, weide: 1, busch: 1 },
+    SAND: { kiefer: 2, findling: 1, busch: 1 }, DRY_EARTH: { eiche: 1, heuhaufen: 1, busch: 1, findling: 0.7, karren: 0.4 }, GRAVEL: { fichte: 3, findling: 2, fels: 0.8, kiefer: 1 }, RAW_STONE: { fichte: 3, findling: 2, fels: 1.2 },
+    PAGAN_GROUND: { findling: 2, eiche: 1, wacholder: 1 }, MUD: { stamm: 1, kopfweide: 1 }, GRAVEYARD_GROUND: { k_heiligenbild: 1, eiche: 0.6 } },
+  // name, height class, size, tiles (1, 2 in a line, 3 in a triangle)
+  things: {
+    kiefer: ['Kiefer', 0, 9.4], fichte: ['Fichte', 0, 9.0], eiche: ['Eiche', 0, 9.4], buche: ['Buche', 0, 9.6], birke: ['Birke', 0, 8.2], erle: ['Erle', 0, 8.4], weide: ['Weide', 0, 7.4], kopfweide: ['Kopfweide', 0, 5.4], apfelbaum: ['Apfelbaum', 0, 5.4], wacholder: ['Wacholder', 0, 5.0], toteiche: ['Toter Baum', 0, 8.0],
+    busch: ['Gebüsch', 0, 4.0], findling: ['Findling', 1, 4.0], stamm: ['Umgestürzter Baum', 1, 8.4, 2], totstamm: ['Toter Stamm', 1, 7.6, 2], stumpf: ['Baumstumpf', 1, 3.0], fels: ['Felsen', 0, 8.6, 3], alteiche: ['Alte Eiche', 0, 14, 3, 'eiche'], heuhaufen: ['Heuhaufen', 0, 4.0], holzstapel: ['Holzstapel', 1, 4.0], bienenkoerbe: ['Bienenkörbe', 1, 3.8],
+    karren: ['Karren', 1, 4.4], brunnen: ['Brunnen', 1, 4.0], wegkreuz: ['Wegkreuz', 1, 3.8], k_heiligenbild: ['Bildstock', 1, 4.0], k_saeule: ['Götzensäule', 0, 6.4], meiler: ['Kohlenmeiler', 0, 5.6, 3] },
+  place: { VILLAGE: ['brunnen', 'karren', 'heuhaufen', 'holzstapel', 'apfelbaum', 'apfelbaum', 'heuhaufen', 'bienenkoerbe', 'wegkreuz'], WORLDLY: ['brunnen', 'karren', 'karren', 'holzstapel', 'apfelbaum', 'holzstapel'], CHRISTIAN: ['brunnen', 'apfelbaum', 'apfelbaum', 'k_heiligenbild', 'bienenkoerbe', 'holzstapel', 'karren'], MYTHIC: ['findling', 'findling', 'eiche', 'toteiche'] },
+  // Small plants: chance per tile and kind.
+  plants: { GRASS_TALL: { farn: 0.55, gras: 0.6 }, GRASS_SHORT: { gras: 0.75, blumen: 0.3 }, HEATHER: { heidekraut: 0.95, gras: 0.25 }, BOG: { gras: 0.5, schilf: 0.35 }, SWAMP: { schilf: 0.6, gras: 0.3 }, WET_EARTH: { gras: 0.7, schilf: 0.1 }, MUD: { schilf: 0.3, gras: 0.2 }, SAND: { gras: 0.25, heidekraut: 0.1 }, DRY_EARTH: { gras: 0.4, blumen: 0.08 }, GRAVEL: { steine: 0.25, gras: 0.2 }, RAW_STONE: { steine: 0.25, gras: 0.15 }, PAGAN_GROUND: { heidekraut: 0.5, gras: 0.2 }, GRAVEYARD_GROUND: { grabstein: 0.6, gras: 0.3 } },
+  beside: ['holzstapel', 'k_faesser', 'k_kisten', 'k_faesser', 'busch', 'heuhaufen']      // small things against the walls of houses, without effect
+};
+Object.assign(Battlefield.prototype, {
+  // Can these tiles be blocked without cutting off anything? The free tiles around must reach each other close by.
+  canBlock(tiles) {
+    const S = new Set(tiles); if (S.has(undefined) || S.has(null) || S.size !== tiles.length) return false;
+    const ok = t => t && !S.has(t) && this.walkable(t), rim = new Set();
+    for (const t of tiles) {
+      if (t.building !== null || !this.walkable(t) || this.isWater(t) || t.walkway || t.stair || t.gate || Math.abs(t.level - tiles[0].level) > 1) return false;
+      for (let d = 0; d < 6; d++) { const n = this.neighborTile(t, d); if (!n || n.gate || n.stair || (n.building !== null && n.edges[opposite(d)] === 'OPEN')) return false; if (ok(n)) rim.add(n); }
+    }
+    if (rim.size < 3) return false;
+    const [first] = rim, seen = new Set([first]), q = [first], near = t => tiles.some(x => hexDistance(x.q, x.r, t.q, t.r) <= 3);
+    for (let h = 0; h < q.length; h++) for (let d = 0; d < 6; d++) { const t = q[h], n = this.neighborTile(t, d); if (ok(n) && !seen.has(n) && near(n) && t.edges[d] === 'OPEN' && Math.abs(n.level - t.level) < 2) { seen.add(n); q.push(n); } }
+    return [...rim].every(t => seen.has(t));
+  },
+  putThing(kind, t) {
+    const [name, low, size, count = 1, model = kind] = SCENERY.things[kind], d = Math.floor(this.rng() * 6), tiles = [t]; if (!WorldModels.has(model)) return false;
+    if (count > 1) tiles.push(this.neighborTile(t, d)); if (count > 2) tiles.push(this.neighborTile(t, (d + 1) % 6));
+    if (!this.canBlock(tiles)) return false;
+    const P = tiles.map(x => hexToWorld(x.q, x.r)), e = edgeDirection(d), prop = { kind: model, name, low: !!low, tiles, x: P.reduce((s, p) => s + p.x, 0) / count, z: P.reduce((s, p) => s + p.z, 0) / count, y: Math.min(...tiles.map(x => x.y)), size: size * (0.9 + 0.2 * this.rng()), look: this.rng(),
+      yaw: count === 2 ? Math.atan2(-e.z, e.x) : this.rng() * Math.PI * 2 };
+    for (const x of tiles) { x.solid = true; x.low = !!low; x.prop = prop; }
+    this.props.push(prop); return true;
+  },
+  placeScenery() {
+    this.props = []; const type = this.node.type, set = this.node.encounter ? [] : SCENERY.place[type] || [];
+    // What belongs to the place stands between the houses, a well close to the middle.
+    set.forEach((kind, i) => { for (let a = 0; a < 25; a++) if (this.putThing(kind, this.randomTileWithin(kind === 'brunnen' ? 3 + a / 8 : Math.max(4, this.core / 2 - 2)))) break; });
+    if (this.node.faction === 'SPREEWALD' && type !== 'CHRISTIAN') for (let a = 0; a < 20; a++) if (this.putThing('k_saeule', this.randomTileWithin(4))) break;
+    for (const t of this.tiles) {
+      const share = t && !t.solid && SCENERY.share[t.floor]; if (!share || this.rng() >= share) continue;
+      if (hexDistance(t.q, t.r, this.cq, this.cr) < 2) continue;      // room in the middle
+      this.putThing(this.pickWeighted(Object.entries(SCENERY.kinds[t.floor])), t);
+    }
+  }
+});
 // ##### src/battle/pathfinding.js #####
 // =============================================================================
 // Pathfinding
@@ -5562,7 +5630,7 @@ const Combat = {
         if (info && info.kind === 'city' && ((i === 1 && high(A)) || (i === line.length - 1 && high(B)))) { if (i === line.length - 1) cover = true; continue; }
         return { clear: false };
       }
-      if (i < line.length - 1 && (c.level > maxLevel || c.solid)) return { clear: false };
+      if (i < line.length - 1 && (c.level > maxLevel || (c.solid && !c.low))) return { clear: false };
       if (i === line.length - 1 && e && (e[0] === 'COVER' || e[1] === 'COVER')) cover = true;
     }
     return { clear: true, cover };
@@ -5638,25 +5706,7 @@ const BattleView = {
     this.ring.rotation.x = Math.PI / 2; this.ring.visible = false;
     root.add(this.ring);
     this.buildEdges(field);
-    this.buildSolids(field);
-  },
-  // Closed buildings (keep, stone tower) as massive stone blocks the full size of their tiles.
-  buildSolids(field) {
-    const geo = new THREE.CylinderGeometry(R * 0.97, R * 1.0, 1, 6); geo.rotateY(Math.PI / 6); geo.translate(0, 0.5, 0);
-    const cap = new THREE.CylinderGeometry(R * 1.05, R * 1.05, 0.5, 6); cap.rotateY(Math.PI / 6); cap.translate(0, 0.25, 0);
-    const stone = new THREE.MeshStandardMaterial({ color: 0x8a8378, roughness: 0.95, flatShading: true });
-    const dark = new THREE.MeshStandardMaterial({ color: 0x5e584e, roughness: 0.95, flatShading: true });
-    for (const bld of field.buildings) {
-      if (bld.doors.length || bld.key === 'walltower') continue;
-      const h = bld.key === 'stonetower' ? 7 : 5;
-      for (const t of bld.tiles) {
-        const p = hexToWorld(t.q, t.r);
-        const body = new THREE.Mesh(geo, stone); body.scale.y = h; body.position.set(p.x, t.y, p.z);
-        const top = new THREE.Mesh(cap, dark); top.position.set(p.x, t.y + h, p.z);
-        body.castShadow = top.castShadow = true;
-        game.view.battleRoot.add(body, top);
-      }
-    }
+    this.buildScenery(field);
   },
   setOverlay(mesh, list) {
     const m = mesh.instanceMatrix.array, c = mesh.instanceColor.array, col = new THREE.Color();
@@ -5708,6 +5758,13 @@ const BattleView = {
         mesh.userData.edge = { type, q: t.q, r: t.r, d, kind };
         // Walls (buildings, city wall) are always shown; fences and stones only with the edge display.
         const alwaysShown = type !== 'COVER' || t.building !== null || (n && n.building !== null);
+        // The boxes only serve picking and the red glow of breakable walls; what one sees are models.
+        const piece = kind === 'city' ? 'bw_city' : kind === 'gate' ? 'bw_gate' : kind === 'palisade' ? 'bw_palisade' : null, house = t.building !== null || (n && n.building !== null);
+        mesh.userData.shown = type === 'COVER' ? !house : !(piece || house); mesh.visible = mesh.userData.shown;
+        if (piece && WorldModels.has(piece)) this.model(piece, 0, props, (o, m) => {
+          const s = m.size / HOUSE_VIEW.unit, out = hexDistance(t.q, t.r, field.cq, field.cr) > hexDistance((n || t).q, (n || t).r, field.cq, field.cr);
+          o.scale.set(s, kind === 'city' ? s * (hi - lo + 1.3) / 4.4 : s, s); o.position.set(p.x + ed.x * INRADIUS, lo - 0.02, p.z + ed.z * INRADIUS); o.rotation.y = Math.atan2(ed.x, ed.z) + (out ? Math.PI : 0); });
+        if (type === 'COVER' && house) this.model('steine', hash2(t.q, t.r, d), props, o => { o.scale.setScalar(2.6); o.position.set(p.x + ed.x * INRADIUS, lo - 0.1, p.z + ed.z * INRADIUS); });
         (alwaysShown ? game.view.battleRoot : this.optionalEdges).add(mesh);
         this.edgeMeshes.push(mesh);
         if (type === 'COVER' && !alwaysShown) {
@@ -5722,6 +5779,8 @@ const BattleView = {
     for (const m of this.edgeMeshes) if (m.parent) m.parent.remove(m);
     for (const g of [this.optionalEdges, this.coverProps]) if (g && g.parent) g.parent.remove(g);
     this.buildEdges(field);
+    // A house with a hole in its wall stays open.
+    for (const b of field.buildings) if (b.plan && b.low && b.outward.some(o => o.t.edges[o.e] === 'COVER')) { b.broken = true; b.low.remove(b.lowWalls); this.buildLowWalls(b, DATA.buildings[b.key].low); }
   },
   // Breakable edges the current unit can hit glow red.
   markEdges(list) {
@@ -5729,7 +5788,7 @@ const BattleView = {
     for (const m of this.edgeMeshes) {
       if (!m.material.emissive || !m.userData.edge.kind) continue;
       const f = game.battle.field, t = f.get(m.userData.edge.q, m.userData.edge.r);
-      m.material.emissive.setHex(t && keys.has(f.edgeKey(t, m.userData.edge.d)) ? 0x7a1010 : 0x000000);
+      const on = !!(t && keys.has(f.edgeKey(t, m.userData.edge.d))); m.material.emissive.setHex(on ? 0x7a1010 : 0x000000); if (m.userData.shown === false) { m.visible = on; m.material.transparent = true; m.material.opacity = 0.55; }
     }
   },
   hoverRing(u) {
@@ -5940,6 +5999,111 @@ function removeWithLabels(obj) {
   for (const l of labels) { if (l.element.parentNode) l.element.parentNode.removeChild(l.element); }
   if (obj.parent) obj.parent.remove(obj);
 }
+// ##### src/battle/house_view.js #####
+// =============================================================================
+// Houses and scenery on the battlefield as 3D models. A house stands there complete; its roof and walls go (only a low
+// wall and the floor stay) while somebody is inside, it hides a unit or the pointer aims through it. Trees turn to glass.
+// =============================================================================
+const HOUSE_VIEW = { unit: 0.75, step: 90, lowWall: 2 / 0.75 };      // metres per unit, milliseconds between checks, length of a wall piece in units
+Object.assign(BattleView, {
+  buildScenery(field) {
+    const root = this.scenery = new THREE.Group(); game.view.battleRoot.add(root); this.blocks = []; this.nextCheck = 0;
+    for (const b of field.buildings) if (b.plan) this.buildHouse(b, root);
+    for (const p of field.props) this.buildThing(p, root);
+    this.buildPlants(field, root);
+  },
+  // scale: metres of the model -> units; m.size comes from the file.
+  model(kind, look, parent, set) {
+    const m = WorldModels.pick(kind, look); if (!m) return;
+    WorldModels.prop(kind, look, o => { set(o, m); parent.add(o); });
+  },
+  buildHouse(b, root) {
+    const P = b.plan, tpl = DATA.buildings[b.key], solid = !b.doors.length, kind = solid || tpl.open ? 'b_' + b.key : `b_${b.key}_${P.turned ? 'd' : 'g'}`, whole = new THREE.Group(), low = new THREE.Group();
+    root.add(whole, low); low.visible = !!tpl.open;
+    if (!tpl.open) this.model(kind, b.look, whole, (o, m) => { o.scale.setScalar(m.size / HOUSE_VIEW.unit); o.position.set(P.x, b.y, P.z); o.rotation.y = P.flip ? Math.PI : 0; });
+    const box = new THREE.Box3(new THREE.Vector3(P.x - P.hx, b.y, P.z - P.hz), new THREE.Vector3(P.x + P.hx, b.y + (b.key === 'church' ? 14 : solid ? 13 : 9), P.z + P.hz));
+    if (!solid) {
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(P.hx * 2, P.hz * 2).rotateX(-Math.PI / 2), this.floorMat(b)); floor.position.set(P.x, b.y + 0.05, P.z); floor.receiveShadow = true; low.add(floor, this.hexLines(b)); this.furnish(b, low);
+      b.low = low; this.buildLowWalls(b, tpl.low);
+    }
+    this.blocks.push({ box, whole, low, building: b, solid, always: !!tpl.open });
+  },
+  // Outlines of the tiles inside, so distances stay readable on the wooden floor.
+  hexLines(b) {
+    const v = []; for (const t of b.tiles) { const p = hexToWorld(t.q, t.r); for (let i = 0; i < 6; i++) for (const k of [i, i + 1]) { const a = k * Math.PI / 3; v.push(p.x + Math.cos(a) * R * 0.95, b.y + 0.075, p.z + Math.sin(a) * R * 0.95); } }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); return new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x2a2018, transparent: true, opacity: 0.55 }));
+  },
+  // A few things in the corners; they stand in nobody's way.
+  furnish(b, low) {
+    const P = b.plan, set = { barn: ['heuhaufen', 'heuhaufen', 'k_karren2'], church: ['k_sarkophag', 'k_heiligenbild'], chapel: ['k_heiligenbild'], cloister: ['k_kisten', 'k_faesser'], granary: ['k_kisten', 'k_faesser', 'k_kisten'], smithy: ['holzstapel', 'k_kisten'], inn: ['k_faesser', 'k_faesser', 'k_kisten'] }[b.key] || ['k_kisten', 'k_faesser'], corner = [[-1, -1], [1, 1], [1, -1], [-1, 1]];
+    set.forEach((k, i) => { const [u, v] = corner[(i + Math.floor(b.look * 4)) % 4], s = { heuhaufen: 2.2, k_karren2: 2.4, k_sarkophag: 2, k_heiligenbild: 2.6, holzstapel: 2 }[k] || 1.4, x = P.x + u * (P.hx - 0.9), z = P.z + v * (P.hz - 0.9); if ((P.doors || []).some(d => Math.hypot(d.x - x, d.z - z) < 2.4)) return; this.model(k, 0.3, low, o => { o.scale.setScalar(s); o.position.set(x, b.y + 0.05, z); o.rotation.y = i * 1.3; }); });
+  },
+  floorMat(b) {
+    this.floors = this.floors || {}; const wood = DATA.buildings[b.key].floor === 'WOOD_FLOOR', key = wood ? 'w' : 's';
+    if (!this.floors[key]) {
+      const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext && c.getContext('2d');
+      if (x && x.fillRect) x.fillStyle = wood ? '#6b4f34' : '#77726a', x.fillRect(0, 0, 128, 128);
+      if (x && x.fillRect) for (let i = 0; i < 8; i++) for (let j = 0; j < (wood ? 3 : 8); j++) { const k = 0.82 + 0.3 * hash2(i, j, 77), rgb = wood ? [142, 108, 74] : [140, 134, 122]; x.fillStyle = `rgb(${rgb.map(v => Math.round(v * k))})`; wood ? x.fillRect(i * 16, j * 64 - (i % 2) * 32, 15, 63) : x.fillRect(i * 16, j * 16, 15, 15); }
+      const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; this.floors[key] = t;
+    }
+    const t = this.floors[key].clone(); t.needsUpdate = true; t.repeat.set(b.plan.hx / 2, b.plan.hz / 2); return new THREE.MeshStandardMaterial({ map: t, roughness: 0.95 });
+  },
+  // Low walls round the plan, with gaps for doors and where a wall was broken down.
+  buildLowWalls(b, kind) {
+    const P = b.plan, f = game.battle ? game.battle.field : null, gaps = (P.doors || []).map(d => ({ wall: d.wall, at: d.wall === 'E' || d.wall === 'W' ? d.z : d.x, half: 1.35 }));
+    for (const o of b.outward) if (o.t.edges[o.e] === 'COVER') { const p = hexToWorld(o.t.q, o.t.r); gaps.push({ wall: o.wall, at: o.wall === 'E' || o.wall === 'W' ? p.z : p.x, half: 2 }); }
+    const group = new THREE.Group(); b.low.add(group); b.lowWalls = group;
+    for (const [wall, c, h, fix, yaw] of [['N', P.x, P.hx, P.z - P.hz, Math.PI], ['S', P.x, P.hx, P.z + P.hz, 0], ['W', P.z, P.hz, P.x - P.hx, -Math.PI / 2], ['E', P.z, P.hz, P.x + P.hx, Math.PI / 2]]) {
+      let runs = [[c - h, c + h]];
+      for (const g of gaps) if (g.wall === wall) runs = runs.flatMap(([a, z]) => g.at + g.half <= a || g.at - g.half >= z ? [[a, z]] : [[a, g.at - g.half], [g.at + g.half, z]].filter(([s, e]) => e - s > 0.15));
+      for (const [a, z] of runs) { const n = Math.max(1, Math.round((z - a) / HOUSE_VIEW.lowWall)), len = (z - a) / n;
+        for (let i = 0; i < n; i++) { const at = a + (i + 0.5) * len; this.model('bw_' + kind, 0, group, (o, m) => { const s = m.size / HOUSE_VIEW.unit; o.scale.set(s * len / HOUSE_VIEW.lowWall, s, s); o.position.set(wall === 'N' || wall === 'S' ? at : fix, b.y, wall === 'N' || wall === 'S' ? fix : at); o.rotation.y = yaw; }); } }
+    }
+  },
+  buildThing(p, root) {
+    const whole = new THREE.Group(), glass = new THREE.Group(); glass.visible = false; root.add(whole, glass);
+    this.model(p.kind, p.look, whole, o => { o.scale.setScalar(p.size); o.position.set(p.x, p.y - 0.04 * p.size, p.z); o.rotation.y = p.yaw; });
+    if (p.low) return;
+    this.model(p.kind, p.look, glass, o => { const m = o.material = o.material.clone(); m.transparent = true; m.opacity = 0.22; m.depthWrite = false; o.castShadow = false; o.scale.setScalar(p.size); o.position.set(p.x, p.y - 0.04 * p.size, p.z); o.rotation.y = p.yaw; });
+    const w = Math.min(3.2, p.size * 0.32) * (p.tiles.length > 2 ? 1.3 : 1); this.blocks.push({ box: new THREE.Box3(new THREE.Vector3(p.x - w, p.y + p.size * 0.12, p.z - w), new THREE.Vector3(p.x + w, p.y + p.size * 0.8, p.z + w)), whole, low: glass, prop: p });
+  },
+  // Small plants, things along the walls of houses and the land around the field: many copies, one draw call per model.
+  buildPlants(field, root) {
+    const lists = new Map(), add = (kind, look, x, y, z, size, yaw) => { const m = WorldModels.pick(kind, look); if (!m) return; if (!lists.has(m)) lists.set(m, { kind, look, at: [] }); lists.get(m).at.push([x, y, z, size, yaw]); };
+    const pickOf = (R0, q, r, s, f) => { for (const [k, c] of Object.entries(R0 || {})) if (hash2(q, r, s++) < c) f(k, hash2(q, r, s + 50), hash2(q, r, s + 60) * Math.PI * 2); };
+    for (const t of field.tiles) {
+      if (!t || t.building !== null || t.solid || t.walkway || t.gate) continue; const p = hexToWorld(t.q, t.r);
+      pickOf(SCENERY.plants[t.floor], t.q, t.r, 700, (k, h, a) => { const d = R * (0.5 + 0.3 * h), G = k === 'grabstein'; add(k, h, p.x + (G ? 0 : Math.cos(a) * d), t.y - 0.05, p.z + (G ? -R * 0.5 : Math.sin(a) * d), (OBJECT_KINDS[k] || [2])[0] * (0.85 + 0.4 * h), G ? 0 : a); });
+    }
+    for (const b of field.buildings) if (b.plan && b.doors.length) b.outward.forEach((o, i) => {
+      if (!o.n || o.n.solid || o.t.edges[o.e] !== 'WALL' || hash2(o.t.q, o.t.r, 730 + o.e) > 0.22) return; const p = hexToWorld(o.t.q, o.t.r), P = b.plan, ew = o.wall === 'E' || o.wall === 'W', k = SCENERY.beside[Math.floor(hash2(o.t.q, o.t.r, 740 + i) * SCENERY.beside.length)], s = { holzstapel: 2.4, k_faesser: 1.5, k_kisten: 1.4, busch: 2.0, heuhaufen: 2.0 }[k];
+      const at = ew ? [o.wall === 'E' ? P.x + P.hx + 0.75 : P.x - P.hx - 0.75, p.z] : [p.x, o.wall === 'S' ? P.z + P.hz + 0.75 : P.z - P.hz - 0.75]; if ((P.doors || []).some(d => Math.hypot(d.x - at[0], d.z - at[1]) < 2.6)) return; add(k, 0.4, at[0], o.n.y, at[1], s, ew ? Math.PI / 2 : 0); });
+    // Land around the field: the trees of the world map, thinner.
+    const w = game.world, O = 34; for (let r = field.r0 - O; r < field.r0 + field.size + O; r++) for (let q = field.q0 - O; q < field.q0 + field.size + O; q++) {
+      if (field.contains(q, r) || !inMap(q, r)) continue; const fk = w.floorKeyAt(q, r), share = SCENERY.share[fk]; const p = hexToWorld(q, r), y = w.heightAt(q, r);
+      if (share && hash2(q, r, 760) < share * 1.3) { const E = Object.entries(SCENERY.kinds[fk]).filter(([k]) => SCENERY.things[k][3] === undefined); let x = hash2(q, r, 761) * E.reduce((s, e) => s + e[1], 0); for (const [k, c] of E) if ((x -= c) < 0) { add(k, hash2(q, r, 762), p.x, y - 0.1, p.z, SCENERY.things[k][2], hash2(q, r, 763) * 6.28); break; } }
+      else pickOf(SCENERY.plants[fk], q, r, 700, (k, h, a) => { if (h < 0.4 && k !== 'grabstein') add(k, h * 2.5, p.x, y - 0.05, p.z, (OBJECT_KINDS[k] || [2])[0], a); });
+    }
+    const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0);
+    for (const { kind, look, at } of lists.values()) WorldModels.prop(kind, look, o => {
+      const I = new THREE.InstancedMesh(o.geometry, o.material, at.length); at.forEach(([x, y, z, s, a], i) => I.setMatrixAt(i, M.compose(new THREE.Vector3(x, y, z), Q.setFromAxisAngle(Y, a), new THREE.Vector3(s, s, s)))); I.frustumCulled = false; I.castShadow = true; I.receiveShadow = true; root.add(I); });
+  },
+  // Opens houses and turns trees to glass where they hide something; called every frame.
+  updateScenery(now) {
+    const b = game.battle; if (!this.blocks || !b || !b.field || now < this.nextCheck) return; this.nextCheck = now + HOUSE_VIEW.step;
+    const cam = game.view.camera.position, ray = this.sray = this.sray || new THREE.Ray(), hit = new THREE.Vector3(), units = b.units.filter(u => u.alive && u.view), heads = units.map(u => u.view.group.position.clone().add(new THREE.Vector3(0, 1.2, 0)));
+    const mouse = game.input && game.input.mouse ? game.view.raycaster.ray : null, reach = b.current && b.current.side === 'player' && b.reach ? new Set(b.reach.tiles) : null, inside = new Set(units.map(u => { const t = b.field.get(u.q, u.r); return t ? t.building : null; }));
+    for (const B of this.blocks) {
+      let open = !!B.always; const bld = B.building;
+      if (!open && bld && !B.solid) open = bld.broken || inside.has(bld.id) || !!(reach && bld.tiles.some(t => reach.has(t)));
+      if (!open) open = heads.some(h => { const x = h.x - cam.x, y = h.y - cam.y, z = h.z - cam.z, L = Math.hypot(x, y, z); ray.set(cam, new THREE.Vector3(x / L, y / L, z / L)); const p = ray.intersectBox(B.box, hit); return p && p.distanceTo(cam) < L - 1.5; });
+      if (!open && mouse) open = !!mouse.intersectBox(B.box, hit);
+      if (B.solid) { B.whole.traverse(o => { if (!o.isMesh) return; if (!o.userData.own) { o.userData.own = o.material; o.userData.glass = o.material.clone(); Object.assign(o.userData.glass, { transparent: true, opacity: 0.35, depthWrite: false }); } o.material = open ? o.userData.glass : o.userData.own; }); continue; }
+      if (B.whole.visible === !open) continue;
+      B.whole.visible = !open; B.low.visible = open;
+    }
+  }
+});
 // ##### src/battle/stealth.js #####
 // =============================================================================
 // Stealth 2.0: awareness instead of a switch.
@@ -6858,7 +7022,7 @@ const Battle = {
 
     // View: lock the tile window on the node, dim everything outside the field.
     const tr = game.view.tiles;
-    tr.floorOverride = (q, r) => { const t = field.get(q, r); return t ? FLOOR_INDEX[t.floor] : -1; };
+    tr.floorOverride = (q, r) => { const t = field.get(q, r); return t ? FLOOR_INDEX[t.building !== null && t.skin ? t.skin : t.floor] : -1; };
     tr.heightOverride = (q, r) => { const t = field.get(q, r); return t ? t.y : null; };
     tr.dimOutside = (q, r) => !field.contains(q, r);
     tr.locked = true;
@@ -9298,7 +9462,7 @@ function onHover(ev) {
     }
     // With a unit on the tile its card shows everything (ground included); the cursor keeps only the attack preview.
     if (t.unit && t.unit.alive) { const k = extra.indexOf('<br><b>'); if (k >= 0 && /angreifen|Angriff/.test(extra)) showTip(ev, extra.slice(k + 4)); else tip.classList.add('hidden'); }
-    else if (t.solid) showTip(ev, `<b>${b.field.buildings[t.building].name}</b><br>Massiv: unbegehbar, versperrt die Sicht.`);
+    else if (t.solid) showTip(ev, `<b>${t.building !== null ? b.field.buildings[t.building].name : t.prop.name}</b><br>${t.low ? 'Unbegehbar, aber man sieht und schießt darüber hinweg.' : 'Unbegehbar, versperrt die Sicht.'}`);
     else showTip(ev, groundTip(t.floor, t.level, extra));
   } else if (p) {
     showTip(ev, groundTip(game.world.floorKeyAt(p.q, p.r), game.world.levelAt(p.q, p.r), '<br><i>außerhalb des Kampffelds</i>'));
@@ -9604,7 +9768,7 @@ function frame(now) {
   for (const m of v.tiles.meshes) m.visible = inBattle;
   if (inBattle) {
     const [pq, pr] = v.cam.pivotTile(); v.tiles.update(pq, pr);
-    BattleView.animate(now);
+    BattleView.animate(now); BattleView.updateScenery(now);
     // Token mode: K cycles auto / on / off; auto switches on when zoomed far out.
     const tok = game.tokenMode === 'on' || ((game.tokenMode || 'auto') === 'auto' && v.cam.distance > TOKEN_ZOOM);
     const forced = game.tokenMode === 'on';

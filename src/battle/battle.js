@@ -73,7 +73,7 @@ const Battle = {
 
     // View: lock the tile window on the node, dim everything outside the field.
     const tr = game.view.tiles;
-    tr.floorOverride = (q, r) => { const t = field.get(q, r); return t ? FLOOR_INDEX[t.floor] : -1; };
+    tr.floorOverride = (q, r) => { const t = field.get(q, r); return t ? FLOOR_INDEX[t.building !== null && t.skin ? t.skin : t.floor] : -1; };
     tr.heightOverride = (q, r) => { const t = field.get(q, r); return t ? t.y : null; };
     tr.dimOutside = (q, r) => !field.contains(q, r);
     tr.locked = true;

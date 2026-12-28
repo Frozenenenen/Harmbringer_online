@@ -35,25 +35,7 @@ const BattleView = {
     this.ring.rotation.x = Math.PI / 2; this.ring.visible = false;
     root.add(this.ring);
     this.buildEdges(field);
-    this.buildSolids(field);
-  },
-  // Closed buildings (keep, stone tower) as massive stone blocks the full size of their tiles.
-  buildSolids(field) {
-    const geo = new THREE.CylinderGeometry(R * 0.97, R * 1.0, 1, 6); geo.rotateY(Math.PI / 6); geo.translate(0, 0.5, 0);
-    const cap = new THREE.CylinderGeometry(R * 1.05, R * 1.05, 0.5, 6); cap.rotateY(Math.PI / 6); cap.translate(0, 0.25, 0);
-    const stone = new THREE.MeshStandardMaterial({ color: 0x8a8378, roughness: 0.95, flatShading: true });
-    const dark = new THREE.MeshStandardMaterial({ color: 0x5e584e, roughness: 0.95, flatShading: true });
-    for (const bld of field.buildings) {
-      if (bld.doors.length || bld.key === 'walltower') continue;
-      const h = bld.key === 'stonetower' ? 7 : 5;
-      for (const t of bld.tiles) {
-        const p = hexToWorld(t.q, t.r);
-        const body = new THREE.Mesh(geo, stone); body.scale.y = h; body.position.set(p.x, t.y, p.z);
-        const top = new THREE.Mesh(cap, dark); top.position.set(p.x, t.y + h, p.z);
-        body.castShadow = top.castShadow = true;
-        game.view.battleRoot.add(body, top);
-      }
-    }
+    this.buildScenery(field);
   },
   setOverlay(mesh, list) {
     const m = mesh.instanceMatrix.array, c = mesh.instanceColor.array, col = new THREE.Color();
@@ -105,6 +87,13 @@ const BattleView = {
         mesh.userData.edge = { type, q: t.q, r: t.r, d, kind };
         // Walls (buildings, city wall) are always shown; fences and stones only with the edge display.
         const alwaysShown = type !== 'COVER' || t.building !== null || (n && n.building !== null);
+        // The boxes only serve picking and the red glow of breakable walls; what one sees are models.
+        const piece = kind === 'city' ? 'bw_city' : kind === 'gate' ? 'bw_gate' : kind === 'palisade' ? 'bw_palisade' : null, house = t.building !== null || (n && n.building !== null);
+        mesh.userData.shown = type === 'COVER' ? !house : !(piece || house); mesh.visible = mesh.userData.shown;
+        if (piece && WorldModels.has(piece)) this.model(piece, 0, props, (o, m) => {
+          const s = m.size / HOUSE_VIEW.unit, out = hexDistance(t.q, t.r, field.cq, field.cr) > hexDistance((n || t).q, (n || t).r, field.cq, field.cr);
+          o.scale.set(s, kind === 'city' ? s * (hi - lo + 1.3) / 4.4 : s, s); o.position.set(p.x + ed.x * INRADIUS, lo - 0.02, p.z + ed.z * INRADIUS); o.rotation.y = Math.atan2(ed.x, ed.z) + (out ? Math.PI : 0); });
+        if (type === 'COVER' && house) this.model('steine', hash2(t.q, t.r, d), props, o => { o.scale.setScalar(2.6); o.position.set(p.x + ed.x * INRADIUS, lo - 0.1, p.z + ed.z * INRADIUS); });
         (alwaysShown ? game.view.battleRoot : this.optionalEdges).add(mesh);
         this.edgeMeshes.push(mesh);
         if (type === 'COVER' && !alwaysShown) {
@@ -119,6 +108,8 @@ const BattleView = {
     for (const m of this.edgeMeshes) if (m.parent) m.parent.remove(m);
     for (const g of [this.optionalEdges, this.coverProps]) if (g && g.parent) g.parent.remove(g);
     this.buildEdges(field);
+    // A house with a hole in its wall stays open.
+    for (const b of field.buildings) if (b.plan && b.low && b.outward.some(o => o.t.edges[o.e] === 'COVER')) { b.broken = true; b.low.remove(b.lowWalls); this.buildLowWalls(b, DATA.buildings[b.key].low); }
   },
   // Breakable edges the current unit can hit glow red.
   markEdges(list) {
@@ -126,7 +117,7 @@ const BattleView = {
     for (const m of this.edgeMeshes) {
       if (!m.material.emissive || !m.userData.edge.kind) continue;
       const f = game.battle.field, t = f.get(m.userData.edge.q, m.userData.edge.r);
-      m.material.emissive.setHex(t && keys.has(f.edgeKey(t, m.userData.edge.d)) ? 0x7a1010 : 0x000000);
+      const on = !!(t && keys.has(f.edgeKey(t, m.userData.edge.d))); m.material.emissive.setHex(on ? 0x7a1010 : 0x000000); if (m.userData.shown === false) { m.visible = on; m.material.transparent = true; m.material.opacity = 0.55; }
     }
   },
   hoverRing(u) {
