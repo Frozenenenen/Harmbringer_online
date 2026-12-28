@@ -1,21 +1,47 @@
 class VegetationRenderer {
   constructor(scene, world, light) {
     this.world = world; this.on = true; this.cache = new Map(); this.queue = []; this.sig = ''; this.drawn = 0;
-    this.field = WorldSprites.field(scene, 320000, light);
+    this.field = WorldSprites.field(scene, 320000, light); WorldModels.edge.value = this.field.edge;
+    this.group = new THREE.Group(); scene.add(this.group); this.seen = new THREE.Vector3();
     this.rules = FLOOR_KEYS.map(k => Object.entries(OBJECT_RULES[k] || {}).filter(([kind]) => WorldSprites.layers[kind]));
     // No vegetation right on the places.
     this.blocked = new Set();
     for (const n of DATA.nodes) { const R = Math.ceil((Settlements.radius(n) + 4) / COL_SPACING); for (let dq = -R; dq <= R; dq++) for (let dr = -R; dr <= R; dr++) if (dq * dq + dr * dr <= R * R) this.blocked.add((n.r + dr) * WIDTH + n.q + dq); }
   }
-  set visible(on) { this.on = on; this.field.mesh.visible = on; this.field.shade.visible = on && GFX.v.shadows; }
+  set visible(on) { this.on = on; this.field.mesh.visible = this.group.visible = on; this.field.shade.visible = on && GFX.v.shadows; }
+  // Loads the models of the land in the background; as soon as all are there, near objects change from pictures to models.
+  request() {
+    if (this.asked || !GFX.v.models) return; this.asked = true; const keys = new Set(WorldSprites.info.map(c => c.model).filter(Boolean)); for (const [k] of Object.values(HERDS)) if (WorldModels.has(k)) keys.add(WorldModels.kinds[k][0].key);
+    this.models = {}; for (const l of Object.values(WorldModels.kinds)) for (const m of l) if (keys.has(m.key)) { this.models[m.key] = m; if (!m.state) WorldModels.request(m); }
+  }
+  // Fills the models around the camera from the chunks on screen.
+  models3d(L, camera) {
+    this.request(); const M = this.models && Object.values(this.models); if (!M) return;
+    if (!this.ready) { if (M.some(m => m.state === 1 || !m.state)) return; this.ready = true; }
+    const swap = GFX.v.models && this.on ? 230 * GFX.v.view : 0, p = camera.position; if (WorldSprites.swap.value !== swap) { WorldSprites.swap.value = swap; this.fresh = true; }
+    if (!this.fresh && p.distanceTo(this.seen) < 24) return; this.fresh = false; this.seen.copy(p);
+    const out = new Map(M.map(m => [m, []])), R = swap * 1.1 + 26, span = 16 << L;
+    for (const [, a, b, t] of p.y < R ? this.want : []) {
+      const x0 = a * span * COL_SPACING, z0 = b * span * ROW_SPACING, dx = Math.max(x0 - p.x, 0, p.x - x0 - span * COL_SPACING), dz = Math.max(z0 - p.z, 0, p.z - z0 - span * ROW_SPACING); if (dx * dx + dz * dz > R * R) continue;
+      const c = this.cache.get(`${L}|${t}|${a}|${b}`); if (!c) continue;
+      for (let i = 0; i < c.length; i += 8) {
+        const info = WorldSprites.info[c[i + 4]], herd = HERDS[info.kind]; if (!herd && !info.model || Math.hypot(c[i] - p.x, c[i + 1] - p.y, c[i + 2] - p.z) > R) continue;
+        if (!herd) { const m = this.models[info.model]; if (m && m.state === 2) { const l = out.get(m); for (let k = 0; k < 8; k++) l.push(c[i + k]); if (SINK[info.kind]) l[l.length - 7] -= SINK[info.kind] * c[i + 3]; } continue; }
+        const m = WorldModels.pick(herd[0], 0), l = out.get(m); if (!l || m.state !== 2) continue;
+        for (const [u, v] of herd[2]) { const x = c[i] + u * c[i + 3], z = c[i + 2] + v * c[i + 3]; l.push(x, this.world.surfaceAt(x, z), z, herd[1] * c[i + 3] / OBJECT_KINDS[info.kind][0], c[i + 4], c[i + 5], c[i + 6], c[i + 7]); }
+      }
+    }
+    for (const [m, l] of out) if (m.state === 2) WorldModels.field(m, l);
+  }
   reset() { this.cache.clear(); this.sig = ''; }
   // Objects are computed in chunks and kept. Every tile has a fixed rank; far levels compute only the tiles whose rank still
   // counts at that distance, so all levels show the same objects and changing the level is invisible (see lodSize).
-  update(pivot, distance) {
+  update(pivot, distance, camera) {
     if (!this.on) return;
     this.field.shade.visible = GFX.v.shadows;
     const L = Math.max(0, Math.ceil(Math.log2(distance / ZOOM_NEAR) - 1e-6)), span = 16 << L;
-    if (!GFX.v.density || (L && !GFX.v.far)) { if (this.field.count()) { this.field.show(0); this.sig = ''; this.drawn = 0; } return; }
+    if (!GFX.v.density || (L && !GFX.v.far)) { if (this.field.count()) { this.field.show(0); this.sig = ''; this.drawn = 0; } this.group.visible = false; return; }
+    this.group.visible = true;
     const q = pivot.x / COL_SPACING, r = (pivot.z - INRADIUS / 2) / ROW_SPACING, R = LOD_RADIUS * (1 << L) * GFX.v.view, cq = Math.floor(q / span), cr = Math.floor(r / span);
     this.field.edge.set(pivot.x, pivot.z, LOD_RADIUS * GFX.v.view * ROW_SPACING * Math.max(1, distance / ZOOM_NEAR) * 0.88, 1);
     const sig = `${L}|${cq}|${cr}`;
@@ -32,7 +58,7 @@ class VegetationRenderer {
       this.queue = this.want.filter(([, a, b, t]) => !this.cache.has(`${L}|${t}|${a}|${b}`)); this.dirty = true;
       if (this.queue.length > this.want.length * 0.6) this.jump = true;      // camera jump or new zoom level: nothing useful is on screen
     }
-    if (!this.dirty) return;
+    if (!this.dirty) { this.models3d(L, camera); return; }
     // At most a few milliseconds per frame; the first picture is filled at once, after a jump the land fills from the middle outwards.
     const t0 = performance.now(), budget = this.field.count() && !window.__fillNow ? (this.jump ? 16 : 6) : 400;
     while (this.queue.length && performance.now() - t0 < budget) { const [, a, b, t] = this.queue.shift(); this.cache.set(`${L}|${t}|${a}|${b}`, this.chunk(a, b, L, t)); }
@@ -40,7 +66,7 @@ class VegetationRenderer {
     if (!this.queue.length) this.dirty = this.jump = false;
     let n = 0; const D = this.field.data, cap = this.field.capacity * 8;
     for (const [, a, b, t] of this.want) { const c = this.cache.get(`${L}|${t}|${a}|${b}`); if (!c || n + c.length > cap) continue; D.set(c, n); n += c.length; }
-    this.field.show(n / 8); this.drawn = n / 8;
+    this.field.show(n / 8); this.drawn = n / 8; this.fresh = true; this.models3d(L, camera);
     if (this.cache.size > 1200) { const keep = new Set(this.want.map(([, a, b, t]) => `${L}|${t}|${a}|${b}`)); for (const k of this.cache.keys()) if (!keep.has(k)) this.cache.delete(k); }
   }
   chunk(a, b, L, t = 0) {
@@ -78,7 +104,7 @@ class VegetationRenderer {
     if (ship ? y > HEX.waterLevel - 0.25 : y < HEX.waterLevel + 0.12) return;      // boats on the water, everything else on land
     if (ship) y = HEX.waterLevel;
     const K = OBJECT_KINDS[kind];
-    out.push(x, y, z, K[0] * (0.6 + hash2(q, r, seed + 3.3) * 0.75), layer, (0.86 + hash2(q, r, seed + 4.3) * 0.28) * (1 - bl * 0.25) + 4 * Math.floor(rank * 255.9), hash2(q, r, seed + 5.3) < 0.5 ? 1 : 0, K[2] ? K[1] : -Math.max(0.01, K[1]));
+    out.push(x, y, z, K[0] * (0.6 + hash2(q, r, seed + 3.3) * 0.75), layer, (0.86 + hash2(q, r, seed + 4.3) * 0.28) * (1 - bl * 0.25) + 4 * Math.floor(rank * 255.9), (hash2(q, r, seed + 5.3) < 0.5 ? 1 : 0) + (WorldSprites.info[layer].model || HERDS[kind] ? 2 : 0), K[2] ? K[1] : -Math.max(0.01, K[1]));
   }
 }
 

@@ -1,7 +1,7 @@
 // Alle Tests, drei zugleich. Läuft vor jeder Veröffentlichung (tools/publish.sh).
 // Aufruf: NODE_PATH=$(npm root -g) node tools/test/all.js [schnell]      schnell = nur die ersten vier (halbe Minute)
 const { execFile } = require('child_process'), path = require('path'), ROOT = path.join(__dirname, '..', '..'), quick = process.argv[2] === 'schnell';
-const LIST = [['python3', 'tools/build_index.py', '--check'], ['names'], ['save'], ['windows'], ['era'], ['glory'], ['debugmenu'], ['song', 'flow'], ['pictures'], ['battle_ui'], ['arrival'], ['figures'], ['walls'], ['ground'], ['edges'], ['slowground']].slice(0, quick ? 4 : 99);
+const LIST = [['python3', 'tools/build_index.py', '--check'], ['names'], ['save'], ['windows'], ['era'], ['glory'], ['debugmenu'], ['song', 'flow'], ['pictures'], ['battle_ui'], ['arrival'], ['figures'], ['walls'], ['ground'], ['nature'], ['edges'], ['slowground']].slice(0, quick ? 4 : 99);
 let bad = 0;
 const run = ([cmd, ...a]) => new Promise(done => {
   const t = Date.now(), py = cmd === 'python3';

@@ -21,7 +21,7 @@ const GFX = {
       ${row('Bewuchs und Objekte', 'Wie dicht Bäume, Sträucher, Gras und Steine stehen.', btn('density', 0, 'Aus') + btn('density', 0.35, 'Wenig') + btn('density', 0.7, 'Mittel') + btn('density', 1, 'Viel') + btn('density', 1.6, 'Sehr viel'))}
       ${row('Sichtweite der Objekte', 'Bis wohin die Landschaft bewachsen ist.', btn('view', 0.7, 'Nah') + btn('view', 0.85, 'Mittel') + btn('view', 1, 'Weit') + btn('view', 1.35, 'Sehr weit'))}
       ${row('Objekte beim Herauszoomen', 'Weit draußen auf der Weltkarte Wälder weiter zeigen.', btn('far', true, 'Zeigen') + btn('far', false, 'Ausblenden'))}
-      ${row('Gebäude', 'Orte in der Nähe als 3D-Modelle oder als Bilder.', btn('models', true, '3D-Modelle') + btn('models', false, 'Bilder'))}
+      ${row('Gebäude, Bäume, Tiere', 'In der Nähe als 3D-Modelle oder überall als Bilder.', btn('models', true, '3D-Modelle') + btn('models', false, 'Bilder'))}
       ${row('Schatten', 'Weiche Schatten unter Bäumen und Häusern.', btn('shadows', true, 'An') + btn('shadows', false, 'Aus'))}
       ${row('Auflösung', 'Der größte Hebel für schwache Grafikkarten.', btn('res', 0.75, 'Halb') + btn('res', 1, 'Normal') + btn('res', 1.5, 'Hoch') + btn('res', 2, 'Voll'))}
       ${row('Figuren im Kampf', 'Auch mit Taste F im Kampf.', FigureStyle.ORDER.map(k => `<button data-fig="${k}" class="${FigureStyle.get() === k ? 'primary' : ''}">${FigureStyle.NAMES[k]}</button>`).join(''))}

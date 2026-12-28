@@ -4,6 +4,8 @@
 // Mythic places are stone circles and dolmens, monasteries a church with a cloister, the barrow a
 // mound. A flag shows the owner; conquered places turn grey and dead.
 // =============================================================================
+// Plants and small things take no floor space in a place.
+const LOOSE = new Set(['kiefer', 'fichte', 'eiche', 'buche', 'birke', 'erle', 'weide', 'kopfweide', 'apfelbaum', 'wacholder', 'busch', 'ginster', 'toteiche', 'totbusch', 'heuhaufen', 'karren', 'holzstapel', 'bienenkoerbe', 'zaun', 'wegkreuz', 'grabstein', 'steine']);
 const Settlements = {
   geo: {},
   // One merged, vertex-colored mesh per place (built lazily, cached by node id).
@@ -81,7 +83,7 @@ const Settlements = {
       const h = hash2(node.q + i, node.r, 41), look = kind === 'mauerturm' ? hash2(node.q, node.r, 45) : hash2(node.q, node.r + i, 42), model = WorldModels.pick(kind, look), size = this.sizeOf(kind) * k, f = size * (this.MODEL_SCALE[kind] || 1);
       // Houses face the middle of the place, large buildings stand roughly east to west.
       const yawAt = (x, z) => turn != null ? turn : Math.abs(x) + Math.abs(z) < 3 ? 0.35 + (h - 0.5) * 0.3 : Math.atan2(x, z) + Math.floor(h * 4) * Math.PI / 2 + (hash2(node.q, node.r + i, 43) - 0.5) * 0.5;
-      return { i, kind, far, x, z, k, size, h, look, yaw: yawAt(x, z), yawAt, box: model && kind !== 'findling' ? [model.hx * f, model.hz * f] : null };
+      return { i, kind, far, x, z, k, size, h, look, yaw: yawAt(x, z), yawAt, box: model && kind !== 'findling' && !LOOSE.has(kind) ? [model.hx * f, model.hz * f] : null };
     });
     const corners = (o, x, z, yaw, gap) => { const c = Math.cos(yaw), s = Math.sin(yaw), a = o.box[0] + gap, b = o.box[1] + gap; return [[a, b], [-a, b], [-a, -b], [a, -b]].map(([u, v]) => [x + c * u + s * v, z - s * u + c * v]); };
     const apart = (A, B) => { for (const [P, Q] of [[A, B], [B, A]]) for (let i = 0; i < 2; i++) { const nx = P[i + 1][0] - P[i][0], nz = P[i + 1][1] - P[i][1], p = P.map(v => v[0] * nx + v[1] * nz), q = Q.map(v => v[0] * nx + v[1] * nz); if (Math.max(...p) <= Math.min(...q) || Math.max(...q) <= Math.min(...p)) return true; } return false; };

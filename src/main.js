@@ -46,7 +46,7 @@ function frame(now) {
   v.sun.target.position.copy(v.cam.pivot);
   if (!inBattle) {
     if (Blight.refresh()) v.vegetation.reset();
-    v.terrain.update(v.cam.pivot, v.sun, v.scene.fog, v.cam.distance); v.vegetation.update(v.cam.pivot, v.cam.distance); Settlements.select();
+    v.terrain.update(v.cam.pivot, v.sun, v.scene.fog, v.cam.distance); v.vegetation.update(v.cam.pivot, v.cam.distance, v.camera); Settlements.select();
   }
   v.waterNormal.offset.x = now * 0.00002; v.waterNormal.offset.y = now * 0.000013;
   if (v.army) v.army.scale.setScalar(Math.min(3, Math.max(1, v.cam.distance / ZOOM_NEAR)));      // stays visible far out

@@ -22,7 +22,8 @@ SKIP |= {"k_palisade_a", "k_katapult_a", "k_altar_a", "k_brunnen_a", "k_turmruin
 TURN = {}
 HAND = {"stadthaus", "stadtmauer", "mauerturm", "stadttor", "hof", "kate", "hallenhaus", "scheune", "blockhaus", "fischerhuette", "windmuehle", "wassermuehle", "schmiede", "salzhaus", "backhaus", "badehaus",
         "wachturm", "taubenturm", "bergwerk", "hafenkran", "speicher", "brunnen", "kapelle", "dorfkirche", "stadtkirche", "kloster", "rathaus", "burg",
-        "huegelgrab", "grosssteingrab", "steinkreis", "hexenaltar", "ruine", "grabstein", "k_heiligenbild"}      # modelled by tools/build_houses.py
+        "huegelgrab", "grosssteingrab", "steinkreis", "hexenaltar", "ruine", "grabstein", "k_heiligenbild",
+        "heuhaufen", "garben", "karren", "holzstapel", "bienenkoerbe", "vogelscheuche", "zaun", "wegkreuz", "meiler", "steine", "findling", "moortuempel", "kogge"}      # modelled by tools/build_houses.py
 # Share of the own saturation that stays, and warmth of dark surfaces (thatch).
 SAT = {"mauerturm": .7, "stadthaus_e": .6, "hof_c": .5, "w_schwerin": .7, "w_celle": .7, "u_knochenturm": .6, "stadthaus": .68, "stadtkirche": .8, "stadttor": .75, "rathaus": .6, "burg": .75, "huegelgrab": .55, "findling": .5, "grosssteingrab": .7}; WARM = {"hof": (1.2, 1.08, .9), "dorfkirche": (1.12, 1.04, .92), "rathaus": (1.2, 1.14, .84), "hallenhaus": (1.3, 1.17, .92), "salzhaus": (1.25, 1.14, .92), "scheune": (1.25, 1.14, .92), "blockhaus": (1.22, 1.1, .88), "fischerhuette": (1.2, 1.1, .92), "wassermuehle": (1.18, 1.08, .92), "hafenkran": (1.15, 1.06, .92), "fischerboot": (1.4, 1.2, 1.0), "kloster": (1.42, 1.27, 1.02), "huegelgrab": (1.0, 1.04, .86)}
 

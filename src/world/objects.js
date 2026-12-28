@@ -28,7 +28,9 @@ const LANDMARKS = {
 };
 // What the undead put up where they rule: ordinary object -> [model, largest size].
 const UNDEAD_OBJECT = { dorfkirche: ['u_gruft', 6.5], kapelle: ['u_opferstein', 4], rathaus: ['u_knochenturm', 9.5], wachturm: ['u_knochenturm', 8], burg: ['u_nekropole', 13], stadttor: ['u_schaedeltor', 7], brunnen: ['u_seelenbrunnen', 3], scheune: ['u_beinhaus', 6], eiche: ['u_galgenbaum', 6], buche: ['u_galgenbaum', 6], ochsenkarren: ['k_belagerungsturm', 6] };
-const SINK = { findling: 0.25, fels: 0.28, klippe: 0.3 };      // share of the size that boulders and rocks stand in the ground
+// Herds of the open land: kind -> [model, size of one animal, places (share of the size of the group)].
+const HERDS = { schafe: ['schaf', 1.5, [[-0.3, -0.1], [0.25, 0.2], [0.05, -0.35], [0.4, -0.2]]], kuehe: ['kuh', 2.3, [[-0.35, 0], [0.3, 0.25], [0.2, -0.4]]], pferde: ['pferd', 2.5, [[-0.35, 0.1], [0.35, -0.15]]], hirsche: ['hirsch', 2.2, [[-0.3, 0], [0.35, 0.3]]] };
+const SINK = { findling: 0.04, fels: 0.28, klippe: 0.3 };      // share of the size that boulders and rocks stand in the ground
 const LEANING = { steinkreis: 9, grosssteingrab: 4, bergwerk: 3.5, k_zelt: 1.5, k_lagerfeuer: 0.8, karren: 1, holzstapel: 1, zaun: 1.2, ochsenkarren: 1.4 };      // things without walls follow the slope of the ground (measured over this distance)
 const ANIMALS = { kuh: 2.3, schaf: 1.5, pferd: 2.5, ochsenkarren: 3.8, hirsch: 2.2, wolf: 1.8, wildschwein: 1.7 };
 // Objects per tile (expected value) by floor type; `!wood` marks trees that follow the wood pattern (groves and clearings).
@@ -56,6 +58,21 @@ const OBJECT_SPILL = 0.08, OBJECT_SPILL_RADIUS = 2;      // share of tiles that 
 
 const WorldSprites = {
   layers: {},                 // kind -> [layer, ...]
+  info: [],                   // layer -> { kind, model: key of the 3D model or null }
+  swap: { value: 0 },         // camera distance up to which vegetation is drawn as models (0 until they are loaded)
+  // aLook.y holds shade + 4 * rank step (0..255): the higher the rank, the earlier an object vanishes with distance, by
+  // shrinking. Those that stay grow a little in return. aLook.w < 0 marks small plants, seen only from near.
+  LOD_GLSL: `uniform vec4 edge; uniform float swap;
+        float lodSize(vec4 p, vec4 look) {
+          if (edge.w < 0.5) return p.w;
+          float dist = distance(cameraPosition, p.xyz), rank = floor(look.y / 4.0) / 256.0, keep = min(1.0, pow(${LOD_NEAR.toFixed(1)} / dist, ${LOD_POWER.toFixed(2)}));
+          float s = keep >= 1.0 ? 1.0 : clamp((keep - rank) / (keep * 0.35), 0.0, 1.0);
+          if (look.w < 0.0) s *= 1.0 - smoothstep(170.0, 460.0, dist);
+          s *= 1.0 - smoothstep(0.86, 1.0, distance(p.xz, edge.xy) / edge.z);
+          return p.w * s * min(2.2, pow(keep, -0.42));
+        }
+      // Objects nearer than swap.x stand there as models; every one changes at a slightly different distance.
+        float swapAt(vec4 look) { return swap * (0.9 + 0.2 * fract(look.y * 7.31 + look.x * 0.37)); }`,
   async load() {
     const O = window.HARMBRINGER_OBJECTS; if (!O) return;
     const S = O.size, n = O.cells.length, data = new Uint8Array(S * S * 4 * n), cv = document.createElement('canvas'); cv.width = cv.height = S;
@@ -66,6 +83,7 @@ const WorldSprites = {
       const px = ctx.getImageData(0, 0, S, S).data, o = i * S * S * 4;
       // Premultiplied and upside down (v = 0 at the foot): the small mip levels get no dark fringes.
       for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const a = (y * S + x) * 4, b = o + ((S - 1 - y) * S + x) * 4, f = px[a + 3] / 255; data[b] = px[a] * f; data[b + 1] = px[a + 1] * f; data[b + 2] = px[a + 2] * f; data[b + 3] = px[a + 3]; }
+      this.info[i] = { kind: O.cells[i].kind, model: O.cells[i].model || null };
       (this.layers[O.cells[i].kind] = this.layers[O.cells[i].kind] || []).push(i);
     }
     const t = this.tex = new THREE.DataArrayTexture(data, S, S, n);
@@ -79,29 +97,18 @@ const WorldSprites = {
     const geo = new THREE.InstancedBufferGeometry(); geo.index = this.quad.index; geo.setAttribute('position', this.quad.attributes.position); geo.setAttribute('uv', this.quad.attributes.uv);
     geo.setAttribute('aPos', new THREE.InterleavedBufferAttribute(buf, 4, 0)); geo.setAttribute('aLook', new THREE.InterleavedBufferAttribute(buf, 4, 4)); geo.instanceCount = 0;
     const lod = { edge: { value: new THREE.Vector4(0, 0, 0, 0) } };      // pivot x, z, radius of the overgrown land, 1 = thin out with distance
-    const uniforms = { ...lod, atlas: { value: this.tex }, wTex: Fow.uniforms.fowTex, fowOn: Fow.uniforms.fowOn, fowMap: Fow.uniforms.fowMap, fowSize: Fow.uniforms.fowSize, cell: { value: window.HARMBRINGER_OBJECTS.size }, ...light };
+    const uniforms = { ...lod, swap: this.swap, atlas: { value: this.tex }, wTex: Fow.uniforms.fowTex, fowOn: Fow.uniforms.fowOn, fowMap: Fow.uniforms.fowMap, fowSize: Fow.uniforms.fowSize, cell: { value: window.HARMBRINGER_OBJECTS.size }, ...light };
     const head = 'in vec4 aPos, aLook; out vec2 vUv; out float vLayer, vShade, vDepth; out vec2 vWorld;';
-    // aLook.y holds shade + 4 * rank step (0..255): the higher the rank, the earlier an object vanishes with distance, by
-    // shrinking. Those that stay grow a little in return. aLook.w < 0 marks small plants, seen only from near.
-    const lodGlsl = `uniform vec4 edge;
-        float lodSize(vec4 p, vec4 look) {
-          if (edge.w < 0.5) return p.w;
-          float dist = distance(cameraPosition, p.xyz), rank = floor(look.y / 4.0) / 256.0, keep = min(1.0, pow(${LOD_NEAR.toFixed(1)} / dist, ${LOD_POWER.toFixed(2)}));
-          float s = keep >= 1.0 ? 1.0 : clamp((keep - rank) / (keep * 0.35), 0.0, 1.0);
-          if (look.w < 0.0) s *= 1.0 - smoothstep(170.0, 460.0, dist);
-          s *= 1.0 - smoothstep(0.86, 1.0, distance(p.xz, edge.xy) / edge.z);
-          return p.w * s * min(2.2, pow(keep, -0.42));
-        }`;
     const mat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms, side: THREE.DoubleSide,
       vertexShader: `${head}
-        ${lodGlsl}
+        ${this.LOD_GLSL}
         void main() {
           // Upright, turned to the camera and leaning a little towards it, so steep views do not see a thin line.
           vec3 right = normalize(vec3(viewMatrix[0][0], 0.0, viewMatrix[2][0])), camUp = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]);
           vec3 up = normalize(mix(vec3(0.0, 1.0, 0.0), camUp, 0.55));
-          vec3 w = aPos.xyz + (right * position.x + up * (position.y - 0.03)) * lodSize(aPos, aLook);
+          vec3 w = aPos.xyz + (right * position.x + up * (position.y - 0.03)) * lodSize(aPos, aLook) * (aLook.z > 1.5 && distance(cameraPosition, aPos.xyz) < swapAt(aLook) ? 0.0 : 1.0);
           vec4 mv = viewMatrix * vec4(w, 1.0); vDepth = -mv.z; vWorld = aPos.xz;
-          vUv = vec2(aLook.z > 0.5 ? 1.0 - uv.x : uv.x, uv.y); vLayer = aLook.x; vShade = mod(aLook.y, 4.0);
+          vUv = vec2(mod(aLook.z, 2.0) > 0.5 ? 1.0 - uv.x : uv.x, uv.y); vLayer = aLook.x; vShade = mod(aLook.y, 4.0);
           gl_Position = projectionMatrix * mv;
         }`,
       fragmentShader: `precision highp sampler2DArray;
@@ -128,7 +135,7 @@ const WorldSprites = {
         }` });
     const smat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8,
       vertexShader: `in vec4 aPos, aLook; uniform vec3 sunDir; out vec2 vP; out float vS, vDepth; out vec2 vWorld;
-        ${lodGlsl}
+        ${this.LOD_GLSL}
         void main() {
           vec2 away = -normalize(sunDir.xz + vec2(1e-4)); vec2 side = vec2(-away.y, away.x); float s = abs(aLook.w) > 0.25 ? lodSize(aPos, aLook) : 0.0;
           vec2 p = vec2(position.x * 0.72, position.y * 1.05 - 0.3) * s;
@@ -165,7 +172,7 @@ const WorldModels = {
     const bytes = t => { const b = atob(t), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };
     const im = new Image(); im.src = d.tex; await im.decode();
     const tex = new THREE.Texture(im); tex.flipY = false; tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 8; tex.needsUpdate = true;
-    Object.assign(m, { tex, pos: new THREE.BufferAttribute(new Int16Array(bytes(d.pos)), 3, true), nor: new THREE.BufferAttribute(new Int8Array(bytes(d.nor)), 3, true),
+    Object.assign(m, { tex, leaf: !!d.leaf, pos: new THREE.BufferAttribute(new Int16Array(bytes(d.pos)), 3, true), nor: new THREE.BufferAttribute(new Int8Array(bytes(d.nor)), 3, true),
       uv: new THREE.BufferAttribute(new Uint16Array(bytes(d.uv)), 2, true), idx: new THREE.BufferAttribute(new Uint16Array(bytes(d.idx)), 1), state: 2 });
     this.fresh = true; for (const f of m.wait || []) f(); m.wait = null;
   },
@@ -175,7 +182,7 @@ const WorldModels = {
     const go = () => {
       if (!m.solo) {
         const g = new THREE.BufferGeometry(); g.setIndex(m.idx); g.setAttribute('position', m.pos); g.setAttribute('normal', m.nor); g.setAttribute('uv', m.uv);
-        const t = m.tex.clone(); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; m.solo = [g, new THREE.MeshStandardMaterial({ map: t, roughness: 0.95 })];
+        const t = m.tex.clone(); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; m.solo = [g, new THREE.MeshStandardMaterial({ map: t, roughness: 0.95, alphaTest: m.leaf ? 0.4 : 0, side: m.leaf ? THREE.DoubleSide : THREE.FrontSide })];
       }
       const o = new THREE.Mesh(m.solo[0], m.solo[1]); o.castShadow = o.receiveShadow = true; cb(o);
     };
@@ -190,17 +197,20 @@ const WorldModels = {
     if ((m.n + 1) * 8 > m.data.length) return; const o = m.n++ * 8; m.data[o] = x; m.data[o + 1] = y; m.data[o + 2] = z; m.data[o + 3] = size; m.data[o + 4] = yaw; m.data[o + 5] = shade; m.data[o + 6] = tilt; m.data[o + 7] = roll;
   },
   end() { for (const l of Object.values(this.kinds)) for (const m of l) if (m.mesh) { m.geo.instanceCount = m.n; m.mesh.visible = m.n > 0; m.buf.needsUpdate = true; } },
-  mesh(m) {
-    const v = game.view, g = m.geo = new THREE.InstancedBufferGeometry(); g.index = m.idx; g.setAttribute('position', m.pos); g.setAttribute('normal', m.nor); g.setAttribute('uv', m.uv);
-    m.data = new Float32Array(1500 * 8); m.buf = new THREE.InstancedInterleavedBuffer(m.data, 8); m.buf.setUsage(THREE.DynamicDrawUsage);
-    g.setAttribute('aPos', new THREE.InterleavedBufferAttribute(m.buf, 4, 0)); g.setAttribute('aTurn', new THREE.InterleavedBufferAttribute(m.buf, 4, 4));
-    const mat = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { map: { value: m.tex }, wTex: Fow.uniforms.fowTex, fowOn: Fow.uniforms.fowOn, fowMap: Fow.uniforms.fowMap, fowSize: Fow.uniforms.fowSize, ...v.light },
+  edge: { value: null },
+  // field: instances of the vegetation (thinned out and shrinking with distance), otherwise single buildings and things.
+  material(m, field = false) {
+    return new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, side: m.leaf ? THREE.DoubleSide : THREE.FrontSide, uniforms: { edge: this.edge, swap: WorldSprites.swap, map: { value: m.tex }, wTex: Fow.uniforms.fowTex, fowOn: Fow.uniforms.fowOn, fowMap: Fow.uniforms.fowMap, fowSize: Fow.uniforms.fowSize, ...game.view.light },
       vertexShader: `in vec4 aPos, aTurn; out vec2 vUv, vWorld; out vec3 vN; out float vShade, vDepth, vY;
+        ${field ? WorldSprites.LOD_GLSL : ''}
         void main() {
-          float c = cos(aTurn.x), s = sin(aTurn.x); mat2 R = mat2(c, -s, s, c);
-          vec3 p = position; p.y += p.x * aTurn.z + p.z * aTurn.w; p.xz = R * p.xz; vN = normal; vN.xz = R * vN.xz;
-          vec3 w = aPos.xyz + (p - vec3(0.0, 0.015, 0.0)) * aPos.w; vec4 mv = viewMatrix * vec4(w, 1.0);
-          vUv = uv; vWorld = aPos.xz; vShade = aTurn.y; vY = position.y; vDepth = -mv.z; gl_Position = projectionMatrix * mv;
+          ${field ? `// The land around: same numbers as the pictures (WorldSprites.field), turned by chance.
+          float yaw = aTurn.x, size = distance(cameraPosition, aPos.xyz) < swapAt(aTurn) ? lodSize(aPos, aTurn) : 0.0, tilt = 0.0, roll = 0.0; yaw = fract(sin(dot(aPos.xz, vec2(12.9898, 78.233))) * 43758.5453) * 6.2832; vShade = mod(aTurn.y, 4.0);`
+    : 'float yaw = aTurn.x, size = aPos.w, tilt = aTurn.z, roll = aTurn.w; vShade = aTurn.y;'}
+          float c = cos(yaw), s = sin(yaw); mat2 R = mat2(c, -s, s, c);
+          vec3 p = position; p.y += p.x * tilt + p.z * roll; p.xz = R * p.xz; vN = normal; vN.xz = R * vN.xz;
+          vec3 w = aPos.xyz + (p - vec3(0.0, 0.015, 0.0)) * size; vec4 mv = viewMatrix * vec4(w, 1.0);
+          vUv = uv; vWorld = aPos.xz; vY = position.y; vDepth = -mv.z; gl_Position = projectionMatrix * mv;
         }`,
       fragmentShader: `layout(location = 0) out vec4 pc_fragColor;
         #define gl_FragColor pc_fragColor
@@ -208,8 +218,11 @@ const WorldModels = {
         uniform vec3 sunDir, sunColor, skyColor, groundColor, fogColor;
         in vec2 vUv, vWorld; in vec3 vN; in float vShade, vDepth, vY;
         void main() {
-          vec3 n = normalize(vN), col = pow(texture(map, vUv).rgb, vec3(2.2)) * vShade;
-          col *= sunColor * max(dot(n, sunDir), 0.0) + mix(groundColor, skyColor, n.y * 0.5 + 0.5) * mix(0.7, 1.15, smoothstep(0.0, 0.25, vY));
+          vec4 t = texture(map, vUv); vec3 n = normalize(vN), col = pow(t.rgb, vec3(2.2)) * vShade;
+          ${m.leaf ? `// Leaves: small mip levels lose coverage, so alpha is raised with the level; light wraps around, the crown is darker inside (length of the normal).
+          vec2 dx = dFdx(vUv * 512.0), dy = dFdy(vUv * 512.0); float mip = max(0.0, 0.5 * log2(max(dot(dx, dx), dot(dy, dy)))); if (t.a * (1.0 + mip * 0.30) < 0.5) discard;
+          float in1 = clamp(length(vN), 0.0, 1.0); col *= (sunColor * (0.30 + 0.70 * max(dot(n, sunDir), 0.0)) + mix(groundColor, skyColor, n.y * 0.5 + 0.5) * 1.05) * in1 * in1 * 1.12;`
+    : 'col *= sunColor * max(dot(n, sunDir), 0.0) + mix(groundColor, skyColor, n.y * 0.5 + 0.5) * mix(0.7, 1.15, smoothstep(0.0, 0.25, vY));'}
           if (fowOn > 0.5) {
             float fw = texture(wTex, (vec2(vWorld.x * fowMap.x, (vWorld.y - fowMap.z) * fowMap.y) + 0.5) / fowSize).r;
             float fex = smoothstep(0.08, 0.30, fw), fvis = smoothstep(0.62, 0.9, fw);
@@ -220,6 +233,23 @@ const WorldModels = {
           gl_FragColor = vec4(mix(col, fogColor, 1.0 - exp(-fogDensity * fogDensity * vDepth * vDepth)), 1.0);
           #include <colorspace_fragment>
         }` });
+  },
+  // Vegetation near the camera: `list` holds eight numbers per instance as in WorldSprites.field.
+  field(m, list) {
+    const n = list.length / 8; if (!n && !m.near) return;
+    if (!m.near || m.near.cap < n) {
+      if (m.near) { m.near.mesh.removeFromParent(); m.near.geo.dispose(); }
+      const cap = Math.ceil(n * 1.5) + 64, geo = new THREE.InstancedBufferGeometry(), buf = new THREE.InstancedInterleavedBuffer(new Float32Array(cap * 8), 8); buf.setUsage(THREE.DynamicDrawUsage);
+      geo.index = m.idx; geo.setAttribute('position', m.pos); geo.setAttribute('normal', m.nor); geo.setAttribute('uv', m.uv); geo.setAttribute('aPos', new THREE.InterleavedBufferAttribute(buf, 4, 0)); geo.setAttribute('aTurn', new THREE.InterleavedBufferAttribute(buf, 4, 4));
+      m.fieldMat = m.fieldMat || this.material(m, true); const mesh = new THREE.Mesh(geo, m.fieldMat); mesh.frustumCulled = false; game.view.vegetation.group.add(mesh); m.near = { cap, geo, buf, mesh };
+    }
+    m.near.buf.array.set(list); m.near.buf.needsUpdate = true; m.near.geo.instanceCount = n; m.near.mesh.visible = n > 0;
+  },
+  mesh(m) {
+    const v = game.view, g = m.geo = new THREE.InstancedBufferGeometry(); g.index = m.idx; g.setAttribute('position', m.pos); g.setAttribute('normal', m.nor); g.setAttribute('uv', m.uv);
+    m.data = new Float32Array(1500 * 8); m.buf = new THREE.InstancedInterleavedBuffer(m.data, 8); m.buf.setUsage(THREE.DynamicDrawUsage);
+    g.setAttribute('aPos', new THREE.InterleavedBufferAttribute(m.buf, 4, 0)); g.setAttribute('aTurn', new THREE.InterleavedBufferAttribute(m.buf, 4, 4));
+    const mat = this.material(m);
     m.mesh = new THREE.Mesh(g, mat); m.mesh.frustumCulled = false; v.worldRoot.add(m.mesh);
   }
 };

@@ -1,0 +1,10 @@
+// Prüft die Bilder und Modelle der Landschaft: Jede Art aus OBJECT_RULES hat ein Bild, jedes Bild ein vorhandenes 3D-Modell mit wenig Dreiecken.
+// Aufruf: node tools/test/nature.js
+const fs = require('fs'), path = require('path'), REPO = path.join(__dirname, '..', '..'), read = f => fs.readFileSync(path.join(REPO, f), 'utf8');
+const get = (f, v) => { const window = {}; new Function('window', read(f))(window); return window[v]; }, cells = get('data/world_objects.js', 'HARMBRINGER_OBJECTS').cells, models = get('data/world_models.js', 'HARMBRINGER_MODELS');
+const src = read('src/world/objects.js'), pick = n => { const i = src.indexOf(`const ${n} = {`); return new Function(src.slice(i, src.indexOf('\n};', i) + 3) + `; return ${n};`)(); }, line = n => new Function(src.match(new RegExp(`const ${n} = .*;`))[0].replace(/;\s*\/\/.*$/, ';') + ` return ${n};`)();
+const RULES = pick('OBJECT_RULES'), HERDS = line('HERDS'), DEAD = line('DEAD_OBJECT'), bad = [], kinds = new Set([...Object.values(RULES).flatMap(o => Object.keys(o)), ...Object.values(DEAD), 'grabstein', 'totstamm']);
+for (const k of kinds) if (!cells.some(c => c.kind === k)) bad.push(`${k}: kein Bild`); else if (!HERDS[k] && cells.some(c => c.kind === k && !c.model)) bad.push(`${k}: kein 3D-Modell`);
+for (const c of cells) if (c.model) { const [, kind, v] = c.model.match(/^(.*)_(.)$/), l = models[kind] || [], i = l.findIndex(m => m[0] === v), j = cells.filter(x => x.kind === c.kind).indexOf(c); if (i < 0) bad.push(`${c.model}: fehlt in data/world_models.js`); else if (i !== j) bad.push(`${c.model}: andere Reihenfolge als in world_models.js`); }
+for (const k of [...kinds].flatMap(k => HERDS[k] ? [HERDS[k][0]] : [k])) for (const [v] of models[k] || []) { const t = +read(`data/models/${k}_${v}.js`).match(/"tris": (\d+)/)[1]; if (t > 1000) bad.push(`${k}_${v}: ${t} Dreiecke sind zu viele für die Landschaft`); }
+console.log(`${kinds.size} Arten, ${cells.length} Bilder, ${bad.length} Fehler`); for (const b of bad) console.log('  ', b); process.exitCode = bad.length ? 1 : 0;
