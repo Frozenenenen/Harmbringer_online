@@ -19,7 +19,7 @@ for (const [u, cfg] of Object.entries(RIG_UNITS)) {
     first = first || x.teile.join(); if (x.teile.join() !== first) note(`${u} Stufe ${i}: andere Teile als Stufe 0`);
     for (const [p, bone] of [['Bogen', 'Sehne'], ['Schnur1', 'Geschoss']]) if (x.teile.includes(p) && !x.teile.includes(bone)) note(`${u}: ${bone} fehlt`);
   });
-  const loose = ['Gurt', 'Riemen', 'Koecher', 'Tasche', 'Tascheninhalt'];      // chest or hip, by height
+  const loose = ['Gurt', 'Kragen', 'Riemen', 'Koecher', 'Tasche', 'Tascheninhalt'];      // chest or hip, by height
   for (const p of first.split(',')) if (!RIG_PARTS[p] && !RIG_PARTS[p.replace(/[RL]$/, '')] && !RIG_CLOTH[p] && !loose.includes(p) && !/^Pulver/.test(p)) note(`${u}: Teil ${p} unbekannt`);
 }
 console.log(Object.keys(RIG_UNITS).length, 'Figuren mit Gliedmaßen,', bad, 'Mängel'); process.exit(bad ? 1 : 0);

@@ -35,7 +35,7 @@ const Rig = {
     for (const s of 'RL') { add('leg' + s, 'hip', J['leg' + s]); add('knee' + s, 'leg' + s, J['knee' + s]); add('ankle' + s, 'knee' + s, J['ankle' + s]); add('shoulder' + s, 'chest', J['shoulder' + s]); add('elbow' + s, 'shoulder' + s, J['elbow' + s]); add('wrist' + s, 'elbow' + s, J['wrist' + s]); }
     const has = n => mesh.userData.teile.includes(n);
     if (has('Armbrust') || has('Buechse')) add('weapon', 'chest', J.handR);
-    if (has('Laterne') && J.laterne) add('lantern', 'wristR', J.laterne);
+    if (J.laterne) add('lantern', J.laterne.distanceTo(J.handL) < J.laterne.distanceTo(J.handR) ? 'wristL' : 'wristR', J.laterne);
     if (has('Umhang')) add('cape', 'chest', new THREE.Vector3(0, J.shoulderR.y, -0.1));
     if (has('Nebel')) { add('orb', 'wristL', new THREE.Box3().setFromPoints(this.partPoints(mesh, 'Nebel')).getCenter(new THREE.Vector3())); rig.bones.orb.add(this.glow(rig.u, 0.13)); }
     if (has('Schnur1')) { add('sling', 'wristR', J.handR); const p = this.partPoints(mesh, 'Geschoss'), c = new THREE.Box3().setFromPoints(p).getCenter(new THREE.Vector3()); add('bullet', 'sling', c); }
@@ -64,9 +64,10 @@ const Rig = {
     if (kind === 'string') { const S = rig.string; return two('string', 'wristL', Math.min(1, Math.max(0, v.y > S.mid ? (v.y - S.mid) / (S.top - S.mid) : (S.mid - v.y) / (S.mid - S.low)))); }
     if (kind === 'cape') return two('chest', 'cape', step(R.cape.y, R.cape.y - 0.4, v.y));
     if (kind.startsWith('hose')) return two('leg' + kind.slice(-1), 'hip', step(R.hip.y - 0.02, R.hip.y + 0.08, v.y));
-    if (kind.startsWith('sleeve')) {      // bends at the elbow
-      const s = kind.slice(-1), S = R['shoulder' + s], E = R['elbow' + s], W = R['wrist' + s], d = W.clone().sub(E).normalize().add(E.clone().sub(S).normalize()).normalize();
-      return two('shoulder' + s, 'elbow' + s, step(-0.04, 0.04, v.clone().sub(E).dot(d)));
+    if (kind.startsWith('sleeve') || kind.startsWith('stocking')) {      // bends at the elbow or knee
+      const s = kind.slice(-1), arm = kind[1] === 'l'; if (!arm && v.y > R.hip.y - 0.02) return two('leg' + s, 'hip', step(R.hip.y - 0.02, R.hip.y + 0.08, v.y));
+      const [A, B, C] = arm ? ['shoulder', 'elbow', 'wrist'] : ['leg', 'knee', 'ankle'], S = R[A + s], E = R[B + s], W = R[C + s], d = W.clone().sub(E).normalize().add(E.clone().sub(S).normalize()).normalize();
+      return two(A + s, B + s, step(-0.04, 0.04, v.clone().sub(E).dot(d)));
     }
     const up = step(R.hip.y + 0.08, R.hip.y + 0.26, v.y), leg = 0.72 * step(R.hip.y + 0.02, R.hip.y - 0.22, v.y), left = step(-0.07, 0.07, v.x);      // shirt or robe: chest, hip, legs
     return [['chest', up], ['hip', (1 - up) * (1 - leg)], ['legR', (1 - up) * leg * (1 - left)], ['legL', (1 - up) * leg * left]];

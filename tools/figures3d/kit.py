@@ -27,7 +27,7 @@ _mem = {}
 def canon(name, make):
     if name not in _mem:
         os.makedirs(CACHE, exist_ok=True); f = os.path.join(CACHE, name + '.npz')
-        if not os.path.exists(f): p, q, o, e = cast(make()); np.savez(f, p=p, q=q, o=o, e=e)
+        if not os.path.exists(f): p, q, o, e = cast(make()); t = f'{f}.{os.getpid()}.npz'; np.savez(t, p=p, q=q, o=o, e=e); os.replace(t, f)      # several builds may run at once
         z = np.load(f); _mem[name] = (z['p'], z['q'], z['o'], z['e'])
     return _mem[name]
 
@@ -81,7 +81,7 @@ def coarse(F, closed, keep, side, thick, pole=False):
     """Cloth for the far level: a loose net over the fine one; open cloth gets a back."""
     nu, nv = F.shape[:2]; wide = np.linalg.norm(np.diff(F, axis=0), axis=-1).sum(0).max(); high = np.linalg.norm(np.diff(F, axis=1), axis=-1).sum(1).max(); a = int(np.clip(round(wide / .085), 7 if closed else 4, 16)); b = int(np.clip(round(high / .085), 1, 12))
     if not closed and wide > high * 6: a = int(np.clip(round(wide / .10), 5, 16))
-    I = np.round(np.arange(a) * nu / a).astype(int) if closed else np.round(np.linspace(0, nu - 1, a + 1)).astype(int); K = np.round(np.linspace(0, nv - 1, b + 1)).astype(int); F = soften(F, 12, closed) + (normals(F, closed) * side * .012 if min(wide, high) > .1 else 0); G = F[I][:, K]; m = len(I)
+    I = np.round(np.arange(a) * nu / a).astype(int) if closed else np.round(np.linspace(0, nu - 1, a + 1)).astype(int); K = np.round(np.linspace(0, nv - 1, b + 1)).astype(int); F = soften(F, 24, closed) + (normals(F, closed) * side * .017 if min(wide, high) > .1 else 0); G = F[I][:, K]; m = len(I)
     if pole: G[:, 0] = F[:, 3].mean(0) + (F[:, 3].mean(0) - F[:, nv // 6].mean(0)) * .12
     P = G.reshape(-1, 3).astype(np.float32); T = []; back = []
     for i in range(a):

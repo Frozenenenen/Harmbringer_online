@@ -48,12 +48,20 @@ const RIG_UNITS = {
   knochentrommler: { attack: 'slash', cast: 'roll', drums: true },
   gruftwaechter: { attack: 'slash', arms: 0.4, stride: 0.85 }, todesritter: { attack: 'slash', arms: 0.5 }, totenpikenier: { attack: 'thrust', arms: 0.15 },
   knochenbuechser: { attack: 'gun', shoots: true, smoke: true, run: { 'weapon.x': 0.25 } },
-  knochenhexer: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.55 }, nekromant: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.55 }
+  knochenhexer: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.55 }, nekromant: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.55 },
+  bauer: { attack: 'thrust', arms: 0.4 }, stadtwache: { attack: 'thrust' }, spiessknecht: { attack: 'thrust' }, sachsenkrieger: { attack: 'slash', arms: 0.6 }, grabbruder: { attack: 'slash', stride: 0.6 },
+  armbrust: { attack: 'crossbow', shoots: true, run: { 'weapon.x': 0.25 } }, buechsenschuetze: { attack: 'gun', shoots: true, smoke: true, run: { 'weapon.x': 0.25 } },
+  moench: { attack: 'castL', cast: 'castL', shoots: true, spell: true, stride: 0.55 }, priester: { attack: 'castL', cast: 'castL', shoots: true, spell: true, stride: 0.55 },
+  kleriker: { attack: 'castL', cast: 'castL', shoots: true, spell: true, stride: 0.55 }, heideschwester: { attack: 'castL', cast: 'castL', shoots: true, spell: true, stride: 0.55 },
+  hexe: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.55 }
 };
+// The same movement with the other hand.
+RIG_CLIPS.castL = { hit: RIG_CLIPS.cast.hit, keys: RIG_CLIPS.cast.keys.map(([t, o]) => [t, Object.fromEntries(Object.entries(o).filter(([c]) => !c.startsWith('orb')).map(([c, v]) => [c.replace(/(R|L)\./, m => m === 'R.' ? 'L.' : 'R.'), /\.(y|z)$/.test(c) ? -v : v]))]) };
 // Part of the figure -> bone (R/L at the end = side). Everything else: chest or hip by its height.
 const RIG_PARTS = { Becken: 'hip', Rippen: 'chest', Kopf: 'head', Helm: 'head', Kappe: 'head', Oberarm: 'shoulder', Unterarm: 'elbow', Hand: 'wrist', Oberschenkel: 'leg', Schienbein: 'knee', Fuss: 'ankle',
   Schwert: 'wristR', Schild: 'wristL', Bogen: 'wristL', Pfeil: 'arrow', Armbrust: 'weapon', Schnur1: 'sling', Schnur2: 'sling', Geschoss: 'bullet', Schnurende: 'wristR', Vorrat: 'wristL', Trommel: 'chest', Schlegel: 'wrist',
-  Oberarmplatte: 'shoulder', Schulter: 'shoulder', Unterarmplatte: 'elbow', Unteraermel: 'elbow', Ellenbogen: 'elbow', Beinplatte: 'leg', Kniekappe: 'knee', Schienbeinplatte: 'knee', Schuh: 'ankle', Brustpanzer: 'chest', Kragen: 'chest', Schurz: 'hip', Strick: 'hip',
+  Oberarmplatte: 'shoulder', Schulter: 'shoulder', Unterarmplatte: 'elbow', Unteraermel: 'elbow', Ellenbogen: 'elbow', Beinplatte: 'leg', Kniekappe: 'knee', Schienbeinplatte: 'knee', Schuh: 'ankle', Brustpanzer: 'chest', Kragen: 'chest', Strick: 'hip', Scheide: 'hip', Pavese: 'chest', Anhaenger: 'chest', Tuch: 'chest', Fibel: 'chest', Haar: 'head', Bart: 'head', Barett: 'head', Hut: 'head', Krone: 'head', Wickel: 'knee',
+  Gabel: 'wristR', Hellebarde: 'wristR', Kreuz: 'wristR', Flasche: 'wristR', Spaten: 'wristR', Sax: 'wristR', Sichel: 'wristR', Speer: 'wristR', Axt: 'wristR', Buch: 'wristL', Kraeuter: 'wristL', StabL: 'wristL', Korb: 'wristL', Rauchfass: 'lantern',
   Hammer: 'wristR', Pike: 'wristR', Stab: 'wristR', Knochenstab: 'wristR', Sargdeckel: 'wristL', Buechse: 'weapon', Nebel: 'orb', Kette: 'lantern', Laterne: 'lantern' };
 // Cloth that bends with several bones (Rig.cloth).
-const RIG_CLOTH = { Gugel: 'hood', Haube: 'hood', Sehne: 'string', Kittel: 'shirt', Kettenhemd: 'shirt', Robe: 'shirt', AermelR: 'sleeveR', AermelL: 'sleeveL', HoseR: 'hoseR', HoseL: 'hoseL', Umhang: 'cape' };
+const RIG_CLOTH = { Gugel: 'hood', Haube: 'hood', Sehne: 'string', Kittel: 'shirt', Kettenhemd: 'shirt', Robe: 'shirt', AermelR: 'sleeveR', AermelL: 'sleeveL', Schurz: 'shirt', Kasel: 'shirt', Rumpf: 'shirt', Schleier: 'hood', BeinlingR: 'stockingR', BeinlingL: 'stockingL', HoseR: 'hoseR', HoseL: 'hoseL', Umhang: 'cape' };

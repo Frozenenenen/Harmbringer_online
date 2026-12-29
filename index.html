@@ -624,7 +624,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 290, "date": "2026-12-29", "changes": [{"date": "29.12. 21:04", "text": "Sechs neue Figuren mit Bewegung, Köpfe und Kleidung ohne Durchstechen, feinste Stufe nicht mehr auf Pages"}, {"date": "29.12. 19:45", "text": "Bewegliche Arme und Beine für fünf Skelette: Laufen, Schlagen, Schießen, Schleudern, Trommeln"}, {"date": "29.12. 19:32", "text": "Figuren größer, Skelette mit dickeren Knochen"}, {"date": "29.12. 19:17", "text": "Fünf Skelette neu aus Blender mit drei Detailstufen, Figuren-Baukasten"}, {"date": "29.12. 18:15", "text": "Lich: Versionsnummer in der Notiz berichtigt"}, {"date": "29.12. 18:15", "text": "Neuer Lich aus Blender als Zinnfigur mit drei Detailstufen"}, {"date": "29.12. 17:12", "text": "Versuch: detaillierter Lich aus Blender (Skripte, noch nicht im Spiel)"}, {"date": "28.12. 18:23", "text": "Kommando-Preise von 11 Einheiten neu abgestimmt"}, {"date": "28.12. 17:58", "text": "Aktionsleiste im Kampf: Icons für Angriff, Bewegung und alle Fähigkeiten, Verbrauchtes durchgestrichen, zweiter Zug in Folge sichtbar"}, {"date": "28.12. 17:53", "text": "Kommando überall mal 5 (Limit, Kosten, Gebäude, Forschung), Wirkung unverändert"}, {"date": "28.12. 17:40", "text": "Fleischriese kostet 6 Kommando; Armee-Vergleich mit 45 Zusammenstellungen"}, {"date": "28.12. 15:58", "text": "Fleischriese Bewegung 3, Hünenkönig Initiative und Bewegung 5, Rekrutieren zeigt Lautstärke und Geruch mit Windkunde"}]};
+const BUILD = {"version": 291, "date": "2026-12-29", "changes": [{"date": "29.12. 21:39", "text": "Zwölf Lebende neu mit Gesichtern und Bewegung"}, {"date": "29.12. 21:06", "text": "Sechs neue Figuren mit Bewegung, Köpfe und Kleidung ohne Durchstechen, feinste Stufe nicht mehr auf Pages"}, {"date": "29.12. 19:45", "text": "Bewegliche Arme und Beine für fünf Skelette: Laufen, Schlagen, Schießen, Schleudern, Trommeln"}, {"date": "29.12. 19:32", "text": "Figuren größer, Skelette mit dickeren Knochen"}, {"date": "29.12. 19:17", "text": "Fünf Skelette neu aus Blender mit drei Detailstufen, Figuren-Baukasten"}, {"date": "29.12. 18:15", "text": "Lich: Versionsnummer in der Notiz berichtigt"}, {"date": "29.12. 18:15", "text": "Neuer Lich aus Blender als Zinnfigur mit drei Detailstufen"}, {"date": "29.12. 17:12", "text": "Versuch: detaillierter Lich aus Blender (Skripte, noch nicht im Spiel)"}, {"date": "28.12. 18:23", "text": "Kommando-Preise von 11 Einheiten neu abgestimmt"}, {"date": "28.12. 17:58", "text": "Aktionsleiste im Kampf: Icons für Angriff, Bewegung und alle Fähigkeiten, Verbrauchtes durchgestrichen, zweiter Zug in Folge sichtbar"}, {"date": "28.12. 17:53", "text": "Kommando überall mal 5 (Limit, Kosten, Gebäude, Forschung), Wirkung unverändert"}, {"date": "28.12. 17:40", "text": "Fleischriese kostet 6 Kommando; Armee-Vergleich mit 45 Zusammenstellungen"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -5214,15 +5214,23 @@ const RIG_UNITS = {
   knochentrommler: { attack: 'slash', cast: 'roll', drums: true },
   gruftwaechter: { attack: 'slash', arms: 0.4, stride: 0.85 }, todesritter: { attack: 'slash', arms: 0.5 }, totenpikenier: { attack: 'thrust', arms: 0.15 },
   knochenbuechser: { attack: 'gun', shoots: true, smoke: true, run: { 'weapon.x': 0.25 } },
-  knochenhexer: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.55 }, nekromant: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.55 }
+  knochenhexer: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.55 }, nekromant: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.55 },
+  bauer: { attack: 'thrust', arms: 0.4 }, stadtwache: { attack: 'thrust' }, spiessknecht: { attack: 'thrust' }, sachsenkrieger: { attack: 'slash', arms: 0.6 }, grabbruder: { attack: 'slash', stride: 0.6 },
+  armbrust: { attack: 'crossbow', shoots: true, run: { 'weapon.x': 0.25 } }, buechsenschuetze: { attack: 'gun', shoots: true, smoke: true, run: { 'weapon.x': 0.25 } },
+  moench: { attack: 'castL', cast: 'castL', shoots: true, spell: true, stride: 0.55 }, priester: { attack: 'castL', cast: 'castL', shoots: true, spell: true, stride: 0.55 },
+  kleriker: { attack: 'castL', cast: 'castL', shoots: true, spell: true, stride: 0.55 }, heideschwester: { attack: 'castL', cast: 'castL', shoots: true, spell: true, stride: 0.55 },
+  hexe: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.55 }
 };
+// The same movement with the other hand.
+RIG_CLIPS.castL = { hit: RIG_CLIPS.cast.hit, keys: RIG_CLIPS.cast.keys.map(([t, o]) => [t, Object.fromEntries(Object.entries(o).filter(([c]) => !c.startsWith('orb')).map(([c, v]) => [c.replace(/(R|L)\./, m => m === 'R.' ? 'L.' : 'R.'), /\.(y|z)$/.test(c) ? -v : v]))]) };
 // Part of the figure -> bone (R/L at the end = side). Everything else: chest or hip by its height.
 const RIG_PARTS = { Becken: 'hip', Rippen: 'chest', Kopf: 'head', Helm: 'head', Kappe: 'head', Oberarm: 'shoulder', Unterarm: 'elbow', Hand: 'wrist', Oberschenkel: 'leg', Schienbein: 'knee', Fuss: 'ankle',
   Schwert: 'wristR', Schild: 'wristL', Bogen: 'wristL', Pfeil: 'arrow', Armbrust: 'weapon', Schnur1: 'sling', Schnur2: 'sling', Geschoss: 'bullet', Schnurende: 'wristR', Vorrat: 'wristL', Trommel: 'chest', Schlegel: 'wrist',
-  Oberarmplatte: 'shoulder', Schulter: 'shoulder', Unterarmplatte: 'elbow', Unteraermel: 'elbow', Ellenbogen: 'elbow', Beinplatte: 'leg', Kniekappe: 'knee', Schienbeinplatte: 'knee', Schuh: 'ankle', Brustpanzer: 'chest', Kragen: 'chest', Schurz: 'hip', Strick: 'hip',
+  Oberarmplatte: 'shoulder', Schulter: 'shoulder', Unterarmplatte: 'elbow', Unteraermel: 'elbow', Ellenbogen: 'elbow', Beinplatte: 'leg', Kniekappe: 'knee', Schienbeinplatte: 'knee', Schuh: 'ankle', Brustpanzer: 'chest', Kragen: 'chest', Strick: 'hip', Scheide: 'hip', Pavese: 'chest', Anhaenger: 'chest', Tuch: 'chest', Fibel: 'chest', Haar: 'head', Bart: 'head', Barett: 'head', Hut: 'head', Krone: 'head', Wickel: 'knee',
+  Gabel: 'wristR', Hellebarde: 'wristR', Kreuz: 'wristR', Flasche: 'wristR', Spaten: 'wristR', Sax: 'wristR', Sichel: 'wristR', Speer: 'wristR', Axt: 'wristR', Buch: 'wristL', Kraeuter: 'wristL', StabL: 'wristL', Korb: 'wristL', Rauchfass: 'lantern',
   Hammer: 'wristR', Pike: 'wristR', Stab: 'wristR', Knochenstab: 'wristR', Sargdeckel: 'wristL', Buechse: 'weapon', Nebel: 'orb', Kette: 'lantern', Laterne: 'lantern' };
 // Cloth that bends with several bones (Rig.cloth).
-const RIG_CLOTH = { Gugel: 'hood', Haube: 'hood', Sehne: 'string', Kittel: 'shirt', Kettenhemd: 'shirt', Robe: 'shirt', AermelR: 'sleeveR', AermelL: 'sleeveL', HoseR: 'hoseR', HoseL: 'hoseL', Umhang: 'cape' };
+const RIG_CLOTH = { Gugel: 'hood', Haube: 'hood', Sehne: 'string', Kittel: 'shirt', Kettenhemd: 'shirt', Robe: 'shirt', AermelR: 'sleeveR', AermelL: 'sleeveL', Schurz: 'shirt', Kasel: 'shirt', Rumpf: 'shirt', Schleier: 'hood', BeinlingR: 'stockingR', BeinlingL: 'stockingL', HoseR: 'hoseR', HoseL: 'hoseL', Umhang: 'cape' };
 // ##### src/battle/rig.js #####
 // =============================================================================
 // Limbs of the detailed figures (tools/figures3d): every point knows its part (_teil), the figure knows its joints
@@ -5261,7 +5269,7 @@ const Rig = {
     for (const s of 'RL') { add('leg' + s, 'hip', J['leg' + s]); add('knee' + s, 'leg' + s, J['knee' + s]); add('ankle' + s, 'knee' + s, J['ankle' + s]); add('shoulder' + s, 'chest', J['shoulder' + s]); add('elbow' + s, 'shoulder' + s, J['elbow' + s]); add('wrist' + s, 'elbow' + s, J['wrist' + s]); }
     const has = n => mesh.userData.teile.includes(n);
     if (has('Armbrust') || has('Buechse')) add('weapon', 'chest', J.handR);
-    if (has('Laterne') && J.laterne) add('lantern', 'wristR', J.laterne);
+    if (J.laterne) add('lantern', J.laterne.distanceTo(J.handL) < J.laterne.distanceTo(J.handR) ? 'wristL' : 'wristR', J.laterne);
     if (has('Umhang')) add('cape', 'chest', new THREE.Vector3(0, J.shoulderR.y, -0.1));
     if (has('Nebel')) { add('orb', 'wristL', new THREE.Box3().setFromPoints(this.partPoints(mesh, 'Nebel')).getCenter(new THREE.Vector3())); rig.bones.orb.add(this.glow(rig.u, 0.13)); }
     if (has('Schnur1')) { add('sling', 'wristR', J.handR); const p = this.partPoints(mesh, 'Geschoss'), c = new THREE.Box3().setFromPoints(p).getCenter(new THREE.Vector3()); add('bullet', 'sling', c); }
@@ -5290,9 +5298,10 @@ const Rig = {
     if (kind === 'string') { const S = rig.string; return two('string', 'wristL', Math.min(1, Math.max(0, v.y > S.mid ? (v.y - S.mid) / (S.top - S.mid) : (S.mid - v.y) / (S.mid - S.low)))); }
     if (kind === 'cape') return two('chest', 'cape', step(R.cape.y, R.cape.y - 0.4, v.y));
     if (kind.startsWith('hose')) return two('leg' + kind.slice(-1), 'hip', step(R.hip.y - 0.02, R.hip.y + 0.08, v.y));
-    if (kind.startsWith('sleeve')) {      // bends at the elbow
-      const s = kind.slice(-1), S = R['shoulder' + s], E = R['elbow' + s], W = R['wrist' + s], d = W.clone().sub(E).normalize().add(E.clone().sub(S).normalize()).normalize();
-      return two('shoulder' + s, 'elbow' + s, step(-0.04, 0.04, v.clone().sub(E).dot(d)));
+    if (kind.startsWith('sleeve') || kind.startsWith('stocking')) {      // bends at the elbow or knee
+      const s = kind.slice(-1), arm = kind[1] === 'l'; if (!arm && v.y > R.hip.y - 0.02) return two('leg' + s, 'hip', step(R.hip.y - 0.02, R.hip.y + 0.08, v.y));
+      const [A, B, C] = arm ? ['shoulder', 'elbow', 'wrist'] : ['leg', 'knee', 'ankle'], S = R[A + s], E = R[B + s], W = R[C + s], d = W.clone().sub(E).normalize().add(E.clone().sub(S).normalize()).normalize();
+      return two(A + s, B + s, step(-0.04, 0.04, v.clone().sub(E).dot(d)));
     }
     const up = step(R.hip.y + 0.08, R.hip.y + 0.26, v.y), leg = 0.72 * step(R.hip.y + 0.02, R.hip.y - 0.22, v.y), left = step(-0.07, 0.07, v.x);      // shirt or robe: chest, hip, legs
     return [['chest', up], ['hip', (1 - up) * (1 - leg)], ['legR', (1 - up) * leg * (1 - left)], ['legL', (1 - up) * leg * left]];
