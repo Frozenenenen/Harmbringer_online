@@ -170,9 +170,9 @@ const BattleView = {
     const tpl = FigureStyle.template(u.type);
     let body = FigureStyle.cardBody(u);
     if (body) { /* cardboard */ } else if (tpl) {
-      // Figure: a human is 2.8 units tall; the model already carries its size, so `size` only adds a little.
+      // Figure: a human is 2.8 * 1.2 units tall; the model already carries its size, so `size` only adds a little.
       body = tpl.clone(true);
-      body.scale.setScalar(2.8 * (1 + 0.1 * (def.size - 1)) * (FIGURE_SCALE[u.type] || 1));
+      body.scale.setScalar(2.8 * figureSize(tpl.userData.height) * (1 + 0.1 * (def.size - 1)) * (FIGURE_SCALE[u.type] || 1));
       FigureStyle.tint(u, body);
       if (def.spectral) body.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.7; } });
     } else {

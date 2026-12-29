@@ -15,19 +15,19 @@ def ribs():
     for i in range(10):
         z = .160 - i * .0375; w = .108 + .052 * np.sin(min(1, i / 5) * np.pi / 2) - .013 * max(0, i - 6); de = .086 + .026 * np.sin(min(1, i / 5) * np.pi / 2); end = .5 * np.pi - (.10 if i < 6 else .16 + (i - 5) * .20)
         for x in S2:
-            P = [V(x * np.cos(t) * w, -np.sin(t) * de + .010, z - .036 * (t + .5 * np.pi) / np.pi * (1.1 if i < 6 else .6) - .014 * np.cos(t)) for t in np.linspace(-.5 * np.pi, end, 15)]; s.chain(P, np.interp(np.arange(15), [0, 7, 14], [.0110, .0138, .0120 if i < 6 else .007]), .004)
+            P = [V(x * np.cos(t) * w, -np.sin(t) * de + .010, z - .036 * (t + .5 * np.pi) / np.pi * (1.1 if i < 6 else .6) - .014 * np.cos(t)) for t in np.linspace(-.5 * np.pi, end, 15)]; s.chain(P, np.interp(np.arange(15), [0, 7, 14], [.0128, .0158, .0138 if i < 6 else .0085]), .004)
     s.chain([V(0, -.106, .135), V(0, -.112, .09), V(0, -.112, .03), V(0, -.110, -.02)], [.020, .0145, .0175, .012], .008); s.ell((0, -.108, -.045), (.009, .006, .018), .006)
     for x in S2:
-        s.chain([V(x * .022, -.100, .160), V(x * .085, -.100, .183), V(x * .15, -.055, .192), V(x * .215, -.012, .198)], [.0155, .0115, .012, .016], .006); s.ell((x * .205, .012, .185), (.026, .026, .024), .010)
+        s.chain([V(x * .022, -.100, .160), V(x * .085, -.100, .183), V(x * .15, -.055, .192), V(x * .215, -.012, .198)], [.018, .0138, .0142, .0185], .006); s.ell((x * .205, .012, .185), (.026, .026, .024), .010)
         s.ell((x * .115, .112, .06), (.062, .010, .085), .012, False, rot(0, x * -14, x * 14)); s.chain([V(x * .06, .128, .115), V(x * .13, .118, .165), V(x * .200, .045, .195)], [.0085, .010, .012], .008)
-    for i in range(20): z = -.323 + i * .0365; y = .088 - .085 * smooth(.10, .36, z) + (.030 * smooth(-.05, -.25, z) * -1); s.ell((0, y, z), (.034, .030, .0155), .003); s.cap((0, y + .022, z), (0, y + .054, z - .012), .0095, .0055, .004); [s.cap((0, y, z), (x * .052, y + .008, z - .003), .0095, .0055, .004) for x in S2]
+    for i in range(20): z = -.323 + i * .0365; y = .088 - .085 * smooth(.10, .36, z) + (.030 * smooth(-.05, -.25, z) * -1); s.ell((0, y, z), (.039, .034, .0160), .003); s.cap((0, y + .022, z), (0, y + .054, z - .012), .0095, .0055, .004); [s.cap((0, y, z), (x * .052, y + .008, z - .003), .0095, .0055, .004) for x in S2]
     s.chain([V(0, .088 - .085 * smooth(.10, .36, z) - .030 * smooth(-.05, -.25, z), z) for z in np.linspace(-.325, .38, 24)], .0185, .003); s.rough((90, .0014, 6), (300, .0005, 8), band=.012); return s
 def ribs_far():
     """Few triangles: ribs, breastbone, collarbones, shoulder blades and spine as simple tubes."""
     L = []
     for i in range(10):
         z = .160 - i * .0375; w = .108 + .052 * np.sin(min(1, i / 5) * np.pi / 2) - .013 * max(0, i - 6); de = .086 + .026 * np.sin(min(1, i / 5) * np.pi / 2); end = .5 * np.pi - (.05 if i < 6 else .16 + (i - 5) * .20)
-        for x in S2: L.append(([V(x * np.cos(t) * w, -np.sin(t) * de + .010, z - .036 * (t + .5 * np.pi) / np.pi - .014 * np.cos(t)) for t in np.linspace(-.5 * np.pi, end, 5)], .0135, 3))
+        for x in S2: L.append(([V(x * np.cos(t) * w, -np.sin(t) * de + .010, z - .036 * (t + .5 * np.pi) / np.pi - .014 * np.cos(t)) for t in np.linspace(-.5 * np.pi, end, 5)], .0155, 3))
     for x in S2: L += [([V(x * .022, -.100, .160), V(x * .15, -.055, .192), V(x * .215, -.012, .198)], .0145, 3), ([V(x * .06, .128, .125), V(x * .115, .118, -.03)], [.045, .018], 3), ([V(x * .06, .128, .115), V(x * .200, .045, .195)], .013, 3)]
     L += [([V(0, -.106, .15), V(0, -.112, -.04)], .018, 3), ([V(0, .088 - .085 * smooth(.10, .36, z) - .030 * smooth(-.05, -.25, z), z) for z in np.linspace(-.335, .38, 6)], .030, 4)]; return tubes(L)
 def pelvis():
@@ -50,16 +50,16 @@ def foot():
     """Bony foot, ankle at (0, 0, .07), toes towards -y."""
     s = Clay((-.07, -.20, -.01), (.07, .07, .11), .0018); s.ell((0, .030, .026), (.022, .030, .025), .008); s.ell((0, -.002, .052), (.024, .028, .022), .008); [s.ell((x, y, .040), (.014, .015, .013), .004) for x, y in ((-.016, -.032), (.006, -.034), (.022, -.026), (-.008, -.052), (.014, -.050))]
     for i in range(5):
-        x = (i - 2) * .0165; l = (1.05, 1.08, 1.0, .92, .8)[i]; a = V(x * .75, -.052, .036); b = V(x * 1.22, -.052 - .052 * l, .018); c = V(x * 1.38, -.052 - .080 * l, .017); d = V(x * 1.42, -.052 - .104 * l, .009); r = (.0105, .0080, .0076, .0072, .0068)[i]; s.bone(a, b, r, bk=r * .5, knob=1.3); s.bone(b, c, r * .95, bk=r * .5, knob=1.25); s.cap(c, d, r, r * .55, r * .4)
+        x = (i - 2) * .0165; l = (1.05, 1.08, 1.0, .92, .8)[i]; a = V(x * .75, -.052, .036); b = V(x * 1.22, -.052 - .052 * l, .018); c = V(x * 1.38, -.052 - .080 * l, .017); d = V(x * 1.42, -.052 - .104 * l, .009); r = (.0122, .0094, .0089, .0084, .0079)[i]; s.bone(a, b, r, bk=r * .5, knob=1.3); s.bone(b, c, r * .95, bk=r * .5, knob=1.25); s.cap(c, d, r, r * .55, r * .4)
     s.rough((200, .0008, 3), band=.006); return s
-def grip(rs=.017, r=.0104, h=.0013):
+def grip(rs=.017, r=.0116, h=.0013):
     """Bony right hand closed around the z axis (radius rs); wrist at (.082, 0, 0)."""
     k = Clay((-.07, -.08, -.08), (.12, .08, .09), h); W = V(.082, 0, 0); at = lambda a, z, q: V(np.cos(a) * q, np.sin(a) * q, z); k.ell(W, (.018, .020, .017), .008); [k.ell(W + V(*o), (.0105,) * 3, .003) for o in ((-.012, -.010, .011), (-.010, -.012, -.010), (-.010, .008, .012), (-.012, .008, -.010))]
     for i in range(4):
         z = .036 - i * .0240; kn = at(-.75, z, rs + .028); k.bone(W + V(-.008, -.004, z * .5), kn, r * .9, bk=r * .5, knob=1.28); q = (.0125, .0115, .0115); curl(k, kn, [at(-.75 - s, z - .003 * n, rs + q[n]) for n, s in enumerate((1.05, 2.0, 2.9))], r * (1 if i < 3 else .88))
     t = at(.75, .026, rs + .020); k.bone(W + V(-.008, .006, .012), t, r, bk=r * .5, knob=1.28); curl(k, t, [at(1.65, .040, rs + .0125), at(2.5, .042, rs + .010)], r * 1.08); k.rough((220, .0007, 2), band=.005); return k
 
-LIMB = dict(femur=(.385, .0265), tibia=(.375, .0220), humerus=(.265, .0215), fore=(.235, .0152))
+LIMB = dict(femur=(.385, .0315), tibia=(.375, .0262), humerus=(.265, .0256), fore=(.235, .0182))      # a little stouter than real bones, seen from above in the game (Kevin, 29.12.2026)
 def bone(f, name, a, b, kind, face=(0, -1, 0), flip=1, tris=1.):
     """Places a long bone from a to b; its front looks towards face."""
     L0, r = LIMB[kind]; a, b = np.asarray(a, float), np.asarray(b, float); z = a - b; L = np.linalg.norm(z); z /= L; y = -np.asarray(face, float); x = np.cross(y, z); R = frame(z, x) @ np.diag([flip, 1, 1]).astype(np.float32); p, q, o, e = canon('bone_' + kind, lambda: long_bone(L0, r, kind)); p = p.copy(); mid = np.clip(-p[:, 2] / L0, 0, 1); p[:, 2] -= (L - L0) * smooth(.12, .88, mid); f.put(name, (p, q, o, e), 'bone', R, t=a, tris=tris)

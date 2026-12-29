@@ -3,6 +3,8 @@
 const surfaceY = t => Math.max(t.y, HEX.waterLevel + 0.02);
 // Figures (tools/build_units.py) are built at real proportions: a human is FIGURE_HUMAN units tall.
 const FIGURE_HUMAN = 1.8;
+// All figures of both styles are a little larger (Kevin, 29.12.2026); giants already cover their neighbours and grow less. h: height, a human is 1.
+const figureSize = h => 1.2 - 0.15 * Math.min(1, Math.max(0, (h - 1.3) / 0.9));
 const FIGURE_SCALE = {};                       // per-unit correction if ever needed
 // Unit figures (slimmed Godot models). Each lives in data/figures/<type>.js as base64 GLB and is
 // loaded on demand with a <script> tag, which also works under file:// (fetch would not).
@@ -103,7 +105,7 @@ const FigureStyle = {
   // walks away from the camera and is mirrored by its direction. The outline has the color of its side.
   cardBody(u) {
     const c = this.get() === 'card' && this.cards[u.type]; if (!c) return null;
-    const h = 3.3 * c.height * (1 + 0.1 * (u.def.size - 1)), body = new THREE.Group(), pivot = new THREE.Group();
+    const h = 3.3 * figureSize(c.height) * c.height * (1 + 0.1 * (u.def.size - 1)), body = new THREE.Group(), pivot = new THREE.Group();
     pivot.rotation.order = 'YXZ'; pivot.rotation.x = -0.3;
     const mat = (t, color, extra) => new THREE.MeshLambertMaterial({ map: t, color, alphaTest: 0.5, side: THREE.DoubleSide, transparent: !!u.def.spectral, opacity: u.def.spectral ? 0.75 : 1, ...extra });
     const sheets = ['front', 'back'].map(k => {
