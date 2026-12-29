@@ -1,4 +1,4 @@
-# Lich aus Blender (29.12.2026, seit Version 284 als Zinnfigur im Spiel)
+# Lich aus Blender (29.12.2026, seit Version 285 als Zinnfigur im Spiel)
 
 Auftrag Kevin: „Kannst du mal Blender-Figuren mit besonders vielen Details versuchen? Ich will schon nahe an die Zinn-Figuren ran vom Detail.“ Dann: „LODs bräuchte er dann wohl noch. 40k ist zu viel für 30m darüber schweben“.
 
@@ -9,4 +9,4 @@ Alles läuft in einem Hintergrund-Blender 5.3 (`blender --background --factory-s
 3. `bake.py`: drei Stufen `lich_lod0..2.glb` (42.000 / 6.900 / 2.000 Dreiecke), je eine Textur mit Farbe und Normalen, rund 25 Minuten. Nur einzelne Stufen backen: Umgebungsvariable `STUFEN=12`.
 4. Fürs Spiel: `python tools/build_lod_figure.py lich 1.2 1.7 1.75 lich_lod0.glb lich_lod1.glb:20 lich_lod2.glb:80` (Zahl hinter dem Doppelpunkt = Kameraabstand, ab dem die Stufe gilt). Prüfung `tools/test/lod.js`.
 
-Die alte TRELLIS-Figur steht im Git-Verlauf (`data/pewter/lich.js` bis Version 283).
+Die alte TRELLIS-Figur steht im Git-Verlauf (`data/pewter/lich.js` bis Version 284).

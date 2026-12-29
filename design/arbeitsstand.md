@@ -6,7 +6,7 @@ Stand: 27.12.2026 · letzte veröffentlichte Version: 285 (neue Welt, erste Fass
 
 ## Lich aus Blender (29.12.2026)
 
-Skulptur per Code plus Stoffsimulation in Kevins Blender, drei Detailstufen, seit Version 284 die Zinnfigur des Lichs. Anleitung `prototypes/lich_blender/README.md`. **Offen:** Rückmeldung von Kevin; ob weitere Einheiten so gebaut werden (Skelette zuerst, Schädel, Hände und Rippen sind wiederverwendbar).
+Skulptur per Code plus Stoffsimulation in Kevins Blender, drei Detailstufen, seit Version 285 die Zinnfigur des Lichs. Anleitung `prototypes/lich_blender/README.md`. **Offen:** Rückmeldung von Kevin; ob weitere Einheiten so gebaut werden (Skelette zuerst, Schädel, Hände und Rippen sind wiederverwendbar).
 
 ## Kommando ×5, Einheitenpreise, Aktionsleiste (28.12.2026)
 
