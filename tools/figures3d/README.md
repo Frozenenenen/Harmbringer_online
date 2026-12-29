@@ -1,4 +1,13 @@
-# Lich aus Blender (29.12.2026, seit Version 285 als Zinnfigur im Spiel)
+# Spielfiguren aus Blender
+
+Baukasten für alle Zinnfiguren (Kevin, 29.12.2026). Vorn ist −y, oben z, Meter, ein Mensch ist 1,8 groß.
+
+- `kit.py` Farben, Teile, Stoffe, einfache Ersatzformen für die Ferne (`tubes`) · `body.py` Skelett mit Haltung (`skeleton`) · `gear.py` Waffen, Helme, Hauben, Riemen · `units_*.py` die Einheiten · `build.py` Bau.
+- Bau im Hintergrund: Umgebungsvariable `FIGUREN="skelett bogner"`, dann `blender --background --factory-startup --python build.py`. Ergebnis `out/<einheit>.js` (nach `data/pewter/` kopieren) und zwei Prüfbilder, rund eine Minute je Figur. Nach Änderungen an Knochenformen `cache/` löschen.
+- Stufen: rund 20.000 / 6.500 / 2.500 Dreiecke ab Kameraabstand 0 / 20 / 80. Dünnes und Löchriges (Rippen, Bogen) zerfällt beim Vereinfachen, dafür gibt es `far`.
+- Für spätere Bewegungen: Punktwert `_TEIL` (Nummer des Teils), dazu `extras.teile` (Namen) und `extras.gelenke` (Orte der Gelenke, y oben).
+
+# Der Lich (29.12.2026, seit Version 285 als Zinnfigur im Spiel)
 
 Auftrag Kevin: „Kannst du mal Blender-Figuren mit besonders vielen Details versuchen? Ich will schon nahe an die Zinn-Figuren ran vom Detail.“ Dann: „LODs bräuchte er dann wohl noch. 40k ist zu viel für 30m darüber schweben“.
 

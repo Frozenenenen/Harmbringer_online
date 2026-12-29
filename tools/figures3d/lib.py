@@ -21,7 +21,7 @@ def rot(ax, ay=0, az=0):
 class Clay:
     """A block of clay: add and carve shapes, then mesh() it."""
     def __init__(s, lo, hi, h):
-        s.h = h; s.lo = V(*lo); s.n = (np.ceil((V(*hi) - s.lo) / h).astype(int) + 1); s.D = np.full(s.n, .5, np.float32); s.X = [(s.lo[i] + np.arange(s.n[i]) * h).astype(np.float32) for i in range(3)]
+        s.h = h; s.lo = V(*lo); s.n = (np.ceil((V(*hi) - s.lo) / h).astype(int) + 1); s.D = np.full(s.n, max(.5, 60 * h), np.float32); s.X = [(s.lo[i] + np.arange(s.n[i]) * h).astype(np.float32) for i in range(3)]
     def _do(s, a, b, fn, k, cut):
         m = k * 1.5 + 4 * s.h; i0 = np.clip(((a - m - s.lo) / s.h).astype(int), 0, s.n - 1); i1 = np.clip(((b + m - s.lo) / s.h).astype(int) + 2, 1, s.n)
         if (i1 <= i0).any(): return

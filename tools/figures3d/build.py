@@ -1,0 +1,103 @@
+"""Builds figures for the game: blender --background --factory-startup --python build.py ; units in the variable FIGUREN ("skelett bogner").
+Sculpture -> three levels (LEVELS triangles) -> colour and normals baked in one go with the parts pulled apart -> out/<unit>.js, out/<unit>.jpg."""
+import bpy, bmesh, sys, os, time, json, struct, base64, numpy as np
+from mathutils.bvhtree import BVHTree
+from mathutils import Vector
+D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); OUT = os.path.join(D, 'out'); os.makedirs(OUT, exist_ok=True)
+import shot
+LEVELS = (20000, 6500, 2200); TEX = (1024, 512, 256); AT = [0, 20, 80]; GAP = 6.
+lin = lambda c: np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
+
+def mesh(name, p, q, col=None, uv=None):
+    me = bpy.data.meshes.new(name); me.vertices.add(len(p)); me.vertices.foreach_set('co', p.astype(np.float32).ravel()); k = q.shape[1]; me.loops.add(q.size); me.loops.foreach_set('vertex_index', q.astype(np.int32).ravel()); me.polygons.add(len(q)); me.polygons.foreach_set('loop_start', np.arange(len(q)) * k); me.update(calc_edges=True)
+    if uv is not None: me.uv_layers.new(name='UV').data.foreach_set('uv', np.ascontiguousarray(uv, np.float32).ravel())
+    if col is not None: a = me.attributes.new('farbe', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', np.concatenate([lin(col), np.ones((len(col), 1))], 1).astype(np.float32).ravel())
+    me.polygons.foreach_set('use_smooth', np.ones(len(q), bool)); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
+def sel(L, act): bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in L]; bpy.context.view_layer.objects.active = act
+def arr(c, k, n, t=np.float32): a = np.empty(len(c) * n, t); c.foreach_get(k, a); return a.reshape(-1, n) if n > 1 else a
+
+def reduce(c, n):
+    while True:
+        f = sum(len(p.vertices) - 2 for p in c.data.polygons) if len(c.data.polygons) < 4e5 else len(c.data.polygons) * 2
+        if f <= n * 1.05: break
+        m = c.modifiers.new('d', 'DECIMATE'); m.ratio = min(1, max(n / f, .05)); m.use_collapse_triangulate = True; bpy.ops.object.modifier_apply(modifier='d')
+        if len(c.data.polygons) > f * .98: break
+def layout(c, cloth, scale):
+    if not cloth:
+        while c.data.uv_layers: c.data.uv_layers.remove(c.data.uv_layers[0])
+        bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=1.35, island_margin=.002, area_weight=.4); bpy.ops.object.mode_set(mode='OBJECT')
+    me = c.data; me.calc_loop_triangles(); uv = arr(me.uv_layers[0].data, 'uv', 2); T = arr(me.loop_triangles, 'loops', 3, np.int32); q = uv[T]; A = np.abs((q[:, 1, 0] - q[:, 0, 0]) * (q[:, 2, 1] - q[:, 0, 1]) - (q[:, 1, 1] - q[:, 0, 1]) * (q[:, 2, 0] - q[:, 0, 0])).sum() / 2; S = arr(me.loop_triangles, 'area', 1).sum(); uv *= np.sqrt(S / max(A, 1e-9)) * scale; me.uv_layers[0].data.foreach_set('uv', uv.ravel()); me.uv_layers[0].name = 'UV'
+def level(k, src, parts, far):
+    """Reduced copy of every part, laid out on one texture; joined with the parts pulled apart."""
+    w = np.array([P[5] for P in parts], float) ** (1, .9, .62)[k]; area = []; low = []
+    for i, (o, P) in enumerate(zip(src, parts)):
+        if k == 2 and i in far: c = mesh(P[0], far[i][0] + np.array([i * GAP, 0, 0]), far[i][1]); low.append(c); continue
+        n = max(8 if k == 2 else 24, LEVELS[k] * w[i] / w.sum()); c = o.copy(); c.data = o.data.copy(); bpy.context.scene.collection.objects.link(c); sel([c], c); reduce(c, n); low.append(c)
+    raw = [c.copy() for c in low]
+    for r, c in zip(raw, low): r.data = c.data.copy()
+    for i, (c, P) in enumerate(zip(low, parts)):
+        sel([c], c); dens = np.sqrt(P[5] / max(sum(p.area for p in c.data.polygons), 1e-4)); layout(c, P[4] is not None, np.clip(dens / 5.5, .75, 1.9)); a = c.data.attributes.new('teil', 'INT', 'POINT'); a.data.foreach_set('value', np.full(len(c.data.vertices), i, np.int32))
+    sel(low, low[0]); bpy.ops.object.join(); L = bpy.context.view_layer.objects.active; bpy.ops.object.shade_smooth(); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.pack_islands(margin=(.0022, .004, .007)[k], rotate=True, shape_method='AABB'); bpy.ops.object.mode_set(mode='OBJECT'); return L, raw
+def bake(k, L, H):
+    L.hide_render = False; m = bpy.data.materials.new(f'S{k}'); m.use_nodes = True; N, K = m.node_tree.nodes, m.node_tree.links; L.data.materials.clear(); L.data.materials.append(m); I = []; sc = bpy.context.scene; e = (.007, .013, .024)[k]; sc.render.bake.use_selected_to_active = True; sc.render.bake.cage_extrusion = e; sc.render.bake.max_ray_distance = e * 2.6; sc.render.bake.margin = (6, 4, 3)[k]
+    for n, kind, s in (('normal', 'NORMAL', 4), ('farbe', 'EMIT', 4)):
+        i = bpy.data.images.new(f'{n}{k}', TEX[k], TEX[k]); i.generated_color = (.5, .5, 1, 1) if n == 'normal' else (.34, .34, .33, 1);      # places where the ray misses keep this colour
+        x = N.new('ShaderNodeTexImage'); x.image = i; N.active = x
+        if n == 'normal': i.colorspace_settings.name = 'Non-Color'
+        sc.cycles.samples = s; sel([H, L], L); bpy.ops.object.bake(type=kind, use_clear=False); I.append(i)
+    return I
+def extract(L, tree, k):
+    """Points for the game: one per point and texture place, with soft shadow from all parts as colour."""
+    me = L.data; v = arr(me.vertices, 'co', 3); vn = arr(me.vertices, 'normal', 3) if False else None; T = arr(me.loops, 'vertex_index', 1, np.int32); uv = arr(me.uv_layers[0].data, 'uv', 2); nl = arr(me.corner_normals, 'vector', 3); part = arr(me.attributes['teil'].data, 'value', 1, np.int32); v = v - np.stack([part * GAP, 0 * part, 0 * part], 1)
+    n = np.zeros_like(v); np.add.at(n, T, nl); n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9; g = np.random.default_rng(1).normal(size=(28, 3)); g /= np.linalg.norm(g, axis=1, keepdims=True); occ = np.zeros(len(v)); R = .32
+    for i in range(len(v)):
+        p, q = v[i], n[i]; o = Vector(p + q * .010); s = 0.
+        for d in g:
+            d = d + q * 1.02; d /= np.linalg.norm(d) + 1e-9; h = tree.ray_cast(o, Vector(d), R)
+            if h[0] is not None: s += 1 - (h[3] / R) ** 1.5
+        occ[i] = s / len(g)
+    key = np.concatenate([T[:, None], np.round(uv * 65535).astype(np.int64)], 1); _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True); idx = inv.ravel().astype(np.uint32); polys = arr(me.polygons, 'loop_total', 1, np.int32); assert (polys == 3).all(), 'not all triangles'
+    return v[T[first]], n[T[first]], uv[first], np.clip(1.06 - (.88, .88, .6)[k] * occ[T[first]], .42, 1), idx, part[T[first]]
+def glb(p, n, uv, ao, idx, part, extras, imgs):
+    """Small GLB: whole numbers instead of floats (KHR_mesh_quantization), pictures as WebP. _TEIL: number of the part (extras.teile = names, extras.gelenke = joints) for moving limbs."""
+    p = np.stack([p[:, 0], p[:, 2], -p[:, 1]], 1); n = np.stack([n[:, 0], n[:, 2], -n[:, 1]], 1); lo, hi = p.min(0), p.max(0); c, s = (lo + hi) / 2, float((hi - lo).max() / 2 * 1.0001); P = np.round((p - c) / s * 32767).astype(np.int16); Z = lambda a, t, k: np.concatenate([a, np.zeros((len(a), k), t)], 1).astype(t); uv = np.stack([uv[:, 0], 1 - uv[:, 1]], 1)
+    B = [np.concatenate([P, part[:, None].astype(np.int16)], 1).tobytes(), Z(np.round(n * 127), np.int8, 1).tobytes(), np.round(np.clip(uv, 0, 1) * 65535).astype(np.uint16).tobytes(), np.round(np.stack([ao, ao, ao, ao * 0 + 1], 1) * 255).astype(np.uint8).tobytes(), idx.astype(np.uint16 if len(p) < 65536 else np.uint32).tobytes(), *imgs]; V_, off = [], 0
+    for i, b in enumerate(B): V_.append({'buffer': 0, 'byteOffset': off, 'byteLength': len(b), **({'byteStride': (8, 4, 4, 4)[i]} if i < 4 else {})}); B[i] = b + b'\0' * (-len(b) % 4); off += len(B[i])
+    A = [dict(bufferView=0, componentType=5122, normalized=True, count=len(p), type='VEC3', min=[int(x) / 32767 for x in P.min(0)], max=[int(x) / 32767 for x in P.max(0)]), dict(bufferView=1, componentType=5120, normalized=True, count=len(p), type='VEC3'), dict(bufferView=2, componentType=5123, normalized=True, count=len(p), type='VEC2'), dict(bufferView=3, componentType=5121, normalized=True, count=len(p), type='VEC4'), dict(bufferView=4, componentType=5123 if len(p) < 65536 else 5125, count=len(idx), type='SCALAR'), dict(bufferView=0, byteOffset=6, componentType=5123, count=len(p), type='SCALAR')]
+    A[0]['min'], A[0]['max'] = [int(x) for x in P.min(0)], [int(x) for x in P.max(0)]
+    j = dict(asset=dict(version='2.0'), extensionsUsed=['KHR_mesh_quantization'], extensionsRequired=['KHR_mesh_quantization'], scene=0, scenes=[dict(nodes=[0])], nodes=[dict(mesh=0, translation=[float(x) for x in c], scale=[s] * 3)], meshes=[dict(primitives=[dict(attributes=dict(POSITION=0, NORMAL=1, TEXCOORD_0=2, COLOR_0=3, _TEIL=5), indices=4, material=0)], extras=extras)], accessors=A, bufferViews=V_, buffers=[dict(byteLength=off)], images=[dict(bufferView=5, mimeType='image/webp'), dict(bufferView=6, mimeType='image/webp')], textures=[dict(source=0), dict(source=1)], materials=[dict(pbrMetallicRoughness=dict(baseColorTexture=dict(index=1), metallicFactor=0, roughnessFactor=.6), normalTexture=dict(index=0))])
+    t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); b = b''.join(B); return b'glTF' + struct.pack('<II', 2, 28 + len(t) + len(b)) + struct.pack('<I', len(t)) + b'JSON' + t + struct.pack('<I', len(b)) + b'BIN\0' + b
+
+def look(f, LV, imgs):
+    """Picture for checking, lit like the game: near version from three sides, below seen from above, then middle and far."""
+    sc = bpy.context.scene; [setattr(o, 'hide_render', True) for o in sc.objects if o.type == 'MESH']; x = 0
+    for k, (v, n, uv, ao, idx, _) in enumerate(LV):
+        m = bpy.data.materials.new('Blick'); m.use_nodes = True; N, K = m.node_tree.nodes, m.node_tree.links; B = next(q for q in N if q.type == 'BSDF_PRINCIPLED'); t, tn, mul, at, nm = N.new('ShaderNodeTexImage'), N.new('ShaderNodeTexImage'), N.new('ShaderNodeMixRGB'), N.new('ShaderNodeAttribute'), N.new('ShaderNodeNormalMap'); t.image, tn.image = imgs[k][1], imgs[k][0]; at.attribute_name = 'farbe'; mul.blend_type = 'MULTIPLY'; mul.inputs[0].default_value = 1
+        K.new(t.outputs[0], mul.inputs[1]); K.new(at.outputs['Color'], mul.inputs[2]); K.new(mul.outputs[0], B.inputs['Base Color']); K.new(tn.outputs[0], nm.inputs['Color']); K.new(nm.outputs[0], B.inputs['Normal']); B.inputs['Roughness'].default_value = .6; T = idx.reshape(-1, 3); inv = np.repeat(ao[:, None], 3, 1); inv = np.where(inv <= .0031308, inv * 12.92, 1.055 * np.maximum(inv, 0) ** (1 / 2.4) - .055)
+        for a in ((-25, 35, 180) if k == 0 else (-25,)): c, s = np.cos(np.radians(-a)), np.sin(np.radians(-a)); o = mesh('Blick', v @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]]) + [x, 0, 0], T, inv, uv[T]); o.data.materials.append(m); x += 1.25
+    sc.cycles.samples = 24; w = x - 1.25; sc.camera = None; shot.shot(os.path.join(OUT, f.name + '_1.jpg'), look=(w / 2, 0, .92), yaw=0, elev=10, dist=12, lens=66, res=(1500, 560)); shot.shot(os.path.join(OUT, f.name + '_2.jpg'), look=(w / 2, 0, .85), yaw=0, elev=52, dist=12, lens=66, res=(1500, 500))
+
+def build(name, make):
+    t = time.time(); bpy.ops.wm.read_factory_settings(use_empty=True); shot.studio(); sc = bpy.context.scene; f = make(); say = lambda s: print(f'{name}: {s} {time.time() - t:.0f} s', flush=True); say('Teile')
+    off = np.cumsum([0] + [len(P[1]) for P in f.parts]); P3 = np.concatenate([P[1] + np.array([i * GAP, 0, 0], np.float32) for i, P in enumerate(f.parts)]); H = mesh('hoch', P3, np.concatenate([P[2] + off[i] for i, P in enumerate(f.parts)]), np.concatenate([P[3] for P in f.parts])); m = bpy.data.materials.new('F'); m.use_nodes = True; N, K = m.node_tree.nodes, m.node_tree.links; e = N.new('ShaderNodeEmission'); a = N.new('ShaderNodeAttribute'); a.attribute_name = 'farbe'; K.new(a.outputs['Color'], e.inputs[0]); K.new(e.outputs[0], next(q for q in N if q.type == 'OUTPUT_MATERIAL').inputs[0]); H.data.materials.append(m)
+    def source(i, P):
+        o = mesh(P[0], P[1] + np.array([i * GAP, 0, 0], np.float32), P[2], None, P[4])
+        if P[4] is not None: b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.remove_doubles(b, verts=b.verts, dist=2e-5); b.to_mesh(o.data); b.free()      # closes the crown of hoods
+        return o
+    src = [source(i, P) for i, P in enumerate(f.parts)]; [setattr(o, 'hide_render', True) for o in src]; LV, imgs = [], []; tree = None; say(f'{len(P3)} Punkte')
+    for k in range(3):
+        L, src = level(k, src, f.parts, f.far); say(f'Stufe {k}: {len(L.data.polygons)}'); imgs.append(bake(k, L, H)); L.hide_render = True; say('gebacken')
+        if tree is None:
+            me = L.data; v = arr(me.vertices, 'co', 3); part = arr(me.attributes['teil'].data, 'value', 1, np.int32); v[:, 0] -= part * GAP; tree = BVHTree.FromPolygons([tuple(map(float, x)) for x in v], arr(me.loops, 'vertex_index', 1, np.int32).reshape(-1, 3).tolist(), all_triangles=True)
+        LV.append(extract(L, tree, k)); say('Schatten')
+    G = []; extras = dict(teile=[P[0] for P in f.parts], gelenke={a: [round(float(b[0]), 4), round(float(b[2]), 4), round(float(-b[1]), 4)] for a, b in f.J.items() if np.shape(b) == (3,)})
+    for k in range(3):
+        W = []
+        for i, q in zip(imgs[k], (88, 82)): p = os.path.join(OUT, f'{name}_{i.name}.webp'); i.pack(); i.file_format = 'WEBP'; i.save(filepath=p, quality=q, save_copy=True); W.append(open(p, 'rb').read())
+        G.append(glb(*LV[k], extras, W))
+    js = json.dumps({'at': AT, 'lod': [base64.b64encode(g).decode() for g in G]}, separators=(',', ':')); open(os.path.join(OUT, name + '.js'), 'w').write(f'(window.HARMBRINGER_PEWTER = window.HARMBRINGER_PEWTER || {{}}).{name} = {js};\n'); say(f'{[len(g) // 1024 for g in G]} KB'); look(f, LV, imgs); [os.remove(os.path.join(OUT, x)) for x in os.listdir(OUT) if x.startswith(name + '_') and x.endswith('.webp')]; say('fertig')
+
+if __name__ == '__main__':
+    import importlib, glob
+    ALL = {}; [ALL.update(importlib.import_module(os.path.basename(p)[:-3]).UNITS) for p in sorted(glob.glob(os.path.join(D, 'units_*.py')))]
+    for n in os.environ.get('FIGUREN', '').split(): build(n, ALL[n])

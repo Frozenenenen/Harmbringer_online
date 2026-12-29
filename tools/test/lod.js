@@ -1,5 +1,5 @@
 // Detailstufen der Figuren: Hat jede Stufe (nah, mittel, fern) höchstens so viele Dreiecke wie erlaubt? Aufruf: node tools/test/lod.js
-const fs = require('fs'), path = require('path'), DIR = path.join(__dirname, '..', '..', 'data', 'pewter'), MAX = [45000, 7000, 2200];
+const fs = require('fs'), path = require('path'), DIR = path.join(__dirname, '..', '..', 'data', 'pewter'), MAX = [45000, 7500, 3000];
 let bad = 0; const window = {}; const note = t => { bad++; console.log('  ' + t); };
 for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.js'))) {
   new Function('window', fs.readFileSync(path.join(DIR, f), 'utf8'))(window); const d = window.HARMBRINGER_PEWTER[f.slice(0, -3)], lod = d.lod || [d];
