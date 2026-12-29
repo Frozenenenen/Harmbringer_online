@@ -45,7 +45,11 @@ def shell(name, F, h, mat, closed, thick=.006, cut=None, side=1):
     P = np.pad(keep, ((0, 0), (1, 1))); up_, dn = keep & ~P[:, :-2], keep & ~P[:, 2:]; L = np.roll(keep, 1, 0) if closed else np.concatenate([np.zeros((1, nv - 1), bool), keep[:-1]]); R = np.roll(keep, -1, 0) if closed else np.concatenate([keep[1:], np.zeros((1, nv - 1), bool)])
     for mask, a, b in ((up_, (i, j), (i + 1, j)), (dn, (i + 1, j + 1), (i, j + 1)), (keep & ~L, (i, j + 1), (i, j)), (keep & ~R, (i + 1, j), (i + 1, j + 1))): x, y = (a[0][mask], a[1][mask]), (b[0][mask], b[1][mask]); f.append(np.stack([C(*y, 0), C(*x, 0), C(*x, 1), C(*y, 1)], 1))
     f = np.concatenate(f); vi = (f[..., 0] % nu) * nv + f[..., 1] + f[..., 2] * nu * nv; v = np.concatenate([A.reshape(-1, 3), B.reshape(-1, 3)]); used = np.unique(vi); r = np.full(len(v), -1); r[used] = np.arange(len(used))
-    rim = np.arange(len(f)) >= 2 * K.sum(); side_ = np.where(rim[:, None], 0, f[..., 2]); uv = np.stack([f[..., 0] / nu * wide + side_ * (wide + .05), f[..., 1] / nv * high + (rim[:, None] & (f[..., 2] == 1)) * .004], -1); return add(name, v[used], r[vi], mat, uv=uv)
+    rim = np.arange(len(f)) >= 2 * K.sum(); side_ = np.where(rim[:, None], 0, f[..., 2]); uv = np.stack([f[..., 0] / nu * wide + side_ * (wide + .05), f[..., 1] / nv * high + (rim[:, None] & (f[..., 2] == 1)) * .004], -1); 
+    # bright metal where the relief stands up and on the backs of the folds, as if polished by hands
+    c = 6; S = F[::c, ::c]; T = soften(S, 14, closed); rd = ((S - T) * normals(S, closed) * side).sum(-1); xi, yi = np.arange(nu) / c, np.arange(nv) / c; x0 = np.minimum(xi.astype(int), S.shape[0] - 1); x1 = (x0 + 1) % S.shape[0] if closed else np.minimum(x0 + 1, S.shape[0] - 1); y0 = np.minimum(yi.astype(int), S.shape[1] - 1); y1 = np.minimum(y0 + 1, S.shape[1] - 1); tx, ty = (xi - x0)[:, None], np.clip(yi - y0, 0, 1)[None]
+    rd = (rd[x0][:, y0] * (1 - tx) + rd[x1][:, y0] * tx) * (1 - ty) + (rd[x0][:, y1] * (1 - tx) + rd[x1][:, y1] * tx) * ty; hell = np.clip(np.clip((h - .0022) / .0045, 0, 1) * .85 + np.clip(rd / .011, 0, 1) ** 1.3 * .55, 0, 1); dunkel = np.clip(-rd / .010, 0, 1); hell = np.concatenate([(hell - dunkel).ravel(), np.zeros(nu * nv)])
+    return add(name, v[used], r[vi], mat, uv=uv, hell=hell[used])
 
 def arclen(F, axis):
     d = np.linalg.norm(np.diff(F, axis=axis), axis=-1); z = np.zeros_like(np.take(d, [0], axis)); return np.cumsum(np.concatenate([z, d], axis), axis)
@@ -89,12 +93,12 @@ def sleeve_form(A, drop, side):
 def cloak_form(nu=560, nv=400):
     """Cloak modelled directly: smooth over the shoulders, then heavy folds that fan out from the shoulder points and rest on the ground."""
     w = np.linspace(-1, 1, nu); v = np.linspace(0, 1, nv); U, W = np.meshgrid(w, v, indexing='ij'); ip = lambda a, b: soften(np.interp(v, a, b)[:, None, None], 30, False)[:, 0, 0][None]
-    edge = ip([0, .10, .20, .34, .7, 1], [24, 40, 60, 74, 68, 58]); R = ip([0, .06, .13, .19, .26, .34, .9, .96, 1], [.110, .19, .285, .36, .405, .415, .455, .485, .535]); z = ip([0, .06, .13, .19, .26, .34, .93, .97, 1], [1.665, 1.690, 1.665, 1.595, 1.48, 1.34, .115, .078, .070])
+    edge = ip([0, .10, .20, .34, .7, 1], [24, 44, 76, 97, 90, 74]); R = ip([0, .06, .13, .19, .26, .34, .9, .96, 1], [.110, .19, .285, .36, .405, .415, .455, .485, .535]); z = ip([0, .06, .13, .19, .26, .34, .93, .97, 1], [1.665, 1.690, 1.665, 1.595, 1.48, 1.34, .115, .078, .070])
     amp = ip([0, .16, .30, .6, 1], [0, .003, .026, .052, .070]); ph = np.radians((180 - edge) * U); sh = 1.25; fan = ph + .10 * np.sin(2 * ph) * (1 - W)                                    # folds lean towards the shoulders
     rid = lambda x, q: 2 * (np.abs(np.cos(x / 2)) ** (.9 * q)) - 1.25; warp = .5 * np.sin(W * 5 + ph * 1.7) + .35 * np.sin(W * 11 + ph * 3.1)
     f = rid(fan * 9 + warp, .85) * .62 + rid(fan * 17 + 1.4 * warp + 1.1, .9) * .26 * smooth(.15, .5, W) + rid(fan * 31 - 2 * warp + .4, 1.0) * .12 * smooth(.5, 1, W) ; f = f * amp
     shw = np.exp(-((np.abs(ph) - sh) / .5) ** 2) * np.exp(-((W - .24) / .10) ** 2); f = f + .0 * shw           # stretched creases below the shoulder
-    e = (1 - np.abs(U)) * (180 - 60) / 57.3 * .45; roll = .028 * np.exp(-(e / .045) ** 2) * smooth(.12, .3, W); r = R + f + roll
+    e = (1 - np.abs(U)) * (180 - 82) / 57.3 * .45; roll = .028 * np.exp(-(e / .045) ** 2) * smooth(.12, .3, W); r = R + f + roll
     x = np.sin(ph) * r * 1.06; y = .045 + np.cos(ph) * r * np.interp(np.cos(ph), [-1, 0, 1], [.86, .84, .86]); back = np.clip(np.cos(ph), 0, 1)
     return np.stack([x, y + .05 * back * W ** 3, z + .012 * f / .070 * smooth(.9, 1, W) + .02 * back * np.exp(-(W / .06) ** 2) - .07 * (1 - np.cos(ph)) * .5 * np.exp(-(W / .09) ** 2)], -1)
 

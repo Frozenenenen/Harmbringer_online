@@ -1,10 +1,12 @@
-# Lich aus Blender (Versuch, 29.12.2026)
+# Lich aus Blender (29.12.2026, seit Version 284 als Zinnfigur im Spiel)
 
-Auftrag Kevin: „Kannst du mal Blender-Figuren mit besonders vielen Details versuchen? Ich will schon nahe an die Zinn-Figuren ran vom Detail.“ **Noch nicht im Spiel.**
+Auftrag Kevin: „Kannst du mal Blender-Figuren mit besonders vielen Details versuchen? Ich will schon nahe an die Zinn-Figuren ran vom Detail.“ Dann: „LODs bräuchte er dann wohl noch. 40k ist zu viel für 30m darüber schweben“.
 
 Alles läuft in einem Hintergrund-Blender 5.3 (`blender --background --factory-startup --python <Datei>`), Ergebnisse liegen auf Kevins PC unter `ComfyUI-Shared/output/Harmbringer/blender_test/lich`.
 
 1. `sim.py`: Stoffsimulation, davon wird nur der Rock benutzt (`stoff2.npz`, rund 12 Minuten). Umhang und Ärmel hat die Simulation weggeworfen, sie sind in `cloth.py` direkt modelliert.
 2. `lich.py`: Skulptur (`parts.py` Knochen, Krone, Stab, Sockel, Amulett; `dress.py` Stoffe mit Borten) → `lich_hoch.blend` und Bilder, rund 2 Minuten.
-3. `bake.py`: Spielfassung (41.000 Dreiecke, eine Textur mit Farbe und Normalen) → `lich_spiel.glb`, rund 12 Minuten. Variable `LICH="<Anteil Dreiecke> <Textur> <Name>"`.
-4. `togame.py <glb> <data/pewter/lich.js> 1024 1.2`: Datei fürs Spiel (3 MB, die TRELLIS-Figur hat 0,65 MB).
+3. `bake.py`: drei Stufen `lich_lod0..2.glb` (42.000 / 6.900 / 2.000 Dreiecke), je eine Textur mit Farbe und Normalen, rund 25 Minuten. Nur einzelne Stufen backen: Umgebungsvariable `STUFEN=12`.
+4. Fürs Spiel: `python tools/build_lod_figure.py lich 1.2 1.7 1.75 lich_lod0.glb lich_lod1.glb:20 lich_lod2.glb:80` (Zahl hinter dem Doppelpunkt = Kameraabstand, ab dem die Stufe gilt). Prüfung `tools/test/lod.js`.
+
+Die alte TRELLIS-Figur steht im Git-Verlauf (`data/pewter/lich.js` bis Version 283).

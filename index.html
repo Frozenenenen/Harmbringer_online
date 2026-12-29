@@ -624,7 +624,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 283, "date": "2026-12-28", "changes": [{"date": "28.12. 18:20", "text": "Kommando-Preise von 11 Einheiten neu abgestimmt"}, {"date": "28.12. 17:58", "text": "Aktionsleiste im Kampf: Icons für Angriff, Bewegung und alle Fähigkeiten, Verbrauchtes durchgestrichen, zweiter Zug in Folge sichtbar"}, {"date": "28.12. 17:53", "text": "Kommando überall mal 5 (Limit, Kosten, Gebäude, Forschung), Wirkung unverändert"}, {"date": "28.12. 17:40", "text": "Fleischriese kostet 6 Kommando; Armee-Vergleich mit 45 Zusammenstellungen"}, {"date": "28.12. 15:58", "text": "Fleischriese Bewegung 3, Hünenkönig Initiative und Bewegung 5, Rekrutieren zeigt Lautstärke und Geruch mit Windkunde"}, {"date": "28.12. 15:30", "text": "Fleischriese: Initiative 2 -> 3"}, {"date": "28.12. 15:22", "text": "Startfenster zeigt die Versionsnummer"}, {"date": "28.12. 15:16", "text": "Kampffeld mit echten Haeusern, Baeumen und Hindernissen; Staedte haben wieder Haeuser; Ebstorfer Weltkarte deckt die Karte auf"}, {"date": "28.12. 14:53", "text": "Mehr Untote sind lauter und stinken mehr (3 Prozent je Kreatur), Rudeltrieb kostet 3 Lautstaerke"}, {"date": "28.12. 14:29", "text": "Sichtweite waechst mit dem Zoom: Orte bleiben sichtbar, Nebel des Krieges doppelt so weit mit Horizont; Kopfweide und Rinde verbessert"}, {"date": "28.12. 12:23", "text": "37 Wahrzeichen neu gebaut, Paderborn und Wernigerode dazu, Baeume halten Abstand zu Haeusern"}, {"date": "28.12. 12:15", "text": "Landschaft in 3D: Baeume, Straeucher, Tiere und Kleinkram als Modelle statt Pappe"}]};
+const BUILD = {"version": 285, "date": "2026-12-29", "changes": [{"date": "29.12. 18:13", "text": "Neuer Lich aus Blender als Zinnfigur mit drei Detailstufen"}, {"date": "29.12. 17:12", "text": "Versuch: detaillierter Lich aus Blender (Skripte, noch nicht im Spiel)"}, {"date": "28.12. 18:23", "text": "Kommando-Preise von 11 Einheiten neu abgestimmt"}, {"date": "28.12. 17:58", "text": "Aktionsleiste im Kampf: Icons für Angriff, Bewegung und alle Fähigkeiten, Verbrauchtes durchgestrichen, zweiter Zug in Folge sichtbar"}, {"date": "28.12. 17:53", "text": "Kommando überall mal 5 (Limit, Kosten, Gebäude, Forschung), Wirkung unverändert"}, {"date": "28.12. 17:40", "text": "Fleischriese kostet 6 Kommando; Armee-Vergleich mit 45 Zusammenstellungen"}, {"date": "28.12. 15:58", "text": "Fleischriese Bewegung 3, Hünenkönig Initiative und Bewegung 5, Rekrutieren zeigt Lautstärke und Geruch mit Windkunde"}, {"date": "28.12. 15:30", "text": "Fleischriese: Initiative 2 -> 3"}, {"date": "28.12. 15:22", "text": "Startfenster zeigt die Versionsnummer"}, {"date": "28.12. 15:16", "text": "Kampffeld mit echten Haeusern, Baeumen und Hindernissen; Staedte haben wieder Haeuser; Ebstorfer Weltkarte deckt die Karte auf"}, {"date": "28.12. 14:53", "text": "Mehr Untote sind lauter und stinken mehr (3 Prozent je Kreatur), Rudeltrieb kostet 3 Lautstaerke"}, {"date": "28.12. 14:29", "text": "Sichtweite waechst mit dem Zoom: Orte bleiben sichtbar, Nebel des Krieges doppelt so weit mit Horizont; Kopfweide und Rinde verbessert"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -5029,19 +5029,29 @@ const Figures = {
     }).then(done);
     return this.pending[type] = p;
   },
-  // Base64 GLB -> group with its feet at y = 0 (same factor for all: sizes stay relative).
-  parse(b64) {
+  scene(b64) {
     const bin = atob(b64), buf = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
-    return new Promise(res => new GLTFLoader().parse(buf.buffer, '', gltf => {
-      const root = gltf.scene, box = new THREE.Box3().setFromObject(root), size = box.getSize(new THREE.Vector3());
-      const k = 1 / FIGURE_HUMAN, c = box.getCenter(new THREE.Vector3());
-      root.scale.setScalar(k);
-      root.position.set(-c.x * k, -box.min.y * k, -c.z * k);
-      const g = new THREE.Group(); g.add(root);
-      g.userData.height = size.y * k;
-      res(g);
-    }, () => res(null)));
+    return new Promise(res => new GLTFLoader().parse(buf.buffer, '', gltf => res(gltf.scene), () => res(null)));
+  },
+  // Base64 GLB -> group with its feet at y = 0 (same factor for all: sizes stay relative).
+  // Detailed figures come as { lod: [near, middle, far], at: [camera distances] }: three.js shows the level that fits.
+  async parse(data) {
+    let { lod, at } = data.lod ? data : { lod: [data], at: [0] };
+    if (lod.length > 1 && !GFX.v.models) { lod = lod.slice(1); at = [0, ...at.slice(2)]; }      // graphics level "Niedrig": never the finest one
+    const scenes = await Promise.all(lod.map(b => this.scene(b))); if (scenes.some(s => !s)) return null;
+    const box = new THREE.Box3().setFromObject(scenes[0]), size = box.getSize(new THREE.Vector3());
+    const k = 1 / FIGURE_HUMAN, c = box.getCenter(new THREE.Vector3());
+    let root = scenes[0];
+    if (scenes.length > 1) {
+      root = new THREE.LOD(); scenes.forEach((s, i) => root.addLevel(s, at[i], 0.1));
+      scenes.slice(0, -1).forEach(s => s.traverse(o => { if (o.isMesh) o.raycast = () => {}; }));       // the mouse only meets the simplest level
+    }
+    root.scale.setScalar(k);
+    root.position.set(-c.x * k, -box.min.y * k, -c.z * k);
+    const g = new THREE.Group(); g.add(root);
+    g.userData.height = size.y * k;
+    return g;
   },
   ensure(types) { return Promise.all([...new Set(types)].map(t => Promise.all([this.load(t), FigureStyle.load(t)]))); }
 };

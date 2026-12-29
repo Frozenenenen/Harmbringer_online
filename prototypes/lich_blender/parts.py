@@ -47,11 +47,11 @@ def skull_clay(h=.10, jaw_open=.35, seed=1, teeth=True):
     s.rough((.55, .10, seed), (3.2, .028, seed + 9), band=.6)
     return s
 
-def crown(mat, c, rx, ry, R=None, h=.0011, H=.150):
+def crown(mat, c, rx, ry, R=None, h=.0011, H=.150, low=.62):
     """Iron crown: band with beads and stones, eight tall leaves, eight small thorns between them."""
     m = rx + .035; s = Clay((-m, -m, -.03), (m, m, H + .03), h)
     def f(P):
-        x, y, z = P[..., 0], P[..., 1], P[..., 2]; fl = 1 + .9 * np.clip(z, 0, 1); a = np.arctan2(y / ry, x / rx); rr = np.hypot(x / rx, y / ry); r0 = (rx + ry) / 2; d = np.abs((rr - fl) * r0) - .0052
+        x, y, z = P[..., 0], P[..., 1], P[..., 2]; z = np.where(z > .0305, .0305 + (z - .0305) / low, z); fl = 1 + .9 * np.clip(z, 0, 1); a = np.arctan2(y / ry, x / rx); rr = np.hypot(x / rx, y / ry); r0 = (rx + ry) / 2; d = np.abs((rr - fl) * r0) - .0052
         u = ((a / (2 * np.pi) * 8 + .0) % 1 - .5) * (2 * np.pi * r0 / 8); v = ((a / (2 * np.pi) * 8 + .5) % 1 - .5) * (2 * np.pi * r0 / 8)
         chip = .006 * np.sin(np.round(a * 8 / 2 / np.pi) * 2.4)
         band = np.abs(z - .012) - .019
@@ -69,7 +69,7 @@ def crown(mat, c, rx, ry, R=None, h=.0011, H=.150):
         a = (i + .0) / 16 * 2 * np.pi; o = V(np.cos(a) * (rx + .0065), np.sin(a) * (ry + .0065), .012); Q = rot(0, 0, np.degrees(a))
         if i % 2 == 0: s.ell(o, (.0060, .0095, .0072), .0008, False, Q); s.ring((0, 0, 0), 0, 0, 0) if False else None
         else: s.box(o, (.0025, .0050, .0050), .001, .0008, False, Q @ rot(45))
-    for i in range(8): a = (i + .5) / 8 * 2 * np.pi; f0 = fl(.118); s.ell((np.cos(a) * rx * f0, np.sin(a) * ry * f0, .118 + .006 * np.sin(np.round(a * 8 / 2 / np.pi) * 2.4)), (.0066,) * 3, .001)
+    for i in range(8): a = (i + .5) / 8 * 2 * np.pi; f0 = fl(.118); s.ell((np.cos(a) * rx * f0, np.sin(a) * ry * f0, .0305 + (.0875 + .006 * np.sin(np.round(a * 8 / 2 / np.pi) * 2.4)) * low), (.0066,) * 3, .001)
     s.rough((60, .0009, 3), (260, .00035, 5), band=.004); return s.mesh('Krone', mat, (R if R is not None else np.eye(3), 1., c))
 
 def curl(k, base, pts, r, tip=True):

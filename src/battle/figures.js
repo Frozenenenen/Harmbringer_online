@@ -29,19 +29,29 @@ const Figures = {
     }).then(done);
     return this.pending[type] = p;
   },
-  // Base64 GLB -> group with its feet at y = 0 (same factor for all: sizes stay relative).
-  parse(b64) {
+  scene(b64) {
     const bin = atob(b64), buf = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
-    return new Promise(res => new GLTFLoader().parse(buf.buffer, '', gltf => {
-      const root = gltf.scene, box = new THREE.Box3().setFromObject(root), size = box.getSize(new THREE.Vector3());
-      const k = 1 / FIGURE_HUMAN, c = box.getCenter(new THREE.Vector3());
-      root.scale.setScalar(k);
-      root.position.set(-c.x * k, -box.min.y * k, -c.z * k);
-      const g = new THREE.Group(); g.add(root);
-      g.userData.height = size.y * k;
-      res(g);
-    }, () => res(null)));
+    return new Promise(res => new GLTFLoader().parse(buf.buffer, '', gltf => res(gltf.scene), () => res(null)));
+  },
+  // Base64 GLB -> group with its feet at y = 0 (same factor for all: sizes stay relative).
+  // Detailed figures come as { lod: [near, middle, far], at: [camera distances] }: three.js shows the level that fits.
+  async parse(data) {
+    let { lod, at } = data.lod ? data : { lod: [data], at: [0] };
+    if (lod.length > 1 && !GFX.v.models) { lod = lod.slice(1); at = [0, ...at.slice(2)]; }      // graphics level "Niedrig": never the finest one
+    const scenes = await Promise.all(lod.map(b => this.scene(b))); if (scenes.some(s => !s)) return null;
+    const box = new THREE.Box3().setFromObject(scenes[0]), size = box.getSize(new THREE.Vector3());
+    const k = 1 / FIGURE_HUMAN, c = box.getCenter(new THREE.Vector3());
+    let root = scenes[0];
+    if (scenes.length > 1) {
+      root = new THREE.LOD(); scenes.forEach((s, i) => root.addLevel(s, at[i], 0.1));
+      scenes.slice(0, -1).forEach(s => s.traverse(o => { if (o.isMesh) o.raycast = () => {}; }));       // the mouse only meets the simplest level
+    }
+    root.scale.setScalar(k);
+    root.position.set(-c.x * k, -box.min.y * k, -c.z * k);
+    const g = new THREE.Group(); g.add(root);
+    g.userData.height = size.y * k;
+    return g;
   },
   ensure(types) { return Promise.all([...new Set(types)].map(t => Promise.all([this.load(t), FigureStyle.load(t)]))); }
 };

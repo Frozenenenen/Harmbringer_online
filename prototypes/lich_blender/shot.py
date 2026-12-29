@@ -13,7 +13,8 @@ def pewter(hi=.42, shine=.7, rough=.36):
     r3 = n.new('ShaderNodeValToRGB'); r3.color_ramp.elements[0].position = .15; r3.color_ramp.elements[0].color = (.26, .26, .28, 1); r3.color_ramp.elements[1].position = .8; r3.color_ramp.elements[1].color = (1, 1, 1, 1)
     mul = n.new('ShaderNodeMixRGB'); mul.blend_type = 'MULTIPLY'; mul.inputs[0].default_value = 1; mix = n.new('ShaderNodeMixRGB'); mix.inputs[2].default_value = (shine, shine * .985, shine * .97, 1)
     l.new(ao.outputs['AO'], r1.inputs[0]); l.new(edge.outputs['Pointiness'], r2.inputs[0]); l.new(big.outputs['AO'], r3.inputs[0])
-    l.new(r1.outputs[0], mul.inputs[1]); l.new(r3.outputs[0], mul.inputs[2]); l.new(r2.outputs[0], mix.inputs[0]); l.new(mul.outputs[0], mix.inputs[1]); l.new(mix.outputs[0], b.inputs['Base Color'])
+    l.new(r1.outputs[0], mul.inputs[1]); l.new(r3.outputs[0], mul.inputs[2]); l.new(r2.outputs[0], mix.inputs[0]); l.new(mul.outputs[0], mix.inputs[1]); at = n.new('ShaderNodeAttribute'); at.attribute_name = 'hell'; up = n.new('ShaderNodeMapRange'); dn = n.new('ShaderNodeMapRange'); dn.inputs['From Min'].default_value = -1; dn.inputs['From Max'].default_value = 0; dn.inputs['To Min'].default_value = .35
+    pol = n.new('ShaderNodeMixRGB'); pol.inputs[2].default_value = (shine, shine * .985, shine * .97, 1); dk = n.new('ShaderNodeMixRGB'); dk.blend_type = 'MULTIPLY'; dk.inputs[0].default_value = 1; l.new(at.outputs['Fac'], up.inputs[0]); l.new(at.outputs['Fac'], dn.inputs[0]); l.new(up.outputs[0], pol.inputs[0]); l.new(mix.outputs[0], pol.inputs[1]); l.new(pol.outputs[0], dk.inputs[1]); l.new(dn.outputs[0], dk.inputs[2]); l.new(dk.outputs[0], b.inputs['Base Color'])
     rr = n.new('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = .75; rr.inputs['To Max'].default_value = rough; l.new(ao.outputs['AO'], rr.inputs[0]); l.new(rr.outputs[0], b.inputs['Roughness'])
     return m
 def studio(res=(900, 1200), samples=64):

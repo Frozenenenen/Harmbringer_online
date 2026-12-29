@@ -63,7 +63,7 @@ class Clay:
         g = openvdb.FloatGrid(.5); g.copyFromArray(np.ascontiguousarray(s.D), tolerance=0.); p, q = g.convertToQuads(isovalue=0.)
         p = p * s.h + s.lo; return add(name, p, q[:, ::-1], mat, M)
 
-def add(name, p, q, mat=None, M=None, uv=None):
+def add(name, p, q, mat=None, M=None, uv=None, hell=None):
     p = np.asarray(p, np.float64)
     if M is not None: p = p @ np.asarray(M[0]).T * M[1] + np.asarray(M[2])
     q = np.asarray(q, np.int32); a, b, c = p[q[:, 0]], p[q[:, 1]], p[q[:, 2]]
@@ -71,6 +71,7 @@ def add(name, p, q, mat=None, M=None, uv=None):
     me = bpy.data.meshes.new(name); me.vertices.add(len(p)); me.vertices.foreach_set('co', p.astype(np.float32).ravel()); k = q.shape[1]
     me.loops.add(q.size); me.loops.foreach_set('vertex_index', q.ravel()); me.polygons.add(len(q)); me.polygons.foreach_set('loop_start', np.arange(len(q)) * k); me.update(calc_edges=True)
     if uv is not None: me.uv_layers.new(name='UV').data.foreach_set('uv', np.ascontiguousarray(uv, np.float32).ravel())
+    if hell is not None: me.attributes.new('hell', 'FLOAT', 'POINT').data.foreach_set('value', hell.astype(np.float32))
     me.polygons.foreach_set('use_smooth', np.ones(len(q), bool)); ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob)
     if mat: me.materials.append(mat)
     print(f'{name}: {len(p)} Punkte'); return ob
