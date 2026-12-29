@@ -50,6 +50,14 @@ def tubes(L):
         T += [(o, o + j + 1, o + j) for j in range(1, n - 1)] + [(o + (m - 1) * n, o + (m - 1) * n + j, o + (m - 1) * n + j + 1) for j in range(1, n - 1)]; o += m * n
     return np.concatenate(W).astype(np.float32), np.array(T, np.int32)
 
+def cards(L, t=.0035):
+    """Flat feathers for the middle and far level: list of (root, bend, tip, width) -> points, triangles, both sides."""
+    W, T = [], []
+    for a, m, e, w in L:
+        a, m, e = (np.asarray(x, float) for x in (a, m, e)); ax = (e - a) / np.linalg.norm(e - a); n = np.cross(ax, np.cross((0, 0, 1), ax)); n /= np.linalg.norm(n); sd = np.cross(n, ax) * w / 2; q = m * .45 + e * .55; P = np.array([a, m * .55 + a * .45 - sd * .9, q - sd, e, q + sd, m * .55 + a * .45 + sd * .9])
+        for s in (1, -1): o = len(W) * 6; W.append(P + n * t * s); F = [(0, 1, 5), (1, 2, 4), (1, 4, 5), (2, 3, 4)]; T += [tuple(o + i for i in (f if s > 0 else f[::-1])) for f in F]
+    P, T = np.concatenate(W).astype(np.float32), np.array(T, np.int32); f = T[0]; c = np.cross(P[f[1]] - P[f[0]], P[f[2]] - P[f[0]]); return P, (T if c @ (P[0] - P[6]) > 0 else T[:, ::-1])
+def both(a, b): return np.concatenate([a[0], b[0]]), np.concatenate([a[1], b[1] + len(a[0])]).astype(np.int32)
 def star(p, n=13, m=9, spread=.965):
     """Closed far shape for heads and other lumps: how far the points reach in every direction from the middle -> points, triangles."""
     p = p[::max(1, len(p) // 9000)]; c = (p.min(0) + p.max(0)) / 2; q = p - c; l = np.linalg.norm(q, axis=1); u = q / (l[:, None] + 1e-9); W = []
@@ -63,17 +71,18 @@ def star(p, n=13, m=9, spread=.965):
 
 class Fig:
     """A figure: list of parts (name, points, quads, colours, texture layout or None, share of triangles)."""
-    def __init__(s, name): s.name = name; s.parts = []; s.far = {}; s.J = {}; s.skip = set()      # skip: names of parts nobody can see, for example bones inside armour
-    def put(s, name, part, mat, R=None, k=1., t=(0, 0, 0), tris=1., hell=1., far=None):
+    def __init__(s, name): s.name = name; s.parts = []; s.far = {}; s.mid = {}; s.J = {}; s.mehr = 1.; s.skip = set()      # mehr: riders and dragons get more triangles; skip: names of parts nobody can see, for example bones inside armour
+    def put(s, name, part, mat, R=None, k=1., t=(0, 0, 0), tris=1., hell=1., far=None, mid=None):
         if name in s.skip: return s
         p, q, o, e = part; R = np.eye(3, dtype=np.float32) if R is None else np.asarray(R, np.float32); p = (p * k) @ R.T + V(*t); q = q[:, ::-1] if np.linalg.det(R) < 0 else q
+        if mid is not None: s.mid[len(s.parts)] = ((mid[0] * k) @ R.T + V(*t), mid[1][:, ::-1] if np.linalg.det(R) < 0 else mid[1])
         if far is not None: s.far[len(s.parts)] = ((far[0] * k) @ R.T + V(*t), far[1][:, ::-1] if np.linalg.det(R) < 0 else far[1])
         s.parts.append((name, p.astype(np.float32), q, paint(mat, o, e * hell), None, tris)); return s
     def clay(s, name, c, mat, tris=1., **kw): return s.put(name, cast(c), mat, tris=tris, far=getattr(c, 'far', None), **kw)
     def drop(s):
-        keep = [i for i, P in enumerate(s.parts) if P[0] not in s.skip]; s.far = {n: s.far[i] for n, i in enumerate(keep) if i in s.far}; s.parts = [s.parts[i] for i in keep]; return s
+        keep = [i for i, P in enumerate(s.parts) if P[0] not in s.skip]; s.far = {n: s.far[i] for n, i in enumerate(keep) if i in s.far}; s.mid = {n: s.mid[i] for n, i in enumerate(keep) if i in s.mid}; s.parts = [s.parts[i] for i in keep]; return s
     def scale(s, k):
-        s.parts = [(P[0], P[1] * np.float32(k), *P[2:]) for P in s.parts]; s.far = {i: (v * np.float32(k), t) for i, (v, t) in s.far.items()}; s.J = {n: v * k if np.shape(v) == (3,) else v for n, v in s.J.items()}; return s
+        s.parts = [(P[0], P[1] * np.float32(k), *P[2:]) for P in s.parts]; s.far = {i: (v * np.float32(k), t) for i, (v, t) in s.far.items()}; s.mid = {i: (v * np.float32(k), t) for i, (v, t) in s.mid.items()}; s.J = {n: v * k if np.shape(v) == (3,) else v for n, v in s.J.items()}; return s
     def sheet(s, name, F, h, mat, closed=False, thick=.006, cut=None, tris=1., side=1, tone=0., pole=False):
         s.far[len(s.parts)] = coarse(F, closed, cut, side, thick, pole); s.parts.append((name, *sheet(F, h, mat, closed, thick, cut, side, tone, pole), tris)); return s
 

@@ -624,7 +624,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 291, "date": "2026-12-29", "changes": [{"date": "29.12. 21:39", "text": "Zwölf Lebende neu mit Gesichtern und Bewegung"}, {"date": "29.12. 21:06", "text": "Sechs neue Figuren mit Bewegung, Köpfe und Kleidung ohne Durchstechen, feinste Stufe nicht mehr auf Pages"}, {"date": "29.12. 19:45", "text": "Bewegliche Arme und Beine für fünf Skelette: Laufen, Schlagen, Schießen, Schleudern, Trommeln"}, {"date": "29.12. 19:32", "text": "Figuren größer, Skelette mit dickeren Knochen"}, {"date": "29.12. 19:17", "text": "Fünf Skelette neu aus Blender mit drei Detailstufen, Figuren-Baukasten"}, {"date": "29.12. 18:15", "text": "Lich: Versionsnummer in der Notiz berichtigt"}, {"date": "29.12. 18:15", "text": "Neuer Lich aus Blender als Zinnfigur mit drei Detailstufen"}, {"date": "29.12. 17:12", "text": "Versuch: detaillierter Lich aus Blender (Skripte, noch nicht im Spiel)"}, {"date": "28.12. 18:23", "text": "Kommando-Preise von 11 Einheiten neu abgestimmt"}, {"date": "28.12. 17:58", "text": "Aktionsleiste im Kampf: Icons für Angriff, Bewegung und alle Fähigkeiten, Verbrauchtes durchgestrichen, zweiter Zug in Folge sichtbar"}, {"date": "28.12. 17:53", "text": "Kommando überall mal 5 (Limit, Kosten, Gebäude, Forschung), Wirkung unverändert"}, {"date": "28.12. 17:40", "text": "Fleischriese kostet 6 Kommando; Armee-Vergleich mit 45 Zusammenstellungen"}]};
+const BUILD = {"version": 292, "date": "2026-12-29", "changes": [{"date": "29.12. 22:57", "text": "Alle 79 Zinnfiguren neu und beweglich, Wappen, Trachten und Flaggen der Fraktionen"}, {"date": "29.12. 21:41", "text": "Zwölf Lebende neu mit Gesichtern und Bewegung"}, {"date": "29.12. 21:06", "text": "Sechs neue Figuren mit Bewegung, Köpfe und Kleidung ohne Durchstechen, feinste Stufe nicht mehr auf Pages"}, {"date": "29.12. 19:45", "text": "Bewegliche Arme und Beine für fünf Skelette: Laufen, Schlagen, Schießen, Schleudern, Trommeln"}, {"date": "29.12. 19:32", "text": "Figuren größer, Skelette mit dickeren Knochen"}, {"date": "29.12. 19:17", "text": "Fünf Skelette neu aus Blender mit drei Detailstufen, Figuren-Baukasten"}, {"date": "29.12. 18:15", "text": "Lich: Versionsnummer in der Notiz berichtigt"}, {"date": "29.12. 18:15", "text": "Neuer Lich aus Blender als Zinnfigur mit drei Detailstufen"}, {"date": "29.12. 17:12", "text": "Versuch: detaillierter Lich aus Blender (Skripte, noch nicht im Spiel)"}, {"date": "28.12. 18:23", "text": "Kommando-Preise von 11 Einheiten neu abgestimmt"}, {"date": "28.12. 17:58", "text": "Aktionsleiste im Kampf: Icons für Angriff, Bewegung und alle Fähigkeiten, Verbrauchtes durchgestrichen, zweiter Zug in Folge sichtbar"}, {"date": "28.12. 17:53", "text": "Kommando überall mal 5 (Limit, Kosten, Gebäude, Forschung), Wirkung unverändert"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -1448,6 +1448,125 @@ const GFX = {
   }
 };
 GFX.init();
+// ##### src/world/heraldry.js #####
+// =============================================================================
+// Heraldry: coats of arms, flags and colours of the factions (Kevin, 29.12.2026: the colours of the game, the signs of
+// the real powers of 1371 / 1471). Everything is drawn on a canvas, there are no picture files.
+// Welfen: lion of Lüneburg between hearts. Hanse: white over red with the cog. Askanier: bear of Anhalt, 1471 the eagle of
+// Brandenburg. Grafen: nettle leaf of Holstein and Schaumburg. Mecklenburg: crowned bull's head. Wettiner: lion of Meissen.
+// Klerus: key and crozier. Danes: three lions with hearts. Dithmarschen: spear and axe of the peasants. Order: black cross.
+// =============================================================================
+// field: ground of flag and shield, ink: charge, trim: second colour of the clothes. wild: spirits, they raise no flags.
+const HERALDRY = {
+  welfen: { field: '#c9a227', ink: '#1f3f7a', trim: '#1f3f7a', charge: 'lion' }, hanse: { field: '#8a2f2f', ink: '#c9a24a', trim: '#e2dccb', charge: 'cog', over: '#e2dccb' },
+  askanier: { field: '#2f5f8a', ink: '#ddd8c8', trim: '#ddd8c8', charge: 'bear' }, brandenburg: { field: '#e2dccb', ink: '#a32a24', trim: '#2f5f8a', main: '#2f5f8a', charge: 'eagle' },
+  grafen: { field: '#c0603a', ink: '#eee6d4', trim: '#e8dfca', charge: 'nettle' }, mecklenburg: { field: '#3b8fb0', ink: '#1c1a1c', trim: '#d8b24a', charge: 'bull' },
+  wettiner: { field: '#a8842c', ink: '#1c1814', trim: '#241f1a', charge: 'lion2', bars: 0.13 }, klerus: { field: '#e6e0cc', ink: '#8a2a2a', trim: '#8a2a2a', charge: 'keys' },
+  daenemark: { field: '#a03030', ink: '#dcb850', trim: '#dcb850', charge: 'lions' }, dithmarschen: { field: '#4a7a3a', ink: '#ece4cf', trim: '#ece4cf', charge: 'arms' }, orden: { field: '#ddd9cf', ink: '#1a1a1e', trim: '#1e1e24', main: '#1e1e24', charge: 'cross' },
+  wodan: { field: '#6a6a72', ink: '#16161a', trim: '#16161a', charge: 'raven' }, hexen: { field: '#3e5a3a', ink: '#ddd6b8', trim: '#ddd6b8', charge: 'moon', wild: true }, spreewald: { field: '#3f8a7a', ink: '#e0d8b0', trim: '#e0d8b0', charge: 'snake', wild: true },
+  wattenmeer: { field: '#4a6a8a', ink: '#d6c484', trim: '#d6c484', charge: 'bell', wild: true }, heidegeister: { field: '#7a5a4a', ink: '#d9b6d0', trim: '#d9b6d0', charge: 'heather', wild: true },
+  untote: { field: '#3f1f5e', ink: '#ddd6c4', trim: '#ddd6c4', charge: 'skull' }
+};
+// Outlines in a box of 100 x 100; p = filled, l = line with its width.
+const CHARGES = {
+  lion: { p: ['@L1', '@Q1', '6,80 10,76 14,80 10,87', '86,40 90,36 94,40 90,47', '47,92 51,88 55,92 51,99'], l: [['@T1', 4]], cut: [['55,9 58,9', 2], ['53,30 60,34 58,40', 1.5], ['62,30 66,36', 1.5]] },
+  lion2: { p: ['@L2', '@Q2'], l: [['@T2', 4]], cut: [['50,10 53,10', 2], ['52,32 58,36 56,42', 1.5]] },
+  lions: { sub: ['walk', 8, -6, 0.48, 'walk', 8, 26, 0.48, 'walk', 8, 58, 0.48], stretch: 1.75 },
+  walk: { p: ['@L3'], l: [['@T3', 4]] },
+  bear: { p: ['@B', '0,58 0,100 100,100 100,97 66,97 66,84 40,84 40,68 34,68 34,74 24,74 24,68 16,68 16,58 10,58 10,64 5,64 5,58'], cut: [['22,20 24,20', 2.4], ['0,72 40,72', 1.2], ['0,86 66,86', 1.2], ['20,72 20,86', 1.2], ['34,86 34,100', 1.2], ['50,86 50,100', 1.2]] },
+  eagle: { p: ['@AD'], cut: [['46,9 49,9', 2], ['18,34 26,40 30,52', 1.3], ['82,34 74,40 70,52', 1.3], ['12,40 20,48 22,60', 1.3], ['88,40 80,48 78,60', 1.3]] },
+  bull: { p: ['50,96 40,94 35,86 36,74 30,60 26,48 27,38 20,40 10,36 6,30 16,28 26,31 33,28 50,26 67,28 74,31 84,28 94,30 90,36 80,40 73,38 74,48 70,60 64,74 65,86 60,94', '26,33 14,28 6,16 8,2 14,0 14,12 20,20 34,26', '74,33 86,28 94,16 92,2 86,0 86,12 80,20 66,26'], gold: ['34,24 30,6 39,14 44,3 50,13 56,3 61,14 70,6 66,24'], cut: [['36,48 43,51', 3.4], ['64,48 57,51', 3.4], ['43,84 45,87', 3], ['57,84 55,87', 3], ['44,92 56,92', 1.6]] },
+  cog: { p: ['4,66 14,70 14,62 24,62 24,71 76,71 76,60 88,60 88,69 97,64 88,86 78,92 22,92 11,84'], l: [['50,8 50,72', 3.2], ['50,16 90,62', 1.2], ['50,16 10,62', 1.2]], white: ['24,20 76,20 80,38 76,58 24,58 20,38'], red: ['24,20 37,20 36,58 24,58 20,38', '50,20 63,20 64,58 50,58'], gold: ['50,2 66,6 50,12'], cut: [['14,78 86,78', 1.4], ['18,85 82,85', 1.4]] },
+  keys: { l: [['22,96 70,26', 6], ['78,96 30,26', 6], ['70,26 74,14 66,4 54,6 52,16 60,20', 5]], ring: [[27, 18, 10, 5]], p: ['72,72 84,63 88,69 82,73 86,79 80,83 77,79'] },
+  arms: { l: [['20,96 78,20', 5], ['80,96 26,16', 5]], p: ['84,4 86,22 72,28 70,16', '10,24 26,0 46,8 38,16 32,26 24,32'] },
+  cross: { p: ['40,2 60,2 56,34 98,30 98,50 56,46 62,98 38,98 44,46 2,50 2,30 44,34'] },
+  raven: { p: ['2,28 16,20 22,12 34,8 44,14 50,26 64,34 82,52 98,72 96,78 80,72 84,84 72,78 64,70 58,74 58,88 66,92 50,92 53,76 46,74 44,90 50,95 34,94 39,74 28,64 22,48 22,34 14,30'], cut: [['28,18 31,18', 2.6], ['44,38 58,50 76,64', 1.5], ['38,46 52,60 66,66', 1.5]] },
+  moon: { moon: [38, 34, 30], l: [['88,4 44,66', 4.5]], p: ['48,58 58,66 52,86 34,98 14,94 22,86 18,78 30,68'], cut: [['46,66 26,90', 1.6], ['52,70 38,92', 1.6], ['44,60 56,69', 2.4]] },
+  snake: { l: [['24,96 58,98 78,88 72,74 42,68 24,56 34,42 62,40 74,30 62,18 46,20', 9]], p: ['50,10 34,12 22,20 34,29 50,28'], gold: ['32,11 28,0 36,5 41,-2 45,5 52,0 50,10'], cut: [['36,18 38,18', 2.6]] },
+  bell: { p: ['50,8 62,12 70,26 72,54 86,74 14,74 28,54 30,26 38,12', '42,78 58,78 56,90 44,90'], ring: [[50, 6, 5, 3]], cut: [['24,64 76,64', 2], ['32,30 68,30', 1.6]] },
+  heather: { l: [['50,98 50,30', 3], ['50,70 28,46', 2.4], ['50,70 72,46', 2.4], ['50,84 34,72', 2], ['50,84 66,72', 2]], dots: [[50, 8, 6], [42, 18, 6], [58, 18, 6], [44, 30, 6], [56, 30, 6], [24, 26, 5.5], [18, 36, 5.5], [30, 36, 5.5], [24, 45, 5], [76, 26, 5.5], [82, 36, 5.5], [70, 36, 5.5], [76, 45, 5]] },
+  skull: { p: ['50,14 68,18 78,32 76,48 68,56 66,68 34,68 32,56 24,48 22,32 32,18'], l: [['12,72 88,96', 6], ['88,72 12,96', 6]], dots: [[10, 70, 5], [13, 77, 5], [90, 70, 5], [87, 77, 5], [10, 97, 5], [90, 97, 5]], gold: ['28,16 24,0 36,8 42,-2 50,7 58,-2 64,8 76,0 72,16'], cut: [['36,38 39,40', 11], ['64,38 61,40', 11], ['50,50 50,54', 4], ['42,62 42,68', 2], ['50,62 50,68', 2], ['58,62 58,68', 2]] }
+};
+const CHARGE_PATHS = {
+  L1: '51,2 56,1 62,1 67,0 68,4 67,8 68,12 69,20 67,26 69,32 69,39 65,42 64,44 69,47 75,53 79,59 80,65 79,69 82,73 85,79 84,86 81,89 78,93 74,98 68,100 62,98 60,94 61,90 66,89 71,87 69,81 64,78 61,74 61,67 62,63 59,61 54,64 51,68 48,72 52,75 49,78 45,80 42,84 36,86 29,88 24,86 23,80 27,75 33,74 39,71 41,67 38,63 39,59 45,56 54,57 61,57 58,53 53,49 49,46 43,45 33,44 23,45 15,46 10,44 8,39 10,35 15,34 20,36 29,36 36,35 40,34 36,32 31,30 26,24 23,16 17,15 13,12 12,8 17,5 22,5 25,8 25,12 29,20 34,24 39,26 44,24 45,20 42,18 38,18 37,13 41,12 45,14 50,18 52,15 47,12 46,9 49,6',
+  T1: '79,63 87,62 91,56 89,47 84,40 77,36 74,31 75,24 80,21 85,19',
+  Q1: '84,20 82,13 84,5 87,1 91,7 92,13 89,19',
+  L2: '43,5 47,2 53,0 58,2 63,4 65,8 66,13 70,21 69,29 66,36 66,42 63,47 61,51 65,57 67,62 66,67 67,74 71,79 74,83 72,88 72,93 69,98 63,100 56,99 53,95 54,91 60,88 62,84 58,81 54,76 53,71 54,65 49,62 47,65 47,71 49,76 45,82 39,86 32,88 25,86 24,82 27,78 34,78 39,75 40,68 35,65 36,60 41,57 49,58 58,58 55,53 51,48 49,44 43,46 36,50 29,55 24,60 19,61 15,58 15,53 18,50 24,49 31,44 36,39 33,36 27,31 21,25 16,20 12,17 11,12 14,8 19,6 25,8 27,13 29,19 35,25 37,26 43,23 47,19 41,16 39,12 40,8',
+  T2: '67,62 74,66 80,64 82,57 80,49 77,41 76,34',
+  Q2: '76,34 77,25 80,19 78,13 83,15 88,19 86,26 82,32',
+  L3: '21,26 23,30 26,26 28,30 32,27 32,31 36,28 36,34 42,42 44,44 56,43 67,41 75,43 80,50 85,55 92,55 97,56 99,64 97,71 92,73 85,73 83,69 89,68 91,63 85,62 75,62 68,55 65,54 59,56 60,62 68,63 68,68 63,69 56,70 51,72 44,71 44,67 50,64 54,64 53,60 52,56 44,60 34,62 33,65 26,66 10,71 3,73 0,69 1,64 7,64 17,61 26,56 21,58 10,55 3,47 0,42 0,36 3,32 6,33 6,40 10,48 16,52 21,52 15,47 18,44 15,41 13,38 18,34 21,32',
+  T3: '77,43 85,47 96,45 99,38 94,32 85,32 75,32 63,38 53,39 48,35 49,30 55,30',
+  B: '12,16 16,13 21,8 28,3 34,3 38,4 39,10 45,13 52,16 61,24 69,33 78,39 84,47 88,55 91,67 89,73 93,81 91,88 87,93 81,95 71,97 69,95 76,91 81,89 82,84 78,78 70,73 64,73 59,76 56,81 51,85 46,86 38,81 39,78 47,76 48,68 51,61 46,57 40,59 37,62 30,65 22,64 19,61 22,58 29,56 33,51 31,51 23,51 15,51 9,49 10,45 15,43 22,45 29,42 31,37 29,32 26,29 20,28 16,26 21,24 21,22 15,21 13,19',
+  AD: '46,0 43,1 41,3 41,5 43,5 44,6 40,7 39,12 43,12 47,14 47,16 42,22 42,24 40,25 39,27 36,28 36,31 36,31 31,30 28,27 25,23 26,22 27,23 29,23 30,15 28,15 27,16 26,14 21,12 21,9 13,9 14,12 10,15 7,15 7,17 10,19 5,28 5,30 8,30 8,31 6,45 8,45 9,47 8,53 8,56 6,58 6,59 8,60 11,58 12,58 12,68 11,70 11,74 13,75 17,69 20,70 23,62 25,62 27,58 29,57 31,55 33,54 35,53 36,54 34,60 31,64 32,71 33,71 35,69 40,70 43,64 44,63 45,64 45,67 43,71 38,75 37,76 37,78 40,79 40,80 36,84 36,88 38,88 39,87 40,88 42,94 44,94 45,92 46,92 49,100 51,100 55,92 56,94 58,94 60,90 60,87 61,87 62,88 64,88 63,83 60,80 60,79 63,78 63,76 57,71 55,66 56,63 57,63 60,70 65,70 67,71 69,71 70,64 67,61 65,52 67,55 69,55 70,57 72,57 74,61 76,62 78,66 80,70 83,69 87,75 89,75 89,70 88,69 88,60 89,58 92,59 91,54 91,47 92,46 94,46 94,45 93,41 92,33 92,32 95,32 95,30 89,19 89,18 91,17 91,15 89,15 85,13 85,10 75,9 75,11 76,11 77,12 73,15 71,16 69,17 71,22 73,21 74,24 72,27 67,31 66,31 65,28 63,28 61,25 61,20 60,18 60,15 59,5 58,4 58,3 56,2 56,0'
+};
+const Heraldry = {
+  time: { value: 0 }, yaw: { value: 0 }, tex: {}, mats: {},
+  // Name of the arms of a faction in this epoch (like the crests of the interface).
+  key(f) { const a = (Era.data && Era.data.art) || {}; return a[f] || this.NAMES[f] || null; },
+  NAMES: { UNDEAD: 'untote', HANSE: 'hanse', GUELPHS: 'welfen', ASKANIER: 'askanier', CLERGY: 'klerus', WITCHES: 'hexen', GRAFEN: 'grafen', MECKLENBURG: 'mecklenburg', WETTINER: 'wettiner', WODAN: 'wodan', SPREEWALD: 'spreewald', WATTENMEER: 'wattenmeer', HEATHSPIRITS: 'heidegeister', DAENEMARK: 'daenemark', DITHMARSCHEN: 'dithmarschen', ORDEN: 'orden' },
+  of(f) { return HERALDRY[this.key(f)] || null; },
+  points(s) { return (s[0] === '@' ? CHARGE_PATHS[s.slice(1)] : s).split(' ').map(p => p.split(',').map(Number)); },
+  // Draws a charge into the square x, y, size. back: colour of the ground, for eyes and lines.
+  charge(g, name, x, y, size, ink, back) {
+    const C = CHARGES[name], k = size / 100, way = (s, close) => { g.beginPath(); this.points(s).forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo'](x + a * k, y + b * k)); if (close) g.closePath(); };
+    if (C.sub) { for (let i = 0; i < C.sub.length; i += 4) { const [n, a, b, s] = C.sub.slice(i, i + 4); g.save(); g.translate(x + a * k, y + b * k); g.scale(C.stretch, 1); this.charge(g, n, 0, 0, size * s, ink, back); g.restore(); } return; }
+    g.lineJoin = g.lineCap = 'round';
+    const line = ([s, w], c) => { way(s); g.strokeStyle = c; g.lineWidth = w * k; g.stroke(); }, fill = (s, c) => { way(s, true); g.fillStyle = c; g.fill(); }, disc = (a, b, r, c) => { g.beginPath(); g.arc(x + a * k, y + b * k, r * k, 0, 7); g.fillStyle = c; g.fill(); };
+    for (const l of C.l || []) line(l, ink); for (const p of C.p || []) fill(p, ink); for (const [a, b, r] of C.dots || []) disc(a, b, r, ink);
+    for (const [a, b, r, w] of C.ring || []) { g.beginPath(); g.arc(x + a * k, y + b * k, r * k, 0, 7); g.strokeStyle = ink; g.lineWidth = w * k; g.stroke(); }
+    if (C.moon) { const [a, b, r] = C.moon; g.beginPath(); g.arc(x + a * k, y + b * k, r * k, 0.9, 5.4); g.arc(x + (a + r * 0.42) * k, y + b * k, r * 0.80 * k, 5.1, 1.2, true); g.closePath(); g.fillStyle = ink; g.fill(); }
+    for (const p of C.white || []) fill(p, '#efe8d6'); for (const p of C.red || []) fill(p, '#a83232'); for (const p of C.gold || []) fill(p, '#d8b040');
+    for (const l of C.cut || []) line(l, back);
+  },
+  nettle(g, x, y, s, ink, field) {      // white shield with a toothed inner edge
+    const k = s / 100, P = [], In = [[14, 8], [86, 8], [86, 50], [74, 76], [50, 94], [26, 76], [14, 50]], per = 3;
+    g.beginPath(); In.forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo'](x + a * k, y + b * k)); g.closePath(); g.fillStyle = ink; g.fill();
+    for (let i = 0; i < In.length; i++) { const [a, b] = In[i], [c, d] = In[(i + 1) % In.length]; for (let j = 0; j < per; j++) for (const [t, q] of [[j / per, 0.92], [(j + 0.5) / per, 0.52]]) P.push([50 + (a + (c - a) * t - 50) * q, 46 + (b + (d - b) * t - 46) * q]); }
+    g.beginPath(); P.forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo'](x + a * k, y + b * k)); g.closePath(); g.fillStyle = field; g.fill();
+    g.beginPath(); [[36, 32], [64, 32], [64, 50], [50, 66], [36, 50]].forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo'](x + a * k, y + b * k)); g.closePath(); g.fillStyle = ink; g.fill();
+  },
+  // The whole arms on a rectangle, or only the charge on nothing (bare).
+  draw(g, w, h, key, bare) {
+    const H = HERALDRY[key], s = Math.min(w, h) * (bare ? 0.96 : 0.76), x = (w - s) / 2, y = (h - s) / 2;
+    if (!bare) {
+      g.fillStyle = H.field; g.fillRect(0, 0, w, h); if (H.over) { g.fillStyle = H.over; g.fillRect(0, 0, w, h * 0.5); }
+      if (H.bars) { g.globalAlpha = 0.28; g.fillStyle = H.ink; for (let i = 0; i < 4; i++) g.fillRect(0, h * (0.06 + i * 0.25), w, h * H.bars); g.globalAlpha = 1; }
+    }
+    if (H.charge === 'nettle') this.nettle(g, x, y, s, H.ink, H.field); else this.charge(g, H.charge, x, y, s, H.ink, H.over && !bare ? '#5a3a22' : H.field);
+    if (key === 'daenemark' && !bare) for (const [a, b] of [[0.10, 0.2], [0.9, 0.42], [0.10, 0.62], [0.9, 0.82]]) { g.beginPath(); g.arc(a * w, b * h, w * 0.03, 0, 7); g.fillStyle = H.ink; g.fill(); }
+  },
+  // Canvas texture: 'flag' = ground and charge, 'charge' = only the charge, 'shield' = cut to a shield.
+  texture(key, kind = 'flag') {
+    const id = key + kind; if (this.tex[id]) return this.tex[id];
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+    if (key === 'fremd') { g.fillStyle = '#8a8a8a'; g.fillRect(0, 0, 256, 256); }
+    else { if (kind === 'shield') { g.beginPath(); g.moveTo(20, 10); g.lineTo(236, 10); g.lineTo(236, 130); g.quadraticCurveTo(226, 210, 128, 250); g.quadraticCurveTo(30, 210, 20, 130); g.closePath(); g.save(); g.clip(); }
+      this.draw(g, 256, 256, key, kind === 'charge'); if (kind === 'shield') { g.restore(); g.strokeStyle = '#1a120a'; g.lineWidth = 12; g.stroke(); } if (kind === 'flag') { const H = HERALDRY[key]; g.strokeStyle = H.trim; g.lineWidth = 14; g.strokeRect(5, 5, 246, 246); } }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return this.tex[id] = t;
+  },
+  // Cloth of a flag: hangs from its left edge and waves; the wind always blows across the view (yaw), so the arms can be read. hide: on the world map it follows the fog of war.
+  material(key, world) {
+    const id = key + (world ? 'w' : 'b'); if (this.mats[id]) return this.mats[id];
+    const m = new THREE.MeshStandardMaterial({ map: this.texture(key), roughness: 0.85, side: THREE.DoubleSide }); if (world) Fow.patch(m, true);
+    const old = m.onBeforeCompile; m.onBeforeCompile = (sh, r) => {
+      if (old) old(sh, r); sh.uniforms.flagTime = this.time; sh.uniforms.flagYaw = this.yaw;
+      sh.vertexShader = 'uniform float flagTime, flagYaw;\n' + sh.vertexShader.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n  objectNormal = vec3(sin(flagYaw), 0.25, cos(flagYaw));').replace('#include <begin_vertex>', `#include <begin_vertex>
+        { float fx = uv.x, ph = flagTime * 3.2 - fx * 5.0;
+        #ifdef USE_INSTANCING
+          ph += instanceMatrix[3].x * 0.7 + instanceMatrix[3].z;
+        #endif
+        transformed.z += sin(ph) * 0.16 * fx + sin(ph * 1.7 + uv.y * 2.0) * 0.05 * fx; transformed.y -= 0.12 * fx * fx;
+        transformed.xz = vec2(cos(flagYaw) * transformed.x + sin(flagYaw) * transformed.z, cos(flagYaw) * transformed.z - sin(flagYaw) * transformed.x); }`);
+    };
+    m.customProgramCacheKey = () => 'flag' + (world ? 1 : 0); return this.mats[id] = m;
+  },
+  cloth(w, h) { return new THREE.PlaneGeometry(w, h, 8, 2).translate(w / 2, 0, 0); },
+  // One flag on its pole, foot at 0.
+  flag(f, { pole = 4.6, w = 1.5, h = 1.5, world = false } = {}) {
+    const key = this.key(f) || 'fremd', g = new THREE.Group(), p = new THREE.Mesh(new THREE.CylinderGeometry(pole * 0.012, pole * 0.016, pole, 6).translate(0, pole / 2, 0), this.wood = this.wood || new THREE.MeshStandardMaterial({ color: 0x4a3826, roughness: 0.9 }));
+    const c = new THREE.Mesh(this.cloth(w, h), this.material(key, world)); c.position.set(0, pole - h / 2 - 0.1, 0); p.castShadow = c.castShadow = true; g.add(p, c); return g;
+  }
+};
 // ##### src/world/objects.js #####
 // =============================================================================
 // World objects (world map): trees, shrubs, stones, houses as upright pictures that turn to the camera
@@ -2663,7 +2782,7 @@ const Raids = {
       const w = hexToWorld(Math.round(p.q), Math.round(p.r));
       rv.group.position.set(w.x, Math.max(game.world.surfaceAt(w.x, w.z), HEX.waterLevel), w.z);
       const t = NODE_BY_ID[p.targetId], tw = hexToWorld(t.q, t.r);
-      rv.group.rotation.y = Math.atan2(tw.x - w.x, tw.z - w.z);
+      rv.group.rotation.y = Math.atan2(tw.x - w.x, tw.z - w.z); if (rv.group.userData.flag) rv.group.userData.flag.rotation.y = -rv.group.rotation.y;
       const show = Campaign.revealedAt(Math.round(p.q), Math.round(p.r)) && v.worldRoot.visible;
       rv.group.visible = show; rv.label.visible = show;
       rv.el.textContent = `⚔ ${this.name(p)}${p.holding ? ' (wartet)' : ''}`;
@@ -2673,11 +2792,7 @@ const Raids = {
   },
   createView(p) {
     const v = game.view, group = new THREE.Group(), col = DATA.factions[p.faction].color;
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 11, 5), new THREE.MeshStandardMaterial({ color: 0x4a3a28 }));
-    pole.position.set(-2.2, 5.5, 0);
-    const flag = new THREE.Mesh(new THREE.BoxGeometry(0.15, 2.4, 3.2), new THREE.MeshStandardMaterial({ color: col, roughness: 0.8 }));
-    flag.position.set(-2.2, 9.6, -1.6);
-    group.add(pole, flag);
+    const flag = Heraldry.flag(p.faction, { pole: 11.5, w: 3.6, h: 3.2 }); flag.position.set(-2.2, 0, 0); group.add(flag); group.userData.flag = flag;
     const lead = Object.entries(p.garrison).sort((a, b) => b[1] - a[1])[0][0];
     Figures.load(lead).then(tpl => {
       const body = tpl ? tpl.clone(true) : new THREE.Mesh(new THREE.ConeGeometry(0.4, 1, 6).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ color: col }));
@@ -3903,7 +4018,7 @@ const Settlements = {
     }
     v.houses.show(n); WorldModels.end();
   },
-  // All places in two meshes (alive / dead), rebuilt only when ownership changes; flags as one instanced mesh.
+  // All places in two meshes (alive / dead), rebuilt only when ownership changes.
   sync() {
     const v = game.view, c = game.campaign; if (!v || !c) return;
     this.cache = this.cache || {};
@@ -3928,29 +4043,33 @@ const Settlements = {
       this.dmat = Fow.patch(new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.95, color: 0x6a6268 }), true);
       this.meshes = [new THREE.Mesh(new THREE.BufferGeometry(), this.mat), new THREE.Mesh(new THREE.BufferGeometry(), this.dmat)];
       for (const m of this.meshes) { m.frustumCulled = false; v.worldRoot.add(m); }
-      // Flags: poles and cloths as instanced meshes, one instance per place.
-      const n = DATA.nodes.length;
-      this.poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.12, 7, 5).translate(0, 3.5, 0), Fow.patch(new THREE.MeshStandardMaterial({ color: 0x3a2a1a }), true), n);
-      this.cloths = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 1.6, 2.4).translate(0, 6.2, 1.2), Fow.patch(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 }), true), n);
-      const m4 = new THREE.Matrix4(), w = game.world;
-      DATA.nodes.forEach((node, i) => {
-        const p = hexToWorld(node.q, node.r), fr = this.radius(node), x = p.x + fr * 0.55, z = p.z - fr * 0.55;
-        m4.makeTranslation(x, Math.max(w.groundAt(x, z), HEX.waterLevel), z);
-        this.poles.setMatrixAt(i, m4); this.cloths.setMatrixAt(i, m4); this.cloths.setColorAt(i, new THREE.Color(0x888888));
-      });
-      this.poles.frustumCulled = this.cloths.frustumCulled = false;
-      v.worldRoot.add(this.poles, this.cloths);
-      this.index = Object.fromEntries(DATA.nodes.map((n, i) => [n.id, i]));
     }
     const old = this.meshes.map(m => m.geometry);
     this.meshes[0].geometry = merge(DATA.nodes.filter(n => !set.has(n.id)));
     this.meshes[1].geometry = merge(DATA.nodes.filter(n => set.has(n.id)));
     old.forEach(g => g.dispose());
   },
-  setFlag(node, color) {
-    if (!this.cloths) return;
-    const col = this._c || (this._c = new THREE.Color());
-    this.cloths.setColorAt(this.index[node.id], col.set(color)); this.cloths.instanceColor.needsUpdate = true;
+  // Flags with the arms of the owner: one large beside the place, in towns also at the gates, the castle and the town hall.
+  flagSpots(node) {
+    const S = this.spots = this.spots || {}; if (S[node.id]) return S[node.id];
+    const w = game.world, c = hexToWorld(node.q, node.r), fr = this.radius(node), out = [], put = (x, z, k) => out.push([c.x + x, Math.max(w.groundAt(c.x + x, c.z + z), HEX.waterLevel), c.z + z, k]);
+    put(fr * 0.55, -fr * 0.55, node.type === 'VILLAGE' ? 1 : 1.25);
+    if (['WORLDLY', 'CHRISTIAN'].includes(node.type)) for (const o of this.layout(node)) {
+      if (o.kind === 'stadttor') { const d = Math.hypot(o.x, o.z) || 1, u = o.x / d, v = o.z / d; for (const s of [-1, 1]) put(o.x + u * 1.6 - v * s * 2.6, o.z + v * 1.6 + u * s * 2.6, 0.8); }
+      else if (['burg', 'rathaus'].includes(o.kind) && o.box) put(o.x + Math.sin(o.yaw) * (Math.hypot(...o.box) + 0.5), o.z + Math.cos(o.yaw) * (Math.hypot(...o.box) + 0.5), o.kind === 'burg' ? 1.1 : 0.75);
+    }
+    return S[node.id] = out;
+  },
+  // Owner to show (null = unknown place, grey flag); flushFlags() builds the flags anew when one has changed.
+  setFlag(node, faction) { const F = this.flagOf = this.flagOf || {}; if (F[node.id] !== faction) { F[node.id] = faction; this.flagsNew = true; } },
+  flushFlags() {
+    const v = game.view; if (!this.flagsNew || !this.meshes) return; this.flagsNew = false;
+    for (const m of this.flags || []) { m.removeFromParent(); m.dispose(); } this.flags = [];
+    const lists = {}, all = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), add = (geo, mat, list) => { const I = new THREE.InstancedMesh(geo, mat, list.length); list.forEach(([x, y, z, k], i) => I.setMatrixAt(i, M.compose(new THREE.Vector3(x, y, z), Q, new THREE.Vector3(k, k, k)))); I.frustumCulled = false; v.worldRoot.add(I); this.flags.push(I); };
+    for (const n of DATA.nodes) { const f = this.flagOf[n.id], key = (f && Heraldry.key(f)) || 'fremd', S = f ? this.flagSpots(n) : this.flagSpots(n).slice(0, 1); (lists[key] = lists[key] || []).push(...S); all.push(...S); }
+    this.poleGeo = this.poleGeo || new THREE.CylinderGeometry(0.1, 0.13, 8.4, 5).translate(0, 4.2, 0); this.clothGeo = this.clothGeo || Heraldry.cloth(2.9, 2.6).translate(0, 7, 0);
+    this.poleMat = this.poleMat || Fow.patch(new THREE.MeshStandardMaterial({ color: 0x3a2a1a }), true); add(this.poleGeo, this.poleMat, all);
+    for (const key in lists) add(this.clothGeo, Heraldry.material(key, true), lists[key]);
   },
   // Footprint radius (clicking, label height).
   radius(node) { const s = node.size || 16; return node.type === 'VILLAGE' ? 6 : node.type === 'PHYLACTERY' ? 8 : s >= 64 ? 20 : s >= 32 ? 13 : 8; }
@@ -4005,7 +4124,7 @@ const WorldView = {
   },
   // Update pillar colors, heights and labels from the campaign state.
   refresh() {
-    Settlements.sync();
+    Settlements.sync(); for (const n of DATA.nodes) Settlements.setFlag(n, Campaign.isRevealed(n) ? Campaign.owner(n) : null); Settlements.flushFlags();
     for (const node of DATA.nodes) {
       const nv = game.view.nodeViews[node.id];
       const revealed = Campaign.isRevealed(node);
@@ -4016,7 +4135,6 @@ const WorldView = {
       nv.pillar.material.visible = false;
       nv.pillar.scale.set(fr * 0.8, 8, fr * 0.8);
       nv.el.classList.toggle('village', village);
-      Settlements.setFlag(node, revealed ? DATA.factions[owner].color : '#8a8a8a');
       nv.known = revealed; nv.el.style.display = revealed ? '' : 'none';
       nv.el.classList.toggle('faded', revealed && !Campaign.inSight(node));
       nv.el.textContent = revealed ? node.name + (node.special ? ' ★' : '') + (Song.marked(node) ? ' ♪' : '') + (node !== PHYLACTERY && Pantheons.isLeyNode(node) ? ' ✦' : '') + (TrueName.marked(node) ? ' ❖' : '') + (Garrisons.of(node).length ? ` 🛡${Garrisons.of(node).length}` : '') : '';
@@ -4321,10 +4439,7 @@ const Expeditions = {
   },
   createView(e) {
     const v = game.view, group = new THREE.Group(), col = DATA.factions.UNDEAD.color;
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 11, 5), new THREE.MeshStandardMaterial({ color: 0x2a2030 }));
-    pole.position.set(-2.2, 5.5, 0);
-    const flag = new THREE.Mesh(new THREE.BoxGeometry(0.15, 2.4, 3.2), new THREE.MeshStandardMaterial({ color: col, emissive: 0x2a0f45 }));
-    flag.position.set(-2.2, 9.6, -1.6); group.add(pole, flag);
+    const flag = Heraldry.flag('UNDEAD', { pole: 11.5, w: 3.6, h: 3.2 }); flag.position.set(-2.2, 0, 0); group.add(flag); group.userData.flag = flag;
     Figures.load(e.leader).then(tpl => {
       const body = tpl ? tpl.clone(true) : new THREE.Mesh(new THREE.OctahedronGeometry(0.5), new THREE.MeshStandardMaterial({ color: col }));
       body.scale.setScalar(7); body.position.y = 0.6; group.add(body);
@@ -4998,6 +5113,64 @@ const ABILITY_ICONS = {
 };
 const glyph = (name, accent = 'soul', size = 32) => `<svg class="glyph acc-${accent}" viewBox="0 0 32 32" width="${size}" height="${size}" aria-hidden="true">${GLYPHS[name]}</svg>`;
 const abilityIcon = (id, size = 32) => { const [g, a] = ABILITY_ICONS[id] || ['spiral', 'soul']; return glyph(g, a, size); };
+// ##### src/battle/livery.js #####
+// =============================================================================
+// Livery: units that serve several lords (peasants, town guards, crossbowmen, knights ...) wear the colours and arms of
+// their faction (Kevin, 29.12.2026). The figures know the part of every point (_teil, tools/figures3d), so the parts named
+// here are dyed in the shader; no texture has to be painted per faction.
+// =============================================================================
+// Part -> [what, strength]: main / trim = colour, half = right side main, left side trim, arms = main with the charge on the
+// chest, shield = field and charge of the arms. R and L at the end of a part are added by themselves.
+const LIVERY = {
+  bauer: { Kappe: ['main', 1], Kittel: ['main', 0.55] },
+  stadtwache: { Kittel: ['half', 1], Aermel: ['half', 1], Beinling: ['trim', 0.8] },
+  armbrust: { Kittel: ['arms', 1], Aermel: ['trim', 0.7], Pavese: ['shield', 1] },
+  ritter: { Kasel: ['arms', 1], Schurz: ['arms', 1], Schild: ['shield', 1] },
+  spiessknecht: { Hose: ['half', 1], Aermel: ['half', 1], Barett: ['main', 1], Beinling: ['trim', 0.8] },
+  buechsenschuetze: { Kittel: ['half', 1], Barett: ['main', 1], Beinling: ['trim', 0.8] },
+  sachsenkrieger: { Schild: ['shield', 1] }
+};
+const LIVERY_FLAG = { balliste: [-0.62, -0.35], feldschlange: [-0.3, -0.75] };      // engines carry a flag: place beside the middle (a human is 1 high)
+const LIVERY_KIND = { main: 1, trim: 2, half: 3, arms: 4, shield: 5 };
+const Livery = {
+  // Attribute livree = place on the arms (0..1), kind, strength; made once per figure and level.
+  mark(type, m) {
+    const g = m.geometry, N = m.userData.teile, J = m.userData.gelenke, P = LIVERY[type], t = g.attributes._teil; if (g.attributes.livree || !N || !t || !J) return !!g.attributes.livree;
+    const what = N.map(n => P[n] || P[n.replace(/[RL]$/, '')] || null), p = g.attributes.position, nor = g.attributes.normal, out = new Float32Array(t.count * 4), k = m.scale.x, at = i => [p.getX(i) * k + m.position.x, p.getY(i) * k + m.position.y];
+    const box = N.map(() => [9, 9, -9, -9, 0, 0]); for (let i = 0; i < t.count; i++) { const b = box[t.getX(i)], [x, y] = at(i); b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); b[4] += p.getZ(i) * k + m.position.z; b[5]++; }
+    const chest = J.hip[1] + 0.40, size = 0.27;
+    for (let i = 0; i < t.count; i++) {
+      const w = what[t.getX(i)]; if (!w) continue; const [x, y] = at(i), nz = nor.getZ(i), b = box[t.getX(i)]; let kind = LIVERY_KIND[w[0]], u = -1, v = -1;
+      if (kind === 3) u = x;
+      if (kind === 4) { const s = nz < 0 ? -1 : 1; if (Math.abs(nz) > 0.25) { u = s * x / size + 0.5; v = (y - chest) / size + 0.5; } }
+      if (kind === 5) { const s = b[4] / b[5] < 0 ? -1 : 1, W = b[2] - b[0], H = b[3] - b[1], S = Math.max(W, H * 0.62); if (nz * s > 0.15) { u = s * (x - (b[0] + b[2]) / 2) / S + 0.5; v = (y - (b[1] + b[3]) / 2) / S + 0.46; } else kind = 0; }      // carried in front or on the back; the inner side stays wood
+      out.set([u, v, kind, w[1]], i * 4);
+    }
+    g.setAttribute('livree', new THREE.BufferAttribute(out, 4)); return true;
+  },
+  flag(u, body) { const p = LIVERY_FLAG[u.type]; if (!p || u.side === 'player' || !Heraldry.of(u.faction)) return; const f = Heraldry.flag(u.faction, { pole: 1.5, w: 0.5, h: 0.46 }); f.position.set(p[0], 0, p[1]); body.add(f); },
+  has(u) { return u.side !== 'player' && !!LIVERY[u.type] && !!Heraldry.of(u.faction); },
+  dye(u, m) {
+    if (!this.has(u) || !this.mark(u.type, m)) return false;
+    const key = Heraldry.key(u.faction), H = HERALDRY[key], c = s => { const k = new THREE.Color(s); return new THREE.Vector3(k.r, k.g, k.b); };
+    const uni = { livMain: { value: c(H.main || H.field) }, livTrim: { value: c(H.trim) }, livFlag: { value: Heraldry.texture(key) }, livCharge: { value: Heraldry.texture(key, 'charge') } };
+    m.material.onBeforeCompile = sh => {
+      Object.assign(sh.uniforms, uni);
+      sh.vertexShader = 'attribute vec4 livree; varying vec4 vLiv;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vLiv = livree;');
+      sh.fragmentShader = 'uniform vec3 livMain, livTrim; uniform sampler2D livFlag, livCharge; varying vec4 vLiv;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+        if (vLiv.z > 0.5) {      // light and dark of the sculpture stay, the colour is new
+          float lum = pow(dot(diffuseColor.rgb, vec3(0.3333)) , 0.4545), k = mix(0.42, 1.12, smoothstep(0.10, 0.80, lum)); vec3 dye = livMain; vec2 e = vLiv.xy;
+          if (vLiv.z > 1.5 && vLiv.z < 2.5) dye = livTrim;
+          if (vLiv.z > 2.5 && vLiv.z < 3.5 && vLiv.x > 0.0) dye = livTrim;
+          bool on = e.x > 0.0 && e.x < 1.0 && e.y > 0.0 && e.y < 1.0;
+          if (vLiv.z > 3.5 && vLiv.z < 4.5 && on) { vec4 q = texture2D(livCharge, e); dye = mix(dye, q.rgb, q.a); }
+          if (vLiv.z > 4.5) dye = texture2D(livFlag, clamp(e, 0.05, 0.95)).rgb;
+          diffuseColor.rgb = mix(diffuseColor.rgb, dye * k * 1.25, vLiv.w);
+        }`);
+    };
+    m.material.customProgramCacheKey = () => 'livree'; return true;
+  }
+};
 // ##### src/battle/figures.js #####
 // Height at which figures and overlays sit on a battle tile: water tiles lie below the water
 // plane, so everything there is shown on the water surface (otherwise reach and flyers vanish).
@@ -5052,7 +5225,7 @@ const Figures = {
     root.position.set(-c.x * k, -box.min.y * k, -c.z * k);
     const g = new THREE.Group(); g.add(root);
     let J = null; scenes[0].traverse(o => { J = J || o.userData.gelenke; });
-    if (J) { root.position.x = root.position.z = 0; size.y = Math.min(size.y, J.head[1] + 0.35); }      // stands on its feet, not in the middle between body and weapon
+    if (J) root.position.x = root.position.z = 0; if (J && J.head && !J.vbeinR) size.y = Math.min(size.y, J.head[1] + 0.35);      // stands on its feet, not in the middle between body and weapon
     g.userData.height = size.y * k;
     return g;
   },
@@ -5118,14 +5291,17 @@ const FigureStyle = {
       const face = new THREE.Mesh(geo, mat(c[k].t, 0xffffff)), rim = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: c[k].rim, color: this.sideColor(u), alphaTest: 0.5, side: THREE.DoubleSide }));
       g.add(rim, face); pivot.add(g); return g;
     });
+    // The drawings are the same for all lords: soldiers of a faction carry its shield at their feet.
+    if (Livery.has(u)) { const s = h * 0.24, sh = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshLambertMaterial({ map: Heraldry.texture(Heraldry.key(u.faction), 'shield'), alphaTest: 0.5 })); sh.position.set(h * 0.2, s * 0.55, 0.06); pivot.add(sh); body.userData.shield = sh; }
     body.add(pivot); body.userData.card = { pivot, sheets, h };
     return body;
   },
   sideColor(u) { return u.side === 'player' ? DATA.factions.UNDEAD.color : DATA.factions[u.faction].color; },
-  // Pewter: a light wash in the color of the side.
+  // Pewter: a light wash in the color of the side; soldiers of the lords wear their livery (Livery).
   tint(u, body) {
     if (this.get() !== 'pewter' || !this.pewter[u.type]) return;
-    body.traverse(o => { if (o.isMesh && !(o.parent && o.parent.userData.glow)) { o.material = o.material.clone(); o.material.color.lerp(new THREE.Color(this.sideColor(u)), 0.22).multiplyScalar(1.7); } });
+    body.traverse(o => { if (o.isMesh && !(o.parent && o.parent.userData.glow)) { o.material = o.material.clone(); const dyed = Livery.dye(u, o); o.material.color.lerp(new THREE.Color(this.sideColor(u)), dyed ? 0.05 : 0.22).multiplyScalar(1.7); } });
+    Livery.flag(u, body);
   },
   turn(u, yaw) {
     const c = u.view.body.userData.card;
@@ -5138,7 +5314,7 @@ const FigureStyle = {
     c.pivot.rotation.y = -a;
     const back = Math.cos(a) < (c.away ? 0.05 : -0.15);      // small hysteresis against flicker
     c.away = back; c.sheets[0].visible = !back; c.sheets[1].visible = back;
-    if (Math.abs(side) > 0.15) c.pivot.scale.x = side < 0 ? -1 : 1;
+    if (Math.abs(side) > 0.15) { const m = side < 0 ? -1 : 1; c.pivot.scale.x = m; const sh = u.view.body.userData.shield; if (sh) sh.scale.x = m; }      // the arms are never mirrored
     // Far out the figure grows a little so it stays readable.
     const far = Math.min(2.2, Math.max(1, game.view.cam.distance / this.FAR));
     if (far !== c.far) { c.far = far; c.sheets.forEach(g => g.scale.setScalar(far)); u.view.label.position.y = u.view.body.userData.y0 + c.h * far + 0.4; }
@@ -5203,12 +5379,45 @@ const RIG_CLIPS = {
     [0.44, { 'shoulderR.x': -0.6, 'wristR.x': 0.55, 'chest.x': 0.25, 'chest.y': -0.3, 'shoulderL.x': -0.75, 'elbowL.x': 0.35, 'orb.s': -0.6 }],
     [0.6, { 'shoulderR.x': -0.55, 'wristR.x': 0.5, 'chest.x': 0.25, 'chest.y': -0.3, 'shoulderL.x': -0.7, 'elbowL.x': 0.3, 'orb.s': -0.6 }], [1.1, {}]] },
   roll: { hit: 0, keys: [[0, {}], ...Array.from({ length: 10 }, (_, i) => [0.07 + i * 0.1, i % 2 ? { 'elbowR.x': -0.5, 'elbowL.x': 0.1, 'head.x': 0.15 } : { 'elbowL.x': -0.5, 'elbowR.x': 0.1, 'head.x': 0.05 }]), [1.15, {}]] },
-  flinch: { hit: 0, keys: [[0, {}], [0.08, { 'chest.x': -0.3, 'head.x': -0.25, 'shoulderR.x': 0.25, 'shoulderL.x': 0.25, 'kneeL.x': 0.2, 'hip.py': -0.03 }], [0.32, {}]] },
-  collapse: { hit: 0, keys: [[0, {}], [0.3, { 'chest.x': 0.5, 'head.x': 0.6, 'legL.x': -0.8, 'kneeL.x': 1.4, 'legR.x': -0.6, 'kneeR.x': 1.4, 'hip.py': -0.2, 'shoulderR.x': 0.5, 'shoulderL.x': 0.6 }],
-    [0.7, { 'chest.x': 0.8, 'head.x': 1.0, 'head.z': 0.5, 'legL.x': -1.0, 'kneeL.x': 1.9, 'legR.x': -0.7, 'kneeR.x': 1.9, 'hip.py': -0.3, 'shoulderR.x': 0.9, 'shoulderL.x': 1.1 }]] }
+  // Sword of justice: hangs down in both hands, swings up and falls.
+  cleave: { hit: 0.44, keys: [[0, {}], [0.32, { 'shoulderR.x': -1.9, 'wristR.x': -2.9, 'shoulderL.x': -1.7, 'elbowL.x': -0.4, 'chest.x': -0.14, 'legR.x': 0.12, 'hip.py': -0.02 }],
+    [0.44, { 'shoulderR.x': -0.75, 'elbowR.x': 0.45, 'wristR.x': -2.14, 'shoulderL.x': -0.75, 'elbowL.x': 0.3, 'chest.x': 0.32, 'head.x': -0.2, 'legL.x': -0.4, 'kneeL.x': 0.35, 'legR.x': 0.35, 'hip.py': -0.05 }],
+    [0.58, { 'shoulderR.x': -0.35, 'elbowR.x': 0.4, 'wristR.x': -2.0, 'shoulderL.x': -0.4, 'elbowL.x': 0.3, 'chest.x': 0.36, 'head.x': -0.2, 'legL.x': -0.4, 'kneeL.x': 0.35, 'legR.x': 0.35, 'hip.py': -0.05 }], [1.05, {}]] },
+  // Bare hands: both arms go up and tear down.
+  claw: { hit: 0.36, keys: [[0, {}],
+    [0.24, { 'shoulderR.x': -0.95, 'shoulderL.x': -0.75, 'elbowR.x': -0.35, 'elbowL.x': -0.3, 'chest.x': -0.2, 'chest.y': -0.2, 'head.x': -0.12, 'legR.x': 0.12, 'hip.py': -0.02 }],
+    [0.36, { 'shoulderR.x': 0.1, 'shoulderL.x': -0.1, 'elbowR.x': 0.25, 'elbowL.x': 0.2, 'chest.x': 0.4, 'chest.y': 0.3, 'head.x': -0.32, 'legL.x': -0.4, 'kneeL.x': 0.35, 'legR.x': 0.35, 'hip.py': -0.05 }],
+    [0.5, { 'shoulderR.x': 0.25, 'shoulderL.x': 0.1, 'elbowR.x': 0.2, 'elbowL.x': 0.2, 'chest.x': 0.42, 'chest.y': 0.32, 'head.x': -0.32, 'legL.x': -0.4, 'kneeL.x': 0.35, 'legR.x': 0.35, 'hip.py': -0.05 }], [0.95, {}]] },
+  // Giants: both fists from above.
+  smash: { hit: 0.5, keys: [[0, {}],
+    [0.36, { 'shoulderR.x': -2.0, 'shoulderL.x': -2.0, 'elbowR.x': -0.4, 'elbowL.x': -0.4, 'chest.x': -0.25, 'head.x': 0.05, 'legR.x': 0.12, 'hip.py': -0.02 }],
+    [0.5, { 'shoulderR.x': -0.45, 'shoulderL.x': -0.45, 'chest.x': 0.5, 'head.x': -0.35, 'legL.x': -0.4, 'kneeL.x': 0.4, 'legR.x': 0.35, 'hip.py': -0.07 }],
+    [0.68, { 'shoulderR.x': -0.35, 'shoulderL.x': -0.35, 'chest.x': 0.52, 'head.x': -0.35, 'legL.x': -0.4, 'kneeL.x': 0.4, 'legR.x': 0.35, 'hip.py': -0.07 }], [1.2, {}]] },
+  // The raised fist of the sea comes down.
+  fist: { hit: 0.46, keys: [[0, {}], [0.32, { 'shoulderR.x': -0.3, 'shoulderL.x': -0.6, 'chest.x': -0.22, 'chest.y': -0.2 }], [0.46, { 'shoulderR.x': 1.25, 'elbowR.x': -0.2, 'shoulderL.x': 0.5, 'chest.x': 0.4, 'chest.y': 0.3, 'head.x': -0.25 }],
+    [0.62, { 'shoulderR.x': 1.4, 'elbowR.x': -0.2, 'shoulderL.x': 0.55, 'chest.x': 0.42, 'chest.y': 0.3, 'head.x': -0.25 }], [1.2, {}]] },
+  // Spear held high (Wild Hunt): straight ahead over the horse's head.
+  stab: { hit: 0.34, keys: [[0, {}], [0.22, { 'shoulderR.x': 0.35, 'elbowR.x': -0.35, 'chest.y': -0.4, 'chest.x': -0.1 }],
+    [0.34, { 'shoulderR.x': -0.5, 'elbowR.x': 0.75, 'wristR.x': -0.15, 'chest.y': 0.4, 'chest.x': 0.3, 'head.x': -0.2 }], [0.48, { 'shoulderR.x': -0.45, 'elbowR.x': 0.75, 'wristR.x': -0.15, 'chest.y': 0.4, 'chest.x': 0.3, 'head.x': -0.2 }], [0.95, {}]] },
+  flute: { hit: 0.5, keys: [[0, {}], [0.25, { 'chest.z': 0.12, 'chest.x': -0.1, 'head.z': 0.1 }], [0.5, { 'chest.z': -0.12, 'chest.x': 0.12, 'head.z': -0.1 }], [0.8, { 'chest.z': 0.1, 'head.z': 0.08 }], [1.15, {}]] },
+  // Animals, dragon, raven, serpent: the head darts forward.
+  bite: { hit: 0.32, keys: [[0, {}], [0.2, { 'body.pz': -0.16, 'body.x': -0.08, 'neck.x': -0.35, 'head.x': -0.1, 'foreR.x': 0.15, 'foreL.x': 0.15 }],
+    [0.32, { 'body.pz': 0.35, 'body.x': 0.1, 'neck.x': 0.42, 'head.x': 0.15, 'foreR.x': -0.55, 'foreL.x': -0.4, 'foreKneeR.x': 0.3, 'hindR.x': 0.4, 'hindL.x': 0.32 }],
+    [0.42, { 'body.pz': 0.35, 'body.x': 0.08, 'neck.x': 0.3, 'neck.y': 0.25, 'head.x': 0.1, 'foreR.x': -0.55, 'foreL.x': -0.4, 'foreKneeR.x': 0.2, 'hindR.x': 0.4, 'hindL.x': 0.32 }], [0.85, {}]] },
+  // Balls of fire, skulls and wheels swell up and jump at the enemy.
+  flare: { hit: 0.34, keys: [[0, {}], [0.22, { 'body.s': -0.18, 'body.pz': -0.15, 'body.x': -0.2 }], [0.34, { 'body.s': 0.3, 'body.pz': 0.3, 'body.x': 0.3 }], [0.46, { 'body.s': 0.2, 'body.pz': 0.25, 'body.x': 0.2 }], [0.9, {}]] },
+  // Engines: string and arms leap forward, the bolt is gone; barrels run back.
+  ballista: { hit: 0.08, keys: [[0, {}], [0.08, { 'cord.pz': 1.5, 'armR.y': 0.75, 'armL.y': -0.75, 'bolt.pz': 0.9 }], [0.09, { 'cord.pz': 1.5, 'armR.y': 0.75, 'armL.y': -0.75, 'bolt.s': -1 }],
+    [0.16, { 'cord.pz': 1.42, 'armR.y': 0.7, 'armL.y': -0.7, 'bolt.s': -1, 'body.pz': -0.05 }], [0.6, { 'cord.pz': 1.5, 'armR.y': 0.75, 'armL.y': -0.75, 'bolt.s': -1 }], [1.6, { 'bolt.s': -1 }], [1.9, {}]] },
+  cannon: { hit: 0.03, keys: [[0, {}], [0.03, { 'barrel.x': -0.02 }], [0.13, { 'body.pz': -0.42, 'barrel.x': -0.07 }], [0.5, { 'body.pz': -0.4 }], [1.5, {}]] },
+  mortar: { hit: 0.03, keys: [[0, {}], [0.03, { 'body.py': -0.02 }], [0.12, { 'body.py': -0.04, 'body.pz': -0.24, 'barrel.x': -0.16, 'body.x': -0.05 }], [0.3, { 'body.pz': -0.24, 'barrel.x': 0.05 }], [0.5, { 'body.pz': -0.22 }], [1.4, {}]] },
+  flinch: { hit: 0, keys: [[0, {}], [0.08, { 'body.x': -0.1, 'neck.x': -0.25, 'chest.x': -0.3, 'head.x': -0.25, 'shoulderR.x': 0.25, 'shoulderL.x': 0.25, 'kneeL.x': 0.2, 'hip.py': -0.03 }], [0.32, {}]] },
+  collapse: { hit: 0, keys: [[0, {}], [0.3, { 'neck.x': 0.4, 'foreR.x': -0.5, 'foreKneeR.x': 1.2, 'foreL.x': -0.6, 'foreKneeL.x': 1.3, 'barrel.x': 0.2, 'chest.x': 0.5, 'head.x': 0.6, 'legL.x': -0.8, 'kneeL.x': 1.4, 'legR.x': -0.6, 'kneeR.x': 1.4, 'hip.py': -0.2, 'shoulderR.x': 0.5, 'shoulderL.x': 0.6 }],
+    [0.7, { 'neck.x': 0.6, 'foreR.x': -0.7, 'foreKneeR.x': 1.9, 'foreL.x': -0.8, 'foreKneeL.x': 1.9, 'hindR.x': 0.4, 'hindL.x': 0.5, 'barrel.x': 0.3, 'chest.x': 0.8, 'head.x': 1.0, 'head.z': 0.5, 'legL.x': -1.0, 'kneeL.x': 1.9, 'legR.x': -0.7, 'kneeR.x': 1.9, 'hip.py': -0.3, 'shoulderR.x': 0.9, 'shoulderL.x': 1.1 }]] }
 };
 // Unit -> attack, free arms swing while running, own pose while running, idle hands, ability.
 const RIG_UNITS = {
+  lich: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.5 },
   skelett: { attack: 'slash', arms: 1 }, bogner: { attack: 'bow', shoots: true, run: { 'string.k': 0.6, 'aimR.k': 0.6 } },
   schleuderer: { attack: 'sling', shoots: true, arms: 0.4 }, knochenschuetze: { attack: 'crossbow', shoots: true, run: { 'weapon.x': 0.25 } },
   knochentrommler: { attack: 'slash', cast: 'roll', drums: true },
@@ -5219,7 +5428,23 @@ const RIG_UNITS = {
   armbrust: { attack: 'crossbow', shoots: true, run: { 'weapon.x': 0.25 } }, buechsenschuetze: { attack: 'gun', shoots: true, smoke: true, run: { 'weapon.x': 0.25 } },
   moench: { attack: 'castL', cast: 'castL', shoots: true, spell: true, stride: 0.55 }, priester: { attack: 'castL', cast: 'castL', shoots: true, spell: true, stride: 0.55 },
   kleriker: { attack: 'castL', cast: 'castL', shoots: true, spell: true, stride: 0.55 }, heideschwester: { attack: 'castL', cast: 'castL', shoots: true, spell: true, stride: 0.55 },
-  hexe: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.55 }
+  hexe: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.55 },
+  ghul: { attack: 'claw', arms: 0.6 }, zombie: { attack: 'claw', stride: 0.55 }, wasserleiche: { attack: 'claw', stride: 0.6, arms: 0.3 }, nachzehrer: { attack: 'claw', arms: 0.3, stride: 0.6 }, moorleiche: { attack: 'claw', stride: 0.65, arms: 0.4 },
+  fleischriese: { attack: 'smash', stride: 0.75, arms: 0.5 }, ertrunkener: { attack: 'thrust', stride: 0.7 }, nachtvogt: { attack: 'cleave', stride: 0.6 }, seuchenvogt: { attack: 'slash', stride: 0.8 },
+  ratsherr: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.55 }, gefallene_schwester: { attack: 'castL', cast: 'castL', shoots: true, spell: true, stride: 0.55 }, grabdruidin: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.55 },
+  druide: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.55 }, druidin: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.55 }, erbin: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.55 },
+  brockenhexe: { attack: 'cast', cast: 'cast', shoots: true, spell: true, gait: 'float' }, heidekoenigin: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.5 }, mittagsfrau: { attack: 'slash', cast: 'castL', stride: 0.6 },
+  rattenfaenger: { attack: 'flute', cast: 'flute', shoots: true, spell: true, stride: 0.9 }, wode: { attack: 'thrust', cast: 'castL' }, hackelberg: { attack: 'thrust', cast: 'castL' }, totenjaeger: { attack: 'thrust', stride: 0.7 },
+  zwergenkoenig: { attack: 'slash', cast: 'castL', arms: 0.4 }, lutki: { attack: 'slash', arms: 0.5 }, klabautermann: { attack: 'slash', arms: 0.5 }, wassermann: { attack: 'claw', cast: 'castL', arms: 0.3, stride: 0.85 },
+  rusalka: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.5 }, wattjungfrau: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.5 },
+  widukind: { attack: 'slash', arms: 0.5 }, kopfloser: { attack: 'slash', stride: 0.7 }, grossmeister: { attack: 'slash', cast: 'castL' }, gruftfuerst: { attack: 'slash', stride: 0.85 }, huenenkoenig: { attack: 'slash', arms: 0.5, stride: 0.85 }, ritter: { attack: 'slash', arms: 0.4 },
+  // Mounts, animals, flyers
+  leichenhund: { attack: 'bite' }, schwarzer_hund: { attack: 'bite' }, wodansrabe: { attack: 'bite', wings: [0.45, 0.7, 11] }, knochendrache: { attack: 'bite', stride: 0.5, wings: [0.22, 0.6, 5] }, schlangenkoenig: { attack: 'bite', cast: 'bite', shoots: true, spell: true },
+  knochenreiter: { attack: 'thrust' }, reiterfuerst: { attack: 'slash', cast: 'castL' }, grabritter: { attack: 'slash' }, wilder_jaeger: { attack: 'stab' },
+  // Spirits, angels, engines
+  geist: { attack: 'claw', gait: 'float' }, irrlicht: { attack: 'flare', cast: 'flare' }, totenlicht: { attack: 'flare', cast: 'flare' }, moorgeist: { attack: 'claw', gait: 'glide', arms: 0.4 }, blanker_hans: { attack: 'fist', cast: 'fist', shoots: true, spell: true, gait: 'glide' },
+  cherub: { attack: 'slash', cast: 'castL', gait: 'float' }, seraph: { attack: 'cast', cast: 'cast', shoots: true, spell: true, gait: 'float' }, ophan: { attack: 'flare', cast: 'flare' },
+  balliste: { attack: 'ballista', shoots: true }, knochenballiste: { attack: 'ballista', shoots: true }, feldschlange: { attack: 'cannon', shoots: true, smoke: true, ball: true }, leichenmoerser: { attack: 'mortar', shoots: true, smoke: true, ball: true }
 };
 // The same movement with the other hand.
 RIG_CLIPS.castL = { hit: RIG_CLIPS.cast.hit, keys: RIG_CLIPS.cast.keys.map(([t, o]) => [t, Object.fromEntries(Object.entries(o).filter(([c]) => !c.startsWith('orb')).map(([c, v]) => [c.replace(/(R|L)\./, m => m === 'R.' ? 'L.' : 'R.'), /\.(y|z)$/.test(c) ? -v : v]))]) };
@@ -5228,9 +5453,15 @@ const RIG_PARTS = { Becken: 'hip', Rippen: 'chest', Kopf: 'head', Helm: 'head', 
   Schwert: 'wristR', Schild: 'wristL', Bogen: 'wristL', Pfeil: 'arrow', Armbrust: 'weapon', Schnur1: 'sling', Schnur2: 'sling', Geschoss: 'bullet', Schnurende: 'wristR', Vorrat: 'wristL', Trommel: 'chest', Schlegel: 'wrist',
   Oberarmplatte: 'shoulder', Schulter: 'shoulder', Unterarmplatte: 'elbow', Unteraermel: 'elbow', Ellenbogen: 'elbow', Beinplatte: 'leg', Kniekappe: 'knee', Schienbeinplatte: 'knee', Schuh: 'ankle', Brustpanzer: 'chest', Kragen: 'chest', Strick: 'hip', Scheide: 'hip', Pavese: 'chest', Anhaenger: 'chest', Tuch: 'chest', Fibel: 'chest', Haar: 'head', Bart: 'head', Barett: 'head', Hut: 'head', Krone: 'head', Wickel: 'knee',
   Gabel: 'wristR', Hellebarde: 'wristR', Kreuz: 'wristR', Flasche: 'wristR', Spaten: 'wristR', Sax: 'wristR', Sichel: 'wristR', Speer: 'wristR', Axt: 'wristR', Buch: 'wristL', Kraeuter: 'wristL', StabL: 'wristL', Korb: 'wristL', Rauchfass: 'lantern',
+  Stabschaedel: 'wristR', Schnallenschaedel: 'hip', Guertel: 'hip', KragenInnen: 'chest',
+  Nacken: 'chest', Zaehne: 'head', Schlinge: 'chest', Torf: 'chest', Tang: 'chest', Tau: 'chest', Haken: 'wristR', Richtschwert: 'wristR', Kapuze: 'head', Mundtuch: 'head', Glocke: 'wristL', Rosenkranz: 'wristL', Amulett: 'wristL', Amtskette: 'chest', Zipfel: 'head', Flicken: 'shoulder', Naht: 'chest', Knotenschnur: 'wristL',
+  Floete: 'wristR', Rabe: 'chest', Augenklappe: 'head', Horn: 'hip', Muetze: 'head', Pfeife: 'head', Netz: 'chest', Seerosen: 'head', Muscheln: 'chest', Schlick: 'hip', Schaedel: 'wristL', Keule: 'wristR',
+  Leib: 'body', Haupt: 'neck', Schweif: 'tail', Hoerner: 'neck', Sattel: 'body', Zaum: 'neck', Schabracke: 'body', Rossstirn: 'neck', Fluegel: 'wing', Unterfluegel: 'wing', Klaue: 'body',
+  Nebelfaden: 'hip', SchwertFlamme: 'wristR', Loewe: 'head', Ochse: 'head', Adler: 'head', Strahlenkranz: 'head', Kopffluegel: 'chest', Fussfluegel: 'hip', Welle: 'hip', Gischt: 'hip', Schilf: 'chest', Schilfgras: 'hip', Flammen: 'hip', Kerze: 'body', Augen: 'body',
+  Gestell: 'body', Schaft: 'body', Seilbuendel: 'body', Lafette: 'body', Bogenarm: 'arm', Bolzen: 'bolt', Rohr: 'barrel', Fuellung: 'barrel', Totenarm: 'barrel', Totenhand: 'barrel',
   Hammer: 'wristR', Pike: 'wristR', Stab: 'wristR', Knochenstab: 'wristR', Sargdeckel: 'wristL', Buechse: 'weapon', Nebel: 'orb', Kette: 'lantern', Laterne: 'lantern' };
 // Cloth that bends with several bones (Rig.cloth).
-const RIG_CLOTH = { Gugel: 'hood', Haube: 'hood', Sehne: 'string', Kittel: 'shirt', Kettenhemd: 'shirt', Robe: 'shirt', AermelR: 'sleeveR', AermelL: 'sleeveL', Schurz: 'shirt', Kasel: 'shirt', Rumpf: 'shirt', Schleier: 'hood', BeinlingR: 'stockingR', BeinlingL: 'stockingL', HoseR: 'hoseR', HoseL: 'hoseL', Umhang: 'cape' };
+const RIG_CLOTH = { Rock: 'shirt', Strang: 'cord', Hals: 'neck', Gugel: 'hood', Haube: 'hood', Sehne: 'string', Kittel: 'shirt', Kettenhemd: 'shirt', Robe: 'shirt', AermelR: 'sleeveR', AermelL: 'sleeveL', Schurz: 'shirt', Kasel: 'shirt', Rumpf: 'shirt', Schleier: 'hood', BeinlingR: 'stockingR', BeinlingL: 'stockingL', HoseR: 'hoseR', HoseL: 'hoseL', Umhang: 'cape' };
 // ##### src/battle/rig.js #####
 // =============================================================================
 // Limbs of the detailed figures (tools/figures3d): every point knows its part (_teil), the figure knows its joints
@@ -5265,9 +5496,11 @@ const Rig = {
   addBones(rig, mesh, root) {
     const J = rig.J, at = (p, x, y, z) => p.clone().add(new THREE.Vector3(x, y, z));
     const add = (name, parent, p) => { const b = new THREE.Bone(), q = parent ? rig.rest[parent] : new THREE.Vector3(); b.position.copy(p).sub(q); b.userData.p0 = b.position.clone(); (parent ? rig.bones[parent] : root).add(b); rig.bones[name] = b; rig.rest[name] = p.clone(); rig.list.push(b); };
-    add('hip', null, J.hip); add('chest', 'hip', at(J.hip, 0, 0.13, -0.03)); add('head', 'chest', at(J.head, 0, -0.07, -0.03));
+    this.addBeastBones(rig, mesh, add); const has = n => mesh.userData.teile.includes(n); if (mesh.userData.teile.some(n => /^Tier/.test(n))) add('pet', null, new THREE.Vector3());
+    if (!J.hip) return this.addWings(rig, add);
+    add('hip', J.leib ? 'body' : null, J.hip); add('chest', 'hip', at(J.hip, 0, 0.13, -0.03)); add('head', 'chest', at(J.head, 0, -0.07, -0.03));
     for (const s of 'RL') { add('leg' + s, 'hip', J['leg' + s]); add('knee' + s, 'leg' + s, J['knee' + s]); add('ankle' + s, 'knee' + s, J['ankle' + s]); add('shoulder' + s, 'chest', J['shoulder' + s]); add('elbow' + s, 'shoulder' + s, J['elbow' + s]); add('wrist' + s, 'elbow' + s, J['wrist' + s]); }
-    const has = n => mesh.userData.teile.includes(n);
+    this.addWings(rig, add);
     if (has('Armbrust') || has('Buechse')) add('weapon', 'chest', J.handR);
     if (J.laterne) add('lantern', J.laterne.distanceTo(J.handL) < J.laterne.distanceTo(J.handR) ? 'wristL' : 'wristR', J.laterne);
     if (has('Umhang')) add('cape', 'chest', new THREE.Vector3(0, J.shoulderR.y, -0.1));
@@ -5283,7 +5516,7 @@ const Rig = {
     const g = mesh.geometry; if (g.attributes.skinIndex) return g;
     const N = mesh.userData.teile, t = g.attributes._teil, p = g.attributes.position, id = n => rig.list.indexOf(rig.bones[n]), idx = new Uint8Array(t.count * 4), w = new Float32Array(t.count * 4);
     const y = i => p.getY(i) * mesh.scale.y + mesh.position.y, sum = N.map(() => [0, 0]); for (let i = 0; i < t.count; i++) { const s = sum[t.getX(i)]; s[0] += y(i); s[1]++; }
-    const main = N.map((n, k) => { const side = /[RL]$/.test(n) ? n.slice(-1) : '', b = RIG_PARTS[n] || (side && RIG_PARTS[n.slice(0, -1)] ? RIG_PARTS[n.slice(0, -1)] + side : sum[k][0] / Math.max(1, sum[k][1]) > 1.05 ? 'chest' : 'hip'); return rig.bones[b] ? b : 'chest'; });
+    const main = N.map((n, k) => { const side = /[RL]$/.test(n) ? n.slice(-1) : '', b = this.beastPart(rig, n) || RIG_PARTS[n] || (side && RIG_PARTS[n.slice(0, -1)] ? RIG_PARTS[n.slice(0, -1)] + side : sum[k][0] / Math.max(1, sum[k][1]) > 1.05 ? 'chest' : 'hip'); return rig.bones[b] ? b : rig.bones.chest ? 'chest' : 'body'; });
     const v = new THREE.Vector3();
     for (let i = 0; i < t.count; i++) {
       const n = N[t.getX(i)]; v.fromBufferAttribute(p, i).multiply(mesh.scale).add(mesh.position);
@@ -5296,6 +5529,8 @@ const Rig = {
     const R = rig.rest, step = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); }, two = (a, b, k) => [[a, 1 - k], [b, k]];
     if (kind === 'hood') return two('head', 'chest', step(R.head.y + 0.02, R.head.y - 0.07, v.y));
     if (kind === 'string') { const S = rig.string; return two('string', 'wristL', Math.min(1, Math.max(0, v.y > S.mid ? (v.y - S.mid) / (S.top - S.mid) : (S.mid - v.y) / (S.mid - S.low)))); }
+    if (kind === 'cord') return two('cord', v.x < 0 ? 'armR' : 'armL', Math.min(1, Math.abs(v.x) / rig.tip));
+    if (kind === 'neck') return R.neck ? two('body', 'neck', step(R.neck.y - 0.05, R.neck.y + 0.2, v.y)) : [['chest', 1]];      // serpent, or the stump of the headless
     if (kind === 'cape') return two('chest', 'cape', step(R.cape.y, R.cape.y - 0.4, v.y));
     if (kind.startsWith('hose')) return two('leg' + kind.slice(-1), 'hip', step(R.hip.y - 0.02, R.hip.y + 0.08, v.y));
     if (kind.startsWith('sleeve') || kind.startsWith('stocking')) {      // bends at the elbow or knee
@@ -5308,7 +5543,7 @@ const Rig = {
   },
   // How far the legs stand forward at rest: running needs the angles measured from straight down.
   gaitRest(rig) {
-    const J = rig.J; rig.legs = {};
+    const J = rig.J; rig.legs = {}; this.beastRest(rig); if (!J.hip) return;
     for (const s of 'RL') { const a = J['leg' + s], b = J['knee' + s], c = J['ankle' + s], f = Math.atan2(b.z - a.z, a.y - b.y), g = Math.atan2(c.z - b.z, b.y - c.y); rig.legs[s] = { f, flex: f - g }; }
   },
   // Plays a clip; resolves at its decisive moment (blow, shot). The clip runs on by itself.
@@ -5326,6 +5561,7 @@ const Rig = {
   mix(a, b, k) { const o = {}; for (const c of new Set([...Object.keys(a), ...Object.keys(b)])) o[c] = (a[c] || 0) * (1 - k) + (b[c] || 0) * k; return o; },
   // Running: one step per tile, legs swing around straight down, the body leans forward and bobs.
   run(rig) {
+    const other = this.beastRun(rig); if (other) return other;
     const st = rig.cfg.stride || 1, o = { 'chest.x': 0.2, 'head.x': -0.15, 'hip.py': (-0.05 + 0.06 * Math.abs(Math.cos(rig.phase))) * st, 'chest.y': 0.22 * Math.sin(rig.phase), ...rig.cfg.run };
     for (const s of 'RL') {
       const ph = rig.phase + (s === 'L' ? Math.PI : 0), r = rig.legs[s], leg = r.f - 0.78 * st * Math.sin(ph) - 0.08 * st, knee = 0.3 * st + 1.15 * st * Math.max(0, Math.cos(ph)) - r.flex;
@@ -5350,14 +5586,14 @@ const Rig = {
     let o = rig.clip ? this.sample(RIG_CLIPS[rig.clip.name], rig.clip.t) : this.idle(rig, t);
     if (rig.from) o = this.mix(rig.from.pose, o, rig.from.k);
     if (rig.gait > 0) o = this.mix(o, this.run(rig), rig.gait);
-    this.sway(rig, o, t);
+    o = this.still(rig, o); this.sway(rig, o, t); this.beastSway(rig, o, t);
     this.apply(rig, o);
   },
   apply(rig, o) {
     rig.pose = o; const B = rig.bones, v = c => o[c] || 0;
     for (const n in B) { const b = B[n], p = b.userData.p0; b.rotation.set(v(n + '.x'), v(n + '.y'), v(n + '.z')); b.position.set(p.x + v(n + '.px'), p.y + v(n + '.py'), p.z + v(n + '.pz')); b.scale.setScalar(Math.max(0.001, 1 + v(n + '.s'))); }
     if (B.string) B.string.position.addScaledVector(rig.slack, v('string.k'));
-    for (const s of 'RL') {      // a hand that has somewhere to be: the arm follows
+    if (rig.rest.wristR) for (const s of 'RL') {      // a hand that has somewhere to be: the arm follows
       const d = new THREE.Vector3(v('aim' + s + '.px'), v('aim' + s + '.py'), v('aim' + s + '.pz')); if (s === 'R' && rig.slack) d.addScaledVector(rig.slack, v('aimR.k'));
       const w = rig.rest['wrist' + s].clone(); let turn = null;
       if (B.weapon) { turn = B.weapon.quaternion; const h = rig.rest.weapon; w.sub(h).applyQuaternion(turn).add(h).add(new THREE.Vector3().subVectors(B.weapon.position, B.weapon.userData.p0)); }
@@ -5389,10 +5625,74 @@ const Rig = {
   // What flies: arrows and bolts lie in their direction, stones are round.
   missile(u) {
     if (u.view.rig.cfg.spell) return this.glow(u, 0.42);
-    if (u.type === 'schleuderer') return new THREE.Mesh(new THREE.IcosahedronGeometry(0.2, 1), new THREE.MeshLambertMaterial({ color: 0xd8d2c0 }));
+    if (u.view.rig.cfg.ball || u.type === 'schleuderer') return new THREE.Mesh(new THREE.IcosahedronGeometry(0.2, 1), new THREE.MeshLambertMaterial({ color: 0xd8d2c0 }));
     const m = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.25, 5).rotateX(Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0xc9b48c })); m.userData.points = true; return m;
   }
 };
+// ##### src/battle/rig_beasts.js #####
+// =============================================================================
+// Rig for everything that is not a walking human: animals, riders, flyers, the snake, floating spirits, engines of war.
+// The joints decide: vbein/hbein = four legs, together with a hip = rider on a mount, rad = wheels, fluegel = wings.
+// cfg.gait: 'float' (hangs in the air, cloth trails behind) or 'glide' (slides along the ground).
+// =============================================================================
+Object.assign(Rig, {
+  LEGS: [['fore', 'vbein', 'vknie', 0], ['hind', 'hbein', 'hknie', Math.PI * 0.95]],
+  // Animal or engine: the root of its bones is `body`; a rider sits on it.
+  addBeastBones(rig, mesh, add) {
+    const J = rig.J; if (!J.leib) return;
+    add('body', null, J.leib);
+    if (J.hals) { add('neck', 'body', J.hals); if (J.haupt) add('head', 'neck', J.haupt); }
+    if (J.schweif) add('tail', 'body', J.schweif);
+    if (J.rohr) add('barrel', 'body', J.rohr);
+    for (const [b, a, k] of this.LEGS) for (const s of 'RL') if (J[a + s]) { add(b + s, 'body', J[a + s]); add(b + 'Knee' + s, b + s, J[k + s]); }
+    for (const n of Object.keys(J)) if (/^rad/.test(n)) add((/^rad\d/.test(n) ? 'ring' : 'wheel') + n.slice(3), 'body', J[n]);
+    if (J.strang) { add('cord', 'body', J.strang); add('bolt', 'body', J.bolzen); for (const s of 'RL') add('arm' + s, 'body', J['bogenarm' + s]); rig.tip = Math.max(...this.partPoints(mesh, 'Strang').map(p => Math.abs(p.x))); }
+  },
+  addWings(rig, add) { for (const s of 'RL') if (rig.J['fluegel' + s]) add('wing' + s, rig.bones.chest ? 'chest' : 'body', rig.J['fluegel' + s]); },
+  // Part name -> bone, where the name alone does not say it (RIG_PARTS).
+  beastPart(rig, n) {
+    const leg = /^([VH])Bein([RL])([12])$/.exec(n); if (leg) return (leg[1] === 'V' ? 'fore' : 'hind') + (leg[3] === '2' ? 'Knee' : '') + leg[2];
+    if (/^Rad/.test(n)) return (/^Rad\d/.test(n) ? 'ring' : 'wheel') + n.slice(3);
+    if (n === 'Haupt' && rig.J.hals && rig.J.haupt) return 'head';
+    return /^Tier/.test(n) ? 'pet' : null;
+  },
+  // Rest angles of the four legs; `mean` is the natural slant that stays while running.
+  beastRest(rig) {
+    const J = rig.J; if (!J.vbeinR) return; rig.paws = {};
+    for (const [b, a, k] of this.LEGS) {
+      const f = {}; for (const s of 'RL') { const p = J[a + s], q = J[k + s]; f[s] = Math.atan2(q.z - p.z, p.y - q.y); }
+      for (const s of 'RL') rig.paws[b + s] = f[s] - (f.R + f.L) / 2;
+    }
+  },
+  // Gallop: hind legs push after the fore legs, the body rocks.
+  gallop(rig) {
+    const ph = rig.phase, k = rig.cfg.stride || 1, o = { 'body.x': 0.09 * k * Math.sin(ph + 0.5), 'body.py': 0.07 * k * Math.abs(Math.sin(ph)), 'neck.x': -0.12 * k * Math.sin(ph + 0.9), 'tail.x': 0.35 * k };
+    for (const [b, , , shift] of this.LEGS) for (const s of 'RL') {
+      const q = ph + shift + (s === 'L' ? 0.7 : 0); o[b + s + '.x'] = rig.paws[b + s] - 0.75 * k * Math.sin(q); o[b + 'Knee' + s + '.x'] = (b === 'fore' ? 1.1 : 0.7) * k * Math.max(0, Math.cos(q)) - rig.paws[b + s] * 0.6;
+    }
+    return o;
+  },
+  // Running pose of everything without human legs; null = human steps.
+  beastRun(rig) {
+    const J = rig.J, g = rig.cfg.gait;
+    if (J.vbeinR) return { ...this.gallop(rig), ...(J.hip ? { 'chest.x': 0.18 + 0.07 * Math.sin(rig.phase + 0.9), 'head.x': -0.1 } : {}), ...rig.cfg.run };
+    if (g || !J.hip) return { 'chest.x': g === 'float' ? 0.28 : 0.12, 'head.x': g === 'float' ? -0.2 : -0.05, 'body.x': J.leib && !J.radR && !J.radR1 && !J.strang && !J.hals ? 0.25 : 0, 'neck.x': J.haupt ? 0.25 : 0, 'body.z': J.haupt && J.hals ? 0.05 * Math.sin(rig.phase * 2) : 0, ...rig.cfg.run };
+    return null;
+  },
+  // Riders and floating beings do not step: clips made for walkers lose their leg channels.
+  still(rig, o) { if (!rig.cfg.gait && !(rig.J.vbeinR && rig.J.hip)) return o; const r = {}; for (const c in o) if (!/^(leg|knee|ankle|hip)/.test(c)) r[c] = o[c]; return r; },
+  // Wings, tails, wheels, rings, flames: always in motion.
+  beastSway(rig, o, t) {
+    const B = rig.bones, p = rig.u.id * 1.7, g = rig.gait, add = (c, v) => { o[c] = (o[c] || 0) + v; };
+    if (B.wingL) { const [a, b, w] = rig.cfg.wings || [0.06, 0.3, 5], z = (a + (b - a) * g) * (Math.sin(t * (w * (0.45 + 0.55 * Math.max(g, a > 0.3 ? 1 : 0))) + p) + 0.15); add('wingL.z', z); add('wingR.z', -z); }
+    if (B.tail) { add('tail.y', 0.22 * Math.sin(t * 1.7 + p)); add('tail.z', 0.08 * Math.sin(t * 1.1 + p)); }
+    if (B.neck) { add('neck.y', 0.09 * Math.sin(t * 0.5 + p)); add('neck.x', 0.035 * Math.sin(t * 1.3 + p)); }
+    if (B.ring1) { o['ring1.y'] = t * 0.8 % (2 * Math.PI); o['ring2.y'] = -t * 1.25 % (2 * Math.PI); }
+    if (B.wheelR || B.wheelR1) for (const n in B) if (n.startsWith('wheel')) o[n + '.x'] = rig.phase * 1.3 % (2 * Math.PI);
+    if (B.pet) { add('pet.py', g * 0.07 * Math.abs(Math.sin(rig.phase * 1.5))); add('pet.x', g * 0.08 * Math.sin(rig.phase * 1.5)); }
+    if (rig.cfg.gait && B.legR) { const x = (rig.cfg.gait === 'float' ? 1 : 0.25) * (0.05 * Math.sin(t * 1.2 + p) + g * 0.42); o['legR.x'] = x; o['legL.x'] = x + 0.03 * Math.sin(t * 1.6 + p); }
+  }
+});
 // ##### src/battle/battlefield.js #####
 // Groups individual units [{type, hp}] by type in order of first appearance -> [{type, hps: [...]}].
 function groupByType(list) {
@@ -6352,7 +6652,23 @@ Object.assign(BattleView, {
     const root = this.scenery = new THREE.Group(); game.view.battleRoot.add(root); this.blocks = []; this.nextCheck = 0;
     for (const b of field.buildings) if (b.plan) this.buildHouse(b, root);
     for (const p of field.props) this.buildThing(p, root);
-    this.buildPlants(field, root);
+    this.buildPlants(field, root); this.buildFlags(field, root);
+  },
+  // Flags of the owner: on towers, beside doors and gates, some free in the place. Spirits raise none. They block nothing.
+  buildFlags(field, root) {
+    const node = field.node, f = node && !node.encounter && Campaign.owner(node), H = f && Heraldry.of(f); if (!H || H.wild) return;
+    const put = (x, y, z, o) => { const g = Heraldry.flag(f, o); g.position.set(x, y, z); root.add(g); };
+    for (const b of field.buildings) {
+      const h = hash2(b.tiles[0].q, b.tiles[0].r, 790); if (b.key === 'walltower') { const p = hexToWorld(b.tiles[0].q, b.tiles[0].r); if (h < 0.7) put(p.x, b.tiles[0].y + 0.2, p.z, { pole: 6.2, w: 2, h: 1.8 }); continue; }
+      if (!b.plan) continue; const P = b.plan, d = (P.doors || [])[0];
+      if (!d) { put(P.x + P.hx + 0.3, b.y, P.z + P.hz + 0.3, { pole: 9.5, w: 2.6, h: 2.4 }); continue; }
+      if (h > 0.6 && !['hall', 'manor', 'church'].includes(b.key)) continue; const ew = d.wall === 'E' || d.wall === 'W', s = d.wall === 'E' || d.wall === 'S' ? 0.35 : -0.35;
+      put(d.x + (ew ? s : 1.5), b.y, d.z + (ew ? 1.5 : s), { pole: 5.6, w: 1.7, h: 1.6 });
+    }
+    let n = 0; for (const t of field.tiles) {      // free ones stand on the corner between tiles
+      if (!t || t.solid || t.building !== null || t.walkway || field.isWater(t) || n >= 5) continue; const D = hexDistance(t.q, t.r, field.cq, field.cr); if (D < 2 || D > field.core / 2 || hash2(t.q, t.r, 795) > 0.05) continue;
+      const p = hexToWorld(t.q, t.r); put(p.x + R * 0.92, t.y, p.z, { pole: 5, w: 1.6, h: 1.5 }); n++;
+    }
   },
   // scale: metres of the model -> units; m.size comes from the file.
   model(kind, look, parent, set) {
@@ -10148,7 +10464,7 @@ function frame(now) {
     if (inp.my <= E) edge.add('KeyW'); if (inp.my >= innerHeight - 1 - E) edge.add('KeyS');
     if (edge.size !== keys.size) keys = edge;
   }
-  v.cam.update(dt, keys);
+  v.cam.update(dt, keys); Heraldry.time.value = (now / 1000) % 1000; Heraldry.yaw.value = v.cam.yaw + 0.3;
   // World map: landscape mesh. Battle: hex tiles (the battlefield is an instanced hex area).
   const inBattle = !!game.battle;
   v.terrain.visible = !inBattle;

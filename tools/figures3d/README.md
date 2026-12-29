@@ -5,7 +5,10 @@ Baukasten für alle Zinnfiguren (Kevin, 29.12.2026). Vorn ist −y, oben z, Mete
 - `kit.py` Farben, Teile, Stoffe, einfache Ersatzformen für die Ferne (`tubes`) · `body.py` Skelett mit Haltung (`skeleton`) · `flesh.py` Körper aus Fleisch, Gesichter, Haare, Bärte (`person`) · `gear.py`, `arms.py`, `things.py` Waffen, Helme, Hüte, Geräte · `wear.py` Kleidung und Rüstung · `units_*.py` die Einheiten · `build.py` Bau.
 - Bau im Hintergrund: Umgebungsvariable `FIGUREN="skelett bogner"`, dann `blender --background --factory-startup --python build.py`. Ergebnis `out/<einheit>.js` (ins Spiel mit `python tools/add_figures.py <Ordner> <einheit>`, die feinste Stufe bleibt lokal) und zwei Prüfbilder, rund eine Minute je Figur. Nach Änderungen an Knochenformen `cache/` löschen.
 - Stufen: rund 20.000 / 6.500 / 2.500 Dreiecke ab Kameraabstand 0 / 20 / 80. Dünnes und Löchriges (Rippen, Bogen) zerfällt beim Vereinfachen, dafür gibt es `far`.
-- Für spätere Bewegungen: Punktwert `_TEIL` (Nummer des Teils), dazu `extras.teile` (Namen) und `extras.gelenke` (Orte der Gelenke, y oben).
+- `beasts.py`, `units_beasts.py` Tiere, Reiter, Flügel · `units_spirits.py` Geister, Engel, Moorgeist, Blanker Hans · `units_engines.py` Geschütze · `units_lich.py` der Lich mit Gelenken (aus `lich.py`, ohne Sockel, Rock aus `lich_stoff.npz`).
+- Viele auf einmal: `python queue_build.py <blender.exe> <Prozesse> <einheit> …`, Stand in `queue.txt`. Zehn zugleich: rund 45 Minuten für alle 79.
+- `far` und `mid` ersetzen ein Teil in der fernen bzw. mittleren Stufe (Flügel: `cards`), `Fig.mehr` gibt Reitern und Drachen mehr Dreiecke. Haare, Hauben und Helme rücken in diesen Stufen etwas nach außen, damit der Schädel nicht durchscheint (`level` in `build.py`).
+- Für die Bewegungen (`src/battle/rig*.js`): Punktwert `_TEIL` (Nummer des Teils), dazu `extras.teile` (Namen) und `extras.gelenke` (Orte der Gelenke, y oben). Mensch: `hip`, `shoulderR` …; Tier: `leib`, `hals`, `schweif`, `vbeinR`, `vknieR` …; Geschütz: `leib`, `rohr`, `radR`, `strang` …; Flügel: `fluegelR`.
 
 # Der Lich (29.12.2026, seit Version 285 als Zinnfigur im Spiel)
 

@@ -27,19 +27,24 @@ def layout(c, cloth, scale):
         while c.data.uv_layers: c.data.uv_layers.remove(c.data.uv_layers[0])
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=1.35, island_margin=.002, area_weight=.4); bpy.ops.object.mode_set(mode='OBJECT')
     me = c.data; me.calc_loop_triangles(); uv = arr(me.uv_layers[0].data, 'uv', 2); T = arr(me.loop_triangles, 'loops', 3, np.int32); q = uv[T]; A = np.abs((q[:, 1, 0] - q[:, 0, 0]) * (q[:, 2, 1] - q[:, 0, 1]) - (q[:, 1, 1] - q[:, 0, 1]) * (q[:, 2, 0] - q[:, 0, 0])).sum() / 2; S = arr(me.loop_triangles, 'area', 1).sum(); uv *= np.sqrt(S / max(A, 1e-9)) * scale; me.uv_layers[0].data.foreach_set('uv', uv.ravel()); me.uv_layers[0].name = 'UV'
-def level(k, src, parts, far):
+def level(k, src, parts, far, more=1., head=None, mid={}):
     """Reduced copy of every part, laid out on one texture; joined with the parts pulled apart."""
     w = np.array([P[5] for P in parts], float) ** (1, .9, .62)[k]; area = []; low = []
     for i, (o, P) in enumerate(zip(src, parts)):
-        if k == 2 and i in far: c = mesh(P[0], far[i][0] + np.array([i * GAP, 0, 0]), far[i][1]); low.append(c); continue
-        n = max(8 if k == 2 else 24, LEVELS[k] * w[i] / w.sum()); c = o.copy(); c.data = o.data.copy(); bpy.context.scene.collection.objects.link(c); sel([c], c); reduce(c, n); low.append(c)
+        x = far.get(i) if k == 2 else mid.get(i) if k == 1 else None      # hand-made stand-in for this level
+        if x is not None: low.append(mesh(P[0], x[0] + np.array([i * GAP, 0, 0]), x[1])); continue
+        n = max(8 if k == 2 else 24, LEVELS[k] * (min(more, 1.2) if k == 0 else more) * w[i] / w.sum()); c = o.copy(); c.data = o.data.copy(); bpy.context.scene.collection.objects.link(c); sel([c], c); reduce(c, n); low.append(c)
     raw = [c.copy() for c in low]
     for r, c in zip(raw, low): r.data = c.data.copy()
+    if k and head is not None:      # few triangles: the skull would come through hair and hoods, so these move outwards a little
+        for i, (c, P) in enumerate(zip(low, parts)):
+            if P[0] not in ('Haar', 'Gugel', 'Haube', 'Helm', 'Kappe', 'Kapuze'): continue
+            v = arr(c.data.vertices, 'co', 3); d = v - (np.asarray(head, float) + (i * GAP, .02, .03)); l = np.linalg.norm(d, axis=1, keepdims=True) + 1e-9; c.data.vertices.foreach_set('co', (v + d / l * (0, .008, .012)[k] * np.clip(1.6 - l / .25, 0, 1)).astype(np.float32).ravel()); c.data.update()
     for i, (c, P) in enumerate(zip(low, parts)):
         sel([c], c); dens = np.sqrt(P[5] / max(sum(p.area for p in c.data.polygons), 1e-4)); layout(c, P[4] is not None and len(c.data.uv_layers) > 0, np.clip(dens / 5.5, .75, 1.9)); a = c.data.attributes.new('teil', 'INT', 'POINT'); a.data.foreach_set('value', np.full(len(c.data.vertices), i, np.int32))
     sel(low, low[0]); bpy.ops.object.join(); L = bpy.context.view_layer.objects.active; bpy.ops.object.shade_smooth(); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.pack_islands(margin=(.0022, .004, .007)[k], rotate=True, shape_method='AABB'); bpy.ops.object.mode_set(mode='OBJECT'); return L, raw
 def bake(k, L, H):
-    L.hide_render = False; m = bpy.data.materials.new(f'S{k}'); m.use_nodes = True; N, K = m.node_tree.nodes, m.node_tree.links; L.data.materials.clear(); L.data.materials.append(m); I = []; sc = bpy.context.scene; e = (.007, .013, .024)[k]; sc.render.bake.use_selected_to_active = True; sc.render.bake.cage_extrusion = e; sc.render.bake.max_ray_distance = e * 2.6; sc.render.bake.margin = (6, 4, 3)[k] * SS[k]
+    L.hide_render = False; m = bpy.data.materials.new(f'S{k}'); m.use_nodes = True; N, K = m.node_tree.nodes, m.node_tree.links; L.data.materials.clear(); L.data.materials.append(m); I = []; sc = bpy.context.scene; e = (.007, .020, .060)[k]; sc.render.bake.use_selected_to_active = True; sc.render.bake.cage_extrusion = e; sc.render.bake.max_ray_distance = e * 2.6; sc.render.bake.margin = (6, 4, 3)[k] * SS[k]
     for n, kind, s in (('normal', 'NORMAL', 4), ('farbe', 'EMIT', 4)):
         i = bpy.data.images.new(f'{n}{k}', TEX[k] * SS[k], TEX[k] * SS[k]); i.generated_color = (.5, .5, 1, 1) if n == 'normal' else (.34, .34, .33, 1);      # places where the ray misses keep this colour
         x = N.new('ShaderNodeTexImage'); x.image = i; N.active = x
@@ -58,6 +63,7 @@ def extract(L, tree, k):
             d = d + q * 1.02; d /= np.linalg.norm(d) + 1e-9; h = tree.ray_cast(o, Vector(d), R)
             if h[0] is not None: s += 1 - (h[3] / R) ** 1.5
         occ[i] = s / len(g)
+    if k: occ = np.where(occ > .72, .35, occ)      # simplified shapes: such a point lies inside the fine figure, not in a shadow
     key = np.concatenate([T[:, None], np.round(uv * 65535).astype(np.int64)], 1); _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True); idx = inv.ravel().astype(np.uint32); polys = arr(me.polygons, 'loop_total', 1, np.int32); assert (polys == 3).all(), 'not all triangles'
     return v[T[first]], n[T[first]], uv[first], np.clip(1.06 - (.88, .88, .6)[k] * occ[T[first]], .42, 1), idx, part[T[first]]
 def glb(p, n, uv, ao, idx, part, extras, imgs):
@@ -88,7 +94,7 @@ def build(name, make):
         return o
     src = [source(i, P) for i, P in enumerate(f.parts)]; [setattr(o, 'hide_render', True) for o in src]; LV, imgs = [], []; tree = None; say(f'{len(P3)} Punkte')
     for k in range(3):
-        L, src = level(k, src, f.parts, f.far); say(f'Stufe {k}: {len(L.data.polygons)}'); imgs.append(bake(k, L, H)); L.hide_render = True; say('gebacken')
+        L, src = level(k, src, f.parts, f.far, f.mehr, f.J.get('head'), f.mid); say(f'Stufe {k}: {len(L.data.polygons)}'); imgs.append(bake(k, L, H)); L.hide_render = True; say('gebacken')
         if tree is None:
             me = L.data; v = arr(me.vertices, 'co', 3); part = arr(me.attributes['teil'].data, 'value', 1, np.int32); v[:, 0] -= part * GAP; tree = BVHTree.FromPolygons([tuple(map(float, x)) for x in v], arr(me.loops, 'vertex_index', 1, np.int32).reshape(-1, 3).tolist(), all_triangles=True)
         LV.append(extract(L, tree, k)); say('Schatten')

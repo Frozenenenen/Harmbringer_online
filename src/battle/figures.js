@@ -51,7 +51,7 @@ const Figures = {
     root.position.set(-c.x * k, -box.min.y * k, -c.z * k);
     const g = new THREE.Group(); g.add(root);
     let J = null; scenes[0].traverse(o => { J = J || o.userData.gelenke; });
-    if (J) { root.position.x = root.position.z = 0; size.y = Math.min(size.y, J.head[1] + 0.35); }      // stands on its feet, not in the middle between body and weapon
+    if (J) root.position.x = root.position.z = 0; if (J && J.head && !J.vbeinR) size.y = Math.min(size.y, J.head[1] + 0.35);      // stands on its feet, not in the middle between body and weapon
     g.userData.height = size.y * k;
     return g;
   },
@@ -117,14 +117,17 @@ const FigureStyle = {
       const face = new THREE.Mesh(geo, mat(c[k].t, 0xffffff)), rim = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: c[k].rim, color: this.sideColor(u), alphaTest: 0.5, side: THREE.DoubleSide }));
       g.add(rim, face); pivot.add(g); return g;
     });
+    // The drawings are the same for all lords: soldiers of a faction carry its shield at their feet.
+    if (Livery.has(u)) { const s = h * 0.24, sh = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshLambertMaterial({ map: Heraldry.texture(Heraldry.key(u.faction), 'shield'), alphaTest: 0.5 })); sh.position.set(h * 0.2, s * 0.55, 0.06); pivot.add(sh); body.userData.shield = sh; }
     body.add(pivot); body.userData.card = { pivot, sheets, h };
     return body;
   },
   sideColor(u) { return u.side === 'player' ? DATA.factions.UNDEAD.color : DATA.factions[u.faction].color; },
-  // Pewter: a light wash in the color of the side.
+  // Pewter: a light wash in the color of the side; soldiers of the lords wear their livery (Livery).
   tint(u, body) {
     if (this.get() !== 'pewter' || !this.pewter[u.type]) return;
-    body.traverse(o => { if (o.isMesh && !(o.parent && o.parent.userData.glow)) { o.material = o.material.clone(); o.material.color.lerp(new THREE.Color(this.sideColor(u)), 0.22).multiplyScalar(1.7); } });
+    body.traverse(o => { if (o.isMesh && !(o.parent && o.parent.userData.glow)) { o.material = o.material.clone(); const dyed = Livery.dye(u, o); o.material.color.lerp(new THREE.Color(this.sideColor(u)), dyed ? 0.05 : 0.22).multiplyScalar(1.7); } });
+    Livery.flag(u, body);
   },
   turn(u, yaw) {
     const c = u.view.body.userData.card;
@@ -137,7 +140,7 @@ const FigureStyle = {
     c.pivot.rotation.y = -a;
     const back = Math.cos(a) < (c.away ? 0.05 : -0.15);      // small hysteresis against flicker
     c.away = back; c.sheets[0].visible = !back; c.sheets[1].visible = back;
-    if (Math.abs(side) > 0.15) c.pivot.scale.x = side < 0 ? -1 : 1;
+    if (Math.abs(side) > 0.15) { const m = side < 0 ? -1 : 1; c.pivot.scale.x = m; const sh = u.view.body.userData.shield; if (sh) sh.scale.x = m; }      // the arms are never mirrored
     // Far out the figure grows a little so it stays readable.
     const far = Math.min(2.2, Math.max(1, game.view.cam.distance / this.FAR));
     if (far !== c.far) { c.far = far; c.sheets.forEach(g => g.scale.setScalar(far)); u.view.label.position.y = u.view.body.userData.y0 + c.h * far + 0.4; }

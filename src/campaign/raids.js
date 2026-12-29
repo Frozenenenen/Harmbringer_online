@@ -147,7 +147,7 @@ const Raids = {
       const w = hexToWorld(Math.round(p.q), Math.round(p.r));
       rv.group.position.set(w.x, Math.max(game.world.surfaceAt(w.x, w.z), HEX.waterLevel), w.z);
       const t = NODE_BY_ID[p.targetId], tw = hexToWorld(t.q, t.r);
-      rv.group.rotation.y = Math.atan2(tw.x - w.x, tw.z - w.z);
+      rv.group.rotation.y = Math.atan2(tw.x - w.x, tw.z - w.z); if (rv.group.userData.flag) rv.group.userData.flag.rotation.y = -rv.group.rotation.y;
       const show = Campaign.revealedAt(Math.round(p.q), Math.round(p.r)) && v.worldRoot.visible;
       rv.group.visible = show; rv.label.visible = show;
       rv.el.textContent = `⚔ ${this.name(p)}${p.holding ? ' (wartet)' : ''}`;
@@ -157,11 +157,7 @@ const Raids = {
   },
   createView(p) {
     const v = game.view, group = new THREE.Group(), col = DATA.factions[p.faction].color;
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 11, 5), new THREE.MeshStandardMaterial({ color: 0x4a3a28 }));
-    pole.position.set(-2.2, 5.5, 0);
-    const flag = new THREE.Mesh(new THREE.BoxGeometry(0.15, 2.4, 3.2), new THREE.MeshStandardMaterial({ color: col, roughness: 0.8 }));
-    flag.position.set(-2.2, 9.6, -1.6);
-    group.add(pole, flag);
+    const flag = Heraldry.flag(p.faction, { pole: 11.5, w: 3.6, h: 3.2 }); flag.position.set(-2.2, 0, 0); group.add(flag); group.userData.flag = flag;
     const lead = Object.entries(p.garrison).sort((a, b) => b[1] - a[1])[0][0];
     Figures.load(lead).then(tpl => {
       const body = tpl ? tpl.clone(true) : new THREE.Mesh(new THREE.ConeGeometry(0.4, 1, 6).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ color: col }));

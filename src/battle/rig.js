@@ -31,9 +31,11 @@ const Rig = {
   addBones(rig, mesh, root) {
     const J = rig.J, at = (p, x, y, z) => p.clone().add(new THREE.Vector3(x, y, z));
     const add = (name, parent, p) => { const b = new THREE.Bone(), q = parent ? rig.rest[parent] : new THREE.Vector3(); b.position.copy(p).sub(q); b.userData.p0 = b.position.clone(); (parent ? rig.bones[parent] : root).add(b); rig.bones[name] = b; rig.rest[name] = p.clone(); rig.list.push(b); };
-    add('hip', null, J.hip); add('chest', 'hip', at(J.hip, 0, 0.13, -0.03)); add('head', 'chest', at(J.head, 0, -0.07, -0.03));
+    this.addBeastBones(rig, mesh, add); const has = n => mesh.userData.teile.includes(n); if (mesh.userData.teile.some(n => /^Tier/.test(n))) add('pet', null, new THREE.Vector3());
+    if (!J.hip) return this.addWings(rig, add);
+    add('hip', J.leib ? 'body' : null, J.hip); add('chest', 'hip', at(J.hip, 0, 0.13, -0.03)); add('head', 'chest', at(J.head, 0, -0.07, -0.03));
     for (const s of 'RL') { add('leg' + s, 'hip', J['leg' + s]); add('knee' + s, 'leg' + s, J['knee' + s]); add('ankle' + s, 'knee' + s, J['ankle' + s]); add('shoulder' + s, 'chest', J['shoulder' + s]); add('elbow' + s, 'shoulder' + s, J['elbow' + s]); add('wrist' + s, 'elbow' + s, J['wrist' + s]); }
-    const has = n => mesh.userData.teile.includes(n);
+    this.addWings(rig, add);
     if (has('Armbrust') || has('Buechse')) add('weapon', 'chest', J.handR);
     if (J.laterne) add('lantern', J.laterne.distanceTo(J.handL) < J.laterne.distanceTo(J.handR) ? 'wristL' : 'wristR', J.laterne);
     if (has('Umhang')) add('cape', 'chest', new THREE.Vector3(0, J.shoulderR.y, -0.1));
@@ -49,7 +51,7 @@ const Rig = {
     const g = mesh.geometry; if (g.attributes.skinIndex) return g;
     const N = mesh.userData.teile, t = g.attributes._teil, p = g.attributes.position, id = n => rig.list.indexOf(rig.bones[n]), idx = new Uint8Array(t.count * 4), w = new Float32Array(t.count * 4);
     const y = i => p.getY(i) * mesh.scale.y + mesh.position.y, sum = N.map(() => [0, 0]); for (let i = 0; i < t.count; i++) { const s = sum[t.getX(i)]; s[0] += y(i); s[1]++; }
-    const main = N.map((n, k) => { const side = /[RL]$/.test(n) ? n.slice(-1) : '', b = RIG_PARTS[n] || (side && RIG_PARTS[n.slice(0, -1)] ? RIG_PARTS[n.slice(0, -1)] + side : sum[k][0] / Math.max(1, sum[k][1]) > 1.05 ? 'chest' : 'hip'); return rig.bones[b] ? b : 'chest'; });
+    const main = N.map((n, k) => { const side = /[RL]$/.test(n) ? n.slice(-1) : '', b = this.beastPart(rig, n) || RIG_PARTS[n] || (side && RIG_PARTS[n.slice(0, -1)] ? RIG_PARTS[n.slice(0, -1)] + side : sum[k][0] / Math.max(1, sum[k][1]) > 1.05 ? 'chest' : 'hip'); return rig.bones[b] ? b : rig.bones.chest ? 'chest' : 'body'; });
     const v = new THREE.Vector3();
     for (let i = 0; i < t.count; i++) {
       const n = N[t.getX(i)]; v.fromBufferAttribute(p, i).multiply(mesh.scale).add(mesh.position);
@@ -62,6 +64,8 @@ const Rig = {
     const R = rig.rest, step = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); }, two = (a, b, k) => [[a, 1 - k], [b, k]];
     if (kind === 'hood') return two('head', 'chest', step(R.head.y + 0.02, R.head.y - 0.07, v.y));
     if (kind === 'string') { const S = rig.string; return two('string', 'wristL', Math.min(1, Math.max(0, v.y > S.mid ? (v.y - S.mid) / (S.top - S.mid) : (S.mid - v.y) / (S.mid - S.low)))); }
+    if (kind === 'cord') return two('cord', v.x < 0 ? 'armR' : 'armL', Math.min(1, Math.abs(v.x) / rig.tip));
+    if (kind === 'neck') return R.neck ? two('body', 'neck', step(R.neck.y - 0.05, R.neck.y + 0.2, v.y)) : [['chest', 1]];      // serpent, or the stump of the headless
     if (kind === 'cape') return two('chest', 'cape', step(R.cape.y, R.cape.y - 0.4, v.y));
     if (kind.startsWith('hose')) return two('leg' + kind.slice(-1), 'hip', step(R.hip.y - 0.02, R.hip.y + 0.08, v.y));
     if (kind.startsWith('sleeve') || kind.startsWith('stocking')) {      // bends at the elbow or knee
@@ -74,7 +78,7 @@ const Rig = {
   },
   // How far the legs stand forward at rest: running needs the angles measured from straight down.
   gaitRest(rig) {
-    const J = rig.J; rig.legs = {};
+    const J = rig.J; rig.legs = {}; this.beastRest(rig); if (!J.hip) return;
     for (const s of 'RL') { const a = J['leg' + s], b = J['knee' + s], c = J['ankle' + s], f = Math.atan2(b.z - a.z, a.y - b.y), g = Math.atan2(c.z - b.z, b.y - c.y); rig.legs[s] = { f, flex: f - g }; }
   },
   // Plays a clip; resolves at its decisive moment (blow, shot). The clip runs on by itself.
@@ -92,6 +96,7 @@ const Rig = {
   mix(a, b, k) { const o = {}; for (const c of new Set([...Object.keys(a), ...Object.keys(b)])) o[c] = (a[c] || 0) * (1 - k) + (b[c] || 0) * k; return o; },
   // Running: one step per tile, legs swing around straight down, the body leans forward and bobs.
   run(rig) {
+    const other = this.beastRun(rig); if (other) return other;
     const st = rig.cfg.stride || 1, o = { 'chest.x': 0.2, 'head.x': -0.15, 'hip.py': (-0.05 + 0.06 * Math.abs(Math.cos(rig.phase))) * st, 'chest.y': 0.22 * Math.sin(rig.phase), ...rig.cfg.run };
     for (const s of 'RL') {
       const ph = rig.phase + (s === 'L' ? Math.PI : 0), r = rig.legs[s], leg = r.f - 0.78 * st * Math.sin(ph) - 0.08 * st, knee = 0.3 * st + 1.15 * st * Math.max(0, Math.cos(ph)) - r.flex;
@@ -116,14 +121,14 @@ const Rig = {
     let o = rig.clip ? this.sample(RIG_CLIPS[rig.clip.name], rig.clip.t) : this.idle(rig, t);
     if (rig.from) o = this.mix(rig.from.pose, o, rig.from.k);
     if (rig.gait > 0) o = this.mix(o, this.run(rig), rig.gait);
-    this.sway(rig, o, t);
+    o = this.still(rig, o); this.sway(rig, o, t); this.beastSway(rig, o, t);
     this.apply(rig, o);
   },
   apply(rig, o) {
     rig.pose = o; const B = rig.bones, v = c => o[c] || 0;
     for (const n in B) { const b = B[n], p = b.userData.p0; b.rotation.set(v(n + '.x'), v(n + '.y'), v(n + '.z')); b.position.set(p.x + v(n + '.px'), p.y + v(n + '.py'), p.z + v(n + '.pz')); b.scale.setScalar(Math.max(0.001, 1 + v(n + '.s'))); }
     if (B.string) B.string.position.addScaledVector(rig.slack, v('string.k'));
-    for (const s of 'RL') {      // a hand that has somewhere to be: the arm follows
+    if (rig.rest.wristR) for (const s of 'RL') {      // a hand that has somewhere to be: the arm follows
       const d = new THREE.Vector3(v('aim' + s + '.px'), v('aim' + s + '.py'), v('aim' + s + '.pz')); if (s === 'R' && rig.slack) d.addScaledVector(rig.slack, v('aimR.k'));
       const w = rig.rest['wrist' + s].clone(); let turn = null;
       if (B.weapon) { turn = B.weapon.quaternion; const h = rig.rest.weapon; w.sub(h).applyQuaternion(turn).add(h).add(new THREE.Vector3().subVectors(B.weapon.position, B.weapon.userData.p0)); }
@@ -155,7 +160,7 @@ const Rig = {
   // What flies: arrows and bolts lie in their direction, stones are round.
   missile(u) {
     if (u.view.rig.cfg.spell) return this.glow(u, 0.42);
-    if (u.type === 'schleuderer') return new THREE.Mesh(new THREE.IcosahedronGeometry(0.2, 1), new THREE.MeshLambertMaterial({ color: 0xd8d2c0 }));
+    if (u.view.rig.cfg.ball || u.type === 'schleuderer') return new THREE.Mesh(new THREE.IcosahedronGeometry(0.2, 1), new THREE.MeshLambertMaterial({ color: 0xd8d2c0 }));
     const m = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.25, 5).rotateX(Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0xc9b48c })); m.userData.points = true; return m;
   }
 };

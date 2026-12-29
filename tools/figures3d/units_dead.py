@@ -10,10 +10,10 @@ from units_living import belt, sleeves, trousers, held, robed, cowl, cordend, sa
 D = lambda *a: np.array(a, float) / np.linalg.norm(a)
 UP = D(-.03, -.05, 1)
 def rags(J, mat, L=.34, seed=3, tear=.16): return garment(J, mat, L, None, .92, .9, seed=seed, tear=tear, n=(640, 520))
-def loin(J, mat='leather', L=.30, seed=4, n=(420, 260)):
+def loin(J, mat='leather', L=.30, seed=4, n=(420, 260), k=1.):
     """Ragged cloth around the hips."""
     h0, H = J['hip'], np.asarray(J['H'])
-    def fn(U, W): a = U * 2 * np.pi; rx, ry = ip(W, 0, .128, .22, .174, 1, .207), ip(W, 0, .108, .22, .144, 1, .172); f = .010 * np.sin(a * 9 + seed) * W; Q = np.stack([np.cos(a) * (rx + f), .008 + np.sin(a) * (ry + f), .10 - W * L], -1) @ H.T + h0; return Q[..., 0], Q[..., 1], Q[..., 2]
+    def fn(U, W): a = U * 2 * np.pi; rx, ry = ip(W, 0, .128, .22, .174, 1, .207) * k, ip(W, 0, .108, .22, .144, 1, .172) * k; f = .010 * np.sin(a * 9 + seed) * W; Q = np.stack([np.cos(a) * (rx + f), .008 + np.sin(a) * (ry + f), .10 - W * L], -1) @ H.T + h0; return Q[..., 0], Q[..., 1], Q[..., 2]
     F = grid(fn, *n, closed=True); S, D_ = arclen(F, 0), arclen(F, 1); hem = D_[:, -1:] - D_; tr = torn(S[:, -2], seed, .15)[:, None]; return dict(F=F, h=weave(F) + cord(D_ - .012, .010), mat=mat, closed=True, thick=.004, side=-1, cut=hem > tr)
 def weeds(pts, seed=2, L=.30, n=16, r=.0075, h=.0024, wide=.05):
     """Hanging weed, moss or strips of peat from the given points."""

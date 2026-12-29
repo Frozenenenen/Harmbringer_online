@@ -47,7 +47,7 @@ const WorldView = {
   },
   // Update pillar colors, heights and labels from the campaign state.
   refresh() {
-    Settlements.sync();
+    Settlements.sync(); for (const n of DATA.nodes) Settlements.setFlag(n, Campaign.isRevealed(n) ? Campaign.owner(n) : null); Settlements.flushFlags();
     for (const node of DATA.nodes) {
       const nv = game.view.nodeViews[node.id];
       const revealed = Campaign.isRevealed(node);
@@ -58,7 +58,6 @@ const WorldView = {
       nv.pillar.material.visible = false;
       nv.pillar.scale.set(fr * 0.8, 8, fr * 0.8);
       nv.el.classList.toggle('village', village);
-      Settlements.setFlag(node, revealed ? DATA.factions[owner].color : '#8a8a8a');
       nv.known = revealed; nv.el.style.display = revealed ? '' : 'none';
       nv.el.classList.toggle('faded', revealed && !Campaign.inSight(node));
       nv.el.textContent = revealed ? node.name + (node.special ? ' ★' : '') + (Song.marked(node) ? ' ♪' : '') + (node !== PHYLACTERY && Pantheons.isLeyNode(node) ? ' ✦' : '') + (TrueName.marked(node) ? ' ❖' : '') + (Garrisons.of(node).length ? ` 🛡${Garrisons.of(node).length}` : '') : '';

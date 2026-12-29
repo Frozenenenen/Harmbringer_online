@@ -10,6 +10,7 @@ world/blight.js
 world/fog_of_war.js
 world/terrain.js
 world/graphics.js
+world/heraldry.js
 world/objects.js
 world/vegetation.js
 world/camera.js
@@ -43,9 +44,11 @@ ui/minimap.js
 battle/rules.js
 ui/art.js
 ui/ability_icons.js
+battle/livery.js
 battle/figures.js
 battle/rig_clips.js
 battle/rig.js
+battle/rig_beasts.js
 battle/battlefield.js
 battle/buildings.js
 battle/scenery.js

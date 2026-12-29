@@ -196,10 +196,7 @@ const Expeditions = {
   },
   createView(e) {
     const v = game.view, group = new THREE.Group(), col = DATA.factions.UNDEAD.color;
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 11, 5), new THREE.MeshStandardMaterial({ color: 0x2a2030 }));
-    pole.position.set(-2.2, 5.5, 0);
-    const flag = new THREE.Mesh(new THREE.BoxGeometry(0.15, 2.4, 3.2), new THREE.MeshStandardMaterial({ color: col, emissive: 0x2a0f45 }));
-    flag.position.set(-2.2, 9.6, -1.6); group.add(pole, flag);
+    const flag = Heraldry.flag('UNDEAD', { pole: 11.5, w: 3.6, h: 3.2 }); flag.position.set(-2.2, 0, 0); group.add(flag); group.userData.flag = flag;
     Figures.load(e.leader).then(tpl => {
       const body = tpl ? tpl.clone(true) : new THREE.Mesh(new THREE.OctahedronGeometry(0.5), new THREE.MeshStandardMaterial({ color: col }));
       body.scale.setScalar(7); body.position.y = 0.6; group.add(body);

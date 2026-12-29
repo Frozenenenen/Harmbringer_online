@@ -21,7 +21,7 @@ function frame(now) {
     if (inp.my <= E) edge.add('KeyW'); if (inp.my >= innerHeight - 1 - E) edge.add('KeyS');
     if (edge.size !== keys.size) keys = edge;
   }
-  v.cam.update(dt, keys);
+  v.cam.update(dt, keys); Heraldry.time.value = (now / 1000) % 1000; Heraldry.yaw.value = v.cam.yaw + 0.3;
   // World map: landscape mesh. Battle: hex tiles (the battlefield is an instanced hex area).
   const inBattle = !!game.battle;
   v.terrain.visible = !inBattle;

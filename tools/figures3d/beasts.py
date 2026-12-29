@@ -31,9 +31,9 @@ def neck_head(s, Q, bone=0, horse=False, jaw=.7, fur=0., ears=1., seed=3):
         s.ell(P(0, .10, .02), (w * .70, w * .72, w * .90), 0, False, F); s.chain([P(0, .18, .15), P(0, .10, .55), P(0, -.10, .96)], [w * .52, w * .34, w * .24], w * .25); [s.ell(P(x * .50, .28, .24), (w * .30, w * .26, w * .30), w * .06, True, F) for x in S2]; [s.chain([P(x * .62, .0, .08), P(x * .66, -.12, .28), P(x * .42, -.18, .48)], w * .13, w * .08) for x in S2]; [s.ell(P(x * .16, .22, .93), (w * .11, w * .14, w * .22), w * .03, True, F) for x in S2]; s.ell(P(0, -.35, .60), (w * .22, w * .22, L * .30), w * .1, True, F)
         [s.chain([jw(x * .55, -.10, .08), jw(x * .48, -.55, .20), jw(x * .30, -.62, .60), jw(x * .12, -.55, .92)], [w * .14, w * .19, w * .15, w * .13], w * .08) for x in S2]
     else:
-        s.chain([a, (a + b) / 2 + V(0, .01, .02 * (horse + .3)), b], [Q['hr'][0], (Q['hr'][0] + w) / 2, w], Q['hr'][0] * .4); s.ell(P(0, .08, .05), (w * .92, w * .92, w * 1.15), w * .3, False, F); s.chain([P(0, .05, .25), P(0, -.06, .65), P(0, -.10, .98)], [w * (.74 if horse else .60), w * (.52 if horse else .44), w * (.52 if horse else .38)], w * .3); [s.ell(P(x * .55, -.30, .18), (w * .32, w * .50, w * .60), w * .2, False, F) for x in S2]
+        s.chain([a, (a + b) / 2 + V(0, .01, .02 * (horse + .3)), b], [Q['hr'][0], (Q['hr'][0] + w) / 2, w], Q['hr'][0] * .4); s.ell(P(0, .08, .05), (w * .92, w * .92, w * 1.15), w * .3, False, F); s.chain([P(0, .05, .25), P(0, -.06, .65), P(0, -.10, .98)], [w * (.74 if horse else .74), w * (.52 if horse else .56), w * (.52 if horse else .47)], w * .3); [s.ell(P(x * .55, -.30, .18), (w * .32, w * .50, w * .60), w * .2, False, F) for x in S2]
         if horse and jaw < .4: s.chain([P(0, -.42, .30), P(0, -.44, .90)], [w * .40, w * .34], w * .2)
-        else: s.chain([jw(0, -.35, .15), jw(0, -.48, .55), jw(0, -.46, .90)], [w * .42, w * .30, w * .24], w * .12)
+        else: s.chain([jw(0, -.35, .15), jw(0, -.48, .55), jw(0, -.46, .90)], [w * .46, w * .36, w * .30], w * .12)
         [s.ell(P(x * .62, .36, .22), (w * .20, w * .17, w * .24), w * .08, True, F) for x in S2]; [s.ell(P(x * .52, .34, .22), (w * .19,) * 3, w * .02) for x in S2]; [s.chain([P(x * .40, .62, .10), P(x * .72, .50, .24), P(x * .62, .30, .36)], w * .10, w * .08) for x in S2]; [s.ell(P(x * .24, -.02, 1.02), (w * .11, w * .13, w * .12), w * .04, True, F) for x in S2]
         for x in S2: e = P(x * .50, .75, -.02); t = e + (up_ * .85 + V(x * .30, .25, .2)) * Q['ohr'] * ears; s.chain([e, (e + t) / 2 + V(x * .1 * w, 0, 0), t], [w * .26, w * .24, w * .05], w * .08); s.chain([e * .7 + t * .3 + V(0, -w * .22, 0), e * .15 + t * .85 + V(0, -w * .12, 0)], [w * .14, w * .04], w * .03, True)
         if horse: g = np.random.default_rng(seed); [s.chain([(c := a + (b - a) * t + V(0, Q['hr'][0] * (1 - .42 * t) * .9, Q['hr'][0] * (1 - .42 * t) * .55)), c + V(x * .05, .02, -.04), c + V(x * (.10 + .04 * g.random()), .01, -.14 - .12 * g.random())], [.022, .024, .004], .008) for t in np.linspace(.05, 1.12, 26) for x in (g.choice(S2),)]
@@ -58,11 +58,18 @@ def hound(f, name, at, yaw, k=.8, skel=False, tris=5., mat=None, **o):
 def whole(s, Q, bone, horse, jaw=.7, fur=0., thin=0.):
     (ribs_bone(s, Q) if bone else body_flesh(s, Q, fur, thin)); neck_head(s, Q, bone, horse, jaw, fur); tail(s, Q, bone, horse); [leg_bones(s, np.array(Q[n]) * V(x, 1, 1), Q[r], bone, horse) for n, r in (('vorn', 'vr'), ('hinten', 'hr2')) for x in S2]
 def quad_far(Q): return tubes([([Q['leib'][i][0] for i in range(3)], [Q['leib'][i][1][2] * .92 for i in range(3)], 6), ([Q['hals'][0], Q['hals'][1]], [Q['hr'][0], Q['hr'][1]], 4), ([Q['kopf'], Q['nase']], [Q['hr'][1], Q['hr'][1] * .45], 4), (Q['schweif'], Q['sr'], 3)] + [(np.array(Q[n]) * V(x, 1, 1), Q[r], 3) for n, r in (('vorn', 'vr'), ('hinten', 'hr2')) for x in S2])
+def bone_far(Q):
+    """Spine, breastbone and a few ribs for the far level."""
+    A, M, B = (V(*Q['leib'][i][0]) for i in range(3)); k = Q['leib'][0][1][2]; wz = lambda y: np.interp(y, [A[1], M[1], B[1]], [A[2], M[2], B[2]]); T = [([V(0, y, wz(y) + k * .76) for y in np.linspace(A[1] - k * .75, B[1] + k * .75, 5)], k * .17, 4), ([V(0, A[1] - k * .5, A[2] - k * .35), V(0, A[1] + k * 1.2, A[2] - k * .50)], k * .10, 3)]
+    for i in range(6):
+        t = i / 5; y = A[1] - k * .45 + t * k * 2.5; w, H = k * np.interp(t, [0, .5, 1], [.52, .80, .66]), k * np.interp(t, [0, .5, 1], [1.10, 1.30, .85]); z = wz(y) + k * .72; T += [([V(x * np.sin(a) * w, y + k * .22 * a * .4, z - (1 - np.cos(a)) * H * .5 - .02 * k) for a in np.linspace(.1, 2.75 if t < .75 else 1.9, 5)], k * .085, 3) for x in S2]
+    for x in S2: h = V(*Q['hinten'][0]) * V(x, 1, 1); v = V(*Q['vorn'][0]) * V(x, 1, 1); T += [([V(0, B[1] - k * .1, B[2] + k * .70), h], k * .20, 3), ([v + V(0, k * .16, k * .9), v], k * .17, 3)]
+    return tubes(T)
 def quad(f, Q, mat, k=1., bone=0, horse=False, jaw=.7, fur=0., thin=0., h=.0045, tris=(9., 5., 1.6)):
     """Animal in parts with joints for the movement: Leib, Haupt, Schweif, VBeinR1/2, HBeinR1/2."""
     A = V(*Q['leib'][0][0]); m = Q['leib'][0][1][2] * .9; pts = lambda P, r: (np.min(P, 0) - r, np.max(P, 0) + r)
     def part(n, P, r, fn, t, hh=h):
-        lo, hi = pts([V(*p) for p in P], r); s = Clay(np.maximum(lo, (-9, -9, -.012)), hi, hh); fn(s); rough_(s, Q['leib'][0][1][2] / .32 if horse else .5, fur); f.clay(n, s, mat, t, k=k)
+        lo, hi = pts([V(*p) for p in P], r); s = Clay(np.maximum(lo, (-9, -9, -.012)), hi, hh); fn(s); s.far = bone_far(Q) if bone and n == 'Leib' else None; rough_(s, Q['leib'][0][1][2] / .32 if horse else .5, fur); f.clay(n, s, mat, t, k=k)
     B = [np.array(c) + x * V(*r) for c, r in Q['leib'] for x in S2]; part('Leib', B, m * .45 + fur, lambda s: ribs_bone(s, Q) if bone else body_flesh(s, Q, fur, thin), tris[0]); part('Haupt', [*Q['hals'], Q['kopf'], Q['nase']], Q['hr'][0] * 1.35 + .05 + Q['ohr'], lambda s: neck_head(s, Q, bone, horse, jaw, fur), tris[1], h * .8); part('Schweif', Q['schweif'], .16, lambda s: tail(s, Q, bone, horse), tris[2])
     J = dict(leib=V(0, (Q['leib'][0][0][1] + Q['leib'][2][0][1]) / 2, A[2]), hals=V(*Q['hals'][0]), schweif=V(*Q['schweif'][0]))
     for n, r, c, j in (('vorn', 'vr', 'V', 'v'), ('hinten', 'hr2', 'H', 'h')):

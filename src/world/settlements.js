@@ -186,7 +186,7 @@ const Settlements = {
     }
     v.houses.show(n); WorldModels.end();
   },
-  // All places in two meshes (alive / dead), rebuilt only when ownership changes; flags as one instanced mesh.
+  // All places in two meshes (alive / dead), rebuilt only when ownership changes.
   sync() {
     const v = game.view, c = game.campaign; if (!v || !c) return;
     this.cache = this.cache || {};
@@ -211,29 +211,33 @@ const Settlements = {
       this.dmat = Fow.patch(new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.95, color: 0x6a6268 }), true);
       this.meshes = [new THREE.Mesh(new THREE.BufferGeometry(), this.mat), new THREE.Mesh(new THREE.BufferGeometry(), this.dmat)];
       for (const m of this.meshes) { m.frustumCulled = false; v.worldRoot.add(m); }
-      // Flags: poles and cloths as instanced meshes, one instance per place.
-      const n = DATA.nodes.length;
-      this.poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.12, 7, 5).translate(0, 3.5, 0), Fow.patch(new THREE.MeshStandardMaterial({ color: 0x3a2a1a }), true), n);
-      this.cloths = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 1.6, 2.4).translate(0, 6.2, 1.2), Fow.patch(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 }), true), n);
-      const m4 = new THREE.Matrix4(), w = game.world;
-      DATA.nodes.forEach((node, i) => {
-        const p = hexToWorld(node.q, node.r), fr = this.radius(node), x = p.x + fr * 0.55, z = p.z - fr * 0.55;
-        m4.makeTranslation(x, Math.max(w.groundAt(x, z), HEX.waterLevel), z);
-        this.poles.setMatrixAt(i, m4); this.cloths.setMatrixAt(i, m4); this.cloths.setColorAt(i, new THREE.Color(0x888888));
-      });
-      this.poles.frustumCulled = this.cloths.frustumCulled = false;
-      v.worldRoot.add(this.poles, this.cloths);
-      this.index = Object.fromEntries(DATA.nodes.map((n, i) => [n.id, i]));
     }
     const old = this.meshes.map(m => m.geometry);
     this.meshes[0].geometry = merge(DATA.nodes.filter(n => !set.has(n.id)));
     this.meshes[1].geometry = merge(DATA.nodes.filter(n => set.has(n.id)));
     old.forEach(g => g.dispose());
   },
-  setFlag(node, color) {
-    if (!this.cloths) return;
-    const col = this._c || (this._c = new THREE.Color());
-    this.cloths.setColorAt(this.index[node.id], col.set(color)); this.cloths.instanceColor.needsUpdate = true;
+  // Flags with the arms of the owner: one large beside the place, in towns also at the gates, the castle and the town hall.
+  flagSpots(node) {
+    const S = this.spots = this.spots || {}; if (S[node.id]) return S[node.id];
+    const w = game.world, c = hexToWorld(node.q, node.r), fr = this.radius(node), out = [], put = (x, z, k) => out.push([c.x + x, Math.max(w.groundAt(c.x + x, c.z + z), HEX.waterLevel), c.z + z, k]);
+    put(fr * 0.55, -fr * 0.55, node.type === 'VILLAGE' ? 1 : 1.25);
+    if (['WORLDLY', 'CHRISTIAN'].includes(node.type)) for (const o of this.layout(node)) {
+      if (o.kind === 'stadttor') { const d = Math.hypot(o.x, o.z) || 1, u = o.x / d, v = o.z / d; for (const s of [-1, 1]) put(o.x + u * 1.6 - v * s * 2.6, o.z + v * 1.6 + u * s * 2.6, 0.8); }
+      else if (['burg', 'rathaus'].includes(o.kind) && o.box) put(o.x + Math.sin(o.yaw) * (Math.hypot(...o.box) + 0.5), o.z + Math.cos(o.yaw) * (Math.hypot(...o.box) + 0.5), o.kind === 'burg' ? 1.1 : 0.75);
+    }
+    return S[node.id] = out;
+  },
+  // Owner to show (null = unknown place, grey flag); flushFlags() builds the flags anew when one has changed.
+  setFlag(node, faction) { const F = this.flagOf = this.flagOf || {}; if (F[node.id] !== faction) { F[node.id] = faction; this.flagsNew = true; } },
+  flushFlags() {
+    const v = game.view; if (!this.flagsNew || !this.meshes) return; this.flagsNew = false;
+    for (const m of this.flags || []) { m.removeFromParent(); m.dispose(); } this.flags = [];
+    const lists = {}, all = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), add = (geo, mat, list) => { const I = new THREE.InstancedMesh(geo, mat, list.length); list.forEach(([x, y, z, k], i) => I.setMatrixAt(i, M.compose(new THREE.Vector3(x, y, z), Q, new THREE.Vector3(k, k, k)))); I.frustumCulled = false; v.worldRoot.add(I); this.flags.push(I); };
+    for (const n of DATA.nodes) { const f = this.flagOf[n.id], key = (f && Heraldry.key(f)) || 'fremd', S = f ? this.flagSpots(n) : this.flagSpots(n).slice(0, 1); (lists[key] = lists[key] || []).push(...S); all.push(...S); }
+    this.poleGeo = this.poleGeo || new THREE.CylinderGeometry(0.1, 0.13, 8.4, 5).translate(0, 4.2, 0); this.clothGeo = this.clothGeo || Heraldry.cloth(2.9, 2.6).translate(0, 7, 0);
+    this.poleMat = this.poleMat || Fow.patch(new THREE.MeshStandardMaterial({ color: 0x3a2a1a }), true); add(this.poleGeo, this.poleMat, all);
+    for (const key in lists) add(this.clothGeo, Heraldry.material(key, true), lists[key]);
   },
   // Footprint radius (clicking, label height).
   radius(node) { const s = node.size || 16; return node.type === 'VILLAGE' ? 6 : node.type === 'PHYLACTERY' ? 8 : s >= 64 ? 20 : s >= 32 ? 13 : 8; }
