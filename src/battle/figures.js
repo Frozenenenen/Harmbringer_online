@@ -40,7 +40,6 @@ const Figures = {
   // Detailed figures come as { lod: [near, middle, far], at: [camera distances] }: three.js shows the level that fits.
   async parse(data) {
     let { lod, at } = data.lod ? data : { lod: [data], at: [0] };
-    if (lod.length > 1 && !GFX.v.models) { lod = lod.slice(1); at = [0, ...at.slice(2)]; }      // graphics level "Niedrig": never the finest one
     const scenes = await Promise.all(lod.map(b => this.scene(b))); if (scenes.some(s => !s)) return null;
     const box = new THREE.Box3().setFromObject(scenes[0]), size = box.getSize(new THREE.Vector3());
     const k = 1 / FIGURE_HUMAN, c = box.getCenter(new THREE.Vector3());
@@ -51,6 +50,8 @@ const Figures = {
     root.scale.setScalar(k);
     root.position.set(-c.x * k, -box.min.y * k, -c.z * k);
     const g = new THREE.Group(); g.add(root);
+    let J = null; scenes[0].traverse(o => { J = J || o.userData.gelenke; });
+    if (J) { root.position.x = root.position.z = 0; size.y = Math.min(size.y, J.head[1] + 0.35); }      // stands on its feet, not in the middle between body and weapon
     g.userData.height = size.y * k;
     return g;
   },
@@ -79,7 +80,10 @@ const FigureStyle = {
     if (st === 'pewter' && !(type in this.pewter)) {
       this.pewter[type] = null;
       if (!(window.HARMBRINGER_PEWTER_LIST || []).includes(type) || !await this.script(`data/pewter/${type}.js?v=${BUILD.version}`)) return;
-      this.pewter[type] = await Promise.race([Figures.parse(window.HARMBRINGER_PEWTER[type]), new Promise(res => setTimeout(() => res(null), 15000))]);
+      // The finest level is not published (space on GitHub Pages): only a copy on the computer may have it.
+      let d = window.HARMBRINGER_PEWTER[type];
+      if (d.lod && d.from && GFX.v.models && location.protocol === 'file:' && await this.script(`data/pewter_near/${type}.js`)) d = { lod: [window.HARMBRINGER_PEWTER_NEAR[type], ...d.lod], at: [0, d.from, d.at[1]] };
+      this.pewter[type] = await Promise.race([Figures.parse(d), new Promise(res => setTimeout(() => res(null), 15000))]);
     }
   },
   // Drawing with room around it plus the matching outline: an even band just outside the silhouette (white, colored later).
@@ -120,7 +124,7 @@ const FigureStyle = {
   // Pewter: a light wash in the color of the side.
   tint(u, body) {
     if (this.get() !== 'pewter' || !this.pewter[u.type]) return;
-    body.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.color.lerp(new THREE.Color(this.sideColor(u)), 0.22).multiplyScalar(1.7); } });
+    body.traverse(o => { if (o.isMesh && !(o.parent && o.parent.userData.glow)) { o.material = o.material.clone(); o.material.color.lerp(new THREE.Color(this.sideColor(u)), 0.22).multiplyScalar(1.7); } });
   },
   turn(u, yaw) {
     const c = u.view.body.userData.card;

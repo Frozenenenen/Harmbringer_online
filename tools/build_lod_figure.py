@@ -1,4 +1,4 @@
-"""Detailed pewter figure in several levels -> data/pewter/<unit>.js.
+"""Detailed pewter figure in several levels -> data/pewter/<unit>.js. Afterwards: python tools/add_figures.py data/pewter <unit>
 Usage: python tools/build_lod_figure.py <unit> <height, human = 1> <gamma> <gain> <near.glb> <middle.glb>:<from distance> <far.glb>:<from distance>
 The GLBs come from prototypes/<unit>_blender/bake.py (images named farbe*, normal*). The game has no environment map, metal would be
 black there: the surface becomes matt and the metal look goes into the colours (gamma, gain)."""

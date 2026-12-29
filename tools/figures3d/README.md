@@ -2,8 +2,8 @@
 
 Baukasten für alle Zinnfiguren (Kevin, 29.12.2026). Vorn ist −y, oben z, Meter, ein Mensch ist 1,8 groß.
 
-- `kit.py` Farben, Teile, Stoffe, einfache Ersatzformen für die Ferne (`tubes`) · `body.py` Skelett mit Haltung (`skeleton`) · `gear.py` Waffen, Helme, Hauben, Riemen · `units_*.py` die Einheiten · `build.py` Bau.
-- Bau im Hintergrund: Umgebungsvariable `FIGUREN="skelett bogner"`, dann `blender --background --factory-startup --python build.py`. Ergebnis `out/<einheit>.js` (nach `data/pewter/` kopieren) und zwei Prüfbilder, rund eine Minute je Figur. Nach Änderungen an Knochenformen `cache/` löschen.
+- `kit.py` Farben, Teile, Stoffe, einfache Ersatzformen für die Ferne (`tubes`) · `body.py` Skelett mit Haltung (`skeleton`) · `flesh.py` Körper aus Fleisch, Gesichter, Haare, Bärte (`person`) · `gear.py`, `arms.py`, `things.py` Waffen, Helme, Hüte, Geräte · `wear.py` Kleidung und Rüstung · `units_*.py` die Einheiten · `build.py` Bau.
+- Bau im Hintergrund: Umgebungsvariable `FIGUREN="skelett bogner"`, dann `blender --background --factory-startup --python build.py`. Ergebnis `out/<einheit>.js` (ins Spiel mit `python tools/add_figures.py <Ordner> <einheit>`, die feinste Stufe bleibt lokal) und zwei Prüfbilder, rund eine Minute je Figur. Nach Änderungen an Knochenformen `cache/` löschen.
 - Stufen: rund 20.000 / 6.500 / 2.500 Dreiecke ab Kameraabstand 0 / 20 / 80. Dünnes und Löchriges (Rippen, Bogen) zerfällt beim Vereinfachen, dafür gibt es `far`.
 - Für spätere Bewegungen: Punktwert `_TEIL` (Nummer des Teils), dazu `extras.teile` (Namen) und `extras.gelenke` (Orte der Gelenke, y oben).
 

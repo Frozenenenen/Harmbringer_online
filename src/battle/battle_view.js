@@ -281,11 +281,11 @@ const BattleView = {
       tween(T, k => { att.view.group.position.lerpVectors(a, b, 0.42 * k * k * k); }).then(() => tween(0.4, k => { if (!att.view.rig.moving) att.view.group.position.lerpVectors(a, b, 0.42 * (1 - k) * (1 - k)); }));
       return hit;
     }
-    await hit;
+    await hit; if (cfg.smoke) Rig.smoke(att);
     const proj = Rig.missile(att), dist = a.distanceTo(b), at = k => new THREE.Vector3().lerpVectors(a, b, k).add(new THREE.Vector3(0, 2.9 + Math.sin(k * Math.PI) * dist * 0.08 - k * 0.7, 0));
     game.view.battleRoot.add(proj);
     await tween(Math.min(0.5, 0.12 + dist / 120), k => { proj.position.copy(at(k)); if (proj.userData.points) proj.lookAt(at(k + 0.02)); });
-    game.view.battleRoot.remove(proj); proj.geometry.dispose(); proj.material.dispose();
+    game.view.battleRoot.remove(proj); proj.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
   },
   removeUnit(u) {
     const g = u.view.group, body = u.view.body;

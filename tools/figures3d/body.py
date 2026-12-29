@@ -64,17 +64,17 @@ def bone(f, name, a, b, kind, face=(0, -1, 0), flip=1, tris=1.):
     """Places a long bone from a to b; its front looks towards face."""
     L0, r = LIMB[kind]; a, b = np.asarray(a, float), np.asarray(b, float); z = a - b; L = np.linalg.norm(z); z /= L; y = -np.asarray(face, float); x = np.cross(y, z); R = frame(z, x) @ np.diag([flip, 1, 1]).astype(np.float32); p, q, o, e = canon('bone_' + kind, lambda: long_bone(L0, r, kind)); p = p.copy(); mid = np.clip(-p[:, 2] / L0, 0, 1); p[:, 2] -= (L - L0) * smooth(.12, .88, mid); f.put(name, (p, q, o, e), 'bone', R, t=a, tris=tris)
 
-def skeleton(f, hands, feet, chest=(0, 0, 1.235), chest_r=(0, 0, 0), hip=(0, .01, .805), hip_r=(0, 0, 0), head=(0, -.010, 1.565), head_r=(-8, 0, 0), elbows=((-.6, .5, -.4), (.6, .5, -.4)), knees=((-.25, -1, 0), (.25, -1, 0)), jaw=.35, seed=1, skull=True, legs=True):
+def skeleton(f, hands, feet, chest=(0, 0, 1.235), chest_r=(0, 0, 0), hip=(0, .01, .805), hip_r=(0, 0, 0), head=(0, -.010, 1.565), head_r=(-8, 0, 0), elbows=((-.6, .5, -.4), (.6, .5, -.4)), knees=((-.25, -1, 0), (.25, -1, 0)), jaw=.35, seed=1, skull=True, legs=True, head_mat='bone', hand_mat='bone', lift=.05):
     """hands: for right (-x) and left dict(at=point, axis=direction of the thing held, back=direction from the thing to the wrist) or None (hanging)."""
-    C, H = rot(*chest_r), rot(*hip_r); chest, hip = V(*chest), V(*hip); f.put('Rippen', canon('rippen', ribs), 'bone', C, t=chest, tris=6.8, far=ribs_far()); f.put('Becken', canon('becken', pelvis), 'bone', H, t=hip, tris=2.2)
-    if skull: f.put('Kopf', canon(f'schaedel_{seed}_{int(jaw*100)}', lambda: skull_clay(.115, jaw, seed)), 'bone', rot(*head_r), .0131, head, tris=5.2)
+    C, H = rot(*chest_r), rot(*hip_r); chest, hip = V(*chest), V(*hip); head = np.asarray(head, float) + (0, 0, lift); f.put('Rippen', canon('rippen', ribs), 'bone', C, t=chest, tris=6.8, far=ribs_far()); f.put('Becken', canon('becken', pelvis), 'bone', H, t=hip, tris=2.2)
+    if skull: f.put('Kopf', canon(f'schaedel_{seed}_{int(jaw*100)}', lambda: skull_clay(.115, jaw, seed)), head_mat, rot(*head_r), .0131, head, tris=5.2, far=star(canon(f'schaedel_{seed}_{int(jaw*100)}', None)[0]))
     J = {}
     for i, x in enumerate(S2):
         a = chest + C @ V(x * .217, .008, .180); h = hands[i]; n = 'RL'[i]
         if h:
             at_, ax = np.asarray(h['at'], float), np.asarray(h['axis'], float); R = frame(ax, h['back']); w = at_ + R @ V(.082, 0, 0); mir = np.diag([1, 1 if i == 0 else -1, 1]).astype(np.float32); w0 = w.copy(); m, w = ik(a, w, .272, .240, elbows[i]); at_ = at_ + (w - w0)
-            f.put('Hand' + n, canon('griff', grip), 'bone', R @ mir, t=at_, tris=2.0); J['hand' + n] = at_
-        else: w = a + V(x * .05, -.05, -.50); m, w = ik(a, w, .272, .240, elbows[i]); f.put('Hand' + n, canon('griff', grip), 'bone', frame((0, -1, 0), (0, 0, 1)) @ np.diag([1, 1 if i == 0 else -1, 1]), t=w - V(0, 0, .082), tris=1.4)
+            f.put('Hand' + n, canon('griff', grip), hand_mat, R @ mir, t=at_, tris=2.0); J['hand' + n] = at_
+        else: w = a + V(x * .05, -.05, -.50); m, w = ik(a, w, .272, .240, elbows[i]); f.put('Hand' + n, canon('griff', grip), hand_mat, frame((0, -1, 0), (0, 0, 1)) @ np.diag([1, 1 if i == 0 else -1, 1]), t=w - V(0, 0, .082), tris=1.4); J['hand' + n] = w - V(0, 0, .082)
         bone(f, 'Oberarm' + n, a, m, 'humerus', tris=1.); bone(f, 'Unterarm' + n, m, w, 'fore', face=(x, 0, .2), tris=1.2); J['shoulder' + n], J['elbow' + n], J['wrist' + n] = a, m, w
         if legs:
             a = hip + H @ V(x * .100, -.004, 0); fx, fy, ang = feet[i]; k, b = ik(a, (fx, fy, .072), .385, .375, knees[i]); bone(f, 'Oberschenkel' + n, a, k, 'femur', face=knees[i], flip=x, tris=1.4); bone(f, 'Schienbein' + n, k, b, 'tibia', face=knees[i], flip=x, tris=1.4); f.put('Fuss' + n, canon('fuss', foot), 'bone', rot(0, 0, ang) @ np.diag([x, 1, 1]), t=(b[0], b[1], b[2] - .072), tris=1.5); J['leg' + n], J['knee' + n], J['ankle' + n] = a, k, b

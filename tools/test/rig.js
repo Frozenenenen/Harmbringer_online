@@ -1,8 +1,8 @@
 // Bewegliche Gliedmaßen: Passen Gelenke, Teile und Bewegungen jeder Figur in RIG_UNITS zusammen? Aufruf: node tools/test/rig.js
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..', '..'), read = f => fs.readFileSync(path.join(R, f), 'utf8');
-const { RIG_CLIPS, RIG_UNITS, RIG_PARTS } = new Function(read('src/battle/rig_clips.js') + ';return { RIG_CLIPS, RIG_UNITS, RIG_PARTS };')();
+const { RIG_CLIPS, RIG_UNITS, RIG_PARTS, RIG_CLOTH } = new Function(read('src/battle/rig_clips.js') + ';return { RIG_CLIPS, RIG_UNITS, RIG_PARTS, RIG_CLOTH };')();
 let bad = 0; const note = t => { bad++; console.log('  ' + t); };
-const BONES = ['hip', 'chest', 'head', 'weapon', 'sling', 'bullet', 'string', 'arrow', 'aimR', 'aimL', ...'RL'.split('').flatMap(s => ['leg', 'knee', 'ankle', 'shoulder', 'elbow', 'wrist'].map(b => b + s))];
+const BONES = ['hip', 'chest', 'head', 'weapon', 'sling', 'bullet', 'string', 'arrow', 'cape', 'lantern', 'orb', 'aimR', 'aimL', ...'RL'.split('').flatMap(s => ['leg', 'knee', 'ankle', 'shoulder', 'elbow', 'wrist'].map(b => b + s))];
 const channels = (o, where) => { for (const [c, v] of Object.entries(o)) { const [b, a] = c.split('.'); if (!BONES.includes(b) || !/^(x|y|z|px|py|pz|s|k)$/.test(a) || !Number.isFinite(v)) note(`${where}: unbekannter Kanal ${c}`); } };
 for (const [n, c] of Object.entries(RIG_CLIPS)) {
   c.keys.forEach(([t, o], i) => { channels(o, n); if (i && t <= c.keys[i - 1][0]) note(`${n}: Zeiten nicht aufsteigend bei ${t}`); });
@@ -19,6 +19,7 @@ for (const [u, cfg] of Object.entries(RIG_UNITS)) {
     first = first || x.teile.join(); if (x.teile.join() !== first) note(`${u} Stufe ${i}: andere Teile als Stufe 0`);
     for (const [p, bone] of [['Bogen', 'Sehne'], ['Schnur1', 'Geschoss']]) if (x.teile.includes(p) && !x.teile.includes(bone)) note(`${u}: ${bone} fehlt`);
   });
-  if (!first.split(',').some(p => RIG_PARTS[p])) note(`${u}: kein Teil bekannt`);
+  const loose = ['Gurt', 'Riemen', 'Koecher', 'Tasche', 'Tascheninhalt'];      // chest or hip, by height
+  for (const p of first.split(',')) if (!RIG_PARTS[p] && !RIG_PARTS[p.replace(/[RL]$/, '')] && !RIG_CLOTH[p] && !loose.includes(p) && !/^Pulver/.test(p)) note(`${u}: Teil ${p} unbekannt`);
 }
 console.log(Object.keys(RIG_UNITS).length, 'Figuren mit Gliedmaßen,', bad, 'Mängel'); process.exit(bad ? 1 : 0);

@@ -5,7 +5,7 @@ from mathutils.bvhtree import BVHTree
 from mathutils import Vector
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); OUT = os.path.join(D, 'out'); os.makedirs(OUT, exist_ok=True)
 import shot
-LEVELS = (20000, 6500, 2200); TEX = (1024, 512, 256); AT = [0, 20, 80]; GAP = 6.
+LEVELS = (20000, 6500, 2200); TEX = (1024, 512, 256); AT = [0, 20, 80]; GAP = 6.; SS = (1, 2, 4)      # SS: far levels are baked larger and shrunk, otherwise mail and wood grain flicker
 lin = lambda c: np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
 
 def mesh(name, p, q, col=None, uv=None):
@@ -36,15 +36,17 @@ def level(k, src, parts, far):
     raw = [c.copy() for c in low]
     for r, c in zip(raw, low): r.data = c.data.copy()
     for i, (c, P) in enumerate(zip(low, parts)):
-        sel([c], c); dens = np.sqrt(P[5] / max(sum(p.area for p in c.data.polygons), 1e-4)); layout(c, P[4] is not None, np.clip(dens / 5.5, .75, 1.9)); a = c.data.attributes.new('teil', 'INT', 'POINT'); a.data.foreach_set('value', np.full(len(c.data.vertices), i, np.int32))
+        sel([c], c); dens = np.sqrt(P[5] / max(sum(p.area for p in c.data.polygons), 1e-4)); layout(c, P[4] is not None and len(c.data.uv_layers) > 0, np.clip(dens / 5.5, .75, 1.9)); a = c.data.attributes.new('teil', 'INT', 'POINT'); a.data.foreach_set('value', np.full(len(c.data.vertices), i, np.int32))
     sel(low, low[0]); bpy.ops.object.join(); L = bpy.context.view_layer.objects.active; bpy.ops.object.shade_smooth(); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.pack_islands(margin=(.0022, .004, .007)[k], rotate=True, shape_method='AABB'); bpy.ops.object.mode_set(mode='OBJECT'); return L, raw
 def bake(k, L, H):
-    L.hide_render = False; m = bpy.data.materials.new(f'S{k}'); m.use_nodes = True; N, K = m.node_tree.nodes, m.node_tree.links; L.data.materials.clear(); L.data.materials.append(m); I = []; sc = bpy.context.scene; e = (.007, .013, .024)[k]; sc.render.bake.use_selected_to_active = True; sc.render.bake.cage_extrusion = e; sc.render.bake.max_ray_distance = e * 2.6; sc.render.bake.margin = (6, 4, 3)[k]
+    L.hide_render = False; m = bpy.data.materials.new(f'S{k}'); m.use_nodes = True; N, K = m.node_tree.nodes, m.node_tree.links; L.data.materials.clear(); L.data.materials.append(m); I = []; sc = bpy.context.scene; e = (.007, .013, .024)[k]; sc.render.bake.use_selected_to_active = True; sc.render.bake.cage_extrusion = e; sc.render.bake.max_ray_distance = e * 2.6; sc.render.bake.margin = (6, 4, 3)[k] * SS[k]
     for n, kind, s in (('normal', 'NORMAL', 4), ('farbe', 'EMIT', 4)):
-        i = bpy.data.images.new(f'{n}{k}', TEX[k], TEX[k]); i.generated_color = (.5, .5, 1, 1) if n == 'normal' else (.34, .34, .33, 1);      # places where the ray misses keep this colour
+        i = bpy.data.images.new(f'{n}{k}', TEX[k] * SS[k], TEX[k] * SS[k]); i.generated_color = (.5, .5, 1, 1) if n == 'normal' else (.34, .34, .33, 1);      # places where the ray misses keep this colour
         x = N.new('ShaderNodeTexImage'); x.image = i; N.active = x
         if n == 'normal': i.colorspace_settings.name = 'Non-Color'
-        sc.cycles.samples = s; sel([H, L], L); bpy.ops.object.bake(type=kind, use_clear=False); I.append(i)
+        sc.cycles.samples = s; sel([H, L], L); bpy.ops.object.bake(type=kind, use_clear=False)
+        while i.size[0] > TEX[k]: i.scale(i.size[0] // 2, i.size[1] // 2)
+        I.append(i)
     return I
 def extract(L, tree, k):
     """Points for the game: one per point and texture place, with soft shadow from all parts as colour."""

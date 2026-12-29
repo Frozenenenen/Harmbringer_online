@@ -7,7 +7,7 @@ CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cache')
 
 # material: base grey, polished edge, dark hollow, tint (the game multiplies with the colour of the side)
 MAT = {'bone': (.80, .97, .16, (1, .985, .95)), 'iron': (.46, .92, .07, (.97, .99, 1)), 'dark': (.26, .80, .04, (.97, .98, 1)), 'cloth': (.31, .66, .06, (1, 1, 1)), 'light': (.62, .90, .16, (1, .99, .96)), 'leather': (.36, .66, .07, (1, .97, .93)),
-       'wood': (.44, .72, .09, (1, .97, .92)), 'skin': (.66, .90, .16, (1, .97, .94)), 'gold': (.60, .98, .10, (1, .98, .90)), 'rope': (.55, .82, .12, (1, .98, .93)), 'fur': (.40, .74, .07, (1, .98, .95)), 'hair': (.42, .78, .08, (1, .98, .95))}
+       'wood': (.44, .72, .09, (1, .97, .92)), 'skin': (.68, .77, .13, (1, .97, .94)), 'gold': (.60, .98, .10, (1, .98, .90)), 'rope': (.55, .82, .12, (1, .98, .93)), 'fur': (.40, .74, .07, (1, .98, .95)), 'hair': (.42, .78, .08, (1, .98, .95))}
 def paint(mat, ao, edge):
     b, s, d, t = MAT[mat] if isinstance(mat, str) else mat; ao = np.clip(ao, 0, 1); e = np.clip(edge, 0, 1); g = d + (b - d) * (1 - ao) ** 1.25; g = g + (s - g) * e; return np.clip(g[:, None] * np.array(t), 0, 1).astype(np.float32)
 
@@ -50,16 +50,49 @@ def tubes(L):
         T += [(o, o + j + 1, o + j) for j in range(1, n - 1)] + [(o + (m - 1) * n, o + (m - 1) * n + j, o + (m - 1) * n + j + 1) for j in range(1, n - 1)]; o += m * n
     return np.concatenate(W).astype(np.float32), np.array(T, np.int32)
 
+def star(p, n=13, m=9, spread=.965):
+    """Closed far shape for heads and other lumps: how far the points reach in every direction from the middle -> points, triangles."""
+    p = p[::max(1, len(p) // 9000)]; c = (p.min(0) + p.max(0)) / 2; q = p - c; l = np.linalg.norm(q, axis=1); u = q / (l[:, None] + 1e-9); W = []
+    for i in range(m + 1):
+        b = np.pi * i / m; W += [(np.sin(b) * np.cos(a), np.sin(b) * np.sin(a), np.cos(b)) for a in (np.arange(n) + .5 * (i % 2)) * 2 * np.pi / n] if 0 < i < m else [(0, 0, np.cos(b))]
+    W = np.array(W); R = np.array([np.percentile(l[k], 80) if (k := u @ w > spread).any() else 0 for w in W]); R[R == 0] = np.median(l); P = c + W * R[:, None]; T = []; row = lambda i, j: 0 if i == 0 else (len(W) - 1 if i == m else 1 + (i - 1) * n + j % n)
+    for i in range(m):
+        for j in range(n):
+            a, b, d, e = row(i, j), row(i, j + 1), row(i + 1, j), row(i + 1, j + 1); T += ([(a, d, e)] if i == 0 else [(a, d, b)] if i == m - 1 else [(a, d, e), (a, e, b)] if i % 2 == 0 else [(a, d, b), (b, d, e)])
+    return P.astype(np.float32), np.array(T, np.int32)
+
 class Fig:
     """A figure: list of parts (name, points, quads, colours, texture layout or None, share of triangles)."""
-    def __init__(s, name): s.name = name; s.parts = []; s.far = {}; s.J = {}
+    def __init__(s, name): s.name = name; s.parts = []; s.far = {}; s.J = {}; s.skip = set()      # skip: names of parts nobody can see, for example bones inside armour
     def put(s, name, part, mat, R=None, k=1., t=(0, 0, 0), tris=1., hell=1., far=None):
+        if name in s.skip: return s
         p, q, o, e = part; R = np.eye(3, dtype=np.float32) if R is None else np.asarray(R, np.float32); p = (p * k) @ R.T + V(*t); q = q[:, ::-1] if np.linalg.det(R) < 0 else q
         if far is not None: s.far[len(s.parts)] = ((far[0] * k) @ R.T + V(*t), far[1][:, ::-1] if np.linalg.det(R) < 0 else far[1])
         s.parts.append((name, p.astype(np.float32), q, paint(mat, o, e * hell), None, tris)); return s
     def clay(s, name, c, mat, tris=1., **kw): return s.put(name, cast(c), mat, tris=tris, far=getattr(c, 'far', None), **kw)
+    def drop(s):
+        keep = [i for i, P in enumerate(s.parts) if P[0] not in s.skip]; s.far = {n: s.far[i] for n, i in enumerate(keep) if i in s.far}; s.parts = [s.parts[i] for i in keep]; return s
+    def scale(s, k):
+        s.parts = [(P[0], P[1] * np.float32(k), *P[2:]) for P in s.parts]; s.far = {i: (v * np.float32(k), t) for i, (v, t) in s.far.items()}; s.J = {n: v * k if np.shape(v) == (3,) else v for n, v in s.J.items()}; return s
     def sheet(s, name, F, h, mat, closed=False, thick=.006, cut=None, tris=1., side=1, tone=0., pole=False):
-        s.parts.append((name, *sheet(F, h, mat, closed, thick, cut, side, tone, pole), tris)); return s
+        s.far[len(s.parts)] = coarse(F, closed, cut, side, thick, pole); s.parts.append((name, *sheet(F, h, mat, closed, thick, cut, side, tone, pole), tris)); return s
+
+def coarse(F, closed, keep, side, thick, pole=False):
+    """Cloth for the far level: a loose net over the fine one; open cloth gets a back."""
+    nu, nv = F.shape[:2]; wide = np.linalg.norm(np.diff(F, axis=0), axis=-1).sum(0).max(); high = np.linalg.norm(np.diff(F, axis=1), axis=-1).sum(1).max(); a = int(np.clip(round(wide / .085), 7 if closed else 4, 16)); b = int(np.clip(round(high / .085), 1, 12))
+    if not closed and wide > high * 6: a = int(np.clip(round(wide / .10), 5, 16))
+    I = np.round(np.arange(a) * nu / a).astype(int) if closed else np.round(np.linspace(0, nu - 1, a + 1)).astype(int); K = np.round(np.linspace(0, nv - 1, b + 1)).astype(int); F = soften(F, 12, closed) + (normals(F, closed) * side * .012 if min(wide, high) > .1 else 0); G = F[I][:, K]; m = len(I)
+    if pole: G[:, 0] = F[:, 3].mean(0) + (F[:, 3].mean(0) - F[:, nv // 6].mean(0)) * .12
+    P = G.reshape(-1, 3).astype(np.float32); T = []; back = []
+    for i in range(a):
+        for j in range(b):
+            i0, i1 = I[i], (I[i + 1] if i + 1 < m else nu); c = keep is None or keep[i0:i1, K[j]:max(K[j + 1], K[j] + 1)].mean() > .45
+            if not c: continue
+            q = lambda x, y: (x % m) * (b + 1) + y; T += [(q(i, j), q(i + 1, j), q(i + 1, j + 1)), (q(i, j), q(i + 1, j + 1), q(i, j + 1))]
+    T = np.array(T, np.int32).reshape(-1, 3)
+    if side < 0: T = T[:, ::-1]
+    if not closed: P = np.concatenate([P, P - (normals(F, closed) * side)[I][:, K].reshape(-1, 3).astype(np.float32) * (thick + .002)]); T = np.concatenate([T, T[:, ::-1] + len(P) // 2])
+    used = np.unique(T); r = np.zeros(len(P), int); r[used] = np.arange(len(used)); return P[used], r[T].astype(np.int32)
 
 # ---- cloth ------------------------------------------------------------------------------------------------------------------------
 def smooth(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
@@ -95,7 +128,8 @@ def sheet(F, h, mat, closed, thick, keep, side, tone, pole=False):
     k2 = 2 * len(i); f = np.concatenate(f); vi = (f[..., 0] % nu) * nv + f[..., 1] + f[..., 2] * nu * nv; wide = np.linalg.norm(np.diff(F, axis=0), axis=-1).sum(0).mean(); high = np.linalg.norm(np.diff(F, axis=1), axis=-1).sum(1).mean(); rim = np.arange(len(f)) >= k2
     uv = np.stack([f[..., 0] / nu * wide + np.where(rim[:, None], 0, f[..., 2]) * (wide + .05), f[..., 1] / nv * high + (rim[:, None] & (f[..., 2] == 1)) * .004], -1)
     c = 4; S = F[::c, ::c]; rd = ((S - soften(S, 14, closed)) * normals(S, closed) * side).sum(-1); xi, yi = np.arange(nu) / c, np.arange(nv) / c; x0 = np.minimum(xi.astype(int), S.shape[0] - 1); x1 = (x0 + 1) % S.shape[0] if closed else np.minimum(x0 + 1, S.shape[0] - 1); y0 = np.minimum(yi.astype(int), S.shape[1] - 1); y1 = np.minimum(y0 + 1, S.shape[1] - 1); tx, ty = (xi - x0)[:, None], np.clip(yi - y0, 0, 1)[None]
-    rd = (rd[x0][:, y0] * (1 - tx) + rd[x1][:, y0] * tx) * (1 - ty) + (rd[x0][:, y1] * (1 - tx) + rd[x1][:, y1] * tx) * ty; e = np.clip(np.clip((h - .0016) / .0045, 0, 1) * .85 + np.clip(rd / .009, 0, 1) ** 1.3 * .6, 0, 1); o = np.clip(-rd / .009, 0, 1) * .8 + np.clip((.0008 - h) / .003, 0, .5) * (tone > 0)
+    rd = (rd[x0][:, y0] * (1 - tx) + rd[x1][:, y0] * tx) * (1 - ty) + (rd[x0][:, y1] * (1 - tx) + rd[x1][:, y1] * tx) * ty; e = np.clip(np.clip((h - .0016) / .0045, 0, 1) * .85 + np.clip(rd / .009, 0, 1) ** 1.3 * (.2 if tone > 0 else .6), 0, 1); o = np.clip(-rd / .009, 0, 1) * .8 + np.clip((.0008 - h) / .003, 0, .5) * (tone > 0)
+    if pole: e = e * np.clip((np.arange(nv) / nv - .02) / .04, 0, 1)[None]
     v = np.concatenate([A.reshape(-1, 3), B.reshape(-1, 3)]); col = np.concatenate([paint(mat, o.ravel(), e.ravel()), paint(mat, np.full(nu * nv, .35), np.zeros(nu * nv))]); used = np.unique(vi); r = np.full(len(v), -1); r[used] = np.arange(len(used)); return v[used].astype(np.float32), r[vi].astype(np.int32)[:, ::1 if side > 0 else -1], col[used], (uv if side > 0 else uv[:, ::-1]).astype(np.float32)
 def grid(fn, nu, nv, closed=False):
     """fn(U, W) -> points; U 0..1 round or across, W 0..1 downwards."""
