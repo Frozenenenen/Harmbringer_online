@@ -1,7 +1,7 @@
 // =============================================================================
 // Heraldry: coats of arms, flags and colours of the factions (Kevin, 29.12.2026: the colours of the game, the signs of
 // the real powers of 1371 / 1471). Everything is drawn on a canvas, there are no picture files.
-// Welfen: lion of Lüneburg between hearts. Hanse: white over red with the cog. Askanier: bear of Anhalt, 1471 the eagle of
+// Welfen: the Saxon steed (on their seals since 1361; the lion of Lüneburg was too close to that of Meissen, Kevin 29.12.2026). Hanse: white over red with the cog. Askanier: bear of Anhalt, 1471 the eagle of
 // Brandenburg. Grafen: nettle leaf of Holstein and Schaumburg. Mecklenburg: crowned bull's head. Wettiner: lion of Meissen.
 // Klerus: key and crozier. Danes: three lions with hearts. Dithmarschen: spear and axe of the peasants. Order: black cross.
 // Witches: cauldron and broom. No crescent, with or without star: it reads as the flag of Turkey (Kevin, 29.12.2026).
@@ -9,7 +9,7 @@
 // field: ground of flag and shield, ink: charge, trim: second colour of the clothes. main, chest: colour of the clothes and of the
 // charge on them where they differ from field and ink. wild: spirits, they raise no flags.
 const HERALDRY = {
-  welfen: { field: '#c9a227', ink: '#1f3f7a', trim: '#1f3f7a', charge: 'lion' }, hanse: { field: '#8a2f2f', ink: '#c9a24a', trim: '#e2dccb', charge: 'cog', over: '#e2dccb' },
+  welfen: { field: '#c9a227', ink: '#1f3f7a', trim: '#1f3f7a', charge: 'horse' }, hanse: { field: '#8a2f2f', ink: '#c9a24a', trim: '#e2dccb', charge: 'cog', over: '#e2dccb' },
   askanier: { field: '#2f5f8a', ink: '#ddd8c8', trim: '#ddd8c8', charge: 'bear' }, brandenburg: { field: '#e2dccb', ink: '#a32a24', trim: '#2f5f8a', main: '#2f5f8a', chest: '#e2dccb', charge: 'eagle' },
   grafen: { field: '#c0603a', ink: '#eee6d4', trim: '#e8dfca', charge: 'nettle' }, mecklenburg: { field: '#3b8fb0', ink: '#1c1a1c', trim: '#d8b24a', charge: 'bull' },
   wettiner: { field: '#a8842c', ink: '#1c1814', trim: '#241f1a', charge: 'lion2', bars: 0.13 }, klerus: { field: '#e6e0cc', ink: '#8a2a2a', trim: '#8a2a2a', charge: 'keys' },
@@ -20,7 +20,7 @@ const HERALDRY = {
 };
 // Outlines in a box of 100 x 100; p = filled, l = line with its width.
 const CHARGES = {
-  lion: { p: ['@L1', '@Q1', '6,80 10,76 14,80 10,87', '86,40 90,36 94,40 90,47', '47,92 51,88 55,92 51,99'], l: [['@T1', 4]], cut: [['55,9 58,9', 2], ['53,30 60,34 58,40', 1.5], ['62,30 66,36', 1.5]] },
+  horse: { p: ['@H'], cut: [['22,15 24,15', 2.4], ['11,29 15,29', 1.2], ['36,12 30,17 33,24', 1.3], ['47,22 38,24 40,34', 1.3], ['56,32 48,34', 1.3], ['50,52 60,58 57,68', 1.3], ['88,50 90,62', 1.3]] },
   lion2: { p: ['@L2', '@Q2'], l: [['@T2', 4]], cut: [['50,10 53,10', 2], ['52,32 58,36 56,42', 1.5]] },
   lions: { sub: ['walk', 8, -6, 0.48, 'walk', 8, 26, 0.48, 'walk', 8, 58, 0.48], stretch: 1.75 },
   walk: { p: ['@L3'], l: [['@T3', 4]] },
@@ -39,9 +39,7 @@ const CHARGES = {
   skull: { p: ['50,14 68,18 78,32 76,48 68,56 66,68 34,68 32,56 24,48 22,32 32,18'], l: [['12,72 88,96', 6], ['88,72 12,96', 6]], dots: [[10, 70, 5], [13, 77, 5], [90, 70, 5], [87, 77, 5], [10, 97, 5], [90, 97, 5]], gold: ['28,16 24,0 36,8 42,-2 50,7 58,-2 64,8 76,0 72,16'], cut: [['36,38 39,40', 11], ['64,38 61,40', 11], ['50,50 50,54', 4], ['42,62 42,68', 2], ['50,62 50,68', 2], ['58,62 58,68', 2]] }
 };
 const CHARGE_PATHS = {
-  L1: '51,2 56,1 62,1 67,0 68,4 67,8 68,12 69,20 67,26 69,32 69,39 65,42 64,44 69,47 75,53 79,59 80,65 79,69 82,73 85,79 84,86 81,89 78,93 74,98 68,100 62,98 60,94 61,90 66,89 71,87 69,81 64,78 61,74 61,67 62,63 59,61 54,64 51,68 48,72 52,75 49,78 45,80 42,84 36,86 29,88 24,86 23,80 27,75 33,74 39,71 41,67 38,63 39,59 45,56 54,57 61,57 58,53 53,49 49,46 43,45 33,44 23,45 15,46 10,44 8,39 10,35 15,34 20,36 29,36 36,35 40,34 36,32 31,30 26,24 23,16 17,15 13,12 12,8 17,5 22,5 25,8 25,12 29,20 34,24 39,26 44,24 45,20 42,18 38,18 37,13 41,12 45,14 50,18 52,15 47,12 46,9 49,6',
-  T1: '79,63 87,62 91,56 89,47 84,40 77,36 74,31 75,24 80,21 85,19',
-  Q1: '84,20 82,13 84,5 87,1 91,7 92,13 89,19',
+  H: '27,3 24,10 21,12 10,25 9,28 10,30 13,30 25,23 28,27 30,34 29,35 21,37 18,38 18,41 17,51 11,56 11,57 11,60 13,61 15,61 22,54 25,46 32,46 26,56 26,58 30,67 24,72 24,75 25,76 28,77 30,76 35,69 35,58 43,52 45,52 48,54 55,62 55,64 53,74 53,76 54,79 62,86 58,92 54,93 52,94 52,95 52,98 54,99 56,99 61,97 69,87 70,85 70,84 67,77 68,75 69,75 72,80 74,82 83,85 84,86 83,92 77,95 77,96 77,99 79,100 80,100 87,97 89,94 91,82 90,80 83,74 82,61 80,54 84,51 85,51 87,54 87,63 86,72 87,72 90,70 96,77 97,78 98,76 97,66 99,53 98,49 90,40 86,38 83,39 77,47 76,48 60,38 60,37 62,36 62,35 54,29 55,28 58,28 58,27 49,19 49,18 50,17 50,16 42,10 32,6 29,6',
   L2: '43,5 47,2 53,0 58,2 63,4 65,8 66,13 70,21 69,29 66,36 66,42 63,47 61,51 65,57 67,62 66,67 67,74 71,79 74,83 72,88 72,93 69,98 63,100 56,99 53,95 54,91 60,88 62,84 58,81 54,76 53,71 54,65 49,62 47,65 47,71 49,76 45,82 39,86 32,88 25,86 24,82 27,78 34,78 39,75 40,68 35,65 36,60 41,57 49,58 58,58 55,53 51,48 49,44 43,46 36,50 29,55 24,60 19,61 15,58 15,53 18,50 24,49 31,44 36,39 33,36 27,31 21,25 16,20 12,17 11,12 14,8 19,6 25,8 27,13 29,19 35,25 37,26 43,23 47,19 41,16 39,12 40,8',
   T2: '67,62 74,66 80,64 82,57 80,49 77,41 76,34',
   Q2: '76,34 77,25 80,19 78,13 83,15 88,19 86,26 82,32',
