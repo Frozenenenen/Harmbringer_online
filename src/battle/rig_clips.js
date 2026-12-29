@@ -1,0 +1,41 @@
+// =============================================================================
+// Movements of the figures with limbs (Rig). A clip is a list of [time, pose]; what a pose does not name stands at rest.
+// Channels: <bone>.x/.y/.z turn (radians, figure looks along +z, y up, right hand at -x), .px/.py/.pz shift (metres),
+// .s size (-1 = gone). Special: string.k = bowstring let go (0..1), aimR.*/aimL.* = shift of a hand, the arm follows,
+// aimR.k = the hand goes with the string.
+// =============================================================================
+const RIG_CLIPS = {
+  slash: { hit: 0.34, keys: [[0, {}],
+    [0.24, { 'shoulderR.x': -1.9, 'chest.y': -0.4, 'chest.x': -0.14, 'shoulderL.x': -0.35, 'legR.x': 0.12, 'kneeR.x': 0.15, 'hip.py': -0.02 }],
+    [0.34, { 'shoulderR.x': -0.75, 'elbowR.x': 0.45, 'wristR.x': 1.0, 'chest.y': 0.45, 'chest.x': 0.3, 'head.x': -0.2, 'shoulderL.x': 0.4, 'legL.x': -0.4, 'kneeL.x': 0.35, 'legR.x': 0.35, 'hip.py': -0.05 }],
+    [0.46, { 'shoulderR.x': -0.3, 'elbowR.x': 0.4, 'wristR.x': 1.1, 'chest.y': 0.55, 'chest.x': 0.34, 'head.x': -0.2, 'shoulderL.x': 0.4, 'legL.x': -0.4, 'kneeL.x': 0.35, 'legR.x': 0.35, 'hip.py': -0.05 }],
+    [0.8, {}]] },
+  bow: { hit: 0.14, keys: [[0, {}], [0.11, { 'aimR.pz': -0.03 }],
+    [0.15, { 'string.k': 1, 'arrow.s': -1, 'aimR.pz': -0.1, 'aimR.px': -0.03 }],
+    [0.5, { 'string.k': 1, 'arrow.s': -1, 'aimR.px': -0.05, 'aimR.py': 0.13, 'aimR.pz': -0.26, 'head.y': 0.15 }],
+    [0.62, { 'string.k': 1, 'arrow.s': -1, 'aimR.px': -0.05, 'aimR.py': 0.17, 'aimR.pz': -0.24, 'head.y': 0.15 }],
+    [0.9, { 'string.k': 1, 'arrow.s': -0.01, 'aimR.k': 1 }], [1.4, {}]] },
+  crossbow: { hit: 0.14, keys: [[0, {}], [0.12, { 'chest.x': 0.05 }],
+    [0.17, { 'weapon.pz': -0.07, 'weapon.x': -0.16, 'chest.x': -0.12, 'head.x': 0.06 }], [0.45, {}],
+    [0.75, { 'weapon.x': 0.7, 'weapon.py': -0.1, 'chest.x': 0.22, 'head.x': 0.2 }],
+    [0.95, { 'weapon.x': 0.7, 'weapon.py': -0.1, 'chest.x': 0.26, 'head.x': 0.25, 'aimR.pz': 0.1, 'aimR.py': 0.04 }],
+    [1.25, { 'weapon.x': 0.7, 'weapon.py': -0.1, 'chest.x': 0.18, 'head.x': 0.2 }], [1.6, {}]] },
+  sling: { hit: 0.72, keys: [[0, {}],
+    [0.3, { 'sling.y': 6.283, 'chest.y': -0.15 }], [0.6, { 'sling.y': 12.566, 'chest.y': -0.4, 'chest.x': -0.12, 'shoulderR.x': -0.3, 'legL.x': -0.2 }],
+    [0.72, { 'sling.y': 12.566, 'sling.x': 0.7, 'shoulderR.x': 0.95, 'chest.y': 0.4, 'chest.x': 0.28, 'head.x': -0.2, 'legL.x': -0.3, 'kneeL.x': 0.25, 'legR.x': 0.25 }],
+    [0.74, { 'sling.y': 12.566, 'sling.x': 0.8, 'bullet.s': -1, 'shoulderR.x': 1.1, 'chest.y': 0.45, 'chest.x': 0.3, 'head.x': -0.2, 'legL.x': -0.3, 'kneeL.x': 0.25, 'legR.x': 0.25 }],
+    [1.1, { 'sling.y': 12.566, 'sling.x': 0.3, 'bullet.s': -1, 'shoulderR.x': 0.3, 'chest.x': 0.1, 'shoulderL.y': -0.5 }], [1.5, { 'sling.y': 12.566 }]] },
+  roll: { hit: 0, keys: [[0, {}], ...Array.from({ length: 10 }, (_, i) => [0.07 + i * 0.1, i % 2 ? { 'elbowR.x': -0.5, 'elbowL.x': 0.1, 'head.x': 0.15 } : { 'elbowL.x': -0.5, 'elbowR.x': 0.1, 'head.x': 0.05 }]), [1.15, {}]] },
+  flinch: { hit: 0, keys: [[0, {}], [0.08, { 'chest.x': -0.3, 'head.x': -0.25, 'shoulderR.x': 0.25, 'shoulderL.x': 0.25, 'kneeL.x': 0.2, 'hip.py': -0.03 }], [0.32, {}]] },
+  collapse: { hit: 0, keys: [[0, {}], [0.3, { 'chest.x': 0.5, 'head.x': 0.6, 'legL.x': -0.8, 'kneeL.x': 1.4, 'legR.x': -0.6, 'kneeR.x': 1.4, 'hip.py': -0.2, 'shoulderR.x': 0.5, 'shoulderL.x': 0.6 }],
+    [0.7, { 'chest.x': 0.8, 'head.x': 1.0, 'head.z': 0.5, 'legL.x': -1.0, 'kneeL.x': 1.9, 'legR.x': -0.7, 'kneeR.x': 1.9, 'hip.py': -0.3, 'shoulderR.x': 0.9, 'shoulderL.x': 1.1 }]] }
+};
+// Unit -> attack, free arms swing while running, own pose while running, idle hands, ability.
+const RIG_UNITS = {
+  skelett: { attack: 'slash', arms: 1 }, bogner: { attack: 'bow', shoots: true, run: { 'string.k': 0.6, 'aimR.k': 0.6 } },
+  schleuderer: { attack: 'sling', shoots: true, arms: 0.4 }, knochenschuetze: { attack: 'crossbow', shoots: true, run: { 'weapon.x': 0.25 } },
+  knochentrommler: { attack: 'slash', cast: 'roll', drums: true }
+};
+// Part of the figure -> bone (R/L at the end = side). Everything else: chest or hip by its height.
+const RIG_PARTS = { Becken: 'hip', Rippen: 'chest', Kopf: 'head', Helm: 'head', Kappe: 'head', Oberarm: 'shoulder', Unterarm: 'elbow', Hand: 'wrist', Oberschenkel: 'leg', Schienbein: 'knee', Fuss: 'ankle',
+  Schwert: 'wristR', Schild: 'wristL', Bogen: 'wristL', Pfeil: 'arrow', Armbrust: 'weapon', Schnur1: 'sling', Schnur2: 'sling', Geschoss: 'bullet', Schnurende: 'wristR', Vorrat: 'wristL', Trommel: 'chest', Schlegel: 'wrist' };

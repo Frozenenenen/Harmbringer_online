@@ -168,11 +168,13 @@ const BattleView = {
     const def = u.def, s = 1.0 + 0.35 * def.size;
     const group = new THREE.Group();
     const tpl = FigureStyle.template(u.type);
-    let body = FigureStyle.cardBody(u);
+    let body = FigureStyle.cardBody(u), rig = null;
     if (body) { /* cardboard */ } else if (tpl) {
       // Figure: a human is 2.8 * 1.2 units tall; the model already carries its size, so `size` only adds a little.
       body = tpl.clone(true);
       body.scale.setScalar(2.8 * figureSize(tpl.userData.height) * (1 + 0.1 * (def.size - 1)) * (FIGURE_SCALE[u.type] || 1));
+      rig = Rig.attach(u, body);
+      body.traverse(o => { if (o.isLOD) o.levels.slice(0, -1).forEach(l => l.object.traverse(m => { if (m.isMesh) m.raycast = () => {}; })); });      // the mouse only meets the simplest level
       FigureStyle.tint(u, body);
       if (def.spectral) body.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.7; } });
     } else {
@@ -200,7 +202,7 @@ const BattleView = {
     label.position.y = body.position.y + (body.userData.card ? body.userData.card.h + 0.4 : tpl ? tpl.userData.height * body.scale.y + 0.5 : 3.2 * s);
     group.add(label);
     game.view.battleRoot.add(group);
-    u.view = { group, body, el, label, token };
+    u.view = { group, body, el, label, token, rig };
     u.view.styled = !!(body.userData.card || (FigureStyle.get() === 'pewter' && FigureStyle.pewter[u.type]));
     if (body.userData.card) group.add(u.view.arrow = FigureStyle.arrow());
     this.placeUnit(u);
@@ -248,6 +250,7 @@ const BattleView = {
   },
   // Melee lunge or projectile.
   async attackAnim(att, tgt, ranged) {
+    if (att.view.rig) return this.rigAttack(att, tgt);
     const a = att.view.group.position.clone(), b = tgt.view.group.position.clone();
     this.face(att, b.x, b.z); this.face(tgt, a.x, a.z);
     const body = att.view.body;
@@ -268,11 +271,29 @@ const BattleView = {
     });
     game.view.battleRoot.remove(proj);
   },
+  // Figures with limbs: the blow lands or the shot leaves at the decisive moment of the movement, the rest runs on by itself.
+  async rigAttack(att, tgt) {
+    const a = att.view.group.position.clone(), b = tgt.view.group.position.clone(), { cfg } = att.view.rig;
+    this.face(att, b.x, b.z); this.face(tgt, a.x, a.z);
+    const hit = Rig.play(att, cfg.attack);
+    if (!cfg.shoots) {
+      const T = RIG_CLIPS[cfg.attack].hit;
+      tween(T, k => { att.view.group.position.lerpVectors(a, b, 0.42 * k * k * k); }).then(() => tween(0.4, k => { if (!att.view.rig.moving) att.view.group.position.lerpVectors(a, b, 0.42 * (1 - k) * (1 - k)); }));
+      return hit;
+    }
+    await hit;
+    const proj = Rig.missile(att), dist = a.distanceTo(b), at = k => new THREE.Vector3().lerpVectors(a, b, k).add(new THREE.Vector3(0, 2.9 + Math.sin(k * Math.PI) * dist * 0.08 - k * 0.7, 0));
+    game.view.battleRoot.add(proj);
+    await tween(Math.min(0.5, 0.12 + dist / 120), k => { proj.position.copy(at(k)); if (proj.userData.points) proj.lookAt(at(k + 0.02)); });
+    game.view.battleRoot.remove(proj); proj.geometry.dispose(); proj.material.dispose();
+  },
   removeUnit(u) {
     const g = u.view.group, body = u.view.body;
     u.view.label.visible = false; u.view.dying = true;
+    if (u.view.rig) Rig.play(u, 'collapse');
     // Fall over, sink into the ground, then vanish.
     tween(0.7, k => {
+      if (u.view.rig) Rig.update(u, 0, 0);
       body.rotation.x = Math.min(1, k * 1.6) * 1.45;
       body.position.y = body.userData.y0 - k * k * 1.2;
       if (k > 0.6) g.scale.setScalar(1 - (k - 0.6) / 0.4 * 0.95);
@@ -281,6 +302,7 @@ const BattleView = {
   // Ability: an expanding ring in the power color at the caster's feet.
   castFlash(u, power) {
     if (!u.view) return;
+    if (u.view.rig && u.view.rig.cfg.cast) Rig.play(u, u.view.rig.cfg.cast);
     const mat = new THREE.MeshBasicMaterial({ color: POWER_COLORS[power] || 0xffffff, transparent: true, opacity: 0.8, depthWrite: false, side: THREE.DoubleSide });
     const m = new THREE.Mesh(new THREE.RingGeometry(0.6, 0.9, 24), mat); m.rotation.x = -Math.PI / 2;
     m.position.copy(u.view.group.position).add(new THREE.Vector3(0, 0.4, 0)); game.view.battleRoot.add(m);
@@ -290,18 +312,20 @@ const BattleView = {
   recoil(u) {
     if (!u.view || u.view.dying) return;
     const body = u.view.body, x0 = body.position.x;
+    if (u.view.rig && !u.view.rig.clip) Rig.play(u, 'flinch');
     tween(0.24, k => { body.rotation.x = -0.32 * Math.sin(k * Math.PI); body.position.x = x0 + Math.sin(k * Math.PI * 5) * 0.08 * (1 - k); }).then(() => { body.position.x = x0; });
   },
   // Every frame: breathing / hovering idle; badly wounded stacks sway and slump.
   animate(now) {
     const b = game.battle; if (!b) return;
-    const t = now / 1000;
+    const t = now / 1000, dt = Math.min(0.1, Math.max(0, t - (this.lastT || t))); this.lastT = t;
     for (const u of b.units) {
       if (!u.alive || !u.view || u.view.dying) continue;
       const body = u.view.body, ph = u.id * 1.7, wounded = topHp(u) / u.def.hp < 0.35 || stackCount(u) <= u.startCount * 0.3;
       const speed = wounded ? 0.8 : 1.6, amp = u.def.flying ? 0.18 : 0.035;
       body.position.y = body.userData.y0 + Math.sin(t * speed + ph) * amp - (wounded ? 0.08 : 0);
       body.scale.y = body.userData.s0 * (body.userData.card ? 1 : body.userData.far || 1) * (1 + 0.012 * Math.sin(t * speed * 1.3 + ph));
+      if (u.view.rig) Rig.update(u, t, dt);
       FigureStyle.turn(u, game.view.cam.yaw);
       body.rotation.z = wounded ? 0.1 * Math.sin(t * 0.7 + ph) : 0;
       // Stench: rising, drifting puffs over strongly smelling units (scent 3+), blown by the wind.
@@ -325,6 +349,7 @@ const BattleView = {
 function removeWithLabels(obj) {
   const labels = [];
   obj.traverse(o => { if (o.isCSS2DObject) labels.push(o); });
+  obj.traverse(o => { if (o.isSkinnedMesh) o.skeleton.dispose(); });
   for (const l of labels) { if (l.element.parentNode) l.element.parentNode.removeChild(l.element); }
   if (obj.parent) obj.parent.remove(obj);
 }

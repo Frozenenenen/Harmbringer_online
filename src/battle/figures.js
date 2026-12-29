@@ -47,7 +47,6 @@ const Figures = {
     let root = scenes[0];
     if (scenes.length > 1) {
       root = new THREE.LOD(); scenes.forEach((s, i) => root.addLevel(s, at[i], 0.1));
-      scenes.slice(0, -1).forEach(s => s.traverse(o => { if (o.isMesh) o.raycast = () => {}; }));       // the mouse only meets the simplest level
     }
     root.scale.setScalar(k);
     root.position.set(-c.x * k, -box.min.y * k, -c.z * k);

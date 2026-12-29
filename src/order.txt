@@ -44,6 +44,8 @@ battle/rules.js
 ui/art.js
 ui/ability_icons.js
 battle/figures.js
+battle/rig_clips.js
+battle/rig.js
 battle/battlefield.js
 battle/buildings.js
 battle/scenery.js

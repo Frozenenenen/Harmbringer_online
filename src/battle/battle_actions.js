@@ -7,15 +7,18 @@ Object.assign(Battle, {
     b.field.get(u.q, u.r).unit = null;
     const dest = path[path.length - 1];
     dest.unit = u;
+    const rig = u.view.rig; if (rig) rig.moving = true;
     for (let i = 1; i < path.length; i++) {
       const a = path[i - 1], c = path[i], pa = hexToWorld(a.q, a.r), pc = hexToWorld(c.q, c.r);
       BattleView.face(u, pc.x, pc.z); Sfx.step(u);
-      await tween(STEP_SECONDS, k => {
+      await tween(rig ? RUN_SECONDS : STEP_SECONDS, k => {
+        if (rig) rig.phase = (i + k) * Math.PI;
         const ya = surfaceY(a), yc = surfaceY(c);
-        u.view.group.position.set(pa.x + (pc.x - pa.x) * k, ya + (yc - ya) * k + Math.sin(k * Math.PI) * 0.4, pa.z + (pc.z - pa.z) * k);
+        u.view.group.position.set(pa.x + (pc.x - pa.x) * k, ya + (yc - ya) * k + (rig ? 0 : Math.sin(k * Math.PI) * 0.4), pa.z + (pc.z - pa.z) * k);
       });
       if (game.battle !== b) return;            // battle was closed meanwhile
     }
+    if (rig) rig.moving = false;
     u.q = dest.q; u.r = dest.r;
     u.movedThisTurn = true; u.steps = (u.steps || 0) + path.length - 1;
     BattleView.placeUnit(u);
