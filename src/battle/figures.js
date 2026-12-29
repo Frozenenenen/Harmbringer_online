@@ -118,7 +118,7 @@ const FigureStyle = {
       g.add(rim, face); pivot.add(g); return g;
     });
     // The drawings are the same for all lords: soldiers of a faction carry its shield at their feet.
-    if (Livery.has(u)) { const s = h * 0.24, sh = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshLambertMaterial({ map: Heraldry.texture(Heraldry.key(u.faction), 'shield'), alphaTest: 0.5 })); sh.position.set(h * 0.2, s * 0.55, 0.06); pivot.add(sh); body.userData.shield = sh; }
+    if (Livery.has(u)) { const s = h * 0.34, sh = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: Heraldry.texture(Heraldry.key(u.faction), 'shield'), alphaTest: 0.5 })); sh.position.set(h * 0.2, s * 0.85, 0.06); pivot.add(sh); body.userData.shield = sh; }
     body.add(pivot); body.userData.card = { pivot, sheets, h };
     return body;
   },

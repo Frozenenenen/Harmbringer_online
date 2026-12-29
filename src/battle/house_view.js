@@ -15,15 +15,15 @@ Object.assign(BattleView, {
     const node = field.node, f = node && !node.encounter && Campaign.owner(node), H = f && Heraldry.of(f); if (!H || H.wild) return;
     const put = (x, y, z, o) => { const g = Heraldry.flag(f, o); g.position.set(x, y, z); root.add(g); };
     for (const b of field.buildings) {
-      const h = hash2(b.tiles[0].q, b.tiles[0].r, 790); if (b.key === 'walltower') { const p = hexToWorld(b.tiles[0].q, b.tiles[0].r); if (h < 0.7) put(p.x, b.tiles[0].y + 0.2, p.z, { pole: 6.2, w: 2, h: 1.8 }); continue; }
+      const h = hash2(b.tiles[0].q, b.tiles[0].r, 790); if (b.key === 'walltower') { const p = hexToWorld(b.tiles[0].q, b.tiles[0].r); if (h < 0.7) put(p.x, b.tiles[0].y + 0.2, p.z, { pole: 6.6, w: 2.6, h: 2.3 }); continue; }
       if (!b.plan) continue; const P = b.plan, d = (P.doors || [])[0];
-      if (!d) { put(P.x + P.hx + 0.3, b.y, P.z + P.hz + 0.3, { pole: 9.5, w: 2.6, h: 2.4 }); continue; }
+      if (!d) { put(P.x + P.hx + 0.3, b.y, P.z + P.hz + 0.3, { pole: 10, w: 3.2, h: 2.9 }); continue; }
       if (h > 0.6 && !['hall', 'manor', 'church'].includes(b.key)) continue; const ew = d.wall === 'E' || d.wall === 'W', s = d.wall === 'E' || d.wall === 'S' ? 0.35 : -0.35;
-      put(d.x + (ew ? s : 1.5), b.y, d.z + (ew ? 1.5 : s), { pole: 5.6, w: 1.7, h: 1.6 });
+      put(d.x + (ew ? s : 1.5), b.y, d.z + (ew ? 1.5 : s), { pole: 6, w: 2.2, h: 2 });
     }
     let n = 0; for (const t of field.tiles) {      // free ones stand on the corner between tiles
       if (!t || t.solid || t.building !== null || t.walkway || field.isWater(t) || n >= 5) continue; const D = hexDistance(t.q, t.r, field.cq, field.cr); if (D < 2 || D > field.core / 2 || hash2(t.q, t.r, 795) > 0.05) continue;
-      const p = hexToWorld(t.q, t.r); put(p.x + R * 0.92, t.y, p.z, { pole: 5, w: 1.6, h: 1.5 }); n++;
+      const p = hexToWorld(t.q, t.r); put(p.x + R * 0.92, t.y, p.z, { pole: 5.6, w: 2.1, h: 1.9 }); n++;
     }
   },
   // scale: metres of the model -> units; m.size comes from the file.

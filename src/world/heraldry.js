@@ -5,13 +5,14 @@
 // Brandenburg. Grafen: nettle leaf of Holstein and Schaumburg. Mecklenburg: crowned bull's head. Wettiner: lion of Meissen.
 // Klerus: key and crozier. Danes: three lions with hearts. Dithmarschen: spear and axe of the peasants. Order: black cross.
 // =============================================================================
-// field: ground of flag and shield, ink: charge, trim: second colour of the clothes. wild: spirits, they raise no flags.
+// field: ground of flag and shield, ink: charge, trim: second colour of the clothes. main, chest: colour of the clothes and of the
+// charge on them where they differ from field and ink. wild: spirits, they raise no flags.
 const HERALDRY = {
   welfen: { field: '#c9a227', ink: '#1f3f7a', trim: '#1f3f7a', charge: 'lion' }, hanse: { field: '#8a2f2f', ink: '#c9a24a', trim: '#e2dccb', charge: 'cog', over: '#e2dccb' },
-  askanier: { field: '#2f5f8a', ink: '#ddd8c8', trim: '#ddd8c8', charge: 'bear' }, brandenburg: { field: '#e2dccb', ink: '#a32a24', trim: '#2f5f8a', main: '#2f5f8a', charge: 'eagle' },
+  askanier: { field: '#2f5f8a', ink: '#ddd8c8', trim: '#ddd8c8', charge: 'bear' }, brandenburg: { field: '#e2dccb', ink: '#a32a24', trim: '#2f5f8a', main: '#2f5f8a', chest: '#e2dccb', charge: 'eagle' },
   grafen: { field: '#c0603a', ink: '#eee6d4', trim: '#e8dfca', charge: 'nettle' }, mecklenburg: { field: '#3b8fb0', ink: '#1c1a1c', trim: '#d8b24a', charge: 'bull' },
   wettiner: { field: '#a8842c', ink: '#1c1814', trim: '#241f1a', charge: 'lion2', bars: 0.13 }, klerus: { field: '#e6e0cc', ink: '#8a2a2a', trim: '#8a2a2a', charge: 'keys' },
-  daenemark: { field: '#a03030', ink: '#dcb850', trim: '#dcb850', charge: 'lions' }, dithmarschen: { field: '#4a7a3a', ink: '#ece4cf', trim: '#ece4cf', charge: 'arms' }, orden: { field: '#ddd9cf', ink: '#1a1a1e', trim: '#1e1e24', main: '#1e1e24', charge: 'cross' },
+  daenemark: { field: '#a03030', ink: '#dcb850', trim: '#dcb850', charge: 'lions' }, dithmarschen: { field: '#4a7a3a', ink: '#ece4cf', trim: '#ece4cf', charge: 'arms' }, orden: { field: '#ddd9cf', ink: '#1a1a1e', trim: '#ddd9cf', main: '#1e1e24', chest: '#ddd9cf', charge: 'cross' },
   wodan: { field: '#6a6a72', ink: '#16161a', trim: '#16161a', charge: 'raven' }, hexen: { field: '#3e5a3a', ink: '#ddd6b8', trim: '#ddd6b8', charge: 'moon', wild: true }, spreewald: { field: '#3f8a7a', ink: '#e0d8b0', trim: '#e0d8b0', charge: 'snake', wild: true },
   wattenmeer: { field: '#4a6a8a', ink: '#d6c484', trim: '#d6c484', charge: 'bell', wild: true }, heidegeister: { field: '#7a5a4a', ink: '#d9b6d0', trim: '#d9b6d0', charge: 'heather', wild: true },
   untote: { field: '#3f1f5e', ink: '#ddd6c4', trim: '#ddd6c4', charge: 'skull' }
@@ -76,12 +77,12 @@ const Heraldry = {
   },
   // The whole arms on a rectangle, or only the charge on nothing (bare).
   draw(g, w, h, key, bare) {
-    const H = HERALDRY[key], s = Math.min(w, h) * (bare ? 0.96 : 0.76), x = (w - s) / 2, y = (h - s) / 2;
+    const H = HERALDRY[key], ink = (bare && H.chest) || H.ink, s = Math.min(w, h) * (bare ? 0.96 : 0.76), x = (w - s) / 2, y = (h - s) / 2;
     if (!bare) {
       g.fillStyle = H.field; g.fillRect(0, 0, w, h); if (H.over) { g.fillStyle = H.over; g.fillRect(0, 0, w, h * 0.5); }
       if (H.bars) { g.globalAlpha = 0.28; g.fillStyle = H.ink; for (let i = 0; i < 4; i++) g.fillRect(0, h * (0.06 + i * 0.25), w, h * H.bars); g.globalAlpha = 1; }
     }
-    if (H.charge === 'nettle') this.nettle(g, x, y, s, H.ink, H.field); else this.charge(g, H.charge, x, y, s, H.ink, H.over && !bare ? '#5a3a22' : H.field);
+    if (H.charge === 'nettle') this.nettle(g, x, y, s, ink, H.field); else this.charge(g, H.charge, x, y, s, ink, H.over && !bare ? '#5a3a22' : (bare && H.main) || H.field);
     if (key === 'daenemark' && !bare) for (const [a, b] of [[0.10, 0.2], [0.9, 0.42], [0.10, 0.62], [0.9, 0.82]]) { g.beginPath(); g.arc(a * w, b * h, w * 0.03, 0, 7); g.fillStyle = H.ink; g.fill(); }
   },
   // Canvas texture: 'flag' = ground and charge, 'charge' = only the charge, 'shield' = cut to a shield.
@@ -96,7 +97,7 @@ const Heraldry = {
   // Cloth of a flag: hangs from its left edge and waves; the wind always blows across the view (yaw), so the arms can be read. hide: on the world map it follows the fog of war.
   material(key, world) {
     const id = key + (world ? 'w' : 'b'); if (this.mats[id]) return this.mats[id];
-    const m = new THREE.MeshStandardMaterial({ map: this.texture(key), roughness: 0.85, side: THREE.DoubleSide }); if (world) Fow.patch(m, true);
+    const m = new THREE.MeshStandardMaterial({ map: this.texture(key), roughness: 0.85, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: this.texture(key), emissiveIntensity: 0.22 }); if (world) Fow.patch(m, true);
     const old = m.onBeforeCompile; m.onBeforeCompile = (sh, r) => {
       if (old) old(sh, r); sh.uniforms.flagTime = this.time; sh.uniforms.flagYaw = this.yaw;
       sh.vertexShader = 'uniform float flagTime, flagYaw;\n' + sh.vertexShader.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n  objectNormal = vec3(sin(flagYaw), 0.25, cos(flagYaw));').replace('#include <begin_vertex>', `#include <begin_vertex>

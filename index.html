@@ -624,7 +624,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 292, "date": "2026-12-29", "changes": [{"date": "29.12. 22:57", "text": "Alle 79 Zinnfiguren neu und beweglich, Wappen, Trachten und Flaggen der Fraktionen"}, {"date": "29.12. 21:41", "text": "Zwölf Lebende neu mit Gesichtern und Bewegung"}, {"date": "29.12. 21:06", "text": "Sechs neue Figuren mit Bewegung, Köpfe und Kleidung ohne Durchstechen, feinste Stufe nicht mehr auf Pages"}, {"date": "29.12. 19:45", "text": "Bewegliche Arme und Beine für fünf Skelette: Laufen, Schlagen, Schießen, Schleudern, Trommeln"}, {"date": "29.12. 19:32", "text": "Figuren größer, Skelette mit dickeren Knochen"}, {"date": "29.12. 19:17", "text": "Fünf Skelette neu aus Blender mit drei Detailstufen, Figuren-Baukasten"}, {"date": "29.12. 18:15", "text": "Lich: Versionsnummer in der Notiz berichtigt"}, {"date": "29.12. 18:15", "text": "Neuer Lich aus Blender als Zinnfigur mit drei Detailstufen"}, {"date": "29.12. 17:12", "text": "Versuch: detaillierter Lich aus Blender (Skripte, noch nicht im Spiel)"}, {"date": "28.12. 18:23", "text": "Kommando-Preise von 11 Einheiten neu abgestimmt"}, {"date": "28.12. 17:58", "text": "Aktionsleiste im Kampf: Icons für Angriff, Bewegung und alle Fähigkeiten, Verbrauchtes durchgestrichen, zweiter Zug in Folge sichtbar"}, {"date": "28.12. 17:53", "text": "Kommando überall mal 5 (Limit, Kosten, Gebäude, Forschung), Wirkung unverändert"}]};
+const BUILD = {"version": 293, "date": "2026-12-29", "changes": [{"date": "29.12. 23:27", "text": "Zinnfiguren: Haare, Flügel, Lich und Schatten sauberer; Flaggen größer, Wappenschild an Pappfiguren"}, {"date": "29.12. 23:00", "text": "Alle 79 Zinnfiguren neu und beweglich, Wappen, Trachten und Flaggen der Fraktionen"}, {"date": "29.12. 21:41", "text": "Zwölf Lebende neu mit Gesichtern und Bewegung"}, {"date": "29.12. 21:06", "text": "Sechs neue Figuren mit Bewegung, Köpfe und Kleidung ohne Durchstechen, feinste Stufe nicht mehr auf Pages"}, {"date": "29.12. 19:45", "text": "Bewegliche Arme und Beine für fünf Skelette: Laufen, Schlagen, Schießen, Schleudern, Trommeln"}, {"date": "29.12. 19:32", "text": "Figuren größer, Skelette mit dickeren Knochen"}, {"date": "29.12. 19:17", "text": "Fünf Skelette neu aus Blender mit drei Detailstufen, Figuren-Baukasten"}, {"date": "29.12. 18:15", "text": "Lich: Versionsnummer in der Notiz berichtigt"}, {"date": "29.12. 18:15", "text": "Neuer Lich aus Blender als Zinnfigur mit drei Detailstufen"}, {"date": "29.12. 17:12", "text": "Versuch: detaillierter Lich aus Blender (Skripte, noch nicht im Spiel)"}, {"date": "28.12. 18:23", "text": "Kommando-Preise von 11 Einheiten neu abgestimmt"}, {"date": "28.12. 17:58", "text": "Aktionsleiste im Kampf: Icons für Angriff, Bewegung und alle Fähigkeiten, Verbrauchtes durchgestrichen, zweiter Zug in Folge sichtbar"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -1456,13 +1456,14 @@ GFX.init();
 // Brandenburg. Grafen: nettle leaf of Holstein and Schaumburg. Mecklenburg: crowned bull's head. Wettiner: lion of Meissen.
 // Klerus: key and crozier. Danes: three lions with hearts. Dithmarschen: spear and axe of the peasants. Order: black cross.
 // =============================================================================
-// field: ground of flag and shield, ink: charge, trim: second colour of the clothes. wild: spirits, they raise no flags.
+// field: ground of flag and shield, ink: charge, trim: second colour of the clothes. main, chest: colour of the clothes and of the
+// charge on them where they differ from field and ink. wild: spirits, they raise no flags.
 const HERALDRY = {
   welfen: { field: '#c9a227', ink: '#1f3f7a', trim: '#1f3f7a', charge: 'lion' }, hanse: { field: '#8a2f2f', ink: '#c9a24a', trim: '#e2dccb', charge: 'cog', over: '#e2dccb' },
-  askanier: { field: '#2f5f8a', ink: '#ddd8c8', trim: '#ddd8c8', charge: 'bear' }, brandenburg: { field: '#e2dccb', ink: '#a32a24', trim: '#2f5f8a', main: '#2f5f8a', charge: 'eagle' },
+  askanier: { field: '#2f5f8a', ink: '#ddd8c8', trim: '#ddd8c8', charge: 'bear' }, brandenburg: { field: '#e2dccb', ink: '#a32a24', trim: '#2f5f8a', main: '#2f5f8a', chest: '#e2dccb', charge: 'eagle' },
   grafen: { field: '#c0603a', ink: '#eee6d4', trim: '#e8dfca', charge: 'nettle' }, mecklenburg: { field: '#3b8fb0', ink: '#1c1a1c', trim: '#d8b24a', charge: 'bull' },
   wettiner: { field: '#a8842c', ink: '#1c1814', trim: '#241f1a', charge: 'lion2', bars: 0.13 }, klerus: { field: '#e6e0cc', ink: '#8a2a2a', trim: '#8a2a2a', charge: 'keys' },
-  daenemark: { field: '#a03030', ink: '#dcb850', trim: '#dcb850', charge: 'lions' }, dithmarschen: { field: '#4a7a3a', ink: '#ece4cf', trim: '#ece4cf', charge: 'arms' }, orden: { field: '#ddd9cf', ink: '#1a1a1e', trim: '#1e1e24', main: '#1e1e24', charge: 'cross' },
+  daenemark: { field: '#a03030', ink: '#dcb850', trim: '#dcb850', charge: 'lions' }, dithmarschen: { field: '#4a7a3a', ink: '#ece4cf', trim: '#ece4cf', charge: 'arms' }, orden: { field: '#ddd9cf', ink: '#1a1a1e', trim: '#ddd9cf', main: '#1e1e24', chest: '#ddd9cf', charge: 'cross' },
   wodan: { field: '#6a6a72', ink: '#16161a', trim: '#16161a', charge: 'raven' }, hexen: { field: '#3e5a3a', ink: '#ddd6b8', trim: '#ddd6b8', charge: 'moon', wild: true }, spreewald: { field: '#3f8a7a', ink: '#e0d8b0', trim: '#e0d8b0', charge: 'snake', wild: true },
   wattenmeer: { field: '#4a6a8a', ink: '#d6c484', trim: '#d6c484', charge: 'bell', wild: true }, heidegeister: { field: '#7a5a4a', ink: '#d9b6d0', trim: '#d9b6d0', charge: 'heather', wild: true },
   untote: { field: '#3f1f5e', ink: '#ddd6c4', trim: '#ddd6c4', charge: 'skull' }
@@ -1527,12 +1528,12 @@ const Heraldry = {
   },
   // The whole arms on a rectangle, or only the charge on nothing (bare).
   draw(g, w, h, key, bare) {
-    const H = HERALDRY[key], s = Math.min(w, h) * (bare ? 0.96 : 0.76), x = (w - s) / 2, y = (h - s) / 2;
+    const H = HERALDRY[key], ink = (bare && H.chest) || H.ink, s = Math.min(w, h) * (bare ? 0.96 : 0.76), x = (w - s) / 2, y = (h - s) / 2;
     if (!bare) {
       g.fillStyle = H.field; g.fillRect(0, 0, w, h); if (H.over) { g.fillStyle = H.over; g.fillRect(0, 0, w, h * 0.5); }
       if (H.bars) { g.globalAlpha = 0.28; g.fillStyle = H.ink; for (let i = 0; i < 4; i++) g.fillRect(0, h * (0.06 + i * 0.25), w, h * H.bars); g.globalAlpha = 1; }
     }
-    if (H.charge === 'nettle') this.nettle(g, x, y, s, H.ink, H.field); else this.charge(g, H.charge, x, y, s, H.ink, H.over && !bare ? '#5a3a22' : H.field);
+    if (H.charge === 'nettle') this.nettle(g, x, y, s, ink, H.field); else this.charge(g, H.charge, x, y, s, ink, H.over && !bare ? '#5a3a22' : (bare && H.main) || H.field);
     if (key === 'daenemark' && !bare) for (const [a, b] of [[0.10, 0.2], [0.9, 0.42], [0.10, 0.62], [0.9, 0.82]]) { g.beginPath(); g.arc(a * w, b * h, w * 0.03, 0, 7); g.fillStyle = H.ink; g.fill(); }
   },
   // Canvas texture: 'flag' = ground and charge, 'charge' = only the charge, 'shield' = cut to a shield.
@@ -1547,7 +1548,7 @@ const Heraldry = {
   // Cloth of a flag: hangs from its left edge and waves; the wind always blows across the view (yaw), so the arms can be read. hide: on the world map it follows the fog of war.
   material(key, world) {
     const id = key + (world ? 'w' : 'b'); if (this.mats[id]) return this.mats[id];
-    const m = new THREE.MeshStandardMaterial({ map: this.texture(key), roughness: 0.85, side: THREE.DoubleSide }); if (world) Fow.patch(m, true);
+    const m = new THREE.MeshStandardMaterial({ map: this.texture(key), roughness: 0.85, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: this.texture(key), emissiveIntensity: 0.22 }); if (world) Fow.patch(m, true);
     const old = m.onBeforeCompile; m.onBeforeCompile = (sh, r) => {
       if (old) old(sh, r); sh.uniforms.flagTime = this.time; sh.uniforms.flagYaw = this.yaw;
       sh.vertexShader = 'uniform float flagTime, flagYaw;\n' + sh.vertexShader.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n  objectNormal = vec3(sin(flagYaw), 0.25, cos(flagYaw));').replace('#include <begin_vertex>', `#include <begin_vertex>
@@ -5292,7 +5293,7 @@ const FigureStyle = {
       g.add(rim, face); pivot.add(g); return g;
     });
     // The drawings are the same for all lords: soldiers of a faction carry its shield at their feet.
-    if (Livery.has(u)) { const s = h * 0.24, sh = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshLambertMaterial({ map: Heraldry.texture(Heraldry.key(u.faction), 'shield'), alphaTest: 0.5 })); sh.position.set(h * 0.2, s * 0.55, 0.06); pivot.add(sh); body.userData.shield = sh; }
+    if (Livery.has(u)) { const s = h * 0.34, sh = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: Heraldry.texture(Heraldry.key(u.faction), 'shield'), alphaTest: 0.5 })); sh.position.set(h * 0.2, s * 0.85, 0.06); pivot.add(sh); body.userData.shield = sh; }
     body.add(pivot); body.userData.card = { pivot, sheets, h };
     return body;
   },
@@ -6659,15 +6660,15 @@ Object.assign(BattleView, {
     const node = field.node, f = node && !node.encounter && Campaign.owner(node), H = f && Heraldry.of(f); if (!H || H.wild) return;
     const put = (x, y, z, o) => { const g = Heraldry.flag(f, o); g.position.set(x, y, z); root.add(g); };
     for (const b of field.buildings) {
-      const h = hash2(b.tiles[0].q, b.tiles[0].r, 790); if (b.key === 'walltower') { const p = hexToWorld(b.tiles[0].q, b.tiles[0].r); if (h < 0.7) put(p.x, b.tiles[0].y + 0.2, p.z, { pole: 6.2, w: 2, h: 1.8 }); continue; }
+      const h = hash2(b.tiles[0].q, b.tiles[0].r, 790); if (b.key === 'walltower') { const p = hexToWorld(b.tiles[0].q, b.tiles[0].r); if (h < 0.7) put(p.x, b.tiles[0].y + 0.2, p.z, { pole: 6.6, w: 2.6, h: 2.3 }); continue; }
       if (!b.plan) continue; const P = b.plan, d = (P.doors || [])[0];
-      if (!d) { put(P.x + P.hx + 0.3, b.y, P.z + P.hz + 0.3, { pole: 9.5, w: 2.6, h: 2.4 }); continue; }
+      if (!d) { put(P.x + P.hx + 0.3, b.y, P.z + P.hz + 0.3, { pole: 10, w: 3.2, h: 2.9 }); continue; }
       if (h > 0.6 && !['hall', 'manor', 'church'].includes(b.key)) continue; const ew = d.wall === 'E' || d.wall === 'W', s = d.wall === 'E' || d.wall === 'S' ? 0.35 : -0.35;
-      put(d.x + (ew ? s : 1.5), b.y, d.z + (ew ? 1.5 : s), { pole: 5.6, w: 1.7, h: 1.6 });
+      put(d.x + (ew ? s : 1.5), b.y, d.z + (ew ? 1.5 : s), { pole: 6, w: 2.2, h: 2 });
     }
     let n = 0; for (const t of field.tiles) {      // free ones stand on the corner between tiles
       if (!t || t.solid || t.building !== null || t.walkway || field.isWater(t) || n >= 5) continue; const D = hexDistance(t.q, t.r, field.cq, field.cr); if (D < 2 || D > field.core / 2 || hash2(t.q, t.r, 795) > 0.05) continue;
-      const p = hexToWorld(t.q, t.r); put(p.x + R * 0.92, t.y, p.z, { pole: 5, w: 1.6, h: 1.5 }); n++;
+      const p = hexToWorld(t.q, t.r); put(p.x + R * 0.92, t.y, p.z, { pole: 5.6, w: 2.1, h: 1.9 }); n++;
     }
   },
   // scale: metres of the model -> units; m.size comes from the file.
