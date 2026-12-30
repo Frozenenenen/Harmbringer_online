@@ -79,8 +79,9 @@ Object.assign(UI, {
     const n = stackCount(u);
     const st = (ic, v, tip) => `<span class="st" title="${tip}">${ic} ${v}</span>`;
     const stealthy = game.battle && game.battle.arrival === 'SURPRISE';
-    const mark = u.side === 'enemy' && u.alert ? { unaware: ` · ${Art.stat('ahnungslos', '')}<i>${u.asleep ? 'schläft' : 'ahnungslos'}</i>`, suspicious: ` · ${Art.stat('misstrauisch', '')}<b style="color:#a07a00">misstrauisch</b>`, alarmed: ` · ${Art.stat('alarmiert', '')}<b style="color:var(--blood)">alarmiert${stealthy && !u.shouted ? ' (hat noch nicht gerufen)' : ''}</b>` }[u.alert]
+    const mark = u.side === 'enemy' && u.alert ? { unaware: ` · ${Art.stat('ahnungslos', '')}<i>${u.asleep ? 'schläft' : 'ahnungslos'}</i>`, suspicious: ` · ${Art.stat('misstrauisch', '')}<b style="color:#d0a548">misstrauisch</b>`, alarmed: ` · ${Art.stat('alarmiert', '')}<b style="color:var(--blood)">alarmiert${stealthy && !u.shouted ? ' (hat noch nicht gerufen)' : ''}</b>` }[u.alert]
       + (stealthy && u.alert !== 'alarmed' ? ` · ${u.asleep ? 'sieht nichts, hört halb so weit' : `${ROLE_NAMES[u.role] || 'Wache'}, Sicht ${Weather.sightOf(game.battle, u)}, Gehör ${u.def.hear * Alarm.sense(u)}, Geruch ${u.def.smell * Alarm.sense(u)}`}${u.aw ? ` · Argwohn ${Math.round(u.aw)} %` : ''}` : '') : '';
+    $(target).classList.toggle('foe', u.side === 'enemy');
     $(target).innerHTML = `${portraitHtml(u.type, d)}<h3 style="margin:0">${n > 1 ? n + '× ' : ''}${esc(d.name)}</h3>
       <div class="small">${u.side === 'player' ? 'Untote' : DATA.factions[u.faction].name}${n !== u.startCount ? ` · ${n} von ${u.startCount}` : ''}${mark}</div>
       <div class="hpbar ${u.side === 'player' ? 'player' : ''}" style="margin-top:4px" title="Lebenspunkte gesamt"><div style="width:${100 * u.hp / u.maxHp}%"></div></div>

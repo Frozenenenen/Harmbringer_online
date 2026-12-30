@@ -44,8 +44,15 @@ const UI = {
     document.querySelectorAll('[data-nf]').forEach(b => b.onclick = () => this.openNews(b.dataset.nf));
     c.newsUnread = 0; this.newsBadge();
   },
+  // Pigment of a window (theme.css, data-tone): from its picture, otherwise from its title.
+  TONES: [[/bauen/, 'grave'], [/rekrutieren|Kommandeur|Expedition|Besatzung/, 'recruit'], [/inventar|Ruhm|\/sieg\./, 'relic'], [/rasten|\/ley|Zug des Lichs|Koop|⚭/, 'night'], [/chronik|Chronik/, 'book'],
+    [/angriffsplan|belagerung|niederlage|tod_lich|Orden/, 'war'], [/rueckzug|spielstaende|Grafik|Steuerung|Abziehen/, 'calm']],
+  toneOf(html) {
+    const tab = html.match(/data-tab="(\w+)" class="on"/); if (tab) return { build: 'grave', research: 'science', lich: 'lich' }[tab[1]];
+    const head = (html.match(/background-image:url\([^)]*\)/) || [''])[0] + (html.match(/<h2>.*?<\/h2>/) || [''])[0], t = this.TONES.find(([re]) => re.test(head)); return t ? t[1] : 'lich';
+  },
   modal(html, buttons) {
-    $('modalBody').classList.remove('wide');
+    $('modalBody').classList.remove('wide'); $('modalBody').dataset.tone = this.toneOf(html);
     $('modalBody').innerHTML = html + '<div class="buttons"></div>';
     const box = $('modalBody').querySelector('.buttons');
     for (const b of buttons) {

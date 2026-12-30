@@ -20,12 +20,6 @@
     --blood: #8a2f2f;
     --gold: #c9a227;
   }
-  /* Paper, ink and frame of the epoch (Era sets data-era). 1471: warm paper, red initials like in early prints. 1571: engraver's
-     green-black ink, thick and thin frame. 1671: grey laid paper, slate and dull red, a wide cartouche frame. */
-  :root[data-era="1471"] { --parchment: #ecdcb4; --parchment-dark: #dcc592; --ink: #2d1d12; --ink-soft: #61452c; --bg: #64574a; --blood: #a3281e; --gold: #c79414; --frame: 0 0 0 3px var(--parchment), 0 0 0 5px #8e2a1e, 0 6px 18px rgba(0,0,0,.45); }
-  :root[data-era="1571"] { --parchment: #e4dec6; --parchment-dark: #cdcaac; --ink: #1b2724; --ink-soft: #465650; --bg: #4e5a56; --blood: #8f3a24; --gold: #a98f35; --frame: 0 0 0 2px var(--parchment), 0 0 0 3px var(--ink), 0 0 0 6px var(--parchment), 0 0 0 9px var(--ink), 0 6px 18px rgba(0,0,0,.45); }
-  :root[data-era="1671"] { --parchment: #dfdbd0; --parchment-dark: #c5c1b6; --ink: #232428; --ink-soft: #515560; --bg: #4a4f59; --undead: #4b2f86; --blood: #84312f; --gold: #a88a3c; --frame: 0 0 0 5px #8b8f98, 0 0 0 6px var(--ink), 0 0 0 9px var(--parchment), 0 0 0 10px var(--ink), 0 6px 18px rgba(0,0,0,.45); }
-  :root[data-era] #modalBody > h2::first-letter { font-size: 1.55em; line-height: .7; color: var(--blood); }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink);
     font-family: "IM Fell English", Georgia, "Times New Roman", serif; }
@@ -39,7 +33,7 @@
   .panel { background: var(--parchment); border: 1px solid var(--ink); box-shadow: var(--frame, 0 0 0 3px var(--parchment), 0 0 0 4px var(--ink), 0 6px 18px rgba(0,0,0,.45)); }
   button { font-family: inherit; font-size: 15px; color: var(--ink); background: var(--parchment-dark);
     border: 1px solid var(--ink); padding: 4px 12px; cursor: pointer; }
-  button:hover:not(:disabled) { background: #f4ecd6; }
+  button:hover:not(:disabled) { background: var(--lift, #fffdf8); }
   button:disabled { opacity: .45; cursor: default; }
   button.primary { background: var(--ink); color: var(--parchment); }
   button.primary:hover:not(:disabled) { background: #4a3a28; }
@@ -59,7 +53,7 @@
   #bottomBar .spacer { flex: 1; }
   #resources { display: flex; gap: 2px; }
   #resources .chip { display: flex; align-items: center; gap: 3px; padding: 2px 7px; cursor: help; font-size: 16px; white-space: nowrap; border-right: 1px solid rgba(43,33,22,.2); }
-  #resources .chip:hover { background: #f4ecd6; }
+  #resources .chip:hover { background: var(--lift, #fffdf8); }
   #resources .chip b { font-weight: normal; color: var(--undead); }
   #resources .chip .lbl { display: none; }
   #resources .chip.full b { color: var(--blood); }
@@ -75,7 +69,7 @@
   #threatChip.warn { color: var(--blood); }
   #coopChip { height: 30px; white-space: nowrap; font-size: 13px; } #coopChip.off { color: var(--blood); }
   #chatBox { position: absolute; z-index: 30; left: 10px; bottom: calc(var(--bar) + 10px); width: 420px; max-width: calc(100% - 340px); }
-  #chatBox input { width: 100%; font-size: 15px; padding: 6px 10px; border: 2px solid var(--gold); background: #f4ecd6; box-shadow: 0 3px 10px rgba(0,0,0,.4); }
+  #chatBox input { width: 100%; font-size: 15px; padding: 6px 10px; border: 2px solid var(--gold); background: var(--lift, #fffdf8); box-shadow: 0 3px 10px rgba(0,0,0,.4); }
   .coopLog { max-height: 180px; overflow-y: auto; font-size: 14px; margin-bottom: 6px; } .coopLog .me { color: var(--ink-soft); }
   #coopChip.behind { color: #2c5a1e; }
   .pickGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
@@ -88,7 +82,7 @@
   .newsDay { margin: 10px 0 2px; font-size: 13px; color: var(--ink-soft); border-bottom: 1px solid rgba(43,33,22,.25); }
   .newsItem { display: grid; grid-template-columns: 52px 20px 1fr; gap: 4px; font-size: 14px; padding: 2px 0; }
   .newsItem .h { color: var(--ink-soft); font-size: 12px; padding-top: 2px; } .newsItem.unread { font-weight: bold; }
-  .newsFilter { display: flex; gap: 4px; margin-bottom: 6px; } .newsFilter button { font-size: 12px; padding: 1px 8px; } .newsFilter button.on { outline: 2px solid var(--gold); background: #f4ecd6; }
+  .newsFilter { display: flex; gap: 4px; margin-bottom: 6px; } .newsFilter button { font-size: 12px; padding: 1px 8px; } .newsFilter button.on { outline: 2px solid var(--gold); background: var(--lift, #fffdf8); }
   #threatPop { position: absolute; bottom: calc(var(--bar) + 10px); width: 300px; padding: 10px 14px; }
   #threatPop .threat { display: grid; grid-template-columns: 1fr 44px; gap: 0 6px; font-size: 13px; margin: 3px 0; }
   #threatPop .threat .bar { grid-column: 1 / 3; }
@@ -99,7 +93,7 @@
   #menuPop { position: absolute; right: calc(var(--side) + 8px); display: flex; flex-direction: column; gap: 5px; padding: 8px; min-width: 170px; }
   #menuPop button { text-align: left; }
   #volRow { display: flex; align-items: center; gap: 6px; padding: 0 2px; } #volRow input { flex: 1; min-width: 0; accent-color: var(--undead); }
-  .threat .bar { height: 6px; border: 1px solid var(--ink); background: #f4ecd6; margin-top: 1px; }
+  .threat .bar { height: 6px; border: 1px solid var(--ink); background: var(--lift, #fffdf8); margin-top: 1px; }
   .threat .bar div { height: 100%; }
   .threat.dead { opacity: .45; text-decoration: line-through; }
   kbd { display: inline-block; margin-left: 6px; padding: 0 4px; font: 11px/14px Consolas, monospace; border: 1px solid var(--ink-soft); border-bottom-width: 2px; color: var(--ink-soft); vertical-align: 1px; }
@@ -118,7 +112,7 @@
   #armyPanel { flex: 1; min-height: 0; display: flex; flex-direction: column; border-top: 1px solid var(--ink); padding-top: 6px; }
   #armyPanel .armyRows { display: flex; flex-direction: column; gap: 3px; margin-bottom: 6px; }
   .armyRow { display: flex; align-items: center; gap: 6px; padding: 2px 4px; border: 1px solid rgba(0,0,0,.15); cursor: pointer; background: rgba(255,255,255,.2); }
-  .armyRow.on { border-color: var(--gold); background: #f4ecd6; box-shadow: inset 0 0 0 1px var(--gold); }
+  .armyRow.on { border-color: var(--gold); background: var(--lift, #fffdf8); box-shadow: inset 0 0 0 1px var(--gold); }
   .armyRow .portrait { width: 34px; height: 34px; flex: 0 0 34px; }
   .armyRow .rTxt { flex: 1; min-width: 0; font-size: 12px; line-height: 1.25; } .armyRow .rTxt b { font-size: 13px; }
   .armyRow .rTxt div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -154,7 +148,7 @@
   #initBar { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); display: flex; align-items: flex-start; gap: 8px; z-index: 5; }
   #initBar { gap: 10px; } .initCur { padding: 3px; } .initNext { display: flex; align-items: center; gap: 2px; padding: 2px 5px; }     /* own frame for the unit on turn, a flat one for those to come */
   .initSlot { width: 42px; font-size: 10px; text-align: center; padding: 1px 2px; border: 1px solid transparent; position: relative; cursor: pointer; }
-  .initSlot.current { width: 78px; font-size: 11px; line-height: 13px; border-color: var(--gold); background: #f4ecd6; }
+  .initSlot.current { width: 78px; font-size: 11px; line-height: 13px; border-color: var(--gold); background: var(--lift, #fffdf8); }
   .initSlot .pic { width: 36px; height: 36px; margin: 0 auto 2px; background: #3a332a center/cover no-repeat; border: 2px solid; position: relative; }
   .initSlot.current .pic { width: 44px; height: 44px; margin-bottom: 0; } .initSlot .hpbar { height: 4px; }
   .initSlot:not(.current) .nm { display: none; }          /* names of the others: tooltip and card */
@@ -170,7 +164,7 @@
   .initSlot .st { position: absolute; left: 1px; top: 0; font-size: 11px; line-height: 12px; color: #fff; text-shadow: 0 0 3px #000, 0 0 2px #000; }
   .initSlot .en { height: 3px; background: #2a2a50; margin-top: 1px; } .initSlot .en div { height: 100%; background: #7a9aff; }
   .initSlot .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .hpbar { height: 5px; border: 1px solid var(--ink); background: #f4ecd6; }
+  .hpbar { height: 5px; border: 1px solid var(--ink); background: var(--lift, #fffdf8); }
   .hpbar div { height: 100%; background: var(--blood); }
   .hpbar.player div { background: var(--undead); }
   .songHud { color: #8a1a1a; font-weight: bold; }
@@ -189,7 +183,7 @@
   /* Senses, stealth and ground are details: shown while the mouse is over the card. */
   .ucRow.more { display: none; } #unitCard:hover .ucRow.more { display: block; }
   #battleLog { position: absolute; left: 8px; bottom: 4px; height: 38px; right: var(--logRight, 480px); padding: 1px 8px; overflow: auto; font-size: 12px; line-height: 1.3; z-index: 6; cursor: pointer;
-    background: #f4ecd6; border: 1px solid var(--ink-soft); }
+    background: var(--lift, #fffdf8); border: 1px solid var(--ink-soft); }
   #battleLog.open { height: min(340px, calc(100% - 240px)); box-shadow: 0 -4px 14px rgba(0,0,0,.35); }
   #battleLog p { margin: 0 0 3px; }
   #battleLog .hit { color: var(--blood); }
@@ -207,7 +201,7 @@
   .stickyRes { position: sticky; top: -20px; z-index: 1; background: var(--parchment); margin: 0 -26px 8px; padding: 8px 26px; border-bottom: 1px solid rgba(43,33,22,.3); font-size: 17px; }
   .modalClose { position: sticky; top: -12px; float: right; margin: -8px -14px 0 8px; width: 30px; height: 30px; padding: 0; font-size: 18px; line-height: 1; z-index: 2; }
   .modal .buttons { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
-  #loading .bar { height: 12px; border: 1px solid var(--ink); background: #f4ecd6; margin-top: 10px; }
+  #loading .bar { height: 12px; border: 1px solid var(--ink); background: var(--lift, #fffdf8); margin-top: 10px; }
   #loading .bar div { height: 100%; width: 0; background: var(--undead); }
   .recruitRow { display: grid; grid-template-columns: 72px 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px dotted var(--ink-soft); }
   .portrait { width: 72px; height: 72px; object-fit: contain; border-radius: 4px; background: radial-gradient(circle at 50% 40%, #8c826f, #4a4337); }
@@ -235,11 +229,11 @@
   .recLayout { display: grid; grid-template-columns: 170px 1fr; gap: 14px; align-items: start; }
   .recSide { position: sticky; top: 36px; display: flex; flex-direction: column; gap: 3px; }
   .recSide h3 { margin: 4px 0 2px; font-size: 15px; } .recSide button { text-align: left; font-size: 13px; padding: 2px 8px; }
-  .recSide button.on { outline: 2px solid var(--gold); background: #f4ecd6; }
+  .recSide button.on { outline: 2px solid var(--gold); background: var(--lift, #fffdf8); }
   .recruitRow [data-unit], #unitCard [data-unit] { cursor: pointer; }
   .ubLayout { display: grid; grid-template-columns: 210px 1fr; gap: 14px; align-items: start; }
   .ubList { max-height: 66vh; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; padding-right: 4px; } .ubList h3 { margin: 6px 0 2px; font-size: 15px; }
-  .ubList button { display: flex; align-items: center; gap: 8px; text-align: left; font-size: 13px; padding: 2px 6px; } .ubList .on { outline: 2px solid var(--gold); background: #f4ecd6; } .ubList .portrait { width: 34px; height: 34px; margin: 0; flex: none; }
+  .ubList button { display: flex; align-items: center; gap: 8px; text-align: left; font-size: 13px; padding: 2px 6px; } .ubList .on { outline: 2px solid var(--gold); background: var(--lift, #fffdf8); } .ubList .portrait { width: 34px; height: 34px; margin: 0; flex: none; }
   .ubPage { display: grid; grid-template-columns: minmax(240px, 400px) 1fr; gap: 16px; align-items: start; } .ubPage h3 { margin: 0 0 2px; font-size: 22px; } .ubPage p { margin: 6px 0; }
   .ubStage canvas { width: 100%; aspect-ratio: 400 / 460; display: block; cursor: grab; touch-action: none; border: 1px solid var(--ink-soft); background: radial-gradient(circle at 50% 38%, #b9ad92, #6f6551 75%); }
   .ubMoves { display: flex; gap: 4px; margin-top: 6px; } .ubMoves button { flex: 1; font-size: 13px; padding: 3px 4px; }
@@ -324,7 +318,7 @@
   #abilityBar { position: absolute; right: 0; bottom: 52px; display: flex; gap: 4px; padding: 15px 5px 5px; max-width: calc(100vw - 260px); }
   #abilityBar:empty { display: none; } #abilityBar.busy { opacity: .6; pointer-events: none; }
   .deckHead { position: absolute; top: 1px; left: 8px; right: 8px; font-size: 11px; line-height: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .deckHead b { color: var(--blood); }
-  .slot { position: relative; box-sizing: border-box; width: 78px; padding: 4px 2px 2px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; font-family: inherit; line-height: 1.1; color: var(--ink); background: #f4ecd6; border: 1px solid var(--ink-soft); cursor: help; }
+  .slot { position: relative; box-sizing: border-box; width: 78px; padding: 4px 2px 2px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; font-family: inherit; line-height: 1.1; color: var(--ink); background: var(--lift, #fffdf8); border: 1px solid var(--ink-soft); cursor: help; }
   .slot b { font-size: 10.5px; font-weight: normal; margin-top: 2px; text-align: center; } .slot i { font-size: 10px; font-style: normal; color: var(--ink-soft); }
   .slot.attack.ready { background: #f7dcc4; border-color: var(--blood); box-shadow: inset 0 0 0 1px var(--blood); } .slot.move.ready { background: #dfe8cf; border-color: #4f7d1f; box-shadow: inset 0 0 0 1px #4f7d1f; }
   button.slot.ability { cursor: pointer; opacity: 1; } button.slot.ability:not(:disabled) { background: #ece0f4; border-color: #6a3a9a; } button.slot.ability:hover:not(:disabled) { background: #dcc8ec; color: var(--ink); }
@@ -402,13 +396,121 @@
   .dmgText { font-size: 22px; color: #a01818; text-shadow: 0 0 3px #fff, 0 0 2px #fff; pointer-events: none; font-weight: bold; }
   .dmgText.heal { color: #1f6a2a; }
   #fastTip { display: none; position: fixed; z-index: 60; pointer-events: none; max-width: 340px; padding: 5px 9px; font-size: 13px; line-height: 1.35;
-    white-space: pre-line; background: #f4ecd6; color: var(--ink); border: 1px solid var(--ink); box-shadow: 0 3px 10px rgba(0,0,0,.35); }
+    white-space: pre-line; background: var(--lift, #fffdf8); color: var(--ink); border: 1px solid var(--ink); box-shadow: 0 3px 10px rgba(0,0,0,.35); }
   #edgeTip { position: absolute; padding: 2px 8px; font-size: 13px; pointer-events: none; z-index: 7; }
   /* Bold ink icons (src/ui/ability_icons.js): f = filled, cut = scratched out of the fill, a / s = accent filled / drawn. */
   .glyph { --acc: #6a3a9a; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; flex: none; }
-  .glyph .f { fill: currentColor; stroke-width: 0.6; } .glyph .cut { stroke: #f4ecd6; stroke-width: 1.6; fill: none; } .glyph .cutf { fill: #f4ecd6; stroke: none; }
+  .glyph .f { fill: currentColor; stroke-width: 0.6; } .glyph .cut { stroke: var(--lift, #fffdf8); stroke-width: 1.6; fill: none; } .glyph .cutf { fill: var(--lift, #fffdf8); stroke: none; }
   .glyph .a { fill: var(--acc); stroke: none; } .glyph .s { stroke: var(--acc); }
-  .glyph.acc-gold { --acc: #b07a10; } .glyph.acc-ice { --acc: #2f7fa8; } .glyph.acc-poison { --acc: #4f7d1f; } .glyph.acc-blood { --acc: #a3231d; }
+  .glyph.acc-gold { --acc: #b07a10; } .glyph.acc-ice { --acc: #2f7fa8; } .glyph.acc-poison { --acc: #4f7d1f; } .glyph.acc-blood { --acc: #a3231d; }  /* ---------------------------------------------------------------------------
+     Colour and frames (Kevin, 30.12.2026: not one brown for everything, muted colours,
+     drawn frames, darker than other games). Loaded after style.css.
+     Everything is black vellum with bone-white writing. One dye per epoch (--hud), one
+     dull pigment per window (--tone, from data-tone, UI.toneOf). Frames are engravings
+     from assets/ui/rahmen (tools/build_frames.py): --rahmen for windows, --leiste for bars.
+     --------------------------------------------------------------------------- */
+  :root {
+    --hud: #1d162b; --hud-deep: #0d0914; --hud-lift: #30274a; --silver: #d6cfc0; --silver-soft: #a79eaa; --gilt: #a98c52; --gilt-hi: #cdb07a;
+    --malachite: #3c6550; --cinnabar: #85362d; --lapis: #394f78; --orpiment: #83642c; --folium: #573d78; --verdigris: #2f6062; --madder: #6f3349; --lead: #474f5e;
+    --parchment: var(--hud); --parchment-dark: var(--hud-lift); --ink: var(--silver); --ink-soft: var(--silver-soft); --lift: var(--hud-lift); --bg: #0b0810;
+    --undead: #b79be0; --blood: #d9776a; --gold: var(--gilt); --tone: var(--folium);
+    --rahmen: url(assets/ui/rahmen/rahmen_1371.webp); --ecke: 113; --dick: 1; --leiste: url(assets/ui/rahmen/leiste_1371.webp); --frame: 0 14px 50px #000, 0 0 0 1px #000;
+  }
+  :root[data-era="1471"] { --hud: #28131a; --hud-deep: #12070a; --hud-lift: #43242d; --silver: #dacdc0; --silver-soft: #b09a97; --rahmen: url(assets/ui/rahmen/rahmen_1471.webp); --ecke: 166; --dick: 1.35; --leiste: url(assets/ui/rahmen/leiste_1471.webp); }
+  :root[data-era="1571"] { --hud: #11231f; --hud-deep: #06100e; --hud-lift: #213c35; --silver: #cfd1c0; --silver-soft: #94a69c; --rahmen: url(assets/ui/rahmen/rahmen_1571.webp); --ecke: 138; --dick: 1.15; --leiste: url(assets/ui/rahmen/leiste_1571.webp); }
+  :root[data-era="1671"] { --hud: #151c2c; --hud-deep: #080c15; --hud-lift: #29344d; --silver: #cbcfd6; --silver-soft: #98a1b2; --rahmen: url(assets/ui/rahmen/rahmen_1671.webp); --ecke: 110; --dick: 1; --leiste: url(assets/ui/rahmen/leiste_1671.webp); }
+  /* The land itself sinks into the dark at the edges. */
+  #app::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(5,3,9,.62) 100%); }
+
+  /* ---- Ground and frames ----------------------------------------------------------------------- */
+  .panel, #sidebar { color: var(--silver); background: linear-gradient(color-mix(in srgb, var(--hud) 80%, transparent), color-mix(in srgb, var(--hud-deep) 90%, transparent)), url(assets/ui/rahmen/grund.webp); }
+  .panel { border: calc(12px * var(--dick)) solid; border-image: var(--rahmen) var(--ecke) / calc(12px * var(--dick)) round; box-shadow: 0 5px 22px rgba(0,0,0,.75); }
+  /* Small strips stay plain, or the screen swarms with bones. */
+  #initBar .panel, #roundInfo, #toast, #edgeTip, #debugTools, #abilityBar, #coopAsk { border: 1px solid color-mix(in srgb, var(--gilt) 75%, #000); border-image: none; box-shadow: 0 0 0 2px #060409, 0 4px 16px rgba(0,0,0,.8); }
+  #initBar:not(.hidden) ~ #toast { top: 108px; }
+  #sidebar { border: 0; border-left: 14px solid; border-image: var(--rahmen) 0 0 0 var(--ecke) / 0 0 0 14px round; box-shadow: -4px 0 20px #000; }
+  #bottomBar, #battleBar { border: 0; border-top: 14px solid; border-image: var(--leiste) 128 0 0 0 / 14px 0 0 0 round; box-shadow: 0 -5px 20px rgba(0,0,0,.8); }
+  :root { --bar: 54px; } #battleBar, #battleButtons { height: 56px; } #battleButtons { padding-top: 14px; } #unitCard { bottom: 64px; } #abilityBar { bottom: 50px; }
+  #sidebar #minimap { border: calc(10px * var(--dick)) solid; border-image: var(--rahmen) var(--ecke) / calc(10px * var(--dick)) round; background: #000; } #minimap canvas { filter: saturate(.7) brightness(.82); }
+  button, .slot { border-color: color-mix(in srgb, var(--gilt) 55%, #000); }
+  button { background: linear-gradient(var(--hud-lift), var(--hud)); box-shadow: inset 0 0 0 1px rgba(0,0,0,.55), inset 0 1px 0 1px rgba(255,255,255,.06); }
+  button:hover:not(:disabled) { background: linear-gradient(color-mix(in srgb, var(--hud-lift) 88%, #fff), var(--hud-lift)); border-color: var(--gilt-hi); }
+  button.primary { background: linear-gradient(#7d6433, #453417); color: #f0e2c0; border-color: var(--gilt); } button.primary:hover:not(:disabled) { background: linear-gradient(#97793f, #594420); }
+  kbd, button.primary kbd { color: inherit; border-color: currentColor; opacity: .65; }
+  :focus-visible { outline: 2px solid var(--gilt-hi); outline-offset: 1px; }
+
+  /* ---- Drawings: small ones as silver point, large ones as dim old prints -------------------------- */
+  .artIcon { filter: invert(1) sepia(.35) brightness(.92); mix-blend-mode: screen; }
+  .rPic, .artPic, .sPic, .sEmblem, .sealPic, .crest, #dial img { mix-blend-mode: normal; filter: sepia(.45) brightness(.66) contrast(1.15); border: 1px solid #000; box-shadow: 0 0 0 1px color-mix(in srgb, var(--gilt) 60%, #000); border-radius: 2px; }
+  .crest { filter: sepia(.4) brightness(.8); border-radius: 2px 2px 9px 9px; } .sStep.own .sPic { filter: sepia(.5) brightness(.85); }
+  .portrait { background: radial-gradient(circle at 50% 35%, #4d4460, #15101d); border-radius: 2px; } .portrait.drawn { filter: brightness(.86); }
+  .mBanner, .mPic { background-color: var(--tone); background-blend-mode: multiply; filter: brightness(.95); border-bottom: 1px solid #000; box-shadow: inset 0 -46px 50px -18px rgba(0,0,0,.85), 0 1px 0 color-mix(in srgb, var(--gilt) 60%, #000); }
+  .mPic { background-color: color-mix(in srgb, var(--tone) 40%, #8d8478); } #sidebar .resIcon, #bottomBar .resIcon { filter: brightness(1.5) saturate(.8); }
+
+  /* ---- Bars on the screen ----------------------------------------------------------------------- */
+  #resources { gap: 5px; } #resources .chip { --c: #a59cae; background: linear-gradient(#050308, color-mix(in srgb, var(--c) 16%, #0a0710)); border: 1px solid color-mix(in srgb, var(--c) 40%, #000); box-shadow: inset 0 2px 5px #000; padding: 1px 9px 1px 4px; }
+  #resources .chip:hover { background: color-mix(in srgb, var(--c) 28%, #0a0710); } #resources .chip b, #resources .chip.full b { color: color-mix(in srgb, var(--c) 78%, #fff); }
+  #resources .corpses { --c: #7f9a68; } #resources .bones { --c: #c3b795; } #resources .souls { --c: #6aa3a5; } #resources .knowledge { --c: #b8944a; } #resources .command { --c: #957cbd; } #resources .chip.full { --c: #b9594b; }
+  #worldButtons { gap: 5px; }
+  #worldButtons > button:not(#btnGo) { --p: var(--lead); padding: 5px 2px 4px; color: #ddd5c6; background: radial-gradient(ellipse at 50% 25%, color-mix(in srgb, var(--p) 78%, #000), color-mix(in srgb, var(--p) 34%, #07050b)); text-shadow: 0 1px 2px #000; }
+  #worldButtons > button:not(#btnGo):hover:not(:disabled) { background: radial-gradient(ellipse at 50% 25%, var(--p), color-mix(in srgb, var(--p) 50%, #07050b)); }
+  #btnHome { --p: var(--folium) !important; } #btnRecruitSite { --p: var(--cinnabar) !important; } #btnBuild { --p: var(--malachite) !important; } #btnRest { --p: var(--lapis) !important; } #btnInventory { --p: var(--orpiment) !important; }
+  #worldButtons .badge, #worldButtons .badge.busy, .tBadge, #btnNews .badge { background: var(--gilt); color: #120c05; font-weight: bold; text-shadow: none; }
+  .armyRow, .aCard { border-color: #000; background: rgba(0,0,0,.34); box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); } .armyRow.on { background: rgba(169,140,82,.16); border-color: var(--gilt); box-shadow: none; } .aCard.lich { background: linear-gradient(90deg, rgba(87,61,120,.45), rgba(0,0,0,.3)); border-color: color-mix(in srgb, var(--gilt) 60%, #000); }
+  .aName .lvl { background: var(--folium); color: #e8dff2; }
+  #todoBar .todo button { background: linear-gradient(#4b3b1d, #241a0b); color: #e6d1a0; border: 1px solid var(--gilt); } #todoBar .todo button.later { background: #120c08; color: var(--silver-soft); }
+  #minimap .zoomLabel { background: rgba(0,0,0,.7); color: var(--silver); border-color: #000; }
+  #threatChip .mini i { filter: saturate(.7); } #threatPop .threat .bar, .hpbar, .threat .bar { background: #050308; border-color: #000; }
+  .hpbar div { background: linear-gradient(#a24638, #5e1c15); } .hpbar.player div { background: linear-gradient(#7e5cab, #452d68); } #threatPop .threat .bar.troops div { background: #7d2c22; }
+  #timeDelta { background: #4b3b1d; color: #f0e2c0; } @media (max-width: 1500px) { #date { display: none; } } @media (max-width: 1340px) { #clock .small { display: none; } }
+
+  /* ---- Battle ------------------------------------------------------------------------------------ */
+  #unitCard.foe, #hoverCard.foe { --hud: #2e1212; --hud-deep: #140607; }       /* the living: a red card */
+  .initSlot.current { background: rgba(169,140,82,.14); } .initRound { background: rgba(169,140,82,.12); color: var(--gilt-hi); border-color: var(--gilt); }
+  #battleLog { background: rgba(0,0,0,.5); border-color: #000; bottom: 3px; } .songHud { color: var(--blood); } .trait.aura { border-color: var(--undead); color: var(--undead); } .trait { border-color: color-mix(in srgb, var(--gilt) 60%, #000); }
+  .slot { background: #0c0912; --lift: #0c0912; } .slot.attack.ready { background: #2c1311; } .slot.move.ready { background: #17211a; border-color: #5c7a4a; box-shadow: inset 0 0 0 1px #5c7a4a; }
+  button.slot.ability:not(:disabled) { background: #221733; border-color: #7a5ba6; } button.slot.ability:hover:not(:disabled), button.slot.ability.active { background: #37265284; color: var(--silver); } .slot.used { background: #0a080d; }
+  .glyph { --acc: #a583d6; } .glyph.acc-gold { --acc: #c99a45; } .glyph.acc-ice { --acc: #6fa9c4; } .glyph.acc-poison { --acc: #8aa85a; } .glyph.acc-blood { --acc: #c4574a; }
+
+  /* ---- Windows ----------------------------------------------------------------------------------- */
+  .modal { background: rgba(4,2,7,.74); }
+  #modalBody { background: linear-gradient(color-mix(in srgb, var(--tone) 24%, rgba(12,9,17,.9)), color-mix(in srgb, var(--tone) 7%, rgba(9,7,13,.94)) 380px), url(assets/ui/rahmen/grund.webp), #060409; background-clip: padding-box, padding-box, border-box; border-width: calc(40px * var(--dick)); border-image: var(--rahmen) var(--ecke) / calc(40px * var(--dick)) round; box-shadow: var(--frame); padding: 14px 20px; max-width: 620px; }
+  #modalBody.wide { max-width: 980px; } .mBanner { margin: -14px -20px 12px; } .mPic { margin: -14px -20px 12px; } img.mPic { width: calc(100% + 40px); filter: sepia(.3) brightness(.7); }
+  #modalBody[data-tone="grave"] { --tone: var(--malachite); } #modalBody[data-tone="recruit"] { --tone: var(--cinnabar); } #modalBody[data-tone="science"] { --tone: var(--verdigris); }
+  #modalBody[data-tone="relic"] { --tone: var(--orpiment); } #modalBody[data-tone="night"] { --tone: var(--lapis); } #modalBody[data-tone="book"] { --tone: var(--madder); }
+  #modalBody[data-tone="war"] { --tone: #6d2620; } #modalBody[data-tone="calm"] { --tone: var(--lead); }
+  #modalBody, #info { --hell: color-mix(in srgb, var(--tone) 45%, #e4dac6); }       /* the pigment as writing */
+  #modalBody h2 { border-bottom: 1px solid color-mix(in srgb, var(--gilt) 70%, #000); } #modalBody h3 { color: var(--hell); }
+  #modalBody > h2::first-letter, :root[data-era] #modalBody > h2::first-letter { font-size: 1.35em; line-height: 1; color: var(--gilt-hi); background: color-mix(in srgb, var(--tone) 80%, #000); padding: 1px 7px 2px; margin-right: 2px; border: 1px solid var(--gilt); }
+  #modalBody button, #info button { background: linear-gradient(color-mix(in srgb, var(--tone) 42%, #0b0810), color-mix(in srgb, var(--tone) 22%, #0b0810)); }
+  #modalBody button:hover:not(:disabled), #info button:hover:not(:disabled) { background: color-mix(in srgb, var(--tone) 60%, #0b0810); }
+  #modalBody button.primary, #info button.primary { background: linear-gradient(color-mix(in srgb, var(--tone) 92%, #fff), color-mix(in srgb, var(--tone) 62%, #000)); color: #f1e9d8; border-color: var(--gilt); }
+  #modalBody input, #modalBody select, #modalBody textarea, #chatBox input { background: #08060c; color: var(--silver); border: 1px solid color-mix(in srgb, var(--gilt) 50%, #000); }
+  .stickyRes { background: color-mix(in srgb, var(--tone) 16%, #0b0810); margin: 0 -20px 8px; padding: 8px 20px; top: -14px; border-color: #000; }
+  .tabs { border-color: color-mix(in srgb, var(--gilt) 60%, #000); } #modalBody .tabs button.on { background: var(--tone); color: #f1e9d8; }
+  .newsFilter button.on, .recSide button.on, .ubList .on { background: var(--tone) !important; color: #f1e9d8; outline: 1px solid var(--gilt); }
+  .newsDay, .recruitRow, .bNext, .bLvl, .gRow { border-color: rgba(214,207,192,.16) !important; }
+  .bCard, .rOpt, .sPath, .uchip { background: rgba(0,0,0,.32); border-color: color-mix(in srgb, var(--tone) 60%, #000); } .bBusy { color: var(--gilt-hi); }
+  .pip { border-color: var(--hell); } .pip.on { background: var(--hell); }
+  .rOpt.own { background: rgba(169,140,82,.14); border-color: var(--gilt); } .modal a, #info a { color: var(--hell); }
+  .recruitRow.locked, .rSlot.locked { opacity: .68; } * { scrollbar-color: color-mix(in srgb, var(--gilt) 55%, #000) transparent; scrollbar-width: thin; }
+  .cost.short { color: var(--blood); } .ubStage canvas { background: radial-gradient(circle at 50% 38%, #5a5068, #0e0a14 78%); } #rtMap { filter: sepia(.2) brightness(.72); }
+  .sPath { --tone: var(--folium); border-left: 5px solid var(--tone); background: linear-gradient(90deg, color-mix(in srgb, var(--tone) 26%, #0b0810), #0b0810); } .sPath.has { border-color: var(--tone); } .sHead > b { color: color-mix(in srgb, var(--tone) 45%, #e4dac6); font-size: 18px; }
+  #modalBody .sStep.own { background: color-mix(in srgb, var(--tone) 85%, #000); border-color: var(--gilt); color: #f1e9d8; } #modalBody .sStep.open { border: 2px solid var(--gilt); background: #2a2010; }
+
+  /* ---- Place window: the colours of its lord ------------------------------------------------------ */
+  #info { --tone: var(--fac, var(--folium)); width: 352px; border-width: calc(22px * var(--dick)); border-image: var(--rahmen) var(--ecke) / calc(22px * var(--dick)) round; padding: 0 12px 8px; background: linear-gradient(rgba(11,8,16,.93), rgba(7,5,10,.96)), url(assets/ui/rahmen/grund.webp), #060409; background-clip: padding-box, padding-box, border-box; }
+  #info > h2:first-of-type, #info .plHead { margin: 0 -12px 8px; padding: 9px 36px 8px 12px; background: linear-gradient(100deg, color-mix(in srgb, var(--tone) 62%, #0a070d), color-mix(in srgb, var(--tone) 24%, #0a070d)); color: #ece4d3; border-bottom: 1px solid var(--gilt); text-shadow: 0 1px 3px #000; }
+  #info .plHead h2 { border: 0; padding: 0; margin: 0; font-size: 25px; } #info .plHead .sub { color: rgba(236,228,211,.82); margin: 3px 0 0; } #info .plHead .crest { width: 30px; height: 30px; }
+  #info tr:nth-child(odd) { background: rgba(255,255,255,.035); } #info td { padding: 3px 5px; } #info .close { z-index: 1; background: rgba(0,0,0,.4); }
+  .nodeLabel { --fac: var(--lead); background: rgba(12,9,16,.86); color: #ddd5c6; border: 1px solid #000; border-bottom: 2px solid var(--fac); box-shadow: 0 1px 5px #000; } .nodeLabel.unknown { background: rgba(12,9,16,.6); color: #8a8490; }
+  .nodeLabel.own { background: rgba(40,27,62,.92); border-bottom-color: var(--gilt); } .nodeLabel.raidLabel { background: rgba(72,18,14,.92); }
+
+  /* Narrator, clock, tips */
+  #narrator, #travelClock { background: linear-gradient(var(--hud), var(--hud-deep)); border: calc(12px * var(--dick)) solid; border-image: var(--rahmen) var(--ecke) / calc(12px * var(--dick)) round; box-shadow: 0 6px 26px #000; color: var(--silver); } #narrator .nn { color: var(--gilt-hi); } #narrator .np.art { filter: sepia(.4) brightness(.7); }
+  #travelClock .tcBar { background: #050308; } #travelClock .tcBar div { background: var(--gilt); }
+  #fastTip { background: #0b0810; color: var(--silver); border-color: var(--gilt); } #debug { background: rgba(11,8,16,.92); }
+  #loading .bar { background: #050308; } #loading .bar div { background: linear-gradient(90deg, #2a1a40, var(--folium)); }
 </style>
 <!-- Game data: classic scripts, loaded before the game module -->
 <!-- ?v=… forces browsers (GitHub Pages caches 10 min) to load data that matches this index.html.
@@ -422,7 +524,7 @@
 <script src="data/world_models.js?v=f0a2d876"></script>
 <script src="data/ground_textures.js?v=13235cc0"></script>
 <script src="data/portraits.js?v=32f70eed"></script>
-<script src="data/ui_art.js?v=e0c71536"></script>
+<script src="data/ui_art.js?v=32798d56"></script>
 <script src="data/figure_styles.js?v=8b31c08f"></script>
 <script type="importmap">
 { "imports": {
@@ -649,7 +751,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 302, "date": "2026-12-30", "changes": [{"date": "30.12. 12:48", "text": "Aufgeräumt: Story-Bilder als WebP, alte Godot-Figuren aus dem Repo"}, {"date": "30.12. 11:26", "text": "Alle Bilder für 1571 und 1671, Kürassier als Pappfigur, Wirkungen im Inventar auf Deutsch"}, {"date": "30.12. 10:15", "text": "Rückblick auf den Feldzug, Fähigkeitstexte auf Deutsch, 41 Bilder für 1571"}, {"date": "30.12. 09:46", "text": "Alle 91 Figuren bemalt: Menschen, Untote, Geister und Tiere neu, zwölf neue Einheiten, Papier und Rahmen je Epoche"}, {"date": "30.12. 06:55", "text": "Epoche 1671 (New Game+++), Heldentaten nach der Schlacht"}, {"date": "30.12. 06:27", "text": "Neue Epoche 1571 (New Game++), Einheitenbuch und Werkzeuge für bemalte Figuren"}, {"date": "30.12. 01:12", "text": "Werkzeuge für farbige Figuren aus Bildern, Gelenke für Körper aus einem Stück"}, {"date": "29.12. 23:40", "text": "Wappen der Welfen: Sachsenross statt Löwe"}, {"date": "29.12. 23:36", "text": "Wappen der Hexen: Kessel und Besen statt Mondsichel"}, {"date": "29.12. 23:29", "text": "Zinnfiguren: Haare, Flügel, Lich und Schatten sauberer; Flaggen größer, Wappenschild an Pappfiguren"}, {"date": "29.12. 23:00", "text": "Alle 79 Zinnfiguren neu und beweglich, Wappen, Trachten und Flaggen der Fraktionen"}, {"date": "29.12. 21:41", "text": "Zwölf Lebende neu mit Gesichtern und Bewegung"}]};
+const BUILD = {"version": 303, "date": "2026-12-30", "changes": [{"date": "30.12. 13:06", "text": "Oberfläche düster und farbig: schwarzes Pergament, Pigmente je Fenster, gezeichnete Rahmen je Epoche"}, {"date": "30.12. 12:51", "text": "Aufgeräumt: Story-Bilder als WebP, alte Godot-Figuren aus dem Repo"}, {"date": "30.12. 11:26", "text": "Alle Bilder für 1571 und 1671, Kürassier als Pappfigur, Wirkungen im Inventar auf Deutsch"}, {"date": "30.12. 10:15", "text": "Rückblick auf den Feldzug, Fähigkeitstexte auf Deutsch, 41 Bilder für 1571"}, {"date": "30.12. 09:46", "text": "Alle 91 Figuren bemalt: Menschen, Untote, Geister und Tiere neu, zwölf neue Einheiten, Papier und Rahmen je Epoche"}, {"date": "30.12. 06:55", "text": "Epoche 1671 (New Game+++), Heldentaten nach der Schlacht"}, {"date": "30.12. 06:27", "text": "Neue Epoche 1571 (New Game++), Einheitenbuch und Werkzeuge für bemalte Figuren"}, {"date": "30.12. 01:12", "text": "Werkzeuge für farbige Figuren aus Bildern, Gelenke für Körper aus einem Stück"}, {"date": "29.12. 23:40", "text": "Wappen der Welfen: Sachsenross statt Löwe"}, {"date": "29.12. 23:36", "text": "Wappen der Hexen: Kessel und Besen statt Mondsichel"}, {"date": "29.12. 23:29", "text": "Zinnfiguren: Haare, Flügel, Lich und Schatten sauberer; Flaggen größer, Wappenschild an Pappfiguren"}, {"date": "29.12. 23:00", "text": "Alle 79 Zinnfiguren neu und beweglich, Wappen, Trachten und Flaggen der Fraktionen"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -666,10 +768,10 @@ const RESOURCE_NAMES = { corpses: 'Leichen', bones: 'Knochen', souls: 'Seelen', 
 // Small inline SVG icons (no files, readable on light and dark panels).
 const RES_SVG = {
   corpses: '<path d="M12 3c-3.3 0-6 2.5-6 5.8 0 2 1 3.4 2.3 4.4V16h7.4v-2.8C17 12.2 18 10.8 18 8.8 18 5.5 15.3 3 12 3z" fill="#7a8a6a" stroke="#2a2a1e" stroke-width="1.2"/><circle cx="9.6" cy="9.4" r="1.5" fill="#2a2a1e"/><circle cx="14.4" cy="9.4" r="1.5" fill="#2a2a1e"/><path d="M8.3 17.5h7.4v2.5H8.3z" fill="#5a4a3a"/>',
-  bones: '<g fill="#efe6cc" stroke="#5a4a32" stroke-width="1.1"><path d="M6.5 15.5l9-9"/><path d="M5 13.4a2 2 0 1 1 2.8-1.4l4.2-4.2a2 2 0 1 1 1.4-2.8 2 2 0 1 1 2.8 2.8 2 2 0 1 1-2.8 1.4L9.2 13.4A2 2 0 1 1 7.8 16.2 2 2 0 1 1 5 13.4z"/></g>',
+  bones: '<g stroke-linecap="round"><path d="M7.5 16.5l9-9" stroke="#3a3020" stroke-width="5.4"/><g fill="#e2d8bb" stroke="#3a3020" stroke-width="1.1"><circle cx="5" cy="16.2" r="2.6"/><circle cx="7.8" cy="19" r="2.6"/><circle cx="16.2" cy="5" r="2.6"/><circle cx="19" cy="7.8" r="2.6"/></g><path d="M7 17l10-10" stroke="#e2d8bb" stroke-width="3.4"/></g>',
   souls: '<path d="M12 3c2.5 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3.2 2-4.4.2 1.4.8 2.2 1.6 2.6C10 7.6 11 5.4 12 3z" fill="#7affaa" stroke="#1e6a44" stroke-width="1.1"/><circle cx="12" cy="13.5" r="2" fill="#e8fff0"/>',
   knowledge: '<path d="M4 5.5c2.7-1 5.3-1 8 .8 2.7-1.8 5.3-1.8 8-.8v12.5c-2.7-1-5.3-1-8 .8-2.7-1.8-5.3-1.8-8-.8z" fill="#c9a227" stroke="#5a4210" stroke-width="1.1"/><path d="M12 6.3v12.5" stroke="#5a4210" stroke-width="1.1"/>',
-  command: '<path d="M6 3v18" stroke="#3a2a1a" stroke-width="1.6"/><path d="M6.8 4h11l-2.6 3.6L17.8 11h-11z" fill="#6a3a9a" stroke="#2a1440" stroke-width="1"/>'
+  command: '<path d="M6 3v18" stroke="#a58d6a" stroke-width="1.6"/><path d="M6.8 4h11l-2.6 3.6L17.8 11h-11z" fill="#8a5cc0" stroke="#2a1440" stroke-width="1"/>'
 };
 const resIcon = (k, size = 16) => RES_SVG[k] ? `<svg class="resIcon" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">${RES_SVG[k]}</svg>` : '';
 // Current stock with icons (zeros shown too).
@@ -3145,11 +3247,11 @@ const Base = {
   },
   lichHtml() {
     const c = game.campaign, won = DATA.nodes.filter(n => n.type !== 'PHYLACTERY' && Campaign.isConquered(n)).length, free = Skills.free();
-    const paths = Object.entries(DATA.skills).map(([k, p]) => {
+    const paths = Object.entries(DATA.skills).map(([k, p], i0) => {
       const steps = p.steps.map((st, i) => { const s2 = { ...st, path: k, i }, own = Skills.has(st.id), b = Skills.blocker(s2);
         return `${i ? '<span class="sArrow">›</span>' : ''}<button class="sStep ${own ? 'own' : b ? 'locked' : 'open'}" data-skill="${st.id}" ${own || b ? 'disabled' : ''} title="${esc(st.text)}${own ? '' : b ? ' – ' + b : ' – klicken zum Lernen'}">${Art.has('pfade', st.id) ? `<i class="sPic" style="background-image:url(${Art.url('pfade', st.id)})"></i>` : ''}<b>${esc(st.name)}</b><span>${esc(st.text)}</span></button>`; }).join('');
       const n = p.steps.filter(st => Skills.has(st.id)).length;
-      return `<div class="sPath ${n ? 'has' : ''}"><div class="sHead">${Art.has('icons', 'pfad_' + k) ? `<img class="sEmblem" src="${Art.url('icons', 'pfad_' + k)}" alt="">` : `<span class="sIcon">${p.icon}</span>`}<b>${esc(p.name)}</b> <span class="small">${n} / ${p.steps.length} · ${esc(p.text)}</span></div><div class="sSteps">${steps}</div></div>`;
+      return `<div class="sPath ${n ? 'has' : ''}" style="--tone:${PATH_PAINT[i0 % PATH_PAINT.length]}"><div class="sHead">${Art.has('icons', 'pfad_' + k) ? `<img class="sEmblem" src="${Art.url('icons', 'pfad_' + k)}" alt="">` : `<span class="sIcon">${p.icon}</span>`}<b>${esc(p.name)}</b> <span class="small">${n} / ${p.steps.length} · ${esc(p.text)}</span></div><div class="sSteps">${steps}</div></div>`;
     }).join('');
     const cmds = COMMANDER_TYPES.filter(t => DATA.units[t].aura && (Knowledge.known(t) || c.army.some(u => u.type === t))).map(t => `<span class="uchip" title="${esc(AURAS[DATA.units[t].aura].text)}"><i style="background:${DATA.units[t].color}"></i>${esc(DATA.units[t].name)}: ${AURAS[DATA.units[t].aura].name}</span>`).join('');
     return `<p><b>${free}</b> ${free === 1 ? 'Punkt' : 'Punkte'} frei (${Skills.owned().length} von ${Skills.points()} vergeben). <span class="small">Der Lich wächst mit seinen Eroberungen: ${won} ${won === 1 ? 'Ort' : 'Orte'} erobert, der nächste Punkt kommt bei ${Skills.nextAt()}. Es gibt ${Skills.all().length} Stufen, aber höchstens ${20 + Skills.legacy()} Punkte – wählt, wie ihr Krieg führt.${Skills.legacy() ? ` ${Skills.legacy()} habt ihr aus dem letzten Feldzug mitgebracht.` : ''}</span></p>
@@ -3174,6 +3276,7 @@ const Base = {
     document.querySelectorAll('#modalBody [data-skill]').forEach(b => b.onclick = () => { if (Skills.learn(b.dataset.skill)) this.open(); });
   }
 };
+const PATH_PAINT = ['var(--lapis)', 'var(--malachite)', 'var(--orpiment)', 'var(--cinnabar)', 'var(--folium)', 'var(--verdigris)', 'var(--madder)', 'var(--lead)'];      // one pigment per path (theme.css)
 const GROUP_NAMES = { bone: 'Knochen-Untote', flesh: 'Fleisch-Untote', spirit: 'Geister', leaders: 'Anführer und Elite', ranged: 'Fernkämpfer', ...(Era.data ? Era.data.groupNames : {}) };
 // ##### src/campaign/living.js #####
 // How the living fight and keep watch (data: living), with the chosen afflictions laid over it.
@@ -4160,7 +4263,7 @@ const WorldView = {
       const fr = Settlements.radius(node);
       nv.pillar.material.visible = false;
       nv.pillar.scale.set(fr * 0.8, 8, fr * 0.8);
-      nv.el.classList.toggle('village', village);
+      nv.el.classList.toggle('village', village); nv.el.classList.toggle('own', revealed && owner === 'UNDEAD'); nv.el.style.setProperty('--fac', revealed ? DATA.factions[owner].color : '#51607a');
       nv.known = revealed; nv.el.style.display = revealed ? '' : 'none';
       nv.el.classList.toggle('faded', revealed && !Campaign.inSight(node));
       nv.el.textContent = revealed ? node.name + (node.special ? ' ★' : '') + (Song.marked(node) ? ' ♪' : '') + (node !== PHYLACTERY && Pantheons.isLeyNode(node) ? ' ✦' : '') + (TrueName.marked(node) ? ' ❖' : '') + (Garrisons.of(node).length ? ` 🛡${Garrisons.of(node).length}` : '') : '';
@@ -5082,6 +5185,12 @@ function portraitHtml(type, def) {
   const src = Art.unit(type);
   return src ? `<img class="portrait${Art.drawnUnit(type) ? ' drawn' : ''}" data-unit="${type}" src="${src}" alt="${def.name}">`
     : `<span class="portrait none" style="background:${def.color}" title="${def.name}"></span>`;
+}
+// Colour of a faction as a painted field behind white writing: pale colours are darkened, black ones lifted.
+function paintColor(f) {
+  const c = f && DATA.factions[f] && DATA.factions[f].color; if (!c) return 'var(--lead)';
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), lum = 0.3 * r + 0.59 * g + 0.11 * b, k = lum > 115 ? 115 / lum : 1, up = lum < 40 ? 40 - lum : 0;
+  return `rgb(${[r, g, b].map(v => Math.round(v * k + up)).join(',')})`;
 }
 // ##### src/ui/ability_icons.js #####
 // Icons of the abilities, the attack and the movement: bold ink drawings (SVG, 32 x 32) that stay readable at 16 pixels.
@@ -9320,8 +9429,15 @@ const UI = {
     document.querySelectorAll('[data-nf]').forEach(b => b.onclick = () => this.openNews(b.dataset.nf));
     c.newsUnread = 0; this.newsBadge();
   },
+  // Pigment of a window (theme.css, data-tone): from its picture, otherwise from its title.
+  TONES: [[/bauen/, 'grave'], [/rekrutieren|Kommandeur|Expedition|Besatzung/, 'recruit'], [/inventar|Ruhm|\/sieg\./, 'relic'], [/rasten|\/ley|Zug des Lichs|Koop|⚭/, 'night'], [/chronik|Chronik/, 'book'],
+    [/angriffsplan|belagerung|niederlage|tod_lich|Orden/, 'war'], [/rueckzug|spielstaende|Grafik|Steuerung|Abziehen/, 'calm']],
+  toneOf(html) {
+    const tab = html.match(/data-tab="(\w+)" class="on"/); if (tab) return { build: 'grave', research: 'science', lich: 'lich' }[tab[1]];
+    const head = (html.match(/background-image:url\([^)]*\)/) || [''])[0] + (html.match(/<h2>.*?<\/h2>/) || [''])[0], t = this.TONES.find(([re]) => re.test(head)); return t ? t[1] : 'lich';
+  },
   modal(html, buttons) {
-    $('modalBody').classList.remove('wide');
+    $('modalBody').classList.remove('wide'); $('modalBody').dataset.tone = this.toneOf(html);
     $('modalBody').innerHTML = html + '<div class="buttons"></div>';
     const box = $('modalBody').querySelector('.buttons');
     for (const b of buttons) {
@@ -9429,7 +9545,7 @@ Object.assign(UI, {
     const r = c.resources;
     const tip = k => esc(this.resourceTip(k)).replace(/\n/g, '&#10;');
     const used = Campaign.commandUsed(), lim = Campaign.commandLimit();
-    const chip = (k, v, lbl, cls = '') => `<span class="chip ${cls}" title="${tip(k)}">${Art.icon(RES_ART[k], resIcon(k, 18), 26)}<b>${v}</b> <span class="lbl">${lbl}</span></span>`;
+    const chip = (k, v, lbl, cls = '') => `<span class="chip ${k} ${cls}" title="${tip(k)}">${Art.icon(RES_ART[k], resIcon(k, 18), 26)}<b>${v}</b> <span class="lbl">${lbl}</span></span>`;
     $('resources').innerHTML = chip('corpses', r.corpses, 'Leichen') + chip('bones', r.bones, 'Knochen') + chip('souls', r.souls, 'Seelen')
       + chip('knowledge', r.knowledge, 'Wissen') + chip('command', `${used}/${lim}`, 'Kommando', used >= lim ? 'full' : '');
     this.buildBadge(); this.todo(); this.newsBadge(); if (Coop.role) Coop.clockText();
@@ -9736,7 +9852,7 @@ Object.assign(UI, {
       html += `<h2>Unbekanntes Land</h2><p class="small">Hier war noch kein Toter. Das Land wird erkundet, wenn die Armee, eine Expedition, das Hügelgrab oder ein eroberter Ort höchstens ${REVEAL_DISTANCE} Felder entfernt ist.</p>`;
     } else if (this.selectedTile) html = this.tileHtml(...this.selectedTile);
     // Nothing selected: no panel. A selection gets a close button.
-    this.show('info', !!html);
+    this.show('info', !!html); el.style.setProperty('--fac', paintColor(raid ? raid.faction : node ? Campaign.owner(node) : null));
     if (!html) { el.innerHTML = ''; return; }
     el.innerHTML = '<button class="close" title="Schließen (Esc)">×</button>' + html;
     el.querySelector('.close').onclick = () => this.clearSelection();
@@ -9775,8 +9891,8 @@ Object.assign(UI, {
       garrison = Object.entries(counts).map(([t, n]) => `${n}× ${DATA.units[t].name}`).join('<br>');
     }
     const thr = Math.round(c.threat[owner] || 0);
-    return `<h2>${esc(node.name)}</h2>
-      <div class="sub">${Art.crest(owner) || `<span class="dot" style="background:${DATA.factions[owner].color}"></span>`}${DATA.factions[owner].name}${owner !== node.faction ? ` (einst ${DATA.factions[node.faction].name})` : ''} · ${NODE_TYPE_NAMES[node.type]}${node.special ? ' · ★' : ''}</div>
+    return `<div class="plHead"><h2>${esc(node.name)}</h2>
+      <div class="sub">${Art.crest(owner) || `<span class="dot" style="background:${DATA.factions[owner].color}"></span>`}${DATA.factions[owner].name}${owner !== node.faction ? ` (einst ${DATA.factions[node.faction].name})` : ''} · ${NODE_TYPE_NAMES[node.type]}${node.special ? ' · ★' : ''}</div></div>
       ${enemy && Doctrine.of(node.faction) ? `<div class="doctrine" title="${esc(Doctrine.of(node.faction).text)}">⚔ ${esc(Doctrine.of(node.faction).name)} <span class="small">· ${esc(Doctrine.of(node.faction).style)}</span></div>` : ''}
       ${enemy && thr >= 50 && Campaign.isLiving(owner) ? `<div class="warnline">⚠ Gewarnt (Bedrohung ${thr} %): alle Wachen sind sofort alarmiert.</div>` : ''}
       <div class="buttons" id="nodeButtons"></div>
@@ -10231,8 +10347,9 @@ Object.assign(UI, {
     const n = stackCount(u);
     const st = (ic, v, tip) => `<span class="st" title="${tip}">${ic} ${v}</span>`;
     const stealthy = game.battle && game.battle.arrival === 'SURPRISE';
-    const mark = u.side === 'enemy' && u.alert ? { unaware: ` · ${Art.stat('ahnungslos', '')}<i>${u.asleep ? 'schläft' : 'ahnungslos'}</i>`, suspicious: ` · ${Art.stat('misstrauisch', '')}<b style="color:#a07a00">misstrauisch</b>`, alarmed: ` · ${Art.stat('alarmiert', '')}<b style="color:var(--blood)">alarmiert${stealthy && !u.shouted ? ' (hat noch nicht gerufen)' : ''}</b>` }[u.alert]
+    const mark = u.side === 'enemy' && u.alert ? { unaware: ` · ${Art.stat('ahnungslos', '')}<i>${u.asleep ? 'schläft' : 'ahnungslos'}</i>`, suspicious: ` · ${Art.stat('misstrauisch', '')}<b style="color:#d0a548">misstrauisch</b>`, alarmed: ` · ${Art.stat('alarmiert', '')}<b style="color:var(--blood)">alarmiert${stealthy && !u.shouted ? ' (hat noch nicht gerufen)' : ''}</b>` }[u.alert]
       + (stealthy && u.alert !== 'alarmed' ? ` · ${u.asleep ? 'sieht nichts, hört halb so weit' : `${ROLE_NAMES[u.role] || 'Wache'}, Sicht ${Weather.sightOf(game.battle, u)}, Gehör ${u.def.hear * Alarm.sense(u)}, Geruch ${u.def.smell * Alarm.sense(u)}`}${u.aw ? ` · Argwohn ${Math.round(u.aw)} %` : ''}` : '') : '';
+    $(target).classList.toggle('foe', u.side === 'enemy');
     $(target).innerHTML = `${portraitHtml(u.type, d)}<h3 style="margin:0">${n > 1 ? n + '× ' : ''}${esc(d.name)}</h3>
       <div class="small">${u.side === 'player' ? 'Untote' : DATA.factions[u.faction].name}${n !== u.startCount ? ` · ${n} von ${u.startCount}` : ''}${mark}</div>
       <div class="hpbar ${u.side === 'player' ? 'player' : ''}" style="margin-top:4px" title="Lebenspunkte gesamt"><div style="width:${100 * u.hp / u.maxHp}%"></div></div>

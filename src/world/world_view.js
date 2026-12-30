@@ -57,7 +57,7 @@ const WorldView = {
       const fr = Settlements.radius(node);
       nv.pillar.material.visible = false;
       nv.pillar.scale.set(fr * 0.8, 8, fr * 0.8);
-      nv.el.classList.toggle('village', village);
+      nv.el.classList.toggle('village', village); nv.el.classList.toggle('own', revealed && owner === 'UNDEAD'); nv.el.style.setProperty('--fac', revealed ? DATA.factions[owner].color : '#51607a');
       nv.known = revealed; nv.el.style.display = revealed ? '' : 'none';
       nv.el.classList.toggle('faded', revealed && !Campaign.inSight(node));
       nv.el.textContent = revealed ? node.name + (node.special ? ' ★' : '') + (Song.marked(node) ? ' ♪' : '') + (node !== PHYLACTERY && Pantheons.isLeyNode(node) ? ' ✦' : '') + (TrueName.marked(node) ? ' ❖' : '') + (Garrisons.of(node).length ? ` 🛡${Garrisons.of(node).length}` : '') : '';

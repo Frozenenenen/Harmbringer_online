@@ -180,7 +180,7 @@ Object.assign(UI, {
       html += `<h2>Unbekanntes Land</h2><p class="small">Hier war noch kein Toter. Das Land wird erkundet, wenn die Armee, eine Expedition, das Hügelgrab oder ein eroberter Ort höchstens ${REVEAL_DISTANCE} Felder entfernt ist.</p>`;
     } else if (this.selectedTile) html = this.tileHtml(...this.selectedTile);
     // Nothing selected: no panel. A selection gets a close button.
-    this.show('info', !!html);
+    this.show('info', !!html); el.style.setProperty('--fac', paintColor(raid ? raid.faction : node ? Campaign.owner(node) : null));
     if (!html) { el.innerHTML = ''; return; }
     el.innerHTML = '<button class="close" title="Schließen (Esc)">×</button>' + html;
     el.querySelector('.close').onclick = () => this.clearSelection();
@@ -219,8 +219,8 @@ Object.assign(UI, {
       garrison = Object.entries(counts).map(([t, n]) => `${n}× ${DATA.units[t].name}`).join('<br>');
     }
     const thr = Math.round(c.threat[owner] || 0);
-    return `<h2>${esc(node.name)}</h2>
-      <div class="sub">${Art.crest(owner) || `<span class="dot" style="background:${DATA.factions[owner].color}"></span>`}${DATA.factions[owner].name}${owner !== node.faction ? ` (einst ${DATA.factions[node.faction].name})` : ''} · ${NODE_TYPE_NAMES[node.type]}${node.special ? ' · ★' : ''}</div>
+    return `<div class="plHead"><h2>${esc(node.name)}</h2>
+      <div class="sub">${Art.crest(owner) || `<span class="dot" style="background:${DATA.factions[owner].color}"></span>`}${DATA.factions[owner].name}${owner !== node.faction ? ` (einst ${DATA.factions[node.faction].name})` : ''} · ${NODE_TYPE_NAMES[node.type]}${node.special ? ' · ★' : ''}</div></div>
       ${enemy && Doctrine.of(node.faction) ? `<div class="doctrine" title="${esc(Doctrine.of(node.faction).text)}">⚔ ${esc(Doctrine.of(node.faction).name)} <span class="small">· ${esc(Doctrine.of(node.faction).style)}</span></div>` : ''}
       ${enemy && thr >= 50 && Campaign.isLiving(owner) ? `<div class="warnline">⚠ Gewarnt (Bedrohung ${thr} %): alle Wachen sind sofort alarmiert.</div>` : ''}
       <div class="buttons" id="nodeButtons"></div>

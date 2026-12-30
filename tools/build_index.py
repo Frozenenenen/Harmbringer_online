@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Puts index.html together from src/ (page.html, style.css and the scripts listed in order.txt).
+"""Puts index.html together from src/ (page.html, style.css, theme.css and the scripts listed in order.txt).
 
   python tools/build_index.py            # write index.html
   python tools/build_index.py --check    # only compare: fails if index.html is not what src/ gives
@@ -22,7 +22,7 @@ def build():
         sys.exit(f'src/order.txt does not match the files: {sorted(files ^ set(order)) or "listed twice"}')
     js = '\n'.join(f'// ##### src/{f} #####\n{read(f)}' for f in order)
     page = read('page.html')
-    return page.replace('/*@style*/', read('style.css'), 1).replace('//@scripts', js, 1) + '\n'
+    return page.replace('/*@style*/', read('style.css') + read('theme.css'), 1).replace('//@scripts', js, 1) + '\n'
 
 
 if __name__ == '__main__':

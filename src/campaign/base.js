@@ -189,11 +189,11 @@ const Base = {
   },
   lichHtml() {
     const c = game.campaign, won = DATA.nodes.filter(n => n.type !== 'PHYLACTERY' && Campaign.isConquered(n)).length, free = Skills.free();
-    const paths = Object.entries(DATA.skills).map(([k, p]) => {
+    const paths = Object.entries(DATA.skills).map(([k, p], i0) => {
       const steps = p.steps.map((st, i) => { const s2 = { ...st, path: k, i }, own = Skills.has(st.id), b = Skills.blocker(s2);
         return `${i ? '<span class="sArrow">›</span>' : ''}<button class="sStep ${own ? 'own' : b ? 'locked' : 'open'}" data-skill="${st.id}" ${own || b ? 'disabled' : ''} title="${esc(st.text)}${own ? '' : b ? ' – ' + b : ' – klicken zum Lernen'}">${Art.has('pfade', st.id) ? `<i class="sPic" style="background-image:url(${Art.url('pfade', st.id)})"></i>` : ''}<b>${esc(st.name)}</b><span>${esc(st.text)}</span></button>`; }).join('');
       const n = p.steps.filter(st => Skills.has(st.id)).length;
-      return `<div class="sPath ${n ? 'has' : ''}"><div class="sHead">${Art.has('icons', 'pfad_' + k) ? `<img class="sEmblem" src="${Art.url('icons', 'pfad_' + k)}" alt="">` : `<span class="sIcon">${p.icon}</span>`}<b>${esc(p.name)}</b> <span class="small">${n} / ${p.steps.length} · ${esc(p.text)}</span></div><div class="sSteps">${steps}</div></div>`;
+      return `<div class="sPath ${n ? 'has' : ''}" style="--tone:${PATH_PAINT[i0 % PATH_PAINT.length]}"><div class="sHead">${Art.has('icons', 'pfad_' + k) ? `<img class="sEmblem" src="${Art.url('icons', 'pfad_' + k)}" alt="">` : `<span class="sIcon">${p.icon}</span>`}<b>${esc(p.name)}</b> <span class="small">${n} / ${p.steps.length} · ${esc(p.text)}</span></div><div class="sSteps">${steps}</div></div>`;
     }).join('');
     const cmds = COMMANDER_TYPES.filter(t => DATA.units[t].aura && (Knowledge.known(t) || c.army.some(u => u.type === t))).map(t => `<span class="uchip" title="${esc(AURAS[DATA.units[t].aura].text)}"><i style="background:${DATA.units[t].color}"></i>${esc(DATA.units[t].name)}: ${AURAS[DATA.units[t].aura].name}</span>`).join('');
     return `<p><b>${free}</b> ${free === 1 ? 'Punkt' : 'Punkte'} frei (${Skills.owned().length} von ${Skills.points()} vergeben). <span class="small">Der Lich wächst mit seinen Eroberungen: ${won} ${won === 1 ? 'Ort' : 'Orte'} erobert, der nächste Punkt kommt bei ${Skills.nextAt()}. Es gibt ${Skills.all().length} Stufen, aber höchstens ${20 + Skills.legacy()} Punkte – wählt, wie ihr Krieg führt.${Skills.legacy() ? ` ${Skills.legacy()} habt ihr aus dem letzten Feldzug mitgebracht.` : ''}</span></p>
@@ -218,5 +218,6 @@ const Base = {
     document.querySelectorAll('#modalBody [data-skill]').forEach(b => b.onclick = () => { if (Skills.learn(b.dataset.skill)) this.open(); });
   }
 };
+const PATH_PAINT = ['var(--lapis)', 'var(--malachite)', 'var(--orpiment)', 'var(--cinnabar)', 'var(--folium)', 'var(--verdigris)', 'var(--madder)', 'var(--lead)'];      // one pigment per path (theme.css)
 const GROUP_NAMES = { bone: 'Knochen-Untote', flesh: 'Fleisch-Untote', spirit: 'Geister', leaders: 'Anführer und Elite', ranged: 'Fernkämpfer', ...(Era.data ? Era.data.groupNames : {}) };
 

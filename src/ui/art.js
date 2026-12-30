@@ -41,3 +41,9 @@ function portraitHtml(type, def) {
   return src ? `<img class="portrait${Art.drawnUnit(type) ? ' drawn' : ''}" data-unit="${type}" src="${src}" alt="${def.name}">`
     : `<span class="portrait none" style="background:${def.color}" title="${def.name}"></span>`;
 }
+// Colour of a faction as a painted field behind white writing: pale colours are darkened, black ones lifted.
+function paintColor(f) {
+  const c = f && DATA.factions[f] && DATA.factions[f].color; if (!c) return 'var(--lead)';
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), lum = 0.3 * r + 0.59 * g + 0.11 * b, k = lum > 115 ? 115 / lum : 1, up = lum < 40 ? 40 - lum : 0;
+  return `rgb(${[r, g, b].map(v => Math.round(v * k + up)).join(',')})`;
+}
