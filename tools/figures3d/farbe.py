@@ -55,19 +55,19 @@ def batch2(names, st, which=(0,)):
     for n in names:
         for i in which: sd = random.randrange(10 ** 6); r.append((f'{n}_{st}_{i + 1}_s{sd}', send(qwen(styled(n, st, i), f'{n}_{st}_{i + 1}_s{sd}', sd))))
     return r
-def model3d(img, name, faces=24000, tex=2048, res=1024, seed=None):
+def model3d(img, name, faces=60000, tex=2048, nrm=4096, res=1024, fine=1024, pad=1.1, seed=None):
     """TRELLIS.2: cut-out picture (input folder) -> GLB with colour and normals. Graph as in tools/comfy_figures.js, finer and with colour."""
     seed = random.randrange(10 ** 6) if seed is None else seed
     K = lambda steps, cfg, sch, model, c, lat, neg=1: N('KSampler', seed=seed, steps=steps, cfg=cfg, sampler_name='euler', scheduler=sch, denoise=1, model=[model, 0], positive=[c, 0], negative=[c, 1], latent_image=lat)
     R = lambda r, sm, drop: N('RemeshMesh', **{'resolution': r, 'sign_mode': 'udf', 'sign_mode.qef': False, 'sign_mode.drop_inverted_components': drop, 'sign_mode.drop_enclosed_components': drop, 'band': 1, 'project_back': 0, 'fix_poles': False, 'smooth_iters': sm, 'drop_small_components': .03 if drop else .01, 'precluster_max_verts': 20000000, 'mesh': ['ds', 0]})
     g = {'m': N('UNETLoader', unet_name='trellis_2_int8_convrot.safetensors', weight_dtype='default'), 'sv': N('VAELoader', vae_name='trellis_2_shape_vae_bf16.safetensors'), 'tv': N('VAELoader', vae_name='trellis_2_texture_vae_bf16.safetensors'), 'cv': N('CLIPVisionLoader', clip_name='dino_v3_vit_l.safetensors'),
-         'li': N('LoadImage', image=img), 'im': N('InvertMask', mask=['li', 1]), 'cr': N('ImageCropToMask', width=1024, height=1024, pad_factor=1.1, grow_mask=0, background='#000000', images=['li', 0], masks=['im', 0]), 'co': N('Trellis2Conditioning', clip_vision_model=['cv', 0], image=['cr', 0]),
+         'li': N('LoadImage', image=img), 'im': N('InvertMask', mask=['li', 1]), 'cr': N('ImageCropToMask', width=1024, height=1024, pad_factor=pad, grow_mask=0, background='#000000', images=['li', 0], masks=['im', 0]), 'co': N('Trellis2Conditioning', clip_vision_model=['cv', 0], image=['cr', 0]),
          'o1': N('CFGOverride', cfg=1, start_percent=.667, end_percent=1, model=['m', 0]), 'r1': N('RescaleCFG', multiplier=.7, model=['o1', 0]), 's1': N('ModelSamplingSD3', shift=5, model=['r1', 0]), 'l1': N('EmptyTrellis2LatentStructure', batch_size=1), 'k1': K(12, 7.5, 'normal', 's1', 'co', ['l1', 0]), 'vs': N('VaeDecodeStructureTrellis2', resolution='32', samples=['k1', 0], vae=['sv', 0]),
          'o2': N('CFGOverride', cfg=1, start_percent=.769, end_percent=1, model=['m', 0]), 'r2': N('RescaleCFG', multiplier=.5, model=['o2', 0]), 'sh': N('Trellis2ShapeStage', positive=['co', 0], negative=['co', 1], voxel=['vs', 0]), 'k2': K(20, 7.5, 'normal', 'r2', 'sh', ['sh', 2]),
          'up': N('Trellis2UpsampleStage', target_resolution=res, positive=['sh', 0], negative=['sh', 1], shape_latent=['k2', 0], vae=['sv', 0]), 'k3': K(12, 7.5, 'simple', 'r2', 'up', ['up', 2]), 'ds': N('VaeDecodeShapeTrellis', samples=['k3', 0], vae=['sv', 0]), 'ts': N('Trellis2TextureStage', positive=['up', 0], negative=['up', 1], shape_latent=['k3', 0]), 'k4': K(12, 1, 'normal', 'm', 'ts', ['ts', 2]),
-         'dt': N('VaeDecodeTextureTrellis', samples=['k4', 0], vae=['tv', 0], shape_subdivides=['ds', 1]), 'rm': R(512, 4, False), 'lo': R(256, 3, True), 'dc': N('DecimateMesh', target_face_count=faces, placement_mode='midpoint', mesh=['lo', 0]), 'sn': N('MeshSmoothNormals', crease_angle=180, mesh=['dc', 0]), 'uv': N('UnwrapMesh', segmenter='pec', resolution=tex, padding=4, weld_distance=.0002, mesh=['sn', 0]),
-         'bt': N('BakeTextureFromVoxel', texture_size=tex, mesh=['uv', 0], voxel_colors=['dt', 0], reference_mesh=['ds', 0]), 'bn': N('BakeNormalMapFromMesh', resolution=tex, cage_distance=.03, ignore_backfaces=True, low_poly=['uv', 0], high_poly=['rm', 0]), 'ap': N('ApplyTextureToMesh', mesh=['uv', 0], base_color=['bt', 0], metallic=['bt', 1], roughness=['bt', 2], normal_map=['bn', 0]), 'sg': N('SaveGLB', mesh=['ap', 0], filename_prefix=OUT + '3d_' + name)}
-    return send(g)
+         'dt': N('VaeDecodeTextureTrellis', samples=['k4', 0], vae=['tv', 0], shape_subdivides=['ds', 1]), 'rm': R(fine, 3, False), 'lo': R(384, 2, True), 'dc': N('DecimateMesh', target_face_count=faces, placement_mode='midpoint', mesh=['lo', 0]), 'sn': N('MeshSmoothNormals', crease_angle=180, mesh=['dc', 0]), 'uv': N('UnwrapMesh', segmenter='pec', resolution=nrm, padding=4, weld_distance=.0002, mesh=['sn', 0]),
+         'bt': N('BakeTextureFromVoxel', texture_size=tex, mesh=['uv', 0], voxel_colors=['dt', 0], reference_mesh=['ds', 0]), 'bn': N('BakeNormalMapFromMesh', resolution=nrm, cage_distance=.02, ignore_backfaces=True, low_poly=['uv', 0], high_poly=['rm', 0]), 'ap': N('ApplyTextureToMesh', mesh=['uv', 0], base_color=['bt', 0], metallic=['bt', 1], roughness=['bt', 2], normal_map=['bn', 0]), 'sg': N('SaveGLB', mesh=['ap', 0], filename_prefix=OUT + name)}
+    return g
 FIST = {'Both hands are empty, the fingers loosely curled as if around an invisible broomstick.': 'Both hands are closed to firm fists, thumbs in front, as if each fist held an upright broomstick, but nothing is in them.',
         'The hands are empty and half closed.': 'Both hands are closed to solid fists with the knuckles facing outward, and nothing is in them.',
         'Nothing is held in the hands, the fingers are slightly bent.': 'Both hands form strong, closed fists, the thumbs lie across the fingers, nothing is held in them.'}
@@ -85,3 +85,32 @@ def batch2(names, st, which=(0, 1, 2), fist=()):
     for n in names:
         for i in which: sd = random.randrange(10 ** 6); r.append((f'{n}_{st}_{i + 1}_s{sd}', send(qwen(styled(n, st, i, n in fist), f'b_{n}_{i + 1}_s{sd}', sd))))
     return r
+
+# ---- all figures (vorlagen.py) ----
+KRUMM = {'The figure stands upright in a calm, symmetrical A-pose: feet flat on the ground a shoulder width apart, both arms stretched out and lowered at about 45 degrees to the sides, a wide open gap between each arm and the body and between the lower legs, elbows almost straight.': 'The figure stands crooked: the weight rests on one leg, the hips and shoulders are tilted, the head leans to one side. Both arms are held away from the body, one higher than the other, with a wide open gap of white background between each arm and the body and between the lower legs.',
+         'The figure holds a relaxed A-pose for a character model sheet: legs apart, both arms held well away from the body, pointing down and outward, the plain background clearly visible between arms and waist.': 'The figure stands lopsided for a character model sheet: one shoulder hangs low, the spine is bent sideways, legs apart, both arms held well away from the body at different heights, pointing outward, the plain background clearly visible between arms and waist.',
+         'The figure faces the viewer squarely, weight evenly on both feet, feet apart, shoulders relaxed, both arms lifted sideways away from the hips at the same angle, so that the outline of arms, waist and legs can be read as a clear silhouette.': 'The figure faces the viewer, but stands slanted like a broken puppet: one hip pushed out, one shoulder higher, the head tilted, feet apart, both arms lifted sideways away from the hips at uneven angles, so that the outline of arms, waist and legs can be read as a clear silhouette.'}
+def full(n, i, V, FREE, SCHIEF={}):
+    """Prompt i (0..2) for figure n."""
+    st = STYLE['gemalt']
+    if n in FREE: return ' '.join([st[0].replace('3D game character', '3D game model'), FREE[n], ('The whole subject is visible, centred, with empty space on all sides, on one plain, pure white background without ground or shadow.', 'Nothing is cut off, wide empty margins, plain pure white background, no floor line, no shadow.', 'The subject stands free in front of an even, pure white surface, complete and centred, no scenery and no shadow.')[i], 'The surfaces are painted by hand like in a classic fantasy strategy game, with visible brush strokes, lighter edges, darker recesses and clear, saturated colours, matte. Bold, readable shapes, no thin loose parts. Even, soft light from all sides.'])
+    kind, a, f, k = V[n]; p = POSE[i]
+    if n in SCHIEF:
+        k = k + ' ' + SCHIEF[n]
+        for x, y in KRUMM.items(): p = p.replace(x, y)
+    if kind == 'f':
+        for x, y in FIST.items(): p = p.replace(x, y)
+    if kind in 'rl': s = {'r': 'right', 'l': 'left'}[kind]; q = f"The figure's {s} hand is closed to a firm fist as if around an upright pole, the other hand is open with slightly bent, separate fingers, nothing is held."; p = ' '.join(q if x in p and x in FIST else '' for x in FIST) and p; p = [p.replace(x, q) for x in FIST if x in p][0]
+    look = st[1]
+    if 'heads tall' in a: look = look.replace('about five and a half heads tall, a large', 'a very large')
+    if 'no legs' in k: p = p.replace('feet flat on the ground a shoulder width apart, ', '').replace(' and between the lower legs', '').replace('legs apart, ', '').replace(', weight evenly on both feet, feet apart', '').replace('arms, waist and legs', 'arms and waist'); fr = FRAME.replace('to the soles of the feet', 'to the lowest tip')
+    else: fr = FRAME
+    parts = [st[0], a, p, f, k, fr, look] if i < 2 else [st[0], a, k, f, p, fr, look]; return ' '.join(parts)
+
+def edit(img, text, name, seed, budget=0, second=None):
+    """Qwen 2.1 Turbo changes a picture (input folder): back view of the same figure."""
+    g = {'m': N('UNETLoader', unet_name='qwen_image_2.1_turbo_int8_convrot.safetensors', weight_dtype='default'), 'mc': N('QwenImage21Cache', model=['m', 0], device='auto', dtype='default'), 'c': N('CLIPLoader', clip_name='qwen3vl_8b_int8_convrot.safetensors', type='qwen_image', device='default'), 'v': N('VAELoader', vae_name='qwen_image_2.1_vae_bf16.safetensors'), 'li': N('LoadImage', image=img),
+            't': N('TextEncodeQwenImage21', **{'clip': ['c', 0], 'vae': ['v', 0], 'images.image_1': ['li', 0], 'prompt': text, 'negative_prompt': '', 'resolution': budget}), 's': N('ManualSigmas', sigmas='1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0'), 'k': N('KSamplerSelect', sampler_name='euler'), 'n': N('RandomNoise', noise_seed=seed),
+            'g': N('CFGGuider', model=['mc', 0], positive=['t', 0], negative=['t', 1], cfg=1), 'x': N('SamplerCustomAdvanced', noise=['n', 0], guider=['g', 0], sampler=['k', 0], sigmas=['s', 0], latent_image=['t', 2]), 'd': N('VAEDecode', samples=['x', 0], vae=['v', 0]), 'o': N('SaveImage', images=['d', 0], filename_prefix=OUT + name)}
+    if second: g['l2'] = N('LoadImage', image=second); g['t']['inputs']['images.image_2'] = ['l2', 0]
+    return g

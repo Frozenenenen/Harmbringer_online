@@ -1,8 +1,9 @@
 """Paints the picture back onto its TRELLIS.2 model (Kevin, 30.12.2026): the shape is good, the colours of the model are washed out.
 Front: the picture itself, laid over the model by its outline and a soft optical flow. Sides and back: the colours of the model, translated by what the front has taught.
-Usage: python malen.py model.glb picture_cut_out.png out.glb [preview.png]"""
+Usage: python malen.py model.glb picture_cut_out.png out.glb|out.jpg [preview.png] [nein = no face] [back.png]"""
 import sys, os, json, struct; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, cv2, koerper as KP
+from glbout import swap
 
 def raster(X, Y, D, V, t, W, H, front=None):
     """Triangles in pixels -> values V per pixel (nearest = smallest D) and depth."""
@@ -57,20 +58,28 @@ def use(T, c):
             for d in (0, 1): o = o + T[i[:, 0] + a, i[:, 1] + b, i[:, 2] + d] * ((f[:, 0] if a else 1 - f[:, 0]) * (f[:, 1] if b else 1 - f[:, 1]) * (f[:, 2] if d else 1 - f[:, 2]))[:, None]
     return np.clip(c + o, 0, 255)
 
-def paint(glb, picture, out, preview=None, kopf=True, size=2048):
-    p, n, uv, t, img = KP.read(glb); tex = cv2.imdecode(np.frombuffer(img['farbe'], np.uint8), 1); tex = cv2.resize(tex, (size, size)) if tex.shape[0] != size else tex; P = cv2.imread(picture, -1); a = P[..., 3] > 0; P = P[..., :3]; ys, xs = np.where(a); y0, y1 = ys.min(), ys.max() + 1; H, W = a.shape
-    P = cv2.inpaint(P, (cv2.dilate((~a).astype(np.uint8), np.ones((3, 3))) > 0).astype(np.uint8) * (cv2.dilate(a.astype(np.uint8), np.ones((25, 25)))), 3, cv2.INPAINT_TELEA)      # no white rim
-    S = (y1 - y0) / np.ptp(p[:, 2]); X = (p[:, 0] - (p[:, 0].min() + p[:, 0].max()) / 2) * S + (xs.min() + xs.max()) / 2; Y = (p[:, 2].max() - p[:, 2]) * S + y0
-    O, zb = raster(X, Y, p[:, 1], uv, t, W, H); m = zb < 1e8; F = np.zeros((H, W, 3), np.uint8); F[m] = pick(tex, O[m][:, 0] * size - .5, O[m][:, 1] * size - .5); f = flow(F, P, m, a, kopf not in (False, 'nein'))
-    G, d = raster(uv[:, 0] * size, uv[:, 1] * size, np.zeros(len(uv)), np.concatenate([np.stack([X, Y, p[:, 1]], 1), n], 1), t, size, size); k = d < 1e8; x, y, z = G[k][:, :3].T; nrm = G[k][:, 3:]; nrm /= np.linalg.norm(nrm, axis=1, keepdims=True) + 1e-9
-    zs = np.where(m, zb, 1e3).astype(np.float32); front = pick(cv2.erode(zs, np.ones((3, 3))), x - .5, y - .5)[:, 0]; u = pick(f, x - .5, y - .5); px, py = x + u[:, 0], y + u[:, 1]; edge = cv2.distanceTransform(a.astype(np.uint8), cv2.DIST_L2, 5); rim = cv2.distanceTransform((m & ~(cv2.morphologyEx(np.where(m, zb, 9).astype(np.float32), cv2.MORPH_GRADIENT, np.ones((3, 3))) > .05)).astype(np.uint8), cv2.DIST_L2, 5)
-    w = ss(.22, .55, -nrm[:, 1]) * (z < front + .018) * ss(1.5, 6, pick(edge, px, py)[:, 0]) * ss(.5, 4, pick(rim, x, y)[:, 0]); old = tex[k].astype(float); new = pick(P, px - .5, py - .5).astype(float); T = lut(old, new, w * (w > .6)); far = use(T, old); c = far * (1 - w[:, None]) + new * w[:, None]
-    R = tex.copy(); R[k] = np.clip(c, 0, 255); hole = (~k).astype(np.uint8); R = np.where(hole[..., None] > 0, cv2.dilate(np.where(hole[..., None] > 0, 0, R).astype(np.uint8), np.ones((9, 9))), R); swap(glb, out, cv2.imencode('.png', R)[1].tobytes())
-    if preview: Q = np.zeros_like(F); Q[m] = pick(R, O[m][:, 0] * size - .5, O[m][:, 1] * size - .5); c = int((xs.min() + xs.max()) / 2); yy, xx = slice(y0, y0 + (y1 - y0) // 4), slice(c - 190, c + 190); cv2.imwrite(preview, np.vstack([np.hstack([v[yy, xx] for v in (P, F, Q)]), cv2.resize(np.hstack([v for v in (P, F, Q)]), None, fx=1140 / (3 * W), fy=1140 / (3 * W))]))
-    return w
-def swap(src, out, png):
-    """GLB with another colour picture."""
-    b = open(src, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); q = b[28 + n:]; k = j['textures'][j['materials'][0]['pbrMetallicRoughness']['baseColorTexture']['index']]['source']; v = j['images'][k]['bufferView']; B = [png if i == v else q[V.get('byteOffset', 0):V.get('byteOffset', 0) + V['byteLength']] for i, V in enumerate(j['bufferViews'])]; o, off = b'', 0
-    for V, x in zip(j['bufferViews'], B): V['byteOffset'], V['byteLength'] = len(o), len(x); o += x + b'\0' * (-len(x) % 4)
-    j['images'][k]['mimeType'] = 'image/png'; j['buffers'][0]['byteLength'] = len(o); s = json.dumps(j).encode(); s += b' ' * (-len(s) % 4); open(out, 'wb').write(b'glTF' + struct.pack('<II', 2, 28 + len(s) + len(o)) + struct.pack('<I', len(s)) + b'JSON' + s + struct.pack('<I', len(o)) + b'BIN\0' + o)
-if __name__ == '__main__': paint(*sys.argv[1:6])
+def look(p, n, uv, t, tex, pic, back, kopf):
+    """One view: the picture laid over the model. Returns the parts that every texel needs."""
+    P = cv2.imread(pic, -1) if isinstance(pic, str) else pic; a = P[..., 3] > 0; P = P[..., :3]; ys, xs = np.where(a); y0, y1 = ys.min(), ys.max() + 1; H, W = a.shape; k = np.ones((3, 3)); P = cv2.inpaint(P, (cv2.dilate((~a).astype(np.uint8), k) > 0).astype(np.uint8) * (cv2.dilate(a.astype(np.uint8), np.ones((25, 25)))), 3, cv2.INPAINT_TELEA)      # no white rim
+    s = -1. if back else 1.; q, m_ = p * (s, s, 1), n * (s, s, 1); S = (y1 - y0) / np.ptp(p[:, 2]); X = (q[:, 0] - (q[:, 0].min() + q[:, 0].max()) / 2) * S + (xs.min() + xs.max()) / 2; Y = (p[:, 2].max() - p[:, 2]) * S + y0; g = 1536 / max(H, W); h, w = int(round(H * g)), int(round(W * g)); T = tex.shape[0]
+    O, zb = raster(X * g, Y * g, q[:, 1], uv, t, w, h); m = zb < 1e8; F = np.zeros((h, w, 3), np.uint8); F[m] = pick(tex, O[m][:, 0] * T - .5, O[m][:, 1] * T - .5); f = flow(F, cv2.resize(P, (w, h), interpolation=cv2.INTER_AREA), m, cv2.resize(a.astype(np.uint8), (w, h), interpolation=cv2.INTER_AREA) > 0, kopf)
+    rim = cv2.distanceTransform((m & ~(cv2.morphologyEx(np.where(m, zb, 9).astype(np.float32), cv2.MORPH_GRADIENT, np.ones((3, 3))) > .05)).astype(np.uint8), cv2.DIST_L2, 5); return dict(P=P, a=a, F=F, m=m, O=O, f=f, g=g, s=s, X=X, Y=Y, front=cv2.erode(np.where(m, zb, 1e3).astype(np.float32), np.ones((3, 3))), rim=rim, edge=cv2.distanceTransform(a.astype(np.uint8), cv2.DIST_L2, 5), box=(y0, y1, int((xs.min() + xs.max()) / 2)))
+def sample_(L, x, y, z, ny):
+    """Colour of the picture for the texels and how far it counts there."""
+    g = L['g']; u = pick(L['f'], x * g - .5, y * g - .5) / g; px, py = x + u[:, 0], y + u[:, 1]; w = ss(.18, .5, -ny * L['s']) * (z * L['s'] < pick(L['front'], x * g - .5, y * g - .5)[:, 0] + .014) * ss(1.5, 6, pick(L['edge'], px, py)[:, 0] * g) * ss(1, 6, pick(L['rim'], x * g, y * g)[:, 0]); return pick(L['P'], px - .5, py - .5).astype(np.float32), w.astype(np.float32)
+
+def paint(glb, picture, out, preview=None, kopf=True, back=None, size=4096):
+    p, n, uv, t, img = KP.read(glb); side = isinstance(picture, str) and np.ptp(p[:, 1]) > 1.25 * np.ptp(p[:, 0]) and (lambda s: s[1] > s[0])(cv2.imread(picture, -1).shape)
+    if side: turn = np.array([[0, 1., 0], [-1., 0, 0], [0, 0, 1.]]); p, n = p @ turn.T, n @ turn.T; kopf = False; back = cv2.imread(picture, -1)[:, ::-1].copy() if back is None else back      # animals: the picture shows the left side, its mirror image the right one
+    tex = cv2.imdecode(np.frombuffer(img['farbe'], np.uint8), 1); V = [look(p, n, uv, t, tex, picture, False, kopf not in (False, 'nein'))] + ([look(p, n, uv, t, tex, back, True, False)] if back is not None else []); scale = np.ptp(p[:, 2])
+    R = cv2.resize(tex, (size, size), interpolation=cv2.INTER_CUBIC); full = np.zeros((size, size), bool); pairs = []; layers = []
+    A = [p[:, 1:2] / scale, n] + [np.stack([L['X'], L['Y']], 1) for L in V]; G, d = raster(uv[:, 0] * size, uv[:, 1] * size, np.zeros(len(uv)), np.concatenate(A, 1).astype(np.float32), t, size, size); k = d < 1e8; del d; q = G[k]; del G; nl = np.linalg.norm(q[:, 1:4], axis=1) + 1e-9; old = R[k].astype(np.float32); C = [sample_(L, q[:, 4 + 2 * i], q[:, 5 + 2 * i], q[:, 0] * scale, q[:, 2] / nl) for i, L in enumerate(V)]
+    pick_ = np.random.default_rng(1).random(len(old)) < min(1, 1.5e6 / len(old)); T = lut(np.concatenate([old[pick_]] * len(C)), np.concatenate([c[pick_] for c, _ in C]), np.concatenate([w[pick_] * (w[pick_] > .6) for _, w in C])); c = np.empty_like(old)
+    for i in range(0, len(old), 1000000): c[i:i + 1000000] = use(T, old[i:i + 1000000])
+    ws = sum(w for _, w in C); nrm = np.maximum(ws, 1); c = c * (1 - np.minimum(ws, 1))[:, None] + sum(v * (w / nrm)[:, None] for v, w in C); R[k] = np.clip(c, 0, 255); hole = ~k; R = np.where(hole[..., None], cv2.dilate(np.where(hole[..., None], 0, R).astype(np.uint8), np.ones((9, 9))), R).astype(np.uint8); jpg = cv2.imencode('.jpg', R, [cv2.IMWRITE_JPEG_QUALITY, 93])[1].tobytes(); open(out, 'wb').write(jpg) if out.endswith('.jpg') else swap(glb, out, jpg)
+    if preview:
+        rows = []
+        for L in V:
+            m = L['m']; Q = np.zeros_like(L['F']); Q[m] = pick(R, L['O'][m][:, 0] * size - .5, L['O'][m][:, 1] * size - .5); g = L['g']; h, w = m.shape; P = cv2.resize(L['P'], (w, h), interpolation=cv2.INTER_AREA); y0, y1, c_ = (int(v * g) for v in L['box']); r = max(120, int((y1 - y0) * .135)); yy, xx = slice(y0, y0 + (y1 - y0) // 4), slice(max(0, c_ - r), c_ + r); f = lambda I, H_: cv2.resize(I, (int(I.shape[1] * H_ / I.shape[0]), H_), interpolation=cv2.INTER_AREA); rows.append(np.hstack([f(I, 420) for I in (P[yy, xx], Q[yy, xx], P, L['F'], Q)]))
+        w = min(r.shape[1] for r in rows); cv2.imwrite(preview, np.vstack([r[:, :w] for r in rows]))
+if __name__ == '__main__': paint(*sys.argv[1:7])

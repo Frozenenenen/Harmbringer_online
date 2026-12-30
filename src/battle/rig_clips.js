@@ -96,6 +96,8 @@ const RIG_UNITS = {
   zwergenkoenig: { attack: 'slash', cast: 'castL', arms: 0.4 }, lutki: { attack: 'slash', arms: 0.5 }, klabautermann: { attack: 'slash', arms: 0.5 }, wassermann: { attack: 'claw', cast: 'castL', arms: 0.3, stride: 0.85 },
   rusalka: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.5 }, wattjungfrau: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.5 },
   widukind: { attack: 'slash', arms: 0.5 }, kopfloser: { attack: 'slash', stride: 0.7 }, grossmeister: { attack: 'slash', cast: 'castL' }, gruftfuerst: { attack: 'slash', stride: 0.85 }, huenenkoenig: { attack: 'slash', arms: 0.5, stride: 0.85 }, ritter: { attack: 'slash', arms: 0.4 },
+  musketier: { attack: 'gun', shoots: true, smoke: true, run: { 'weapon.x': 0.25 } }, hexenjaeger: { attack: 'slash', cast: 'castL', arms: 0.4 }, praedikant: { attack: 'castL', cast: 'castL', shoots: true, spell: true, stride: 0.55 },
+  hexenrichter: { attack: 'cast', cast: 'castL', stride: 0.6 }, aschenhexe: { attack: 'castL', cast: 'castL', shoots: true, spell: true, stride: 0.7 }, galgenmann: { attack: 'claw', arms: 0.6 },
   // Mounts, animals, flyers
   leichenhund: { attack: 'bite' }, schwarzer_hund: { attack: 'bite' }, wodansrabe: { attack: 'bite', wings: [0.45, 0.7, 11] }, knochendrache: { attack: 'bite', stride: 0.5, wings: [0.22, 0.6, 5] }, schlangenkoenig: { attack: 'bite', cast: 'bite', shoots: true, spell: true },
   knochenreiter: { attack: 'thrust' }, reiterfuerst: { attack: 'slash', cast: 'castL' }, grabritter: { attack: 'slash' }, wilder_jaeger: { attack: 'stab' },
@@ -117,6 +119,6 @@ const RIG_PARTS = { Becken: 'hip', Rippen: 'chest', Kopf: 'head', Helm: 'head', 
   Leib: 'body', Haupt: 'neck', Schweif: 'tail', Hoerner: 'neck', Sattel: 'body', Zaum: 'neck', Schabracke: 'body', Rossstirn: 'neck', Fluegel: 'wing', Unterfluegel: 'wing', Klaue: 'body',
   Nebelfaden: 'hip', SchwertFlamme: 'wristR', Loewe: 'head', Ochse: 'head', Adler: 'head', Strahlenkranz: 'head', Kopffluegel: 'chest', Fussfluegel: 'hip', Welle: 'hip', Gischt: 'hip', Schilf: 'chest', Schilfgras: 'hip', Flammen: 'hip', Kerze: 'body', Augen: 'body',
   Gestell: 'body', Schaft: 'body', Seilbuendel: 'body', Lafette: 'body', Bogenarm: 'arm', Bolzen: 'bolt', Rohr: 'barrel', Fuellung: 'barrel', Totenarm: 'barrel', Totenhand: 'barrel',
-  Hammer: 'wristR', Pike: 'wristR', Stab: 'wristR', Knochenstab: 'wristR', Sargdeckel: 'wristL', Buechse: 'weapon', Nebel: 'orb', Kette: 'lantern', Laterne: 'lantern' };
+  Fackel: 'wristL', FackelFlamme: 'wristL', Hammer: 'wristR', Pike: 'wristR', Stab: 'wristR', Knochenstab: 'wristR', Sargdeckel: 'wristL', Buechse: 'weapon', Nebel: 'orb', Kette: 'lantern', Laterne: 'lantern' };
 // Cloth that bends with several bones (Rig.cloth).
 const RIG_CLOTH = { Rock: 'shirt', Strang: 'cord', Hals: 'neck', Gugel: 'hood', Haube: 'hood', Sehne: 'string', Kittel: 'shirt', Kettenhemd: 'shirt', Robe: 'shirt', AermelR: 'sleeveR', AermelL: 'sleeveL', Schurz: 'shirt', Kasel: 'shirt', Rumpf: 'shirt', Schleier: 'hood', BeinlingR: 'stockingR', BeinlingL: 'stockingL', HoseR: 'hoseR', HoseL: 'hoseL', Umhang: 'cape' };

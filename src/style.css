@@ -221,6 +221,14 @@
   .recSide { position: sticky; top: 36px; display: flex; flex-direction: column; gap: 3px; }
   .recSide h3 { margin: 4px 0 2px; font-size: 15px; } .recSide button { text-align: left; font-size: 13px; padding: 2px 8px; }
   .recSide button.on { outline: 2px solid var(--gold); background: #f4ecd6; }
+  .recruitRow [data-unit], #unitCard [data-unit] { cursor: pointer; }
+  .ubLayout { display: grid; grid-template-columns: 210px 1fr; gap: 14px; align-items: start; }
+  .ubList { max-height: 66vh; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; padding-right: 4px; } .ubList h3 { margin: 6px 0 2px; font-size: 15px; }
+  .ubList button { display: flex; align-items: center; gap: 8px; text-align: left; font-size: 13px; padding: 2px 6px; } .ubList .on { outline: 2px solid var(--gold); background: #f4ecd6; } .ubList .portrait { width: 34px; height: 34px; margin: 0; flex: none; }
+  .ubPage { display: grid; grid-template-columns: minmax(240px, 400px) 1fr; gap: 16px; align-items: start; } .ubPage h3 { margin: 0 0 2px; font-size: 22px; } .ubPage p { margin: 6px 0; }
+  .ubStage canvas { width: 100%; aspect-ratio: 400 / 460; display: block; cursor: grab; touch-action: none; border: 1px solid var(--ink-soft); background: radial-gradient(circle at 50% 38%, #b9ad92, #6f6551 75%); }
+  .ubMoves { display: flex; gap: 4px; margin-top: 6px; } .ubMoves button { flex: 1; font-size: 13px; padding: 3px 4px; }
+  @media (max-width: 860px) { .ubLayout, .ubPage { grid-template-columns: 1fr; } .ubList { max-height: 26vh; } }
   @media (max-width: 760px) { .recLayout { grid-template-columns: 1fr; } .recSide { position: static; flex-direction: row; flex-wrap: wrap; } }
   .buildRow { padding: 8px 0; border-bottom: 1px dotted var(--ink-soft); }
   .tabs { display: flex; gap: 4px; margin: 4px 0 8px; border-bottom: 2px solid var(--ink-soft); } .tabs button { border-bottom: none; border-radius: 6px 6px 0 0; padding: 6px 14px; font-size: 16px; opacity: .7; margin: 0; }

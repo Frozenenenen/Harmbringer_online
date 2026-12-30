@@ -38,6 +38,6 @@ const Art = {
 };
 function portraitHtml(type, def) {
   const src = Art.unit(type);
-  return src ? `<img class="portrait${Art.drawnUnit(type) ? ' drawn' : ''}" src="${src}" alt="${def.name}">`
+  return src ? `<img class="portrait${Art.drawnUnit(type) ? ' drawn' : ''}" data-unit="${type}" src="${src}" alt="${def.name}">`
     : `<span class="portrait none" style="background:${def.color}" title="${def.name}"></span>`;
 }

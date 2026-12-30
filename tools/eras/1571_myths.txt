@@ -1,0 +1,13 @@
+# id|what the inhabitants look like when calm|and in alarm (English, for pictures)|story text (German)
+hexentanzplatz|thirteen exhausted women in torn clothes sharing bread on a rock plateau|they form a circle holding hands and sing|Es war kein Tanz. Dreizehn Frauen saßen im Kreis und teilten ein Brot. Eine sah auf und sagte: „Ach. Nur du.“
+hackelberg|a ghostly huntsman with thin hounds asleep in a winter forest|the wild hunt rises into the air|Hackelberg jagt noch, aber die Wälder sind für die Gruben abgeholzt. Er ritt über Stümpfe, sehr hoch, und tat, als sei das Absicht.
+kyffhaeuser|an emperor asleep at a stone table, his beard through the table|the emperor opens one eye|„Schon wieder einer, der ich sein will?“, fragte der Kaiser. Nein, sagte der Lich. Der Kaiser legte beruhigt den Kopf zurück.
+spreewald|a crowned giant snake on a tree stump between canals|the snake king rears up|Der Schlangenkönig hat angefangen, Pacht zu zahlen, an einen Amtmann in Lübben, in Gurken. Es hat ihn verändert.
+teufelsmoor|a woman hiding in a hut in a black moor|she stands at the door with a lantern|Im Teufelsmoor stechen sie jetzt Torf für Bremen. Jeden Winter finden sie einen Nachbarn von früher und legen ihn höflich zurück.
+arendsee|a mill wheel under a calm lake|bubbles and hands from the water|Der See hat sich noch ein Stück Ufer geholt. Er macht das alle paar hundert Jahre. Der Lich mag Leute mit Geduld.
+hameln|empty streets, a locked gate, a piper's shadow|rats run in circles|Seit ein paar Jahren steht die Geschichte in einem Buch, mit falschem Datum. Der Pfeifer hat sich beschwert. Der Rat zahlt auch das nicht.
+teufelsmauer|a row of sandstone cliffs with a hidden woman|stones fall|Sie brechen die Teufelsmauer ab, Stein für Stein, für Schafställe. Der Teufel hat nichts gesagt. Er lässt es anschreiben.
+iberg|walled-up mine entrances with rune signs|dwarves with hammers behind a hole|Die Zwerge haben ein Schild an die Mauer gehängt. „Zu“, steht darauf, in Runen, die der Lich noch in der Schule gelernt hat.
+arkona|chalk cliffs above a rough sea with a toppled idol|a four-headed shadow over the cliff|Wieder ist ein Stück Tempel ins Meer gefallen. Svantevit hat vier Gesichter und machte mit keinem davon ein gutes.
+vineta|towers under clear water, bells|drowned citizens at windows under water|Einmal im Jahr darf Vineta auftauchen und etwas verkaufen. In diesem Jahr wollten alle nur Brot, und das hatten sie nicht.
+oldendorf|a heath queen among megalith graves and juniper|she raises a crown of thorns|Die Heidekönigin ist blasser geworden. Schafe, sagte sie. Überall Schafe. Dich hatte ich wenigstens nur alle hundert Jahre.

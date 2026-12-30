@@ -1,7 +1,7 @@
 """Flat things straight from the picture (wings): outline -> thin cushion with both sides, relief from the painting. Usage: python relief.py cut_out.png out.glb rootx rooty [camber]
 Result: root at 0, the picture's width is 1, x outwards, z up, front = -y."""
 import sys, json, struct, numpy as np, cv2
-def relief(png, out, rx, ry, camber=.16, step=11, thick=.030, size=2048):
+def relief(png, out, rx, ry, camber=.16, thick=.030, step=11, size=2048):
     im = cv2.imread(png, -1); a = (im[..., 3] > 0).astype(np.uint8); H, W = a.shape; s = size / W; ink = cv2.inpaint(im[..., :3], ((cv2.erode(a, np.ones((3, 3))) == 0) & (cv2.dilate(a, np.ones((31, 31))) > 0)).astype(np.uint8), 3, cv2.INPAINT_TELEA); ink[cv2.dilate(a, np.ones((31, 31))) == 0] = np.median(im[a > 0][:, :3], 0)
     d = cv2.distanceTransform(a, cv2.DIST_L2, 5) / W; gx, gy = np.arange(0, W, step), np.arange(0, H, step); cell = lambda i, j: a[min(j * step + step // 2, H - 1), min(i * step + step // 2, W - 1)]; idx = {}; P = []; T = []
     def v(i, j):

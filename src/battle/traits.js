@@ -10,7 +10,7 @@
 // one surprise hit dies without a sound. Priests, witches and druids sense the dead: double
 // hearing and smell, they never sleep and shout twice as far.
 // =============================================================================
-const SENSE_TYPES = new Set(['hexe', 'erbin', 'brockenhexe', 'druidin', 'druide', 'heidekoenigin', 'zwergenkoenig', 'priester', 'moench', 'kleriker', 'heideschwester']);
+const SENSE_TYPES = new Set(['hexe', 'erbin', 'brockenhexe', 'druidin', 'druide', 'heidekoenigin', 'zwergenkoenig', 'priester', 'moench', 'kleriker', 'heideschwester', 'praedikant', 'hexenjaeger', 'hexenrichter']);
 const ALARM = { surpriseBonus: 1.25 };
 // Playstyles: traits are special rules of a unit type (data: units[*].traits), auras belong to
 // commanders (units[*].aura) and hold for the whole battle if the commander takes part.

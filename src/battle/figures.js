@@ -63,12 +63,11 @@ const Figures = {
 // figure in the chosen style fall back to the low-poly kit figure from build_units.py.
 // =============================================================================
 const FigureStyle = {
-  ORDER: ['card', 'pewter'], NAMES: { card: 'Pappe', pewter: 'Zinn' },
+  ORDER: ['card', 'pewter'], NAMES: { card: 'Pappe', pewter: 'Bemalt' },
   cards: {}, pewter: {},
   get() { if (!this.now) { try { this.now = localStorage.getItem('hb_figures'); } catch (e) { /* storage blocked */ } if (!this.NAMES[this.now]) this.now = 'card'; } return this.now; },
   script(src) { return new Promise(res => { const el = document.createElement('script'); el.src = src; el.onload = () => res(true); el.onerror = () => res(false); document.head.appendChild(el); }); },
-  async load(type) {
-    const st = this.get();
+  async load(type, st = this.get()) {
     if (st === 'card' && !(type in this.cards)) {
       this.cards[type] = null;
       if (!(window.HARMBRINGER_CARD_LIST || []).includes(type) || !await this.script(`data/cards/${type}.js?v=${BUILD.version}`)) return;
@@ -123,10 +122,10 @@ const FigureStyle = {
     return body;
   },
   sideColor(u) { return u.side === 'player' ? DATA.factions.UNDEAD.color : DATA.factions[u.faction].color; },
-  // Pewter: a light wash in the color of the side; soldiers of the lords wear their livery (Livery).
+  // Painted bodies (part "Koerper") carry their own shadows in the colour and need more light. Pewter: a light wash in the color of the side; soldiers of the lords wear their livery (Livery).
   tint(u, body) {
     if (this.get() !== 'pewter' || !this.pewter[u.type]) return;
-    body.traverse(o => { if (o.isMesh && !(o.parent && o.parent.userData.glow)) { o.material = o.material.clone(); const dyed = Livery.dye(u, o); o.material.color.lerp(new THREE.Color(this.sideColor(u)), dyed ? 0.05 : 0.22).multiplyScalar(1.7); } });
+    body.traverse(o => { if (o.isMesh && !(o.parent && o.parent.userData.glow)) { o.material = o.material.clone(); const dyed = Livery.dye(u, o); o.material.color.lerp(new THREE.Color(this.sideColor(u)), o.userData.farbig ? 0.04 : dyed ? 0.05 : 0.22).multiplyScalar(o.userData.farbig ? ((o.userData.teile || []).includes('Koerper') ? 2.0 : 1.35) : 1.7); } });
     Livery.flag(u, body);
   },
   turn(u, yaw) {

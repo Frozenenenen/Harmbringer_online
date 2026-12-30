@@ -23,7 +23,7 @@ def reduce(c, n):
     while True:
         f = sum(len(p.vertices) - 2 for p in c.data.polygons) if len(c.data.polygons) < 4e5 else len(c.data.polygons) * 2
         if f <= n * 1.05: break
-        m = c.modifiers.new('d', 'DECIMATE'); m.ratio = min(1, max(n / f, .05)); m.use_collapse_triangulate = True; bpy.ops.object.modifier_apply(modifier='d')
+        m = c.modifiers.new('d', 'DECIMATE'); m.ratio = min(1, max(n / f, .05)); m.use_collapse_triangulate = True; m.vertex_group = 'frei' if 'frei' in c.vertex_groups else ''; bpy.ops.object.modifier_apply(modifier='d')
         if len(c.data.polygons) > f * .98: break
 def layout(c, cloth, scale):
     if not cloth:
@@ -56,12 +56,15 @@ def bake(k, L, H):
         while i.size[0] > TEX[k]: i.scale(i.size[0] // 2, i.size[1] // 2)
         I.append(i)
     return I
-def extract(L, tree, k, f=None, near=None):
+def extract(L, tree, k, bodies=()):
     """Points for the game: one per point and texture place, with soft shadow from all parts as colour."""
     me = L.data; v = arr(me.vertices, 'co', 3); vn = arr(me.vertices, 'normal', 3) if False else None; T = arr(me.loops, 'vertex_index', 1, np.int32); uv = arr(me.uv_layers[0].data, 'uv', 2); nl = arr(me.corner_normals, 'vector', 3); part = arr(me.attributes['teil'].data, 'value', 1, np.int32); v = v - np.stack([part * GAP, 0 * part, 0 * part], 1)
     n = np.zeros_like(v); np.add.at(n, T, nl); n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9; bone = None
-    if near is not None:      # body of one piece: shares of the nearest point of the model, then into the pose
-        X = f.leib; own = part == len(f.parts); bone = np.zeros((len(v), 4), np.uint8); share = np.zeros((len(v), 4), np.float32); hit = np.array([near.find(p)[1] for p in v[own]]); bone[own], share[own] = X['idx'][hit], X['w'][hit]; v = v.astype(float); v[own], n[own] = KP.bend(v[own], n[own], bone[own], share[own], X['T'])
+    if bodies:      # bodies of one piece: shares of the nearest point of the model, then into the pose
+        bone = np.zeros((len(v), 4), np.uint8); share = np.zeros((len(v), 4), np.float32); v = v.astype(float)
+        for i, X, near in bodies:
+            own = part == i; hit = np.array([near.find(p)[1] for p in v[own]]); bone[own], share[own] = X['idx'][hit], X['w'][hit]
+            if X['T']: v[own], n[own] = KP.bend(v[own], n[own], bone[own], share[own], X['T'])
     if tree is None: tree = BVHTree.FromPolygons([tuple(map(float, x)) for x in v], T.reshape(-1, 3).tolist(), all_triangles=True)
     g = np.random.default_rng(1).normal(size=(28, 3)); g /= np.linalg.norm(g, axis=1, keepdims=True); occ = np.zeros(len(v)); R = .32
     for i in range(len(v)):
@@ -82,6 +85,19 @@ def look(f, LV, imgs):
         for a in ((-25, 35, 180) if k == 0 else (-25,)): c, s = np.cos(np.radians(-a)), np.sin(np.radians(-a)); o = mesh('Blick', v @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]]) + [x, 0, 0], T, inv, uv[T]); o.data.materials.append(m); x += 1.25
     sc.cycles.samples = 24; w = x - 1.25; sc.camera = None; shot.shot(os.path.join(OUT, f.name + '_1.jpg'), look=(w / 2, 0, .92), yaw=0, elev=10, dist=12, lens=66, res=(1500, 560)); shot.shot(os.path.join(OUT, f.name + '_2.jpg'), look=(w / 2, 0, .85), yaw=0, elev=52, dist=12, lens=66, res=(1500, 500))
 
+def seen(Z):
+    """Triangles of a body that can be seen from the side or from above: without the inner walls of sleeves and skirts, which cross the outer ones when reduced."""
+    p, t = Z['p'], Z['t']; a, b, c = p[t[:, 0]], p[t[:, 1]], p[t[:, 2]]; n = np.cross(b - a, c - a); l = np.linalg.norm(n, axis=1, keepdims=True); n /= l + 1e-12; m = (a + b + c) / 3; tree = BVHTree.FromPolygons(p.tolist(), t.tolist(), all_triangles=True); D_ = [(np.cos(e) * np.cos(x), np.cos(e) * np.sin(x), np.sin(e)) for e, k in ((-.35, 12), (.1, 16), (.55, 12), (1.05, 6)) for x in np.arange(k) / k * 2 * np.pi + e]; ok = np.zeros(len(t), bool)
+    for d in np.array(D_):
+        for i in np.where(~ok & (n @ d > .06))[0]: ok[i] = tree.ray_cast(Vector(m[i] + n[i] * .002), Vector(d), 3.)[0] is None
+    _, w = np.unique(np.round(p, 5), axis=0, return_inverse=True); w = w.ravel()[t]
+    for _ in range(2): v = np.zeros(w.max() + 1, bool); v[w[ok].ravel()] = True; ok = v[w].sum(1) >= 1 if _ == 0 else v[w].all(1)      # smooth border
+    return t[ok]
+def shield_head(o, Z, i):
+    """Vertex weights for the reduction: face and hat keep more triangles."""
+    v = arr(o.data.vertices, 'co', 3); z = Z['p'][Z['idx'][:, 0] == KP.B['head']]
+    if len(z) < 50: return
+    g = o.vertex_groups.new(name='frei'); k = (v[:, 2] > z[:, 2].min()) & (np.abs(v[:, 0] - i * GAP - z[:, 0].mean()) < np.ptp(z[:, 0]) / 2 + .01); g.add(np.where(~k)[0].tolist(), 1, 'REPLACE'); g.add(np.where(k)[0].tolist(), .3, 'REPLACE')
 def weld(o): b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.remove_doubles(b, verts=b.verts, dist=2e-5); b.to_mesh(o.data); b.free()
 def body_source(X, i, parts):
     """The model from the picture with its own colours and normals, pulled apart like the other parts."""
@@ -97,13 +113,15 @@ def build(name, make):
         o = mesh(P[0], P[1] + np.array([i * GAP, 0, 0], np.float32), P[2], None, P[4])
         if P[4] is not None: b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.remove_doubles(b, verts=b.verts, dist=2e-5); b.to_mesh(o.data); b.free()      # closes the crown of hoods
         return o
-    src = [source(i, P) for i, P in enumerate(f.parts)]; X = getattr(f, 'leib', None); high = [H]; parts = list(f.parts); near = None
-    for Z in ([dict(X, name='Koerper')] if X else []) + getattr(f, 'beilagen', []): high.append(body_source(Z, len(parts), parts)); parts.append((Z['name'], Z['p'], Z['t'], None, None, Z['tris'])); src.append(mesh(Z['name'], Z['p'] + np.array([(len(parts) - 1) * GAP, 0, 0]), Z['t'])); weld(src[-1])
-    if X: near = KDTree(len(X['p'])); [near.insert(p, i) for i, p in enumerate(X['p'])]; near.balance(); TEX[:], LEVELS[:] = (2048, 1024, 256), (20000, 7600, 4000)
+    src = [source(i, P) for i, P in enumerate(f.parts)]; X = getattr(f, 'beilagen', []); high = [H]; parts = list(f.parts); bodies = []
+    for Z in X:
+        high.append(body_source(Z, len(parts), parts)); parts.append((Z['name'], Z['p'], Z['t'], None, None, Z['tris'])); src.append(mesh(Z['name'], Z['p'] + np.array([(len(parts) - 1) * GAP, 0, 0]), seen(Z) if 'idx' in Z else Z['t'])); weld(src[-1]); 'idx' in Z and shield_head(src[-1], Z, len(parts) - 1)
+        if 'idx' in Z: T = KDTree(len(Z['p'])); [T.insert(p, i) for i, p in enumerate(Z['p'])]; T.balance(); bodies.append((len(parts) - 1, Z, T))
+    if X: TEX[:], LEVELS[:] = (2048, 1024, 256), (26000, 9000, 4000)
     [setattr(o, 'hide_render', True) for o in src]; LV, imgs = [], []; tree = None; say(f'{len(P3)} Punkte')
     for k in range(3):
-        L, src = level(k, src, parts, f.far, f.mehr, f.J.get('head'), f.mid); say(f'Stufe {k}: {len(L.data.polygons)}'); imgs.append(bake(k, L, high)); L.hide_render = True; say('gebacken'); *lv, tree = extract(L, tree, k, f, near); LV.append(lv); say('Schatten')
-    G = []; extras = dict(teile=[P[0] for P in parts], **(dict(knochen=KP.BONES) if X else {}), gelenke={a: [round(float(b[0]), 4), round(float(b[2]), 4), round(float(-b[1]), 4)] for a, b in f.J.items() if np.shape(b) == (3,)})
+        L, src = level(k, src, parts, f.far, f.mehr, f.J.get('head'), f.mid); say(f'Stufe {k}: {len(L.data.polygons)}'); imgs.append(bake(k, L, high)); L.hide_render = True; say('gebacken'); *lv, tree = extract(L, tree, k, bodies); LV.append(lv); say('Schatten')
+    G = []; extras = dict(teile=[P[0] for P in parts], **(dict(farbig=1) if os.environ.get('FARBE') else {}), **(dict(knochen=KP.BONES) if bodies else {}), gelenke={a: [round(float(b[0]), 4), round(float(b[2]), 4), round(float(-b[1]), 4)] for a, b in f.J.items() if np.shape(b) == (3,)})
     for k in range(3):
         W = []
         for i, q in zip(imgs[k], (88, 82)): p = os.path.join(OUT, f'{name}_{i.name}.webp'); i.pack(); i.file_format = 'WEBP'; i.save(filepath=p, quality=q, save_copy=True); W.append(open(p, 'rb').read())
@@ -113,5 +131,5 @@ def build(name, make):
 if __name__ == '__main__':
     import importlib, glob
     ALL = {}; [ALL.update(importlib.import_module(os.path.basename(p)[:-3]).UNITS) for p in sorted(glob.glob(os.path.join(D, 'units_*.py')))]
-    if os.environ.get('FARBE'): ALL.update(importlib.import_module('farbig').UNITS)
+    if os.environ.get('FARBE'): import farben; farben.before(); FAR = importlib.import_module('farbig').UNITS; ALL.update({n: (lambda g=g: farben.after(g())) for n, g in ALL.items() if n not in FAR}); ALL.update(FAR)
     for n in os.environ.get('FIGUREN', '').split(): build(n, ALL[n])

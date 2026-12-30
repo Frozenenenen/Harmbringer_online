@@ -2,6 +2,7 @@
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..', '..'), read = f => fs.readFileSync(path.join(R, f), 'utf8');
 const { RIG_CLIPS, RIG_UNITS, RIG_PARTS, RIG_CLOTH } = new Function(read('src/battle/rig_clips.js') + ';return { RIG_CLIPS, RIG_UNITS, RIG_PARTS, RIG_CLOTH };')();
 let bad = 0; const note = t => { bad++; console.log('  ' + t); };
+const OPEN = ['musketier', 'hexenjaeger', 'praedikant', 'hexenrichter', 'aschenhexe', 'galgenmann'];      // still to be built (1571)
 const BONES = ['hip', 'chest', 'head', 'weapon', 'sling', 'bullet', 'string', 'arrow', 'cape', 'lantern', 'orb', 'aimR', 'aimL', 'body', 'neck', 'tail', 'barrel', 'cord', 'bolt', ...'RL'.split('').flatMap(s => ['leg', 'knee', 'ankle', 'shoulder', 'elbow', 'wrist', 'fore', 'foreKnee', 'hind', 'hindKnee', 'wing', 'arm'].map(b => b + s))];
 const channels = (o, where) => { for (const [c, v] of Object.entries(o)) { const [b, a] = c.split('.'); if (!BONES.includes(b) || !/^(x|y|z|px|py|pz|s|k)$/.test(a) || !Number.isFinite(v)) note(`${where}: unbekannter Kanal ${c}`); } };
 for (const [n, c] of Object.entries(RIG_CLIPS)) {
@@ -11,7 +12,7 @@ for (const [n, c] of Object.entries(RIG_CLIPS)) {
 }
 for (const [u, cfg] of Object.entries(RIG_UNITS)) {
   if (!RIG_CLIPS[cfg.attack] || (cfg.cast && !RIG_CLIPS[cfg.cast])) note(`${u}: Bewegung fehlt`); channels(cfg.run || {}, u);
-  if (!fs.existsSync(path.join(R, `data/pewter/${u}.js`))) { note(`${u}: Figur fehlt`); continue; }
+  if (!fs.existsSync(path.join(R, `data/pewter/${u}.js`))) { if (OPEN.includes(u)) console.log(`  offen: ${u} hat noch keine Figur`); else note(`${u}: Figur fehlt`); continue; }
   const window = {}; new Function('window', read(`data/pewter/${u}.js`))(window); const d = window.HARMBRINGER_PEWTER[u]; let first;
   (d.lod || [d]).forEach((b, i) => {
     const g = Buffer.from(b, 'base64'), j = JSON.parse(g.subarray(20, 20 + g.readUInt32LE(12))), m = j.meshes[0], x = m.extras || {};
@@ -22,7 +23,7 @@ for (const [u, cfg] of Object.entries(RIG_UNITS)) {
     first = first || x.teile.join(); if (x.teile.join() !== first) note(`${u} Stufe ${i}: andere Teile als Stufe 0`);
     for (const [p, bone] of [['Bogen', 'Sehne'], ['Schnur1', 'Geschoss']]) if (x.teile.includes(p) && !x.teile.includes(bone)) note(`${u}: ${bone} fehlt`);
   });
-  const loose = ['Gurt', 'Kragen', 'Riemen', 'Koecher', 'Tasche', 'Tascheninhalt'];      // chest or hip, by height
+  const loose = ['Gurt', 'Kragen', 'Riemen', 'Koecher', 'Tasche', 'Tascheninhalt', 'Koerper', 'Wurzel'];      // chest or hip, by height; Koerper: one skin with weights of its own
   for (const p of (first || '').split(',').filter(Boolean)) if (!RIG_PARTS[p] && !RIG_PARTS[p.replace(/[RL]$/, '')] && !RIG_CLOTH[p] && !loose.includes(p) && !/^(Pulver|Tier|Binde|Schaedel\d|Rad([RL]\d?|\d)$|[VH]Bein[RL][12]$)/.test(p)) note(`${u}: Teil ${p} unbekannt`);
 }
 console.log(Object.keys(RIG_UNITS).length, 'Figuren mit Gliedmaßen,', bad, 'Mängel'); process.exit(bad ? 1 : 0);

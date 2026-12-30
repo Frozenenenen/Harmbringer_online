@@ -82,9 +82,10 @@ class Fig:
     def drop(s):
         keep = [i for i, P in enumerate(s.parts) if P[0] not in s.skip]; s.far = {n: s.far[i] for n, i in enumerate(keep) if i in s.far}; s.mid = {n: s.mid[i] for n, i in enumerate(keep) if i in s.mid}; s.parts = [s.parts[i] for i in keep]; return s
     def scale_all(s, k):      # with the body and things from pictures
-        s.scale(k); X = getattr(s, 'leib', None)
-        if X: X['p'] = X['p'] * k; X['T'] = {n: (R, a * k, b * k) for n, (R, a, b) in X['T'].items()}
-        for Z in getattr(s, 'beilagen', []): Z['p'] = Z['p'] * k
+        s.scale(k)
+        for Z in getattr(s, 'beilagen', []):
+            Z['p'] = Z['p'] * k
+            if Z.get('T'): Z['T'] = {n: (R, a * k, b * k) for n, (R, a, b) in Z['T'].items()}
         return s
     def scale(s, k):
         s.parts = [(P[0], P[1] * np.float32(k), *P[2:]) for P in s.parts]; s.far = {i: (v * np.float32(k), t) for i, (v, t) in s.far.items()}; s.mid = {i: (v * np.float32(k), t) for i, (v, t) in s.mid.items()}; s.J = {n: v * k if np.shape(v) == (3,) else v for n, v in s.J.items()}; return s

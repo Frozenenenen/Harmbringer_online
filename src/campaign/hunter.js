@@ -7,11 +7,11 @@ const Hunter = {
   day() {
     const H = this.def(), c = game.campaign; if (!H) return;
     let p = this.party();
-    if (!this.active()) { if (p) { Raids.remove(p.id); UI.news('Der Orden vom Grabe ist zerschlagen, der Jagdzug löst sich auf.', 'world'); } c.hunted = null; return; }
+    if (!this.active()) { if (p) { Raids.remove(p.id); UI.news(this.def().news || 'Der Orden vom Grabe ist zerschlagen, der Jagdzug löst sich auf.', 'world'); } c.hunted = null; return; }
     if (!p) {
       if (c.dayCount < H.startDay || (c.lastHunt !== undefined && c.dayCount - c.lastHunt < H.cooldown)) return;
       p = this.create(); Raids.list().push(p); c.lastHunt = c.dayCount; c.hunts = (c.hunts || 0) + 1;
-      UI.toast('Der Orden vom Grabe schickt einen Jagdzug aus. Er sucht nicht eure Orte, er sucht euch.', 7, 'world'); Story.on('hunter');
+      UI.toast(H.toast || 'Der Orden vom Grabe schickt einen Jagdzug aus. Er sucht nicht eure Orte, er sucht euch.', 7, 'world'); Story.on('hunter');
       return;
     }
     c.lastHunt = c.dayCount;                                  // the pause counts from the end of a hunt
@@ -23,7 +23,7 @@ const Hunter = {
     p.q += dq / dist * speed; p.r += dr / dist * speed;
   },
   create() {
-    const H = this.def(), o = NODE_BY_ID[H.seat], mix = { grabritter: 2, grabbruder: 5, buechsenschuetze: 2 }, c = game.campaign;
+    const H = this.def(), o = NODE_BY_ID[H.seat], mix = H.mix || { grabritter: 2, grabbruder: 5, buechsenschuetze: 2 }, c = game.campaign;
     // Measured as they will fight (doctrine, legacy), so the danger stays what the numbers say.
     const unit = Campaign.foeStrength({ garrison: Object.fromEntries(Object.entries(mix).map(([t, n]) => [t, n * 10])), faction: H.faction, encounter: true }) / 10;
     const k = Math.max(1, Campaign.ownStrength() * Math.min(H.strengthMax, H.strengthOfArmy + H.growPer * (c.hunts || 0)) / unit), garrison = {};
@@ -37,7 +37,7 @@ const Hunter = {
     if (!p || game.mode !== 'world' || Story.active || Coop.role === 'guest' || !$('modal').classList.contains('hidden')) return;
     c.hunted = null; p.rest = c.dayCount + 6;
     const H = this.def(), k = c.army.filter(u => u.type !== 'lich').length, lose = Math.round(k * H.evadeLoss);
-    UI.modal(`<h2>Der Orden hat euch gefunden</h2><p>Schwarze Mäntel auf dem Weg nach ${esc(Campaign.armyNode().name)}, ein Kreuz voran. ${Object.entries(p.garrison).map(([t, n]) => `${n}× ${esc(DATA.units[t].name)}`).join(', ')}.</p>
+    UI.modal(`<h2>${H.title || 'Der Orden hat euch gefunden'}</h2><p>${H.text || 'Schwarze Mäntel auf dem Weg nach'} ${esc(Campaign.armyNode().name)}, ein Kreuz voran. ${Object.entries(p.garrison).map(([t, n]) => `${n}× ${esc(DATA.units[t].name)}`).join(', ')}.</p>
       <p class="small">Weicht ihr aus, bleiben ${lose} Untote als Nachhut zurück, und der Jagdzug braucht einige Tage, um die Spur wiederzufinden.</p>`,
       [{ label: `Ausweichen (−${lose})`, action: () => this.evade(p, lose) }, { label: 'Zum Kampf', primary: true, action: () => Battle.start(Raids.node(p)) }]);
   },
@@ -45,7 +45,7 @@ const Hunter = {
     const c = game.campaign, rest = c.army.filter(u => u.type !== 'lich' && !['COMMANDER', 'UNIQUE'].includes(DATA.units[u.type].rank));
     const gone = new Set(rest.sort((a, b) => (DATA.units[a.type].commandPoints || 0) - (DATA.units[b.type].commandPoints || 0)).slice(0, lose));
     c.army = c.army.filter(u => !gone.has(u)); p.q += 40; SaveGame.save(); UI.updateHeader(); UI.renderArmies();
-    UI.toast(`${gone.size} Untote halten den Orden auf. Das Heer entkommt.`, 5, 'world');
+    UI.toast(`${gone.size} Untote halten sie auf. Das Heer entkommt.`, 5, 'world');
   }
 };
 

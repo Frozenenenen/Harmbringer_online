@@ -1,0 +1,47 @@
+# id|landmark for the pictures (English)|story text (German)
+soltau|a small half-timbered town with a church on a heath, thin people queuing before a bakery|In Soltau steht man für Brot an. Als die Toten kamen, blieb die Schlange stehen. Man verliert so leicht seinen Platz.
+medingen|a brick convent church among meadows, noble ladies with books|Die Damen von Medingen singen jetzt auf Deutsch. Die Toten auf dem Klosterfriedhof verstanden zum ersten Mal, was man ihnen die ganze Zeit gesagt hatte.
+ebstorf|a long brick convent in the heath, inside a huge round painted world map|Jemand hat die Karte gewaschen. Das Hügelgrab ist weg, der Kratzer daneben ist noch da.
+uelzen|a walled brick town with a high church tower, chimneys and beer barrels|Uelzen braut noch immer gutes Bier. Aus was, fragt man in diesem Jahr besser nicht.
+lueneburg|a rich brick town with stepped gables, a town hall full of silver|Dreihundert silberne Teller hat der Rat von Lüneburg. In der Küche darunter kochen sie Wassersuppe und tragen sie darauf hinein.
+celle|a Renaissance palace with round gables above a moat and half-timbered streets|Der Herzog in Celle hört am liebsten Predigten. Als der Lich vor dem Tor stand, ließ er noch eine halten. Sie dauerte vier Stunden, und danach war es zu spät.
+hannover|a walled brick town with a massive square church tower and a powder mill|In Hannover haben sie den Turm der Marktkirche nie fertig gebaut. Oben sitzt ein Wächter und behauptet, er sehe bis zum Meer. In dieser Nacht sah er näher.
+braunschweig|a big brick town, a lion statue, burghers with muskets on low walls|Die Braunschweiger haben Übung darin, jemanden nicht hereinzulassen. Sie sperrten ihm die Tore so gründlich wie ihrem Herzog.
+wolfenbuettel|a moated Renaissance residence, a woman alchemist at a furnace window with golden light|Oben am Fenster brannte Licht. Die Zieglerin rührte in einem Glas und sagte, ohne sich umzudrehen: „Sie sind der Erste, der wirklich etwas verwandelt hat.“
+hildesheim|two cathedrals and half-timbered houses, two processions passing each other|In Hildesheim läuten zwei Bekenntnisse verschieden. In dieser Nacht läuteten sie zum ersten Mal zugleich, und keiner wusste, wer angefangen hatte.
+goslar|a slate-roofed mining town below a mountain with pits|Der Rammelsberg gehört jetzt dem Herzog, die Toten darin gehören niemandem. Der Lich sagte, das könne man ändern.
+goettingen|a walled town with a market fountain and a Latin school|Die Lateinschüler von Göttingen warfen mit Tintenfässern. Es half beim letzten Mal auch, riefen sie.
+hamburg|a large harbour with English ships and a colonnaded exchange building|An der Hamburger Börse wurde in der Nacht noch gehandelt. Knochen standen bei neun Mark, dann bei drei, dann schloss man.
+luebeck|a harbour with one gigantic warship towering over brick gables|Der Adler von Lübeck passte kaum in die Trave. Tausend Mann hätte er gebraucht. Der Lich brachte sie mit.
+bremen|a market square with a stone Roland statue and a gabled town hall|Der Roland trägt frische Farbe und ein müdes Gesicht. Zweihundert Jahre schaut er jetzt zu, wie sich Bremer streiten.
+rostock|a brick port town with a university and a demolished fortress outside the gate|Der Herzog hatte den Rostockern die Mauer eingerissen, um sie zu strafen. Es war nett von ihm.
+wismar|a brick port with tall churches and idle ships|In Wismar liegen die Schiffe im Hafen und warten auf Korn aus Danzig. Etwas anderes kam zuerst.
+stralsund|a brick town between ponds and the sea with bastions|Stralsund hat dem Meer schon so viel abgekauft, dass es glaubte, mit allen verhandeln zu können.
+magdeburg|a huge fortified town on a river with cathedral and printing houses with banners|Ein Jahr lang hat der Kaiser vor Magdeburg gelegen und ist heimgegangen. Die Magdeburger hatten ein Lied darüber. Sie kamen bis zur zweiten Strophe.
+halberstadt|a cathedral and half-timbered town|Im Dom zu Halberstadt feiern sie morgens die eine Messe und mittags die andere. Um Mitternacht kam die dritte.
+quedlinburg|a castle hill with a collegiate church, below it smoking stakes on a field|Die Äbtissin stand am Fenster des Schlosses und sah die Feuer. Es dauerte, bis sie begriff, dass diese hier auf sie zukamen.
+berlin|a twin town on a river with a new Renaissance palace|Der alte Kurfürst hat vor seinem Tod drei Tage lang Gold gesucht. Der neue sucht Geld. Den Lich fragten sie beide nicht.
+brandenburg|a brick town with a Roland and a cathedral on an island|In Brandenburg steht der Roland mit einem Hauswurz auf dem Kopf. Gegen Blitz, heißt es. Gegen das hier half er nicht.
+spandau|a square moated citadel with four bastions under construction around a round old tower|Der Baumeister aus Venedig zeigte dem Kommandanten auf dem Plan, dass es keinen toten Winkel gebe. Es kam auf die Definition an.
+torgau|a palace with a great open spiral staircase, bears in the moat|Die Wendeltreppe von Torgau trägt sich selbst, ohne Säule in der Mitte. Die Toten stiegen langsam hinauf und sahen sich um. Unten brummten die Bären.
+leipzig|a trading town at fair time with merchants' houses and a cellar tavern|In Auerbachs Keller zeigen sie das Fass. Der Wirt schwor, der Doktor sei wirklich darauf hinausgeritten. Er hatte noch Platz in der Geschichte für einen Zweiten.
+dresden|a Renaissance palace with towers and an arsenal by a river|Der Kurfürst sammelt Uhren, Drehbänke und Geschütze. In dieser Nacht benutzte er alles zugleich.
+schwerin|a red brick island palace with terracotta heads in a lake|Vom Schloss in Schwerin schauen lauter Köpfe aus gebranntem Ton. Einer mehr fiel nicht auf.
+muenster|a cathedral town, three iron cages hanging from a church tower|Drei Körbe hängen am Turm von Lamberti. Als die Toten einzogen, bewegte sich in einem davon etwas und wollte wissen, ob dies nun das Neue Jerusalem sei.
+osnabrueck|a town with two church towers and a scaffold on the market|Der Scharfrichter von Osnabrück wird nach Stück bezahlt. Als er das Heer sah, rechnete er kurz und lief dann doch.
+kassel|a palace with an observatory platform and brass instruments on the roof|Landgraf Wilhelm notierte in dieser Nacht: Stern erster Größe, unbekannt, südlich der Fulda, sich nähernd. Es war eine Fackel.
+emden|a port full of Dutch refugees and ships|Halb Emden ist vor den Spaniern geflohen und wusste, wie man schnell packt. Es war die leerste Stadt, die er je erobert hat.
+husum|a port with cattle and a flooded market square|An den Häusern von Husum sieht man einen braunen Strich, so hoch wie ein Mann. Darunter wohnte jetzt niemand mehr, darüber saßen sie und zielten.
+heide|a very large empty market square in the marsh with armed farmers|Zwölf Jahre sind sie nun Untertanen. Sie haben es gehört und zur Kenntnis genommen. Auf dem Markt von Heide standen sie wieder in einem Haufen, wie immer.
+suepplingenburg|a grey basilica with a courthouse, black riders, rows of files|In der Schreibstube hing noch das Schwert des Großmeisters. Der Richter benutzte es, um Akten zu beschweren.
+grabwacht|a ruined chapel without a roof beside a gallows on a heath|Sie hatten von der Kapelle aus zweihundert Jahre lang den Hügel beobachtet. In der entscheidenden Nacht verhörten sie gerade eine Ziege.
+soltauer_schlacht|an old battlefield on the heath with rusted armour and birch trees|Neunzehn Fürsten und Grafen wurden hier gefangen, und keiner hat danach noch einmal so gekämpft. Die, die liegen blieben, wussten nichts davon. Sie klappten das Visier herunter und fragten, wo der Feind stehe.
+sievershausen|a wide field with mass graves and broken lances under crows|Der Kurfürst siegte und starb zwei Tage später daran. Es war das erste Mal, dass der Lich jemanden traf, der einen Sieg genauso schlecht vertragen hatte wie er.
+hemmingstedt|a low earthwork in flooded marsh with sunken cannons|Sie hatten das Mädchen Telse mit der Fahne vorangeschickt, erzählen sie, und dann die Schleusen aufgemacht. Der Klei hat die Garde gut verwahrt, bis auf die Laune.
+torum|a church tower standing in grey water with drowned houses|Man kann bei Ebbe noch den Hahn von Torum sehen. Er drehte sich in dieser Nacht gegen den Wind.
+kohlhasenbrueck|a wooden bridge over a small river in pine woods, two black horses|Zwei Pferde hatte man ihm genommen und mager zurückgegeben. Er verlangte sie dick. Dafür verbrannte er Wittenberg zur Hälfte. Der Lich hielt lange an der Brücke. Endlich, sagte er, einer mit Maß.
+altona|a few fishermen's huts on a steep river bank next to a large city|Sie fragten ihn, ob er ein Handwerk könne. Er sagte: Eins. Sie rückten zusammen.
+clausthal|a wooden mining town on a high plateau with wheel houses and ponds|In Clausthal grüßt man mit „Glück auf“, weil es für unten nicht reicht. Von unten grüßte in dieser Nacht jemand zurück.
+galgenberg|a hill with a three-legged stone gallows above a town|Neun hingen, drei Plätze waren frei. Sie schaukelten ein wenig, obwohl kein Wind ging, und sahen ihm entgegen wie Leute, die auf eine Kutsche warten.
+brandstaette|a clearing in a beech forest with eleven burnt stakes|Elf Pfähle, elf Häufchen, von jemandem sauber zusammengekehrt. Der Lich kniete sich hin, was er sonst nicht tut. Die Asche war noch warm, und eine Stimme darin fragte: „Ist er weg?“
+drakenburg|a river bend with drowned soldiers' equipment and willows|Zweitausend gingen hier in voller Rüstung ins Wasser. Wer am Ufer stillsteht, hört sie unten auf und ab gehen und auf Befehle warten.

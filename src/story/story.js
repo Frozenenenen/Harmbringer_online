@@ -71,7 +71,7 @@ const Story = {
     const slides = S.slides.map(s => {
       const own = s.img.replace(/\.jpg$/, ''), place = S.on === 'battle' && S.at;
       if (!state && has(own)) return s;
-      const f = (place ? [...list(`${Era.prefix}ort_${S.at}`), own, ...list('ort_' + S.at)] : [own]).find(has);
+      const f = (place ? [...Era.prefixes.flatMap(p => list(`${p}ort_${S.at}`)), own, ...list('ort_' + S.at)] : [own]).find(has);
       return f ? { ...s, img: f + '.jpg' } : s;
     });
     return { ...S, state, slides };

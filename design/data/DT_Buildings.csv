@@ -19,5 +19,7 @@ Arsenal_2,Zeughaus der Toten,2,30,40,8,0,4,Arsenal_1,,"(""BoneGunner"")",0,
 Arsenal_3,Zeughaus der Toten,3,50,60,14,0,6,Arsenal_2,,"(""CorpseMortar"")",0,
 BonePress_1,Knochenpresse,1,20,30,8,0,3,KnowledgeAltar_1,,(),0,Ab 1471. Eigene Flugblätter: Bedrohung steigt langsamer
 Ossuary_1,Beinhaus,1,20,20,4,0,3,,,(),0,Ab 1471. Knochen und Leichen pro Tag
+AshCellar_1,Aschenkeller,1,30,30,8,0,3,DeadHall_1,,"(""AshWitch"")",0,Ab 1571. Erst eine Brandstätte erobern
+GallowsYard_1,Galgenhof,1,30,25,3,0,3,,,"(""GallowsMan"")",0,Ab 1571. Erst einen Galgen erobern
 BoneForge_1,Knochenschmiede,1,20,30,4,0,3,BoneWorkshop_1,Know_DwarfForge,(),0,Todesritter +2 SoulShield dauerhaft
 HeathAltar_1,Heidealtar,1,30,20,10,10,5,KnowledgeAltar_1,Know_HeathQueen,(),0,Eigene Untote heilen auf Heather-Feldern 2 HP/Runde. Pantheon-Synergien der Heide

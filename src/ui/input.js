@@ -229,6 +229,7 @@ function initInput() {
   ['menuPop', 'threatPop'].forEach(id => $(id).addEventListener('click', e => e.stopPropagation()));
   window.addEventListener('click', () => { ['menuPop', 'threatPop'].forEach(id => UI.show(id, false)); Minimap.highlight = null; });
   $('btnHelp').onclick = () => { UI.show('menuPop', false); UI.openHelp(); };
+  $('btnUnitBook').onclick = () => { UI.show('menuPop', false); UnitBook.open(); };
   $('btnNews').onclick = () => UI.openNews();
   $('btnCoop').onclick = () => { UI.show('menuPop', false); Coop.open(); };
   $('coopChip').onclick = () => Coop.open();
@@ -274,6 +275,9 @@ function initInput() {
     if (!$('menuPop').classList.contains('hidden') || !$('threatPop').classList.contains('hidden')) { ['menuPop', 'threatPop'].forEach(id => UI.show(id, false)); Minimap.highlight = null; e.stopImmediatePropagation(); }
   }, true);
   window.addEventListener('keydown', e => { if (e.code === 'KeyN' && game.mode === 'world' && !(e.target && e.target.tagName === 'INPUT') && $('modal').classList.contains('hidden')) UI.openNews(); });
+  window.addEventListener('keydown', e => { if (e.code === 'KeyU' && !(e.target && e.target.tagName === 'INPUT') && $('modal').classList.contains('hidden')) UnitBook.open(game.battle && game.battle.current ? game.battle.current.type : null); });
+  // A click on the picture of a unit opens its page (recruiting window, unit card in battle).
+  document.addEventListener('click', e => { const p = e.target.closest && e.target.closest('.recruitRow [data-unit], #unitCard [data-unit]'); if (!p) return; const rec = !!p.closest('.recList'); UnitBook.open(p.dataset.unit, rec ? () => UI.openRecruit() : null); });
   $('btnBattleHelp').onclick = () => UI.openHelp();
   $('btnDebugMenu').onclick = () => { UI.show('menuPop', false); game.debug = !game.debug; UI.show('debug', game.debug); Debug.tools(game.debug); };
   $('btnGfx').onclick = () => { UI.show('menuPop', false); GFX.open(); };

@@ -10,7 +10,7 @@ const RECRUIT_AT = {
   MYTHIC: ['ghul', 'leichenhund', 'geist', 'moorleiche', 'wasserleiche', 'totenlicht', 'grabdruidin', 'nekromant', 'totenjaeger', 'knochendrache', 'nachzehrer', 'knochenhexer', 'nachtvogt']
 };
 
-if (Era.data) for (const [k, l] of Object.entries(Era.data.recruitAt)) RECRUIT_AT[k].push(...l);
+for (const E of Era.layers) for (const [k, l] of Object.entries(E.recruitAt)) if (RECRUIT_AT[k]) RECRUIT_AT[k].push(...l);
 
 // Knowledge: a unit is known once the Lich has enough knowledge and (for pantheon variants)
 // the pantheon has fallen. Unknown units stay hidden; only the next threshold is shown.

@@ -11,23 +11,25 @@ const Era = {
     const from = this.pending && this.pending.era ? this.pending : this.read('harmbringer_save_v1') || {}, all = window.HARMBRINGER_ERAS || {};
     this.year = all[from.era] ? from.era : this.BASE; this.level = this.year === this.BASE ? 0 : Math.max(1, Math.min(50, Math.round(+from.ngLevel) || 1));
     this.data = all[this.year] || null; this.prefix = this.data ? this.data.prefix : '';
+    // Every epoch lies on top of the earlier ones: 1571 = 1371 + 1471 + 1571. Pictures: the newest that exists.
+    const layers = Object.keys(all).map(Number).filter(y => y <= this.year).sort((a, b) => a - b).map(y => all[y]); this.prefixes = layers.map(E => E.prefix).reverse(); this.layers = layers;
     for (const [k, u] of Object.entries(DATA.units)) if ((u.era || 0) > this.year) delete DATA.units[k];
-    if (this.data) this.apply(this.data);
+    layers.forEach(E => this.apply(E));
   },
   // Same epoch and round as the running page? Older saves have neither.
   fits(c) { return (c.era || this.BASE) === this.year && (c.ngLevel || 0) === this.level; },
   later() { return Object.keys(window.HARMBRINGER_ERAS || {}).map(Number).filter(y => y > this.year).sort((a, b) => a - b)[0] || null; },
   apply(E) {
-    Object.assign(DATA.arms.ladder, E.arms.ladder); DATA.arms.factions = E.arms.factions;
+    Object.assign(DATA.arms.ladder, E.arms.ladder); DATA.arms.factions = { ...DATA.arms.factions, ...E.arms.factions };
     const D = DATA, by = id => D.nodes.find(n => n.id === id);
     D.map.startDate.year = E.year; D.economy.startResources = { ...E.startResources };
-    Object.assign(D.factions, E.factions); Object.assign(D.specials, E.specials); Object.assign(D.artifacts, E.artifacts); Object.assign(D.ancestors, E.ancestors);
-    for (const [id, ch] of Object.entries(E.changes)) Object.assign(by(id), ch);
+    for (const [k, f] of Object.entries(E.factions)) D.factions[k] = { ...D.factions[k], ...f }; Object.assign(D.specials, E.specials); Object.assign(D.artifacts, E.artifacts); Object.assign(D.ancestors, E.ancestors);
+    for (const [id, ch] of Object.entries(E.changes)) { const { garrisonAdd, ...rest } = ch, n = by(id); Object.assign(n, rest); if (garrisonAdd) { n.garrison = { ...n.garrison }; for (const [t, k] of Object.entries(garrisonAdd)) n.garrison[t] = (n.garrison[t] || 0) + k; } }
     const fresh = new Set(E.nodes.map(n => n.id)); D.nodes.push(...E.nodes);
     // Bigger garrisons, and part of them carries the weapons of the time.
     for (const n of D.nodes) {
       if (n.type === 'PHYLACTERY') continue;
-      const g = {}, f = (E.growth[n.type] || 1) * (1 + E.loopGrowth * (this.level - 1)), leader = t => D.units[t].rank === 'UNIQUE';
+      const g = {}, f = (E.growth[n.type] || 1) * (1 + (E === this.data ? E.loopGrowth * (this.level - 1) : 0)), leader = t => D.units[t].rank === 'UNIQUE';
       for (const [t, k] of Object.entries(n.garrison)) g[t] = leader(t) ? k : Math.max(1, Math.round(k * f));
       if (!fresh.has(n.id)) for (const S of E.swaps) {
         const k = Math.round((g[S.from] || 0) * S.share);
@@ -61,7 +63,7 @@ const Era = {
     const row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`, H = this.data.hunter;
     return (this.data.press.nodes.includes(node.id) ? row('Druckerei', Campaign.isEnemy(node) ? `Ihre Flugblätter lassen die Bedrohung überall ${Math.round(this.data.press.threatPer * 100)} % schneller steigen.` : 'Die Presse steht still.') : '')
       + (Campaign.isEnemy(node) && this.veterans('stats') > 0 ? row('Gewarnt', `Sie wissen, was er kann: Lebenspunkte und Schaden +${Math.round(this.veterans('stats') * 100)} %.`) : '')
-      + (node.id === H.seat && Campaign.isEnemy(node) ? row('Orden vom Grabe', 'Von hier zieht der Jagdzug aus, der den Lich verfolgt. Fällt die Burg, endet die Jagd.') : '');
+      + (node.id === H.seat && Campaign.isEnemy(node) ? row(esc(DATA.factions[H.faction].name), 'Von hier zieht der Jagdzug aus, der den Lich verfolgt. Fällt die Burg, endet die Jagd.') : '');
   },
   // What the Lich takes along into the next round: all research and paths, his knowledge (capped), the explored
   // land, the equipped artifacts, the buildings one stage lower. Army, stores and places are gone.

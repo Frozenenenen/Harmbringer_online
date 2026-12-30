@@ -81,7 +81,7 @@ const Battle = {
     tr.rebuild();
     WorldView.setVisible(false);
     BattleView.init(field);
-    b.units.forEach(u => BattleView.createUnit(u));
+    b.units.forEach(u => BattleView.createUnit(u)); UnitBook.meet(b.units);
     const cam = game.view.cam;
     cam.before = { distance: cam.distance, yaw: cam.yaw, pitch: cam.pitch };      // restored after the battle
     cam.setFieldBounds(field.q0, field.r0, field.size);

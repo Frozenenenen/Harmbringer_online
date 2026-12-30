@@ -189,6 +189,19 @@ units = [
    36,0,6,6,12,1,"Holy",1,T,"Heavy",4,4, 5,3,3,3,2,3,F,F,0),
  U("GrandMaster","Großmeister vom Grabe","Unique","Commander","Clergy","Hat sein Leben lang auf eine Nacht gewartet: die, in der das Hügelgrab sich wieder öffnet.",
    85,8,6,4,17,1,"Holy",1,T,"Heavy",5,10, 6,4,5,2,1,2,F,F,0, ab=("SisterHolyWater","SisterConsecrate")),
+ # --- Epoche 1571 (30.12.2026): Musketen, Hexenjäger, verbrannte und gehenkte Tote ---
+ U("AshWitch","Aschenhexe","Warrior","Caster","Undead","Als Hexe verbrannt, obwohl sie keine war. Jetzt ist sie eine. Wirft Feuer und verflucht, wer es sieht.",
+   16,5,5,3,9,4,"Fire",1,F,"Light",3,5, 4,3,2,1,3,1,F,F,-20, l=2, s=3, ab=("WitchHex",)),
+ U("GallowsMan","Galgenmann","Warrior","Melee","Undead","Ein Jahr am Strick hat ihn leicht gemacht. Schleicht, springt und kennt jeden, der damals zugesehen hat.",
+   18,0,7,5,8,1,"Rend",1,T,"Unarmored",0,0, 5,3,1,0,2,1,F,F,-15, l=3),
+ U("Musketeer","Musketier","Warrior","Ranged","Hanse","Söldner mit Luntenschloss und Gabelstock. Trifft weiter und härter als jede Büchse, muss danach eine Runde laden.",
+   17,0,4,3,16,6,"Shot",1,F,"Medium",0,0, 5,2,1,3,1,1,F,F,0),
+ U("WitchHunter","Hexenjäger","Warrior","Melee","Clergy","Trägt Fackel und Schwert und nie Zweifel. Feuer schadet Fleisch und Holz, und den Toten besonders.",
+   26,4,6,4,10,1,"Fire",1,T,"Medium",4,3, 6,4,4,1,1,1,F,F,0, ab=("ClericCenser",)),
+ U("Preacher","Prädikant","Warrior","Support","Clergy","Lutherischer Prediger. Kein Engel folgt ihm, aber das ganze Dorf.",
+   20,6,4,3,5,3,"Holy",1,F,"Unarmored",4,3, 4,4,2,3,2,1,F,F,0, ab=("SisterHolyWater","SisterConsecrate")),
+ U("WitchJudge","Der Hexenrichter","Unique","Commander","Clergy","Hat vierhundert Urteile unterschrieben und jedes gelesen. Eines hat er noch frei.",
+   95,9,6,4,16,1,"Fire",1,T,"Heavy",6,12, 6,4,5,2,1,2,F,F,0, ab=("SisterConsecrate","DruidessGraveRest","WodeHorn")),
 ]
 
 # Abilities for the mythic factions (reusing the designed ability set): name -> (abilities, energy)
@@ -295,6 +308,13 @@ GAME_UNITS = [
  ("grabbruder", "GraveBrother", dict(era=1471, shape="cone", color="#26262c")),
  ("grabritter", "GraveKnight", dict(era=1471, traits=["CHARGE"], shape="box", color="#3a3a44")),
  ("grossmeister", "GrandMaster", dict(era=1471, traits=["GUARD"], shape="octahedron", color="#5a1a1a")),
+ # Epoche 1571
+ ("aschenhexe", "AshWitch", dict(era=1571, shape="cone", color="#8a3a1a")),
+ ("galgenmann", "GallowsMan", dict(era=1571, traits=["ASSASSIN"], shape="capsule", color="#7a6a2a")),
+ ("musketier", "Musketeer", dict(era=1571, traits=["GUNPOWDER"], shape="cylinder", color="#4a5a8a")),
+ ("hexenjaeger", "WitchHunter", dict(era=1571, shape="cone", color="#1a1a1e")),
+ ("praedikant", "Preacher", dict(era=1571, shape="cone", color="#3a2a3e")),
+ ("hexenrichter", "WitchJudge", dict(era=1571, traits=["GUARD"], shape="octahedron", color="#8a1a1a")),
 ]
 
 # ---------- Abilities ----------

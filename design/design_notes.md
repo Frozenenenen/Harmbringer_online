@@ -36,7 +36,7 @@
 28. [Kampagnen-Struktur (Idee)](#kampagnen-struktur-idee)
 29. [Heide-Kampagne: Basis, Wissen, Begegnungen](#heide-kampagne-basis-wissen-begegnungen)
 30. [Startort der ersten Kampagne](#startort-der-ersten-kampagne)
-31. [New Game+ (1471 eingebaut, spätere Epochen Entwurf)](#new-game-1471-eingebaut-spätere-epochen-entwurf)
+31. [New Game+ (1471 und 1571 eingebaut, spätere Epochen Entwurf)](#new-game-1471-und-1571-eingebaut-spätere-epochen-entwurf)
 32. [Offene Fragen / Später entscheiden](#offene-fragen--später-entscheiden)
 33. [TODO (Implementierung)](#todo-implementierung)
 34. [Sicht- und Sinne-System](#sicht--und-sinne-system)
@@ -1372,6 +1372,12 @@ Prozentwert = wie viel des Schadens tatsächlich ankommt.
 | Grabbruder | Clergy | Warrior / Melee | 1 | 22 | 4 | 5 | 4 | 8 | 1 | Holy | Medium | 4 / 3 | 5/3/4 | 2/1 | – | +0 | – |
 | Grabritter | Clergy | Warrior / Tank | 3 | 36 | 0 | 6 | 6 | 12 | 1 | Holy | Heavy | 4 / 4 | 5/3/3 | 3/2 | – | +0 | – |
 | Großmeister vom Grabe | Clergy | Unique / Commander | 2 | 85 | 8 | 6 | 4 | 17 | 1 | Holy | Heavy | 5 / 10 | 6/4/5 | 2/1 | – | +0 | – |
+| Aschenhexe | Undead | Warrior / Caster | 1 | 16 | 5 | 5 | 3 | 9 | 4 | Fire | Light | 3 / 5 | 4/3/2 | 1/3 | – | -20 | 2L 3S |
+| Galgenmann | Undead | Warrior / Melee | 1 | 18 | 0 | 7 | 5 | 8 | 1 | Rend | Unarmored | 0 / 0 | 5/3/1 | 0/2 | – | -15 | 3L |
+| Musketier | Hanse | Warrior / Ranged | 1 | 17 | 0 | 4 | 3 | 16 | 6 | Shot | Medium | 0 / 0 | 5/2/1 | 3/1 | – | +0 | – |
+| Hexenjäger | Clergy | Warrior / Melee | 1 | 26 | 4 | 6 | 4 | 10 | 1 | Fire | Medium | 4 / 3 | 6/4/4 | 1/1 | – | +0 | – |
+| Prädikant | Clergy | Warrior / Support | 1 | 20 | 6 | 4 | 3 | 5 | 3 | Holy | Unarmored | 4 / 3 | 4/4/2 | 3/2 | – | +0 | – |
+| Der Hexenrichter | Clergy | Unique / Commander | 2 | 95 | 9 | 6 | 4 | 16 | 1 | Fire | Heavy | 6 / 12 | 6/4/5 | 2/1 | – | +0 | – |
 <!--GEN:UNITS:END-->
 
 **Neue Lich-Einheiten in Kürze:**
@@ -1425,12 +1431,12 @@ Sonderfälle, die die Tabelle nicht ausdrückt (Zweit-Effekte, Bedingungen wie �
 | `FleshGiantCrush` | Zermalmen | Fleischriese, Hünenkönig, Schlangenkönig, Blanker Hans | Active | Enemy / Cone 1 | 1 | Damage (Blunt) | 10 | Stunned (1) | 3 / 2 | Trifft 3 Felder im Kegel, betäubt |
 | `PeasantMob` | Rottenmut | Widukinds Schatten, Bauer, Sachsenkrieger, Lutki | OnTurnStart | Self / SinglePoint | 0 | ApplyStatus (Pierce) | 0 | Enhanced (1) | 0 / 0 | Enhanced, wenn mind. 2 Bauern angrenzen |
 | `CrossbowPavise` | Setzschild | Lüneburger Armbrustschütze, Knochenschütze | Passive | Self / SinglePoint | 0 | ModifyTerrain (Pierce) | 0 | – | 0 / 0 | Wenn nicht bewegt: Kante zur Angriffsrichtung zählt als Cover |
-| `ClericCenser` | Weihrauch | Ophan, Seraph, Kleriker, Grabbruder | Active | AllEnemies / Radius 1 | 0 | Damage (Holy) | 4 | – | 2 / 1 | 4 Holy-Schaden an alle angrenzenden Feinde |
-| `SisterHolyWater` | Weihwasser | Heideschwester, Großmeister vom Grabe | Active | Ally / SinglePoint | 2 | Heal (Heal) | 6 | – | 2 / 0 | Heilt Verbündeten um 6 HP |
-| `SisterConsecrate` | Geweihter Boden | Seraph, Heideschwester, Großmeister vom Grabe | Active | Ground / Radius 1 | 2 | ModifyTerrain (Holy) | 2 | – (3) | 3 / 3 | Felder werden 3 Runden HolyGround: 2 Holy-Schaden pro Runde an Untote |
-| `WitchHex` | Hexenschuss | Cherub, Hexe, Erbin der Sieben, Mittagsfrau, Wattjungfrau | Active | Enemy / SinglePoint | 4 | ApplyStatus (Arcane) | 0 | Marked (2) | 2 / 1 | Ziel nimmt 2 Züge lang +25 % Schaden |
+| `ClericCenser` | Weihrauch | Ophan, Seraph, Kleriker, Grabbruder, Hexenjäger | Active | AllEnemies / Radius 1 | 0 | Damage (Holy) | 4 | – | 2 / 1 | 4 Holy-Schaden an alle angrenzenden Feinde |
+| `SisterHolyWater` | Weihwasser | Heideschwester, Großmeister vom Grabe, Prädikant | Active | Ally / SinglePoint | 2 | Heal (Heal) | 6 | – | 2 / 0 | Heilt Verbündeten um 6 HP |
+| `SisterConsecrate` | Geweihter Boden | Seraph, Heideschwester, Großmeister vom Grabe, Prädikant, Der Hexenrichter | Active | Ground / Radius 1 | 2 | ModifyTerrain (Holy) | 2 | – (3) | 3 / 3 | Felder werden 3 Runden HolyGround: 2 Holy-Schaden pro Runde an Untote |
+| `WitchHex` | Hexenschuss | Cherub, Hexe, Erbin der Sieben, Mittagsfrau, Wattjungfrau, Aschenhexe | Active | Enemy / SinglePoint | 4 | ApplyStatus (Arcane) | 0 | Marked (2) | 2 / 1 | Ziel nimmt 2 Züge lang +25 % Schaden |
 | `DruidMistletoe` | Mistelsegen | Druide, Schlangenkönig | Active | Ally / SinglePoint | 3 | ApplyStatus (Heal) | 3 | Regeneration (3) | 2 / 1 | Verbündeter regeneriert 3 HP pro Zug |
-| `DruidessGraveRest` | Grabesruhe | Hügelgrab-Druidin, Rusalka | Active | Enemy / SinglePoint | 4 | ApplyStatus (Arcane) | 0 | Cursed (2) | 3 / 2 | Nur gegen Untote: -25 % Schaden |
+| `DruidessGraveRest` | Grabesruhe | Hügelgrab-Druidin, Rusalka, Der Hexenrichter | Active | Enemy / SinglePoint | 4 | ApplyStatus (Arcane) | 0 | Cursed (2) | 3 / 2 | Nur gegen Untote: -25 % Schaden |
 | `DruidessEarthBind` | Erdbindung | Hügelgrab-Druidin, Grabdruidin | Active | Ground / SinglePoint | 3 | ModifyTerrain (Arcane) | 0 | – (2) | 2 / 3 | Feld wird 2 Runden unpassierbar, Kanten ringsum Cover |
 | `MoorGrip` | Moorgriff | Ratsherr von Rungholt, Moorgeist, Moorleiche, Wasserleiche, Wassermann | Active | Enemy / SinglePoint | 1 | ApplyStatus (Blunt) | 0 | Slowed (2) | 2 / 1 | Slowed 2 Züge; auf Mud/Swamp/Bog zusätzlich Stunned 1 Zug |
 | `FromThePeat` | Aus dem Torf | Moorgeist, Wassermann | OnTurnStart | Self / SinglePoint | 0 | ApplyStatus (Blunt) | 4 | Shielded (1) | 0 / 0 | Auf Moorboden zu Zugbeginn Schild 4 *(nur auf Mud, Swamp, Bog)* |
@@ -1439,7 +1445,7 @@ Sonderfälle, die die Tabelle nicht ausdrückt (Zweit-Effekte, Bedingungen wie �
 | `HoundPack` | Meute | Schwarzer Hund, Wodansrabe | OnTurnStart | Self / SinglePoint | 0 | ApplyStatus (Rend) | 0 | Enhanced (1) | 0 / 0 | Enhanced, wenn ein anderer Schwarzer Hund angrenzt |
 | `WodeWildHunt` | Wilde Jagd | Der Wode, Hackelberg | Active | Ground / SinglePoint | 2 | Summon (Soul) | 2 | – | 5 / 4 | Beschwört 2 Schwarze Hunde |
 | `WodeRideThrough` | Durchreiten | Der Wode, Hackelberg | Active | Enemy / Line 3 | 3 | Damage (Pierce) | 12 | – | 3 / 2 | Reitet 3 Felder in Linie, trifft alle darauf, endet am Linienende |
-| `WodeHorn` | Jagdhorn | Bronzezeitlicher Reiterfürst, Widukinds Schatten, Der Wode, Hackelberg, Blanker Hans | Active | AllAllies / Radius 3 | 0 | ApplyStatus (Arcane) | 0 | Hasted (2) | 2 / 3 | Verbündete im Radius 3 werden beschleunigt |
+| `WodeHorn` | Jagdhorn | Bronzezeitlicher Reiterfürst, Widukinds Schatten, Der Wode, Hackelberg, Blanker Hans, Der Hexenrichter | Active | AllAllies / Radius 3 | 0 | ApplyStatus (Arcane) | 0 | Hasted (2) | 2 / 3 | Verbündete im Radius 3 werden beschleunigt |
 | `DwarfKingForge` | Runenschmiede | Hügelgrab-Zwergenkönig, Klabautermann | Active | Ally / SinglePoint | 1 | ApplyStatus (Blunt) | 8 | Shielded (2) | 2 / 1 | Verbündeter erhält Schild 8 |
 | `DwarfKingTreasureCurse` | Schatzfluch | Hügelgrab-Zwergenkönig | OnDamageTaken | Enemy / SinglePoint | 0 | ApplyStatus (Arcane) | 0 | Cursed (2) | 0 / 0 | Wer den Zwergenkönig trifft, wird verflucht |
 | `DwarfKingStoneSkin` | Steinhaut | Hügelgrab-Zwergenkönig | OnTurnStart | Self / SinglePoint | 0 | ApplyStatus (Blunt) | 4 | Shielded (1) | 0 / 0 | Auf Steinboden zu Zugbeginn Schild 4 *(nur auf StoneFloor, CellarFloor, RawStone)* |
@@ -2944,6 +2950,8 @@ Beantwortet die offene Frage „Welche Gebäude-Typen in der Basis konkret?". St
 | Zeughaus der Toten | 3 | 50L 60K 14S | 6 | Zeughaus der Toten 2 | Leichenmörser |  |
 | Knochenpresse | 1 | 20L 30K 8S | 3 | Wissensaltar 1 | – | Ab 1471. Eigene Flugblätter: Bedrohung steigt langsamer |
 | Beinhaus | 1 | 20L 20K 4S | 3 | – | – | Ab 1471. Knochen und Leichen pro Tag |
+| Aschenkeller | 1 | 30L 30K 8S | 3 | Totenhalle 1 | Aschenhexe | Ab 1571. Erst eine Brandstätte erobern |
+| Galgenhof | 1 | 30L 25K 3S | 3 | – | Galgenmann | Ab 1571. Erst einen Galgen erobern |
 | Knochenschmiede | 1 | 20L 30K 4S | 3 | Knochenwerkstatt 1 + Zwergenschmiede | – | Todesritter +2 SoulShield dauerhaft |
 | Heidealtar | 1 | 30L 20K 10S 10E | 5 | Wissensaltar 1 + Herz der Heide | – | Eigene Untote heilen auf Heather-Feldern 2 HP/Runde. Pantheon-Synergien der Heide |
 <!--GEN:BUILDINGS:END-->
@@ -3172,7 +3180,7 @@ Nixen und verwandte Wassergeister können an allen größeren Flüssen vorkommen
 
 ---
 
-## New Game+ (1471 eingebaut, spätere Epochen Entwurf)
+## New Game+ (1471 und 1571 eingebaut, spätere Epochen Entwurf)
 
 *Entwurf vom 18.11.2026, 1471 eingebaut am 27.12.2026 auf Kevins Wunsch.*
 
@@ -3193,6 +3201,18 @@ Start: nach dem Sieg am Brocken „Hundert Jahre schlafen (1471)“, zum Testen 
 - **Ruhm (28.12.2026):** gilt über alle Feldzüge (`localStorage` `harmbringer_meta`, wird mit „Als Datei sichern“ mitgegeben), Daten `glory`, Code `Glory`, Fenster im Menü. Sieg 15, je Runde New Game+ 5, dazu die Heimsuchungen; Pantheon 2, Orden 4, vollständiger Name 2. Jede Tat zählt je Feldzug einmal. Ränge ab 6, 15, 30, 50, 80 schalten ein anderes Startgefolge frei (Moor, Schützen, Schatten, Reiter, Altes Gefolge), gleich stark wie das übliche: mehr Abwechslung, kein Vorteil.
 - **Noch nicht gebaut:** andere Startgräber, Lich-Ursprünge, Auswahl beim Vermächtnis.
 - **Balance (gemessen 27.12.2026, `design/balance_bericht.md` Abschnitt 8):** Die Lebenden erinnern sich. Je mitgebrachter Forschung und Pfadstufe haben sie 2,2 % mehr Lebenspunkte und Schaden (`veterans`), im Ortsfenster als „Gewarnt“ sichtbar. So ist 1471 mit und ohne Vermächtnis etwa so schwer wie 1371.
+
+### Eingebaut: 1571 (30.12.2026, Vorschlag von Claude, Kevin hat ihn noch nicht gesehen)
+
+Start: nach einem Sieg in 1471 oder F3 → „Zeitsprung“. Daten: `tools/eras/1571.js`, Texte daneben → `python tools/build_era.py 1571`. **Epochen liegen übereinander:** 1571 = 1371 + 1471 + 1571 (`Era.layers`), jede Datei enthält nur, was sich ändert. Test: `tools/test/era1571.js`.
+
+- **Die Zeit:** Hungerjahre 1570–72, Allerheiligenflut (1. November 1570), zwei Kirchen, die ersten großen Hexenprozesse, Ende des Dreikronenkriegs. Dörfer sind kleiner, der Lich beginnt mit mehr Leichen.
+- **Der Dreh:** Das Feuer auf dem Brocken haben diesmal nicht die Hexen angezündet, sondern die Hexenjäger. Der Lich wacht auf und stellt fest, dass andere mit seiner Rache schneller waren. Am Brocken stehen Hexenkönigin und Hexenjäger zum ersten Mal auf derselben Seite. Die Hebamme der Bronzezeit (erste Erinnerung) zeigt: Das Bannlied war einmal ein Wiegenlied.
+- **Orte:** 218. Zehn neu: Vahler Heide (letzte Ritterschlacht 1519, zwei Stunden vom Hügelgrab), Sievershausen, Dusenddüwelswarf, Torum im Dollart, Kohlhasenbrück, Altona, Clausthal, Galgenberg vor Hildesheim, Brandstätte im Elm, Drakenburg. Rund 45 veränderte, darunter Wittenberg mit Fausts Studierstube, Wolfenbüttel mit der Alchemistin Anna Zieglerin, Spandau als Zitadelle, die Täuferkörbe von Münster, der „Adler von Lübeck“.
+- **Fraktionen:** Klerus wird „Beide Kirchen“ (Prädikanten statt Engel), der Orden vom Grabe wird zu den **Hexenjägern** (früher unterwegs, schneller, kämpfen mit Feuer), die Hanse bezahlt Söldner, Dänemark ist kriegserprobt, Dithmarschen hält nur noch Heide.
+- **Einheiten:** Musketier, Hexenjäger, Prädikant, der Hexenrichter; untot: **Aschenhexe** (wirft Feuer, verflucht) und **Galgenmann** (lautloser Meuchler).
+- **Gebäude:** Aschenkeller (nach einer Brandstätte), Galgenhof (nach einem Galgen), Zeughaus Stufe 4. **Forschung:** 6 Fragen, 12 Antworten. **Pfade:** Glut, Galgenfrist.
+- **Offen:** Balance über einen ganzen Feldzug messen; Bündnis mit den verfolgten Hexen als echte Wahl (die Erbinnen verschonen oder nicht) – braucht Kevins Entscheidung.
 
 Der Rest dieses Kapitels ist der ursprüngliche Entwurf; wo er abweicht, gilt die Liste oben.
 

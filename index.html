@@ -230,6 +230,14 @@
   .recSide { position: sticky; top: 36px; display: flex; flex-direction: column; gap: 3px; }
   .recSide h3 { margin: 4px 0 2px; font-size: 15px; } .recSide button { text-align: left; font-size: 13px; padding: 2px 8px; }
   .recSide button.on { outline: 2px solid var(--gold); background: #f4ecd6; }
+  .recruitRow [data-unit], #unitCard [data-unit] { cursor: pointer; }
+  .ubLayout { display: grid; grid-template-columns: 210px 1fr; gap: 14px; align-items: start; }
+  .ubList { max-height: 66vh; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; padding-right: 4px; } .ubList h3 { margin: 6px 0 2px; font-size: 15px; }
+  .ubList button { display: flex; align-items: center; gap: 8px; text-align: left; font-size: 13px; padding: 2px 6px; } .ubList .on { outline: 2px solid var(--gold); background: #f4ecd6; } .ubList .portrait { width: 34px; height: 34px; margin: 0; flex: none; }
+  .ubPage { display: grid; grid-template-columns: minmax(240px, 400px) 1fr; gap: 16px; align-items: start; } .ubPage h3 { margin: 0 0 2px; font-size: 22px; } .ubPage p { margin: 6px 0; }
+  .ubStage canvas { width: 100%; aspect-ratio: 400 / 460; display: block; cursor: grab; touch-action: none; border: 1px solid var(--ink-soft); background: radial-gradient(circle at 50% 38%, #b9ad92, #6f6551 75%); }
+  .ubMoves { display: flex; gap: 4px; margin-top: 6px; } .ubMoves button { flex: 1; font-size: 13px; padding: 3px 4px; }
+  @media (max-width: 860px) { .ubLayout, .ubPage { grid-template-columns: 1fr; } .ubList { max-height: 26vh; } }
   @media (max-width: 760px) { .recLayout { grid-template-columns: 1fr; } .recSide { position: static; flex-direction: row; flex-wrap: wrap; } }
   .buildRow { padding: 8px 0; border-bottom: 1px dotted var(--ink-soft); }
   .tabs { display: flex; gap: 4px; margin: 4px 0 8px; border-bottom: 2px solid var(--ink-soft); } .tabs button { border-bottom: none; border-radius: 6px 6px 0 0; padding: 6px 14px; font-size: 16px; opacity: .7; margin: 0; }
@@ -395,8 +403,9 @@
 <!-- ?v=… forces browsers (GitHub Pages caches 10 min) to load data that matches this index.html.
      tools/make_version.py sets it from the content of each file. -->
 <script src="data/heightmap.js?v=deba3fbd"></script>
-<script src="data/world_data.js?v=fad48c19"></script>
+<script src="data/world_data.js?v=6906d4da"></script>
 <script src="data/era_1471.js?v=bae031d2"></script>
+<script src="data/era_1571.js?v=5daf1e2b"></script>
 <script src="data/world_objects.js?v=aa62d8ee"></script>
 <script src="data/world_models.js?v=f0a2d876"></script>
 <script src="data/ground_textures.js?v=13235cc0"></script>
@@ -439,6 +448,7 @@
     <button id="btnSaves" title="Spielstände: Plätze, Datei sichern und laden">Spielstände</button>
     <button id="btnDrawn" title="Einheitenbilder: Zeichnungen oder Bilder der 3D-Figuren">Einheitenbilder: Zeichnung</button>
     <button id="btnGfx" title="Grafik: Dichte, Sichtweite, Auflösung, Figuren">Grafik</button>
+    <button id="btnUnitBook" title="Alle Einheiten mit Werten und drehbarer Figur (Taste U)">Einheitenbuch</button>
     <button id="btnStory" title="Bilder der Chronik: gesehene Zwischenbilder noch einmal ansehen, Zwischenbilder an/aus">Bilder der Chronik</button>
     <button id="btnHelp" title="Steuerung und Tastenkürzel">Tastenkürzel</button>
     <button id="btnCoop" title="Koop-Kampagne zu zweit: eröffnen oder beitreten">Koop-Spiel</button>
@@ -540,23 +550,25 @@ const Era = {
     const from = this.pending && this.pending.era ? this.pending : this.read('harmbringer_save_v1') || {}, all = window.HARMBRINGER_ERAS || {};
     this.year = all[from.era] ? from.era : this.BASE; this.level = this.year === this.BASE ? 0 : Math.max(1, Math.min(50, Math.round(+from.ngLevel) || 1));
     this.data = all[this.year] || null; this.prefix = this.data ? this.data.prefix : '';
+    // Every epoch lies on top of the earlier ones: 1571 = 1371 + 1471 + 1571. Pictures: the newest that exists.
+    const layers = Object.keys(all).map(Number).filter(y => y <= this.year).sort((a, b) => a - b).map(y => all[y]); this.prefixes = layers.map(E => E.prefix).reverse(); this.layers = layers;
     for (const [k, u] of Object.entries(DATA.units)) if ((u.era || 0) > this.year) delete DATA.units[k];
-    if (this.data) this.apply(this.data);
+    layers.forEach(E => this.apply(E));
   },
   // Same epoch and round as the running page? Older saves have neither.
   fits(c) { return (c.era || this.BASE) === this.year && (c.ngLevel || 0) === this.level; },
   later() { return Object.keys(window.HARMBRINGER_ERAS || {}).map(Number).filter(y => y > this.year).sort((a, b) => a - b)[0] || null; },
   apply(E) {
-    Object.assign(DATA.arms.ladder, E.arms.ladder); DATA.arms.factions = E.arms.factions;
+    Object.assign(DATA.arms.ladder, E.arms.ladder); DATA.arms.factions = { ...DATA.arms.factions, ...E.arms.factions };
     const D = DATA, by = id => D.nodes.find(n => n.id === id);
     D.map.startDate.year = E.year; D.economy.startResources = { ...E.startResources };
-    Object.assign(D.factions, E.factions); Object.assign(D.specials, E.specials); Object.assign(D.artifacts, E.artifacts); Object.assign(D.ancestors, E.ancestors);
-    for (const [id, ch] of Object.entries(E.changes)) Object.assign(by(id), ch);
+    for (const [k, f] of Object.entries(E.factions)) D.factions[k] = { ...D.factions[k], ...f }; Object.assign(D.specials, E.specials); Object.assign(D.artifacts, E.artifacts); Object.assign(D.ancestors, E.ancestors);
+    for (const [id, ch] of Object.entries(E.changes)) { const { garrisonAdd, ...rest } = ch, n = by(id); Object.assign(n, rest); if (garrisonAdd) { n.garrison = { ...n.garrison }; for (const [t, k] of Object.entries(garrisonAdd)) n.garrison[t] = (n.garrison[t] || 0) + k; } }
     const fresh = new Set(E.nodes.map(n => n.id)); D.nodes.push(...E.nodes);
     // Bigger garrisons, and part of them carries the weapons of the time.
     for (const n of D.nodes) {
       if (n.type === 'PHYLACTERY') continue;
-      const g = {}, f = (E.growth[n.type] || 1) * (1 + E.loopGrowth * (this.level - 1)), leader = t => D.units[t].rank === 'UNIQUE';
+      const g = {}, f = (E.growth[n.type] || 1) * (1 + (E === this.data ? E.loopGrowth * (this.level - 1) : 0)), leader = t => D.units[t].rank === 'UNIQUE';
       for (const [t, k] of Object.entries(n.garrison)) g[t] = leader(t) ? k : Math.max(1, Math.round(k * f));
       if (!fresh.has(n.id)) for (const S of E.swaps) {
         const k = Math.round((g[S.from] || 0) * S.share);
@@ -590,7 +602,7 @@ const Era = {
     const row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`, H = this.data.hunter;
     return (this.data.press.nodes.includes(node.id) ? row('Druckerei', Campaign.isEnemy(node) ? `Ihre Flugblätter lassen die Bedrohung überall ${Math.round(this.data.press.threatPer * 100)} % schneller steigen.` : 'Die Presse steht still.') : '')
       + (Campaign.isEnemy(node) && this.veterans('stats') > 0 ? row('Gewarnt', `Sie wissen, was er kann: Lebenspunkte und Schaden +${Math.round(this.veterans('stats') * 100)} %.`) : '')
-      + (node.id === H.seat && Campaign.isEnemy(node) ? row('Orden vom Grabe', 'Von hier zieht der Jagdzug aus, der den Lich verfolgt. Fällt die Burg, endet die Jagd.') : '');
+      + (node.id === H.seat && Campaign.isEnemy(node) ? row(esc(DATA.factions[H.faction].name), 'Von hier zieht der Jagdzug aus, der den Lich verfolgt. Fällt die Burg, endet die Jagd.') : '');
   },
   // What the Lich takes along into the next round: all research and paths, his knowledge (capped), the explored
   // land, the equipped artifacts, the buildings one stage lower. Army, stores and places are gone.
@@ -624,7 +636,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 296, "date": "2026-12-30", "changes": [{"date": "30.12. 01:09", "text": "Werkzeuge für farbige Figuren aus Bildern, Gelenke für Körper aus einem Stück"}, {"date": "29.12. 23:40", "text": "Wappen der Welfen: Sachsenross statt Löwe"}, {"date": "29.12. 23:36", "text": "Wappen der Hexen: Kessel und Besen statt Mondsichel"}, {"date": "29.12. 23:29", "text": "Zinnfiguren: Haare, Flügel, Lich und Schatten sauberer; Flaggen größer, Wappenschild an Pappfiguren"}, {"date": "29.12. 23:00", "text": "Alle 79 Zinnfiguren neu und beweglich, Wappen, Trachten und Flaggen der Fraktionen"}, {"date": "29.12. 21:41", "text": "Zwölf Lebende neu mit Gesichtern und Bewegung"}, {"date": "29.12. 21:06", "text": "Sechs neue Figuren mit Bewegung, Köpfe und Kleidung ohne Durchstechen, feinste Stufe nicht mehr auf Pages"}, {"date": "29.12. 19:45", "text": "Bewegliche Arme und Beine für fünf Skelette: Laufen, Schlagen, Schießen, Schleudern, Trommeln"}, {"date": "29.12. 19:32", "text": "Figuren größer, Skelette mit dickeren Knochen"}, {"date": "29.12. 19:17", "text": "Fünf Skelette neu aus Blender mit drei Detailstufen, Figuren-Baukasten"}, {"date": "29.12. 18:15", "text": "Lich: Versionsnummer in der Notiz berichtigt"}, {"date": "29.12. 18:15", "text": "Neuer Lich aus Blender als Zinnfigur mit drei Detailstufen"}]};
+const BUILD = {"version": 297, "date": "2026-12-30", "changes": [{"date": "30.12. 06:24", "text": "Neue Epoche 1571 (New Game++), Einheitenbuch und Werkzeuge für bemalte Figuren"}, {"date": "30.12. 01:12", "text": "Werkzeuge für farbige Figuren aus Bildern, Gelenke für Körper aus einem Stück"}, {"date": "29.12. 23:40", "text": "Wappen der Welfen: Sachsenross statt Löwe"}, {"date": "29.12. 23:36", "text": "Wappen der Hexen: Kessel und Besen statt Mondsichel"}, {"date": "29.12. 23:29", "text": "Zinnfiguren: Haare, Flügel, Lich und Schatten sauberer; Flaggen größer, Wappenschild an Pappfiguren"}, {"date": "29.12. 23:00", "text": "Alle 79 Zinnfiguren neu und beweglich, Wappen, Trachten und Flaggen der Fraktionen"}, {"date": "29.12. 21:41", "text": "Zwölf Lebende neu mit Gesichtern und Bewegung"}, {"date": "29.12. 21:06", "text": "Sechs neue Figuren mit Bewegung, Köpfe und Kleidung ohne Durchstechen, feinste Stufe nicht mehr auf Pages"}, {"date": "29.12. 19:45", "text": "Bewegliche Arme und Beine für fünf Skelette: Laufen, Schlagen, Schießen, Schleudern, Trommeln"}, {"date": "29.12. 19:32", "text": "Figuren größer, Skelette mit dickeren Knochen"}, {"date": "29.12. 19:17", "text": "Fünf Skelette neu aus Blender mit drei Detailstufen, Figuren-Baukasten"}, {"date": "29.12. 18:15", "text": "Lich: Versionsnummer in der Notiz berichtigt"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -2818,11 +2830,11 @@ const Hunter = {
   day() {
     const H = this.def(), c = game.campaign; if (!H) return;
     let p = this.party();
-    if (!this.active()) { if (p) { Raids.remove(p.id); UI.news('Der Orden vom Grabe ist zerschlagen, der Jagdzug löst sich auf.', 'world'); } c.hunted = null; return; }
+    if (!this.active()) { if (p) { Raids.remove(p.id); UI.news(this.def().news || 'Der Orden vom Grabe ist zerschlagen, der Jagdzug löst sich auf.', 'world'); } c.hunted = null; return; }
     if (!p) {
       if (c.dayCount < H.startDay || (c.lastHunt !== undefined && c.dayCount - c.lastHunt < H.cooldown)) return;
       p = this.create(); Raids.list().push(p); c.lastHunt = c.dayCount; c.hunts = (c.hunts || 0) + 1;
-      UI.toast('Der Orden vom Grabe schickt einen Jagdzug aus. Er sucht nicht eure Orte, er sucht euch.', 7, 'world'); Story.on('hunter');
+      UI.toast(H.toast || 'Der Orden vom Grabe schickt einen Jagdzug aus. Er sucht nicht eure Orte, er sucht euch.', 7, 'world'); Story.on('hunter');
       return;
     }
     c.lastHunt = c.dayCount;                                  // the pause counts from the end of a hunt
@@ -2834,7 +2846,7 @@ const Hunter = {
     p.q += dq / dist * speed; p.r += dr / dist * speed;
   },
   create() {
-    const H = this.def(), o = NODE_BY_ID[H.seat], mix = { grabritter: 2, grabbruder: 5, buechsenschuetze: 2 }, c = game.campaign;
+    const H = this.def(), o = NODE_BY_ID[H.seat], mix = H.mix || { grabritter: 2, grabbruder: 5, buechsenschuetze: 2 }, c = game.campaign;
     // Measured as they will fight (doctrine, legacy), so the danger stays what the numbers say.
     const unit = Campaign.foeStrength({ garrison: Object.fromEntries(Object.entries(mix).map(([t, n]) => [t, n * 10])), faction: H.faction, encounter: true }) / 10;
     const k = Math.max(1, Campaign.ownStrength() * Math.min(H.strengthMax, H.strengthOfArmy + H.growPer * (c.hunts || 0)) / unit), garrison = {};
@@ -2848,7 +2860,7 @@ const Hunter = {
     if (!p || game.mode !== 'world' || Story.active || Coop.role === 'guest' || !$('modal').classList.contains('hidden')) return;
     c.hunted = null; p.rest = c.dayCount + 6;
     const H = this.def(), k = c.army.filter(u => u.type !== 'lich').length, lose = Math.round(k * H.evadeLoss);
-    UI.modal(`<h2>Der Orden hat euch gefunden</h2><p>Schwarze Mäntel auf dem Weg nach ${esc(Campaign.armyNode().name)}, ein Kreuz voran. ${Object.entries(p.garrison).map(([t, n]) => `${n}× ${esc(DATA.units[t].name)}`).join(', ')}.</p>
+    UI.modal(`<h2>${H.title || 'Der Orden hat euch gefunden'}</h2><p>${H.text || 'Schwarze Mäntel auf dem Weg nach'} ${esc(Campaign.armyNode().name)}, ein Kreuz voran. ${Object.entries(p.garrison).map(([t, n]) => `${n}× ${esc(DATA.units[t].name)}`).join(', ')}.</p>
       <p class="small">Weicht ihr aus, bleiben ${lose} Untote als Nachhut zurück, und der Jagdzug braucht einige Tage, um die Spur wiederzufinden.</p>`,
       [{ label: `Ausweichen (−${lose})`, action: () => this.evade(p, lose) }, { label: 'Zum Kampf', primary: true, action: () => Battle.start(Raids.node(p)) }]);
   },
@@ -2856,7 +2868,7 @@ const Hunter = {
     const c = game.campaign, rest = c.army.filter(u => u.type !== 'lich' && !['COMMANDER', 'UNIQUE'].includes(DATA.units[u.type].rank));
     const gone = new Set(rest.sort((a, b) => (DATA.units[a.type].commandPoints || 0) - (DATA.units[b.type].commandPoints || 0)).slice(0, lose));
     c.army = c.army.filter(u => !gone.has(u)); p.q += 40; SaveGame.save(); UI.updateHeader(); UI.renderArmies();
-    UI.toast(`${gone.size} Untote halten den Orden auf. Das Heer entkommt.`, 5, 'world');
+    UI.toast(`${gone.size} Untote halten sie auf. Das Heer entkommt.`, 5, 'world');
   }
 };
 // ##### src/campaign/garrisons.js #####
@@ -2939,7 +2951,7 @@ const RECRUIT_AT = {
   MYTHIC: ['ghul', 'leichenhund', 'geist', 'moorleiche', 'wasserleiche', 'totenlicht', 'grabdruidin', 'nekromant', 'totenjaeger', 'knochendrache', 'nachzehrer', 'knochenhexer', 'nachtvogt']
 };
 
-if (Era.data) for (const [k, l] of Object.entries(Era.data.recruitAt)) RECRUIT_AT[k].push(...l);
+for (const E of Era.layers) for (const [k, l] of Object.entries(E.recruitAt)) if (RECRUIT_AT[k]) RECRUIT_AT[k].push(...l);
 
 // Knowledge: a unit is known once the Lich has enough knowledge and (for pantheon variants)
 // the pantheon has fallen. Unknown units stay hidden; only the next threshold is shown.
@@ -4599,7 +4611,7 @@ const Story = {
     const slides = S.slides.map(s => {
       const own = s.img.replace(/\.jpg$/, ''), place = S.on === 'battle' && S.at;
       if (!state && has(own)) return s;
-      const f = (place ? [...list(`${Era.prefix}ort_${S.at}`), own, ...list('ort_' + S.at)] : [own]).find(has);
+      const f = (place ? [...Era.prefixes.flatMap(p => list(`${p}ort_${S.at}`)), own, ...list('ort_' + S.at)] : [own]).find(has);
       return f ? { ...s, img: f + '.jpg' } : s;
     });
     return { ...S, state, slides };
@@ -5053,7 +5065,7 @@ const Art = {
 };
 function portraitHtml(type, def) {
   const src = Art.unit(type);
-  return src ? `<img class="portrait${Art.drawnUnit(type) ? ' drawn' : ''}" src="${src}" alt="${def.name}">`
+  return src ? `<img class="portrait${Art.drawnUnit(type) ? ' drawn' : ''}" data-unit="${type}" src="${src}" alt="${def.name}">`
     : `<span class="portrait none" style="background:${def.color}" title="${def.name}"></span>`;
 }
 // ##### src/ui/ability_icons.js #####
@@ -5127,17 +5139,19 @@ const LIVERY = {
   ritter: { Kasel: ['arms', 1], Schurz: ['arms', 1], Schild: ['shield', 1] },
   spiessknecht: { Hose: ['half', 1], Aermel: ['half', 1], Barett: ['main', 1], Beinling: ['trim', 0.8] },
   buechsenschuetze: { Kittel: ['half', 1], Barett: ['main', 1], Beinling: ['trim', 0.8] },
-  sachsenkrieger: { Schild: ['shield', 1] }
+  sachsenkrieger: { Schild: ['shield', 1] }, musketier: {}
 };
+// Bodies made of one piece (painted pictures): everything that is painted in strong woad blue takes the colours of the faction.
+const LIVERY_BODY = { bauer: 'main', stadtwache: 'half', armbrust: 'arms', ritter: 'arms', spiessknecht: 'half', buechsenschuetze: 'half', musketier: 'half' };
 const LIVERY_FLAG = { balliste: [-0.62, -0.35], feldschlange: [-0.3, -0.75] };      // engines carry a flag: place beside the middle (a human is 1 high)
 const LIVERY_KIND = { main: 1, trim: 2, half: 3, arms: 4, shield: 5 };
 const Livery = {
   // Attribute livree = place on the arms (0..1), kind, strength; made once per figure and level.
   mark(type, m) {
     const g = m.geometry, N = m.userData.teile, J = m.userData.gelenke, P = LIVERY[type], t = g.attributes._teil; if (g.attributes.livree || !N || !t || !J) return !!g.attributes.livree;
-    const what = N.map(n => P[n] || P[n.replace(/[RL]$/, '')] || null), p = g.attributes.position, nor = g.attributes.normal, out = new Float32Array(t.count * 4), k = m.scale.x, at = i => [p.getX(i) * k + m.position.x, p.getY(i) * k + m.position.y];
+    const what = N.map(n => (n === 'Koerper' ? LIVERY_BODY[type] && [LIVERY_BODY[type], 2] : 0) || P[n] || P[n.replace(/[RL]$/, '')] || null), p = g.attributes.position, nor = g.attributes.normal, out = new Float32Array(t.count * 4), k = m.scale.x, at = i => [p.getX(i) * k + m.position.x, p.getY(i) * k + m.position.y];
     const box = N.map(() => [9, 9, -9, -9, 0, 0]); for (let i = 0; i < t.count; i++) { const b = box[t.getX(i)], [x, y] = at(i); b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); b[4] += p.getZ(i) * k + m.position.z; b[5]++; }
-    const chest = J.hip[1] + 0.40, size = 0.27;
+    const chest = J.shoulderR ? (J.shoulderR[1] + J.shoulderL[1]) / 2 - 0.17 : J.hip[1] + 0.40, size = 0.27;
     for (let i = 0; i < t.count; i++) {
       const w = what[t.getX(i)]; if (!w) continue; const [x, y] = at(i), nz = nor.getZ(i), b = box[t.getX(i)]; let kind = LIVERY_KIND[w[0]], u = -1, v = -1;
       if (kind === 3) u = x;
@@ -5164,7 +5178,11 @@ const Livery = {
           bool on = e.x > 0.0 && e.x < 1.0 && e.y > 0.0 && e.y < 1.0;
           if (vLiv.z > 3.5 && vLiv.z < 4.5 && on) { vec4 q = texture2D(livCharge, e); dye = mix(dye, q.rgb, q.a); }
           if (vLiv.z > 4.5) dye = texture2D(livFlag, clamp(e, 0.05, 0.95)).rgb;
-          diffuseColor.rgb = mix(diffuseColor.rgb, dye * k * 1.25, vLiv.w);
+          float part = vLiv.w;
+          if (part > 1.5) {      // painted: the blue of the picture gives way, its light and dark stay
+            vec3 c = diffuseColor.rgb; float top = max(c.r, c.g); part = smoothstep(0.16, 0.40, (c.b - top) / max(c.b, 0.004)); k = clamp(pow(max(c.b, 0.0) / 0.34, 0.62), 0.12, 1.45) / 1.25;
+          }
+          diffuseColor.rgb = mix(diffuseColor.rgb, dye * k * 1.25, part);
         }`);
     };
     m.material.customProgramCacheKey = () => 'livree'; return true;
@@ -5236,12 +5254,11 @@ const Figures = {
 // figure in the chosen style fall back to the low-poly kit figure from build_units.py.
 // =============================================================================
 const FigureStyle = {
-  ORDER: ['card', 'pewter'], NAMES: { card: 'Pappe', pewter: 'Zinn' },
+  ORDER: ['card', 'pewter'], NAMES: { card: 'Pappe', pewter: 'Bemalt' },
   cards: {}, pewter: {},
   get() { if (!this.now) { try { this.now = localStorage.getItem('hb_figures'); } catch (e) { /* storage blocked */ } if (!this.NAMES[this.now]) this.now = 'card'; } return this.now; },
   script(src) { return new Promise(res => { const el = document.createElement('script'); el.src = src; el.onload = () => res(true); el.onerror = () => res(false); document.head.appendChild(el); }); },
-  async load(type) {
-    const st = this.get();
+  async load(type, st = this.get()) {
     if (st === 'card' && !(type in this.cards)) {
       this.cards[type] = null;
       if (!(window.HARMBRINGER_CARD_LIST || []).includes(type) || !await this.script(`data/cards/${type}.js?v=${BUILD.version}`)) return;
@@ -5296,10 +5313,10 @@ const FigureStyle = {
     return body;
   },
   sideColor(u) { return u.side === 'player' ? DATA.factions.UNDEAD.color : DATA.factions[u.faction].color; },
-  // Pewter: a light wash in the color of the side; soldiers of the lords wear their livery (Livery).
+  // Painted bodies (part "Koerper") carry their own shadows in the colour and need more light. Pewter: a light wash in the color of the side; soldiers of the lords wear their livery (Livery).
   tint(u, body) {
     if (this.get() !== 'pewter' || !this.pewter[u.type]) return;
-    body.traverse(o => { if (o.isMesh && !(o.parent && o.parent.userData.glow)) { o.material = o.material.clone(); const dyed = Livery.dye(u, o); o.material.color.lerp(new THREE.Color(this.sideColor(u)), dyed ? 0.05 : 0.22).multiplyScalar(1.7); } });
+    body.traverse(o => { if (o.isMesh && !(o.parent && o.parent.userData.glow)) { o.material = o.material.clone(); const dyed = Livery.dye(u, o); o.material.color.lerp(new THREE.Color(this.sideColor(u)), o.userData.farbig ? 0.04 : dyed ? 0.05 : 0.22).multiplyScalar(o.userData.farbig ? ((o.userData.teile || []).includes('Koerper') ? 2.0 : 1.35) : 1.7); } });
     Livery.flag(u, body);
   },
   turn(u, yaw) {
@@ -5437,6 +5454,8 @@ const RIG_UNITS = {
   zwergenkoenig: { attack: 'slash', cast: 'castL', arms: 0.4 }, lutki: { attack: 'slash', arms: 0.5 }, klabautermann: { attack: 'slash', arms: 0.5 }, wassermann: { attack: 'claw', cast: 'castL', arms: 0.3, stride: 0.85 },
   rusalka: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.5 }, wattjungfrau: { attack: 'cast', cast: 'cast', shoots: true, spell: true, stride: 0.5 },
   widukind: { attack: 'slash', arms: 0.5 }, kopfloser: { attack: 'slash', stride: 0.7 }, grossmeister: { attack: 'slash', cast: 'castL' }, gruftfuerst: { attack: 'slash', stride: 0.85 }, huenenkoenig: { attack: 'slash', arms: 0.5, stride: 0.85 }, ritter: { attack: 'slash', arms: 0.4 },
+  musketier: { attack: 'gun', shoots: true, smoke: true, run: { 'weapon.x': 0.25 } }, hexenjaeger: { attack: 'slash', cast: 'castL', arms: 0.4 }, praedikant: { attack: 'castL', cast: 'castL', shoots: true, spell: true, stride: 0.55 },
+  hexenrichter: { attack: 'cast', cast: 'castL', stride: 0.6 }, aschenhexe: { attack: 'castL', cast: 'castL', shoots: true, spell: true, stride: 0.7 }, galgenmann: { attack: 'claw', arms: 0.6 },
   // Mounts, animals, flyers
   leichenhund: { attack: 'bite' }, schwarzer_hund: { attack: 'bite' }, wodansrabe: { attack: 'bite', wings: [0.45, 0.7, 11] }, knochendrache: { attack: 'bite', stride: 0.5, wings: [0.22, 0.6, 5] }, schlangenkoenig: { attack: 'bite', cast: 'bite', shoots: true, spell: true },
   knochenreiter: { attack: 'thrust' }, reiterfuerst: { attack: 'slash', cast: 'castL' }, grabritter: { attack: 'slash' }, wilder_jaeger: { attack: 'stab' },
@@ -5458,7 +5477,7 @@ const RIG_PARTS = { Becken: 'hip', Rippen: 'chest', Kopf: 'head', Helm: 'head', 
   Leib: 'body', Haupt: 'neck', Schweif: 'tail', Hoerner: 'neck', Sattel: 'body', Zaum: 'neck', Schabracke: 'body', Rossstirn: 'neck', Fluegel: 'wing', Unterfluegel: 'wing', Klaue: 'body',
   Nebelfaden: 'hip', SchwertFlamme: 'wristR', Loewe: 'head', Ochse: 'head', Adler: 'head', Strahlenkranz: 'head', Kopffluegel: 'chest', Fussfluegel: 'hip', Welle: 'hip', Gischt: 'hip', Schilf: 'chest', Schilfgras: 'hip', Flammen: 'hip', Kerze: 'body', Augen: 'body',
   Gestell: 'body', Schaft: 'body', Seilbuendel: 'body', Lafette: 'body', Bogenarm: 'arm', Bolzen: 'bolt', Rohr: 'barrel', Fuellung: 'barrel', Totenarm: 'barrel', Totenhand: 'barrel',
-  Hammer: 'wristR', Pike: 'wristR', Stab: 'wristR', Knochenstab: 'wristR', Sargdeckel: 'wristL', Buechse: 'weapon', Nebel: 'orb', Kette: 'lantern', Laterne: 'lantern' };
+  Fackel: 'wristL', FackelFlamme: 'wristL', Hammer: 'wristR', Pike: 'wristR', Stab: 'wristR', Knochenstab: 'wristR', Sargdeckel: 'wristL', Buechse: 'weapon', Nebel: 'orb', Kette: 'lantern', Laterne: 'lantern' };
 // Cloth that bends with several bones (Rig.cloth).
 const RIG_CLOTH = { Rock: 'shirt', Strang: 'cord', Hals: 'neck', Gugel: 'hood', Haube: 'hood', Sehne: 'string', Kittel: 'shirt', Kettenhemd: 'shirt', Robe: 'shirt', AermelR: 'sleeveR', AermelL: 'sleeveL', Schurz: 'shirt', Kasel: 'shirt', Rumpf: 'shirt', Schleier: 'hood', BeinlingR: 'stockingR', BeinlingL: 'stockingL', HoseR: 'hoseR', HoseL: 'hoseL', Umhang: 'cape' };
 // ##### src/battle/rig.js #####
@@ -7176,7 +7195,7 @@ const Sfx = {
 // one surprise hit dies without a sound. Priests, witches and druids sense the dead: double
 // hearing and smell, they never sleep and shout twice as far.
 // =============================================================================
-const SENSE_TYPES = new Set(['hexe', 'erbin', 'brockenhexe', 'druidin', 'druide', 'heidekoenigin', 'zwergenkoenig', 'priester', 'moench', 'kleriker', 'heideschwester']);
+const SENSE_TYPES = new Set(['hexe', 'erbin', 'brockenhexe', 'druidin', 'druide', 'heidekoenigin', 'zwergenkoenig', 'priester', 'moench', 'kleriker', 'heideschwester', 'praedikant', 'hexenjaeger', 'hexenrichter']);
 const ALARM = { surpriseBonus: 1.25 };
 // Playstyles: traits are special rules of a unit type (data: units[*].traits), auras belong to
 // commanders (units[*].aura) and hold for the whole battle if the commander takes part.
@@ -7688,7 +7707,7 @@ const Battle = {
     tr.rebuild();
     WorldView.setVisible(false);
     BattleView.init(field);
-    b.units.forEach(u => BattleView.createUnit(u));
+    b.units.forEach(u => BattleView.createUnit(u)); UnitBook.meet(b.units);
     const cam = game.view.cam;
     cam.before = { distance: cam.distance, yaw: cam.yaw, pitch: cam.pitch };      // restored after the battle
     cam.setFieldBounds(field.q0, field.r0, field.size);
@@ -9422,8 +9441,8 @@ Object.assign(UI, {
   openHelp() {
     const row = (k, t) => `<tr><td><kbd>${k}</kbd></td><td>${t}</td></tr>`;
     this.modal(`<h2>Steuerung</h2><h3>Weltkarte</h3><table>${row('W A S D', 'Kamera bewegen (oder Maus an den Rand)')}${row('Q E / rechte Maus', 'drehen und neigen')}${row('Mausrad', 'Zoom')}
-      ${row('Klick', 'Ort, Trupp oder Gelände auswählen')}${row('H', 'Hügelgrab')}${row('R', 'nächster Ort zum Rekrutieren')}${row('B', 'Bauen')}${row('I', 'Inventar')}${row('N', 'Chronik der Weltereignisse')}${row('G', 'Los (Befehle mehrerer Armeen)')}${row('Leertaste halten', 'Reise beschleunigen')}</table>
-      <h3>Kampf</h3><table>${row('Klick', 'bewegen, angreifen, auswählen')}${row('1–4', 'Fähigkeiten')}${row('F', 'Figuren: Pappe oder Zinn')}${row('Leertaste', 'Zug beenden')}${row('R', 'Rückzug')}${row('T', 'Feldkanten')}${row('K', 'Token-Modus')}</table>
+      ${row('Klick', 'Ort, Trupp oder Gelände auswählen')}${row('H', 'Hügelgrab')}${row('R', 'nächster Ort zum Rekrutieren')}${row('B', 'Bauen')}${row('I', 'Inventar')}${row('N', 'Chronik der Weltereignisse')}${row('U', 'Einheitenbuch (oder Klick auf ein Einheitenbild)')}${row('G', 'Los (Befehle mehrerer Armeen)')}${row('Leertaste halten', 'Reise beschleunigen')}</table>
+      <h3>Kampf</h3><table>${row('Klick', 'bewegen, angreifen, auswählen')}${row('1–4', 'Fähigkeiten')}${row('F', 'Figuren: Pappe oder bemalt')}${row('Leertaste', 'Zug beenden')}${row('R', 'Rückzug')}${row('T', 'Feldkanten')}${row('K', 'Token-Modus')}</table>
       <h3>Allgemein</h3><table>${row('Esc', 'Fenster schließen, Auswahl aufheben')}${row('Enter', 'Koop: Chat')}${row('M', 'Ton an/aus')}${row('F3', 'Debug-Fenster')}</table>`, [{ label: 'Schließen', primary: true, action: () => {} }]);
   },
   // Prompts like in Civilization: whenever a building, a research or a Lich path can be started
@@ -9837,6 +9856,85 @@ Object.assign(UI, {
     $('modalBody').querySelectorAll('input[data-count]').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') $('modalBody').querySelector(`button[data-n="input"][data-type="${i.dataset.count}"]`).click(); });
   },
 });
+// ##### src/ui/unit_book.js #####
+// =============================================================================
+// Book of units (key U, menu, click on a unit picture): the painted figure turns and shows its moves, beside it all
+// values. Undead are all listed, enemies only once they stood on a battlefield (campaign field `met`).
+// =============================================================================
+const UnitBook = {
+  type: null, spin: 0.5, zoom: 1,
+  // Remembers which enemies have been seen in battle.
+  meet(units) { const c = game.campaign; if (!c) return; c.met = c.met || {}; for (const u of units) if (u.side === 'enemy') c.met[u.type] = 1; },
+  known(t) { const u = DATA.units[t]; return u.side !== 'enemy' || !!((game.campaign && game.campaign.met) || {})[t] || !!(game.battle && game.battle.units.some(x => x.type === t)); },
+  list() {
+    const all = Object.entries(DATA.units).filter(([, u]) => !u.era || u.era <= Era.year), name = ([, a], [, b]) => a.name.localeCompare(b.name);
+    const own = all.filter(([, u]) => u.side !== 'enemy').sort(name), foe = all.filter(([, u]) => u.side === 'enemy').sort(name);
+    return { own, foe: foe.filter(([t]) => this.known(t)), hidden: foe.filter(([t]) => !this.known(t)).length };
+  },
+  // back: what the cross and "Zurück" lead to (the recruiting window), otherwise the book just closes.
+  open(type, back) {
+    const L = this.list(); this.back = back || null; this.type = type && this.known(type) ? type : this.type && this.known(this.type) ? this.type : 'lich';
+    const row = ([t, u]) => `<button data-ub="${t}" class="${t === this.type ? 'on' : ''}">${portraitHtml(t, u)}<span>${esc(u.name)}</span></button>`;
+    UI.modal(`<h2>Einheitenbuch</h2><div class="ubLayout"><div class="ubList"><h3>Untote</h3>${L.own.map(row).join('')}<h3>Gegner</h3>${L.foe.map(row).join('')}
+      ${L.hidden ? `<p class="small">${L.hidden} weitere sind dir noch nicht auf einem Schlachtfeld begegnet.</p>` : ''}</div><div class="ubPage"></div></div>`,
+      [{ label: back ? 'Zurück' : 'Schließen', primary: true, action: () => { this.stop(); if (this.back) this.back(); } }]);
+    $('modalBody').classList.add('wide');
+    $('modalBody').querySelectorAll('[data-ub]').forEach(b => b.onclick = () => this.show(b.dataset.ub));
+    this.show(this.type); const on = $('modalBody').querySelector('.ubList .on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'center' });
+  },
+  show(type) {
+    this.type = type; const u = DATA.units[type], el = $('modalBody').querySelector('.ubPage'); if (!el) return;
+    $('modalBody').querySelectorAll('[data-ub]').forEach(b => b.classList.toggle('on', b.dataset.ub === type));
+    el.innerHTML = `<div class="ubStage"><canvas title="Ziehen: drehen · Mausrad: näher"></canvas><div class="ubMoves">${this.moves(type).map(([k, n]) => `<button data-um="${k}">${n}</button>`).join('')}</div></div><div class="ubText">${this.text(type, u)}</div>`;
+    el.querySelectorAll('[data-um]').forEach(b => b.onclick = () => this.move(b.dataset.um)); this.stage(type, el.querySelector('canvas'));
+  },
+  moves(type) { return RIG_UNITS[type] ? [['walk', 'Gehen'], ['attack', 'Angriff'], ['flinch', 'Getroffen'], ['collapse', 'Fallen']] : []; },
+  text(type, u) {
+    const own = u.side !== 'enemy', stat = (ic, sign, v, tip) => `<span class="st" title="${tip}">${Art.stat(ic, sign)} ${v}</span>`, ab = (u.abilities || []).filter(id => id !== 'LichTrueName' || TrueName.complete()).map(id => [id, DATA.abilities[id]]).filter(x => x[1]);
+    const why = own && type !== 'lich' && Recruitment.blocker(type), c = game.campaign, n = own && c ? c.army.filter(x => x.type === type).length : 0;
+    return `<h3>${esc(u.name)}</h3><p class="small">${own ? 'Untote' : esc((DATA.factions[u.faction] || {}).name || '')}${n ? ` · ${n} in der Armee` : ''}</p><p><i>${esc(u.desc || '')}</i></p>
+      <div class="ucStats">${stat('leben', '♥', u.hp, 'Lebenspunkte')}${stat('schaden', '⚔', u.damage, `Schaden, ${POWER_NAMES[u.power]}`)}${stat(u.range > 1 ? 'reichweite' : 'nahkampf', '➶', u.range, 'Reichweite')}${stat('bewegung', '👣', u.move, 'Bewegung')}${stat('initiative', '⏱', u.initiative, 'Initiative')}
+        ${stat('ruestung', '🛡', DEFENSE_NAMES[u.defense], 'Rüstung')}${u.magicResist ? stat('magieresistenz', '✧', u.magicResist, 'Magieresistenz (5 % je Punkt)') : ''}${u.soulShield ? stat('seelenschild', '⛨', u.soulShield, 'Seelenschild') : ''}</div>
+      <p class="small">Sinne: ${Art.stat('auge', '👁')} ${u.sight} · ${Art.stat('ohr', '👂')} ${u.hear} · ${Art.stat('nase', '👃')} ${u.smell}${[u.flying && 'fliegt', u.spectral && 'geht durch Wände', u.counter && 'kontert'].filter(Boolean).map(x => ' · ' + x).join('')}</p>
+      ${traitHtml(u) ? `<p>${traitHtml(u)}</p>` : ''}${ab.map(([id, a]) => `<p class="ubAb">${abilityIcon(id, 22)} <b>${esc(a.name)}</b><br><span class="small">${esc(a.desc || '')}</span></p>`).join('')}
+      ${own && type !== 'lich' && c ? `<p class="small">${u.commandPoints < 0 ? `+${-u.commandPoints} Kommando (Anführer)` : `${u.commandPoints} Kommando`} · Kosten: ${costHtml(u.cost, c.resources)}${why ? `<br>${esc(why)}` : ''}</p>` : ''}`;
+  },
+  // ----- the turning figure: a small stage of its own, drawn only while the book is open -----
+  stage(type, canvas) {
+    this.stop(); this.zoom = 1; let re;
+    try { re = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return; }      // no second graphics context: the text alone
+    const W = 400, H = 460, sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, W / H, 0.1, 60), S = this.now = { re, sc, cam, type, body: null, walk: 0, last: 0 };
+    re.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); re.setSize(W, H, false);
+    const key = new THREE.DirectionalLight(0xfff0d8, 2.4), rim = new THREE.DirectionalLight(0x9fc0ff, 1.1); key.position.set(3, 5, 5); rim.position.set(-4, 3, -4); sc.add(key, rim, new THREE.HemisphereLight(0xd3deea, 0x5a5038, 1.5));
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.25, 0.12, 40), new THREE.MeshStandardMaterial({ color: 0x5b5348, roughness: 0.95 })); disc.position.y = -0.06; sc.add(disc); S.disc = disc;
+    let x0 = null; canvas.onpointerdown = e => { x0 = e.clientX; canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId); }; canvas.onpointerup = canvas.onpointercancel = () => { x0 = null; };
+    canvas.onpointermove = e => { if (x0 === null) return; this.spin += (e.clientX - x0) * 0.012; x0 = e.clientX; S.held = 4; }; canvas.onwheel = e => { e.preventDefault(); this.zoom = Math.min(1.4, Math.max(0.35, this.zoom * (e.deltaY > 0 ? 1.1 : 0.9))); };
+    Promise.all([Figures.load(type), FigureStyle.load(type, 'pewter')]).then(() => { if (this.now === S) this.place(S); });
+    const loop = t => { if (this.now !== S) return; if (!canvas.isConnected || $('modal').classList.contains('hidden')) return this.stop(); this.draw(S, t / 1000); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+  },
+  place(S) {
+    const tpl = FigureStyle.pewter[S.type] || Figures.templates[S.type]; if (!tpl) return; const def = DATA.units[S.type];
+    const body = tpl.clone(true), u = S.u = { id: 0, type: S.type, def, side: def.side === 'enemy' ? 'enemy' : 'player', faction: def.faction, view: { body } }; u.view.rig = Rig.attach(u, body);
+    body.traverse(o => { if (o.isMesh && !(o.parent && o.parent.userData.glow)) { o.material = o.material.clone(); Livery.dye(u, o); o.material.color.multiplyScalar(o.userData.farbig ? 1.15 : 1.4); if (def.spectral) { o.material.transparent = true; o.material.opacity = 0.75; } } });
+    const box = new THREE.Box3().setFromObject(body), size = box.getSize(new THREE.Vector3()); S.high = Math.max(size.y, 0.6); S.wide = Math.max(size.x, size.z); S.lift = def.flying ? 0.25 : 0;
+    body.position.y = S.lift; S.body = body; S.disc.scale.set(Math.max(0.5, S.wide * 0.4), 1, Math.max(0.5, S.wide * 0.4)); S.sc.add(body);
+  },
+  draw(S, t) {
+    const dt = Math.min(0.1, Math.max(0, t - (S.last || t))); S.last = t; S.held = Math.max(0, (S.held || 0) - dt); if (!S.held) this.spin += dt * 0.35;
+    if (S.body) {
+      const rig = S.u.view.rig; S.body.rotation.y = this.spin; if (S.lift) S.body.position.y = S.lift + 0.05 * Math.sin(t * 1.6);
+      if (rig) { rig.moving = S.walk > 0; if (S.walk > 0) { S.walk -= dt; rig.phase += dt * 5.5; } Rig.update(S.u, t, dt); }
+      const d = Math.max(S.high * 1.25, S.wide * 1.05) / (2 * Math.tan(14 * Math.PI / 180)) * this.zoom, y = S.lift + S.high * (this.zoom < 1 ? 0.5 + 0.5 * (1 - this.zoom) : 0.5); S.cam.position.set(0, y + d * 0.22, d); S.cam.lookAt(0, y, 0);
+    }
+    S.re.render(S.sc, S.cam);
+  },
+  move(k) {
+    const S = this.now, rig = S && S.u && S.u.view.rig; if (!rig) return; if (k !== 'collapse' && rig.clip && rig.clip.name === 'collapse') rig.clip = null;
+    if (k === 'walk') { S.walk = S.walk > 0 ? 0 : 4; return; } S.walk = 0; Rig.play(S.u, k === 'attack' ? rig.cfg.attack : k);
+    if (k === 'collapse') tween(2.6, () => {}).then(() => { if (rig.clip && rig.clip.name === 'collapse') rig.clip = null; });      // rises again
+  },
+  stop() { const S = this.now; if (!S) return; this.now = null; S.sc.traverse(o => { if (o.isMesh && o.material && o !== S.disc) o.material.dispose(); }); S.re.dispose(); if (S.re.forceContextLoss) S.re.forceContextLoss(); }
+};
 // ##### src/ui/ending.js #####
 // UI: endings and the hundred years of sleep.
 Object.assign(UI, {
@@ -10252,6 +10350,7 @@ function initInput() {
   ['menuPop', 'threatPop'].forEach(id => $(id).addEventListener('click', e => e.stopPropagation()));
   window.addEventListener('click', () => { ['menuPop', 'threatPop'].forEach(id => UI.show(id, false)); Minimap.highlight = null; });
   $('btnHelp').onclick = () => { UI.show('menuPop', false); UI.openHelp(); };
+  $('btnUnitBook').onclick = () => { UI.show('menuPop', false); UnitBook.open(); };
   $('btnNews').onclick = () => UI.openNews();
   $('btnCoop').onclick = () => { UI.show('menuPop', false); Coop.open(); };
   $('coopChip').onclick = () => Coop.open();
@@ -10297,6 +10396,9 @@ function initInput() {
     if (!$('menuPop').classList.contains('hidden') || !$('threatPop').classList.contains('hidden')) { ['menuPop', 'threatPop'].forEach(id => UI.show(id, false)); Minimap.highlight = null; e.stopImmediatePropagation(); }
   }, true);
   window.addEventListener('keydown', e => { if (e.code === 'KeyN' && game.mode === 'world' && !(e.target && e.target.tagName === 'INPUT') && $('modal').classList.contains('hidden')) UI.openNews(); });
+  window.addEventListener('keydown', e => { if (e.code === 'KeyU' && !(e.target && e.target.tagName === 'INPUT') && $('modal').classList.contains('hidden')) UnitBook.open(game.battle && game.battle.current ? game.battle.current.type : null); });
+  // A click on the picture of a unit opens its page (recruiting window, unit card in battle).
+  document.addEventListener('click', e => { const p = e.target.closest && e.target.closest('.recruitRow [data-unit], #unitCard [data-unit]'); if (!p) return; const rec = !!p.closest('.recList'); UnitBook.open(p.dataset.unit, rec ? () => UI.openRecruit() : null); });
   $('btnBattleHelp').onclick = () => UI.openHelp();
   $('btnDebugMenu').onclick = () => { UI.show('menuPop', false); game.debug = !game.debug; UI.show('debug', game.debug); Debug.tools(game.debug); };
   $('btnGfx').onclick = () => { UI.show('menuPop', false); GFX.open(); };
