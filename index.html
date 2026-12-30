@@ -751,7 +751,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 320, "date": "2026-12-30", "changes": [{"date": "30.12. 19:34", "text": "Wachen mit Fackeln: nachts Sicht +2, Fackel fällt bei Alarm oder Tod und brennt am Boden weiter"}, {"date": "30.12. 19:31", "text": "Erinnerung „Der Schwur“ (1471) verständlich erzählt"}, {"date": "30.12. 19:29", "text": "Fackeln und Schatten im Kampf: Sonne und Mond werfen Schatten, Fackeln an Türen und Toren, nahe Fackeln als echte Lichter"}, {"date": "30.12. 19:07", "text": "Lichtstimmung: Sonne und Mond nach der Uhrzeit, Dämmerung, Mondnacht, fahles Totes Land"}, {"date": "30.12. 17:35", "text": "Arbeitsstand: Kampfregeln in Unreal fertig"}, {"date": "30.12. 17:35", "text": "3D-Figuren als Standard: Kampf bemalt, Lich-Armee und Expeditionen auf der Weltkarte als bemalte Figuren"}, {"date": "30.12. 17:20", "text": "3D-Figuren als Standard: Kampf bemalt, Lich-Armee und Expeditionen auf der Weltkarte als bemalte Figuren"}, {"date": "30.12. 17:12", "text": "BUGS: Versionsnummer"}, {"date": "30.12. 17:12", "text": "Kampf: Zug nach dem Fall des Lichs bleibt erhalten, keine negativen Verluste, Glockenläufer wirklich schneller"}, {"date": "30.12. 16:48", "text": "Unreal-Projekt in eigenes Repo umgezogen"}, {"date": "30.12. 16:41", "text": "Unreal: Aufbau in Schichten, Mehrspieler eingeplant, Struktur wird geprüft"}, {"date": "30.12. 16:34", "text": "Umzug nach Unreal: Regelkern in C++ (Schlachtfeld, Wege, Schaden), Vergleich mit dem Browser"}]};
+const BUILD = {"version": 321, "date": "2026-12-30", "changes": [{"date": "30.12. 20:24", "text": "Feuer im Kampf: Anzünden neben einer Flamme, Heu, Holz, Karren und Fachwerkhäuser brennen Stück für Stück, Rauch, Ablenkung, Flucht"}, {"date": "30.12. 19:42", "text": "Wachen mit Fackeln: nachts Sicht +2, Fackel fällt bei Alarm oder Tod und brennt am Boden weiter"}, {"date": "30.12. 19:31", "text": "Erinnerung „Der Schwur“ (1471) verständlich erzählt"}, {"date": "30.12. 19:29", "text": "Fackeln und Schatten im Kampf: Sonne und Mond werfen Schatten, Fackeln an Türen und Toren, nahe Fackeln als echte Lichter"}, {"date": "30.12. 19:07", "text": "Lichtstimmung: Sonne und Mond nach der Uhrzeit, Dämmerung, Mondnacht, fahles Totes Land"}, {"date": "30.12. 17:35", "text": "Arbeitsstand: Kampfregeln in Unreal fertig"}, {"date": "30.12. 17:35", "text": "3D-Figuren als Standard: Kampf bemalt, Lich-Armee und Expeditionen auf der Weltkarte als bemalte Figuren"}, {"date": "30.12. 17:20", "text": "3D-Figuren als Standard: Kampf bemalt, Lich-Armee und Expeditionen auf der Weltkarte als bemalte Figuren"}, {"date": "30.12. 17:12", "text": "BUGS: Versionsnummer"}, {"date": "30.12. 17:12", "text": "Kampf: Zug nach dem Fall des Lichs bleibt erhalten, keine negativen Verluste, Glockenläufer wirklich schneller"}, {"date": "30.12. 16:48", "text": "Unreal-Projekt in eigenes Repo umgezogen"}, {"date": "30.12. 16:41", "text": "Unreal: Aufbau in Schichten, Mehrspieler eingeplant, Struktur wird geprüft"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -5312,6 +5312,7 @@ function paintColor(f) {
 // Icons of the abilities, the attack and the movement: bold ink drawings (SVG, 32 x 32) that stay readable at 16 pixels.
 // Stroke and fill take the text colour, class "a" the accent (kind of magic). GLYPHS: drawing, ABILITY_ICONS: ability -> [drawing, accent].
 const GLYPHS = {
+  flame: '<path d="M16 31v-9" stroke-width="3.4"/><path class="f" d="M16 22c-6 0-8-4-7-8 1-3 3-4 3-8 3 2 4 4 4 6 1-3 3-5 2-11 5 4 8 9 7 14-1 5-4 7-9 7z"/><path class="a" d="M16 20c-3 0-4-2-3-4l1.5-2.5c.5 1.5 1.5 2 2 2 0-2 1-3 2-4 1 3 1 5 0 6.500-.5 1.500-1.500 2-2.500 2z"/>',
   bomb: '<circle class="f" cx="14" cy="19" r="10"/><path d="M20 11l3-4" stroke-width="3.4"/><path class="a" d="M26 1l1 4 4-1-3 3 3 3-4-1-1 4-1-4-4 1 3-3-3-3 4 1z"/><path class="cut" d="M8 18q1-5 6-6"/>',
   keg: '<path class="f" d="M7 6h18q4 10 0 22H7Q3 16 7 6z"/><path class="cut" d="M5.500 12h21M5.500 21.500h21"/><path d="M16 6q0-4 5-4" stroke-width="2"/><path class="a" d="M23 0l1.500 2.500L27 4l-3 1-1.500 2.500L21 4z"/>',
   flask: '<path class="f" d="M12 3h8v3h-1.500v6L26 25q1 4-3 4H9q-4 0-3-4l7.500-13V6H12z"/><path class="a" d="M10 21h12l2.500 4.500q0 1.500-1.500 1.500H9q-1.500 0-1.500-1.500z"/>',
@@ -5360,7 +5361,7 @@ const ABILITY_ICONS = {
   LichSoulDrain: ['soul', 'soul'], LichGraveWhisper: ['whisper', 'soul'], LichTrueName: ['crown', 'gold'], LichRetreat: ['door', 'soul'], DeathLightLure: ['light', 'ice'], DeathLightConfusion: ['spiral', 'ice'],
   HexerGraveFog: ['fog', 'soul'], HexerMarrowBolt: ['bolt', 'soul'], SkeletonReassemble: ['bones', 'soul'], ZombieInfect: ['bite', 'poison'], GhoulCorpseEater: ['maw', 'blood'], DeathKnightShieldWall: ['shield', 'soul'],
   NecroRaiseDead: ['raise', 'soul'], FleshGiantCrush: ['crush', 'blood'], FallenSisterGraveWater: ['darkdrop', 'soul'], GraveDruidessBind: ['heartban', 'soul'], DeathHunterCharge: ['lance', 'blood'], BogCorpseMire: ['mire', 'poison'],
-  PeasantMob: ['mob', 'blood'], CrossbowPavise: ['pavise', 'blood'], ClericCenser: ['censer', 'gold'], GrenadierBomb: ['bomb', 'blood'], SapperKeg: ['keg', 'blood'], DoctorTheriac: ['flask', 'poison'], SisterHolyWater: ['holydrop', 'gold'], SisterConsecrate: ['cross', 'gold'], WitchHex: ['eye', 'blood'], DruidMistletoe: ['mistletoe', 'poison'],
+  PeasantMob: ['mob', 'blood'], CrossbowPavise: ['pavise', 'blood'], ClericCenser: ['censer', 'gold'], GrenadierBomb: ['bomb', 'blood'], Ignite: ['flame', 'gold'], SapperKeg: ['keg', 'blood'], DoctorTheriac: ['flask', 'poison'], SisterHolyWater: ['holydrop', 'gold'], SisterConsecrate: ['cross', 'gold'], WitchHex: ['eye', 'blood'], DruidMistletoe: ['mistletoe', 'poison'],
   DruidessGraveRest: ['grave', 'soul'], DruidessEarthBind: ['stones', 'poison'], MoorGrip: ['grip', 'poison'], FromThePeat: ['mire', 'poison'], WispConfusion: ['spiral', 'ice'], WispFalseLight: ['light', 'ice'], HoundPack: ['paw', 'blood'],
   WodeWildHunt: ['antlers', 'blood'], WodeRideThrough: ['horseshoe', 'blood'], WodeHorn: ['horn', 'gold'], DwarfKingForge: ['anvil', 'gold'], DwarfKingTreasureCurse: ['coin', 'gold'], DwarfKingStoneSkin: ['stones', 'blood'],
   HeathQueenLeyBond: ['rings', 'soul'], HeathQueenBloom: ['flower', 'gold'], HeathQueenThorns: ['thorns', 'blood']
@@ -6522,7 +6523,7 @@ const Combat = {
         if (info && info.kind === 'city' && ((i === 1 && high(A)) || (i === line.length - 1 && high(B)))) { if (i === line.length - 1) cover = true; continue; }
         return { clear: false };
       }
-      if (i < line.length - 1 && (c.level > maxLevel || (c.solid && !c.low))) return { clear: false };
+      if (i < line.length - 1 && (c.level > maxLevel || (c.solid && !c.low) || Fire.smoky(c))) return { clear: false };      // smoke of a fire hides what is behind
       if (i === line.length - 1 && e && (e[0] === 'COVER' || e[1] === 'COVER')) cover = true;
     }
     return { clear: true, cover };
@@ -6994,7 +6995,7 @@ Object.assign(BattleView, {
     }
   },
   buildThing(p, root) {
-    const whole = new THREE.Group(), glass = new THREE.Group(); glass.visible = false; root.add(whole, glass);
+    const whole = new THREE.Group(), glass = new THREE.Group(); glass.visible = false; root.add(whole, glass); p.view = { whole, glass };      // fire.js removes burnt things
     this.model(p.kind, p.look, whole, o => { o.scale.setScalar(p.size); o.position.set(p.x, p.y - 0.04 * p.size, p.z); o.rotation.y = p.yaw; });
     if (p.low) return;
     this.model(p.kind, p.look, glass, o => { const m = o.material = o.material.clone(); m.transparent = true; m.opacity = 0.22; m.depthWrite = false; o.castShadow = false; o.scale.setScalar(p.size); o.position.set(p.x, p.y - 0.04 * p.size, p.z); o.rotation.y = p.yaw; });
@@ -7110,7 +7111,7 @@ const Torches = {
     this.markAt = 0; this.down = 0;
   },
   // Battle end: the field and its lights are gone with battleRoot; the sun stops casting.
-  leave() { const v = game.view; if (v.sun) v.sun.castShadow = false; Light.anchor = null; this.list = []; this.pool = []; this.down = 0; this.uniforms.hbTorch.value.forEach(t => t.set(0, 0, 0, 0)); },
+  leave() { FireView.clear(); const v = game.view; if (v.sun) v.sun.castShadow = false; Light.anchor = null; this.list = []; this.pool = []; this.down = 0; this.uniforms.hbTorch.value.forEach(t => t.set(0, 0, 0, 0)); },
   // Fixed torches: beside each door (on the side away from the flag), at the corner of every other house without a door, in gates; at most TORCH.statics.
   places(field) {
     const out = [];
@@ -7192,15 +7193,202 @@ const Torches = {
     }
     const lit = this.lit(), b = game.battle, power = TORCH.power[b.time] || 0;
     for (const t of this.list) { const on = lit || t.ground; t.flame.visible = t.halo.visible = on; if (on) { const f = 0.85 + 0.15 * Math.sin(now * 0.013 + t.phase) * Math.sin(now * 0.0071 + t.phase * 2); t.flame.scale.set(1, f, 1); t.halo.material.opacity = 0.45 * f; } }
-    const all = (lit ? this.list : this.list.filter(t => t.ground)).concat(this.carried()), piv = game.view.cam.pivot;
+    const all = (lit ? this.list : this.list.filter(t => t.ground)).concat(this.carried(), FireView.sources()), piv = game.view.cam.pivot;
     all.sort((a, c) => a.at.distanceToSquared(piv) - c.at.distanceToSquared(piv));
     this.pool.forEach((L, i) => {
       const t = all[i]; if (!t) { L.intensity = 0; L.position.y = -500; L.shadow.autoUpdate = false; return; }      // unused: no shadow passes
       const f = 0.82 + 0.18 * Math.sin(now * 0.017 + t.phase) * Math.sin(now * 0.0053 + t.phase * 3);
-      L.position.copy(t.at); L.intensity = power * f; L.shadow.autoUpdate = true;
+      L.position.copy(t.at); L.intensity = (t.fire ? Math.max(power, 14) * t.mul : power) * f; L.distance = TORCH.reach * (t.mul || 1); L.shadow.autoUpdate = true;
     });
     const U = this.uniforms.hbTorch.value;
-    for (let i = 0; i < TORCH.max; i++) { const t = all[i + this.pool.length]; if (t) U[i].set(t.at.x, t.at.y - 3, t.at.z, 0.9 * power / 16); else U[i].w = 0; }
+    for (let i = 0; i < TORCH.max; i++) { const t = all[i + this.pool.length]; if (t) U[i].set(t.at.x, t.at.y - 3, t.at.z, 0.9 * (t.fire ? Math.max(power, 14) * t.mul : power) / 16); else U[i].w = 0; }
+  }
+};
+// ##### src/battle/fire_view.js #####
+// =============================================================================
+// Pictures of fire (rules in fire.js): flames over every burning tile, smoke rising and drifting with the wind,
+// warm light (the fires join the torches in torch_light.js), ash where something burnt down. A house burns piece by
+// piece (Kevin, 30.12.2026): the flames spread from where it was lit over its tiles round by round, grow, and the
+// timber chars black; when it is burnt out the roof is gone and the walls stay charred.
+// =============================================================================
+const FireView = {
+  items: new Map(),
+  smokeTex() {
+    if (this._smoke) return this._smoke; const cv = document.createElement('canvas'); cv.width = cv.height = 64; const x = cv.getContext('2d');
+    const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(70,66,62,0.9)'); g.addColorStop(0.6, 'rgba(60,58,56,0.35)'); g.addColorStop(1, 'rgba(60,58,56,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 64, 64); return (this._smoke = new THREE.CanvasTexture(cv));
+  },
+  // Where the flames stand: tile centres of a thing, for a house over its roof.
+  spots(e) {
+    const house = e.kind === 'house', y0 = house ? e.ref.y : null;
+    return e.tiles.map(t => { const p = hexToWorld(t.q, t.r); return new THREE.Vector3(p.x, (house ? y0 + 6.2 : t.y + 0.4), p.z); });      // houses: on the roof
+  },
+  start(e) {
+    const root = game.view.battleRoot; if (!root) return;
+    const g = new THREE.Group(), house = e.kind === 'house', flames = [], smoke = [], from = hexToWorld(e.from.q, e.from.r);
+    const spots = this.spots(e).sort((a, c) => Math.hypot(a.x - from.x, a.z - from.z) - Math.hypot(c.x - from.x, c.z - from.z));      // nearest to the spark first
+    const fmat = new THREE.MeshBasicMaterial({ color: 0xffa040, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false });
+    for (const s of spots) for (let i = 0; i < (house ? 3 : 3); i++) {
+      const f = new THREE.Mesh(new THREE.ConeGeometry(house ? 1.1 : 0.8, house ? 4 : 2.8, 7), fmat); f.userData.noShadow = true;
+      f.position.set(s.x + (Math.random() - 0.5) * 1.4, s.y + (house ? 1.6 : 1), s.z + (Math.random() - 0.5) * 1.4); f.userData.base = f.position.clone(); f.userData.phase = Math.random() * 9; g.add(f); flames.push(f);
+      const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: Torches.haloTex(), color: 0xff8a38, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false }));
+      h.scale.setScalar(house ? 7 : 4.5); h.position.copy(f.position); h.userData.noShadow = true; g.add(h); flames.push(h);
+    }
+    for (let i = 0; i < (house ? 8 : 4); i++) {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.smokeTex(), transparent: true, opacity: 0.5, depthWrite: false }));
+      sp.userData = { from: spots[i % spots.length].clone(), age: i / (house ? 8 : 4), noShadow: true }; g.add(sp); smoke.push(sp);
+    }
+    root.add(g);
+    const c = spots.reduce((a, s) => a.add(s), new THREE.Vector3()).multiplyScalar(1 / spots.length);
+    this.items.set(e.key, { e, g, flames, smoke, s: 0, char: house ? this.charable(e.ref) : [], light: { at: c.add(new THREE.Vector3(0, 1.5, 0)), phase: Math.random() * 40, mul: house ? 2.6 : 1.6, fire: true } });
+  },
+  // Materials of a house (own copies, so its neighbours keep their colour) with their colour before the fire.
+  // Looked up again every frame: the house model may arrive after the fire started.
+  charable(B, out = []) {
+    const blk = (BattleView.blocks || []).find(x => x.building === B); if (!blk) return out;
+    for (const grp of [blk.whole, blk.low]) grp.traverse(o => { if (!o.isMesh || !o.material || !o.material.color || o.userData.fireBase) return; o.material = o.material.clone(); o.userData.fireBase = true; out.push({ m: o.material, c: o.material.color.clone() }); });
+    return out;
+  },
+  stop(e) {
+    const it = this.items.get(e.key); if (it) { it.g.removeFromParent(); this.items.delete(e.key); if (e.kind === 'house') this.charable(e.ref, it.char); for (const x of it.char) x.m.color.copy(x.c).lerp(this.black, 0.82); }      // burnt out: charred
+    const ash = new THREE.MeshStandardMaterial({ color: 0x1c1a18, roughness: 1 }), y = t => e.kind === 'house' ? e.ref.y + 0.08 : t.y + 0.06;
+    for (const t of e.tiles) { const p = hexToWorld(t.q, t.r), m = new THREE.Mesh(new THREE.CircleGeometry(R * 0.7, 10).rotateX(-Math.PI / 2), ash); m.position.set(p.x, y(t), p.z); m.receiveShadow = true; game.view.battleRoot.add(m); }
+    if (e.kind !== 'prop') return;
+    const v = e.ref.view; if (v) { v.whole.removeFromParent(); v.glass.removeFromParent(); if (BattleView.blocks) BattleView.blocks = BattleView.blocks.filter(B => B.whole !== v.whole); }
+  },
+  black: new THREE.Color(0x15110e),
+  clear() { this.items.clear(); },
+  // Light sources for torch_light.js.
+  sources() { return [...this.items.values()].map(i => i.light); },
+  update(now, dt) {
+    const b = game.battle; if (!b || !this.items.size) return;
+    const W = edgeDirection(b.wind ?? 0), wx = W.x, wz = W.z;      // smoke drifts with the wind
+    for (const it of this.items.values()) {
+      // How far it has burnt (0 just lit .. 1 about to go out), gliding from round to round.
+      const target = Math.min(1, (it.e.total - it.e.left + 1) / it.e.total); it.s += (target - it.s) * Math.min(1, dt * 1.5); const s = it.s;
+      const show = Math.max(2, Math.ceil(it.flames.length * (0.25 + 0.75 * s)));
+      it.flames.forEach((f, i) => { f.visible = i < show; if (f.isMesh) { const k = (0.8 + 0.25 * Math.sin(now * 0.011 + f.userData.phase) * Math.sin(now * 0.0063 + f.userData.phase * 2)) * (0.6 + 0.6 * s); f.scale.set(0.7 + 0.5 * s, k, 0.7 + 0.5 * s); } });
+      if (it.e.kind === 'house') this.charable(it.e.ref, it.char);
+      for (const x of it.char) x.m.color.copy(x.c).lerp(this.black, 0.75 * s);
+      it.light.mul = (it.e.kind === 'house' ? 2.6 : 1.6) * (0.5 + 0.7 * s);
+      for (const s of it.smoke) {
+        const d = s.userData; d.age = (d.age + dt * 0.12) % 1; const a = d.age;
+        s.position.set(d.from.x + wx * a * 6, d.from.y + 1.5 + a * 9, d.from.z + wz * a * 6); s.scale.setScalar(2 + a * 6); s.material.opacity = 0.65 * Math.sin(Math.PI * a);
+      }
+    }
+  }
+};
+// ##### src/battle/fire.js #####
+// =============================================================================
+// Fire on the battlefield (Kevin, 30.12.2026): whoever of the undead stands next to a flame – a torch at a door,
+// a torch a guard dropped, something already burning – can set hay, wood piles, carts, beehives or a timber
+// house beside him alight (ability "Anzünden", uses the attack). Fire hurts whoever stands in or next to it,
+// jumps to burnable things next door (more readily with the wind), lights the night, its smoke blocks sight,
+// guards who see it come to look, and the weak among the living flee from it. Burnt things fall to ash and
+// free their tiles; a burnt house stays open (roof gone). Pictures in fire_view.js.
+// =============================================================================
+const FIRE = {
+  things: { heuhaufen: { rounds: 2, catch: 0.6 }, holzstapel: { rounds: 3, catch: 0.45 }, karren: { rounds: 3, catch: 0.35 }, bienenkoerbe: { rounds: 2, catch: 0.5 } },
+  house: { floor: 'WOOD_FLOOR', rounds: 4, catch: 0.3 },          // timber houses (hut, house, longhouse, barn, inn, granary)
+  wind: { down: 1.6, side: 1, up: 0.5 },
+  hurt: { inside: 8, beside: 3 },        // damage per creature and round (FIRE against the armour), at most half a creature's life
+  lure: 6                                 // guards within this many tiles come to look
+};
+const IGNITE = { name: 'Anzünden', trigger: 'ACTIVE', target: 'GROUND', pattern: 'SINGLE_POINT', area: 0, range: 1, effect: 'IGNITE', power: 'FIRE', value: 0, status: 'NONE',
+  duration: 0, energy: 0, cooldown: 0, corpse: false, floors: [], desc: 'Setzt Heu, Holz, Karren, Bienenkörbe oder ein Fachwerkhaus neben dir in Brand. Nur neben einer Flamme: Fackel, fallengelassene Fackel oder ein Brand.' };
+
+const Fire = {
+  def() { if (!DATA.abilities.Ignite) DATA.abilities.Ignite = IGNITE; return DATA.abilities.Ignite; },
+  state(b = game.battle) { if (!b.fire) { b.fire = new Map(); b.burnt = new Set(); } return b; },
+  // What burns on tile t: { key, kind: 'prop'|'house', ref, tiles, rounds, catch } or null.
+  thing(t) {
+    const b = game.battle, f = b && b.field; if (!t || !f) return null;
+    if (t.prop && FIRE.things[t.prop.kind]) { const F = FIRE.things[t.prop.kind]; return { key: 'p' + f.props.indexOf(t.prop), kind: 'prop', ref: t.prop, tiles: t.prop.tiles, rounds: F.rounds, catch: F.catch }; }
+    if (t.building !== null && t.building !== undefined) {
+      const B = f.buildings[t.building], K = B && DATA.buildings[B.key]; if (!B || !B.tiles || !K || K.floor !== FIRE.house.floor) return null;      // towers and walls have no entry
+      return { key: 'h' + t.building, kind: 'house', ref: B, tiles: B.tiles, rounds: FIRE.house.rounds, catch: FIRE.house.catch };
+    }
+    return null;
+  },
+  burning(t) { const b = game.battle; if (!b || !b.fire || !t) return false; const x = this.thing(t); return !!x && b.fire.has(x.key); },
+  smoky(t) { return this.burning(t); },
+  // Within one tile of a fire (for damage, fleeing and keeping away).
+  near(q, r) {
+    const b = game.battle; if (!b || !b.fire || !b.fire.size) return false;
+    for (const e of b.fire.values()) for (const t of e.tiles) if (hexDistance(q, r, t.q, t.r) <= 1) return true;
+    return false;
+  },
+  // Flames one may light from: torches at doors and gates (while they burn), dropped torches, fires.
+  sources(b) {
+    const out = [], f = b.field;
+    if (!b.torchHexes) b.torchHexes = Torches.places(f).map(p => { const [q, r] = worldToHex(p.x, p.z); return { q, r }; });
+    if (b.time === 0 || b.time === 3) out.push(...b.torchHexes);
+    for (const d of b.torchesDown || []) out.push(d);
+    for (const e of (b.fire || new Map()).values()) out.push(...e.tiles);
+    return out;
+  },
+  // Tiles u may set alight now (empty if he may not).
+  targets(u) {
+    const b = game.battle; if (!b || u.side !== 'player' || !u.alive || u.def.spectral || b.auto) return [];
+    if (!this.sources(b).some(s => hexDistance(u.q, u.r, s.q, s.r) <= 1)) return [];
+    this.state(b); const f = b.field, out = [];
+    for (const t of f.tilesWithin(u.q, u.r, 1)) { const x = this.thing(t); if (x && !b.fire.has(x.key) && !b.burnt.has(x.key)) out.push(t); }
+    return out;
+  },
+  canIgnite(u) { return this.targets(u).length > 0; },
+  // Start a fire at tile t (by `who`, or spread from another fire).
+  ignite(t, who) {
+    const b = this.state(), x = this.thing(t); if (!x || b.fire.has(x.key) || b.burnt.has(x.key)) return false;
+    b.fire.set(x.key, { key: x.key, kind: x.kind, ref: x.ref, tiles: x.tiles, left: x.rounds, total: x.rounds, catch: x.catch, from: { q: t.q, r: t.r } });
+    const name = x.kind === 'house' ? DATA.buildings[x.ref.key].name : x.ref.name;
+    Battle.log(who ? `${who.def.name} steckt ${name === 'Heuhaufen' ? 'einen Heuhaufen' : name} in Brand.` : `Das Feuer springt über: ${name} brennt.`, 'good');
+    const k = Alarm.lure(t, FIRE.lure, 'Feuer');
+    if (k) Battle.log(`${k} ${k === 1 ? 'Wache sieht' : 'Wachen sehen'} das Feuer und ${k === 1 ? 'kommt' : 'kommen'} nachsehen.`, 'good');
+    FireView.start(b.fire.get(x.key)); Battle.refreshCones();
+    return true;
+  },
+  // Once per round: burn, hurt, spread, go out.
+  roundEnd() {
+    const b = game.battle; if (!b || !b.fire || !b.fire.size) return;
+    this.hurt(b); if (b.over) return;
+    const spread = [];
+    for (const e of b.fire.values()) for (const t of e.tiles) for (const n of b.field.tilesWithin(t.q, t.r, 1)) {
+      const x = this.thing(n); if (!x || b.fire.has(x.key) || b.burnt.has(x.key) || spread.some(s => s.key === x.key)) continue;
+      const a = hexToWorld(t.q, t.r), c = hexToWorld(n.q, n.r), dir = vectorToDirection(c.x - a.x, c.z - a.z);
+      const diff = Math.min((dir - b.wind + 6) % 6, (b.wind - dir + 6) % 6), W = FIRE.wind, mul = diff <= 1 ? W.down : diff >= 3 ? W.up : W.side;
+      if (Math.random() < x.catch * mul) spread.push({ key: x.key, t: n });
+    }
+    for (const e of [...b.fire.values()]) if (--e.left <= 0) this.burnOut(b, e);
+    for (const s of spread) this.ignite(s.t, null);
+    Battle.refreshCones();
+  },
+  hurt(b) {
+    const H = FIRE.hurt;
+    for (const u of b.units) {
+      if (!u.alive || u.def.flying) continue;
+      const t = b.field.get(u.q, u.r), inside = this.burning(t); if (!inside && !this.near(u.q, u.r)) continue;
+      const per = Math.min(inside ? H.inside : H.beside, Math.ceil(u.def.hp / 2));
+      const dmg = Math.round(Combat.damage({ power: 'FIRE', damage: per * Math.max(1, stackCount(u)) }, u.def, 0, 0, false));
+      if (dmg <= 0) continue;
+      Battle.log(`${u.def.name} ${inside ? 'stehen im Feuer' : 'versengen sich am Feuer'}: ${dmg} Schaden.`, u.side === 'player' ? 'hit' : 'good');
+      Battle.applyDamage(u, dmg, null, 'FIRE');
+      if (b.over) return;
+    }
+  },
+  burnOut(b, e) {
+    b.fire.delete(e.key); b.burnt.add(e.key);
+    if (e.kind === 'prop') { for (const t of e.tiles) { t.solid = false; t.low = false; t.prop = null; } Battle.log(`${e.ref.name} ist verbrannt.`); }
+    else { e.ref.broken = true; Battle.log(`${DATA.buildings[e.ref.key].name} ist ausgebrannt.`); }
+    FireView.stop(e);
+  },
+  // The living keep away from fire; the weak (cannon fodder) next to it flee first. Returns true if u fled.
+  async flee(u, reach) {
+    if (u.side !== 'enemy' || u.def.rank !== 'CANNON_FODDER' || !this.near(u.q, u.r)) return false;
+    const far = t => { let d = 99; for (const e of game.battle.fire.values()) for (const x of e.tiles) d = Math.min(d, hexDistance(t.q, t.r, x.q, x.r)); return d; };
+    const best = reach.tiles.filter(t => !t.unit && far(t) >= 2).sort((a, c) => far(c) - far(a) || hexDistance(u.q, u.r, a.q, a.r) - hexDistance(u.q, u.r, c.q, c.r))[0];
+    if (!best) return false;
+    Battle.log(`${u.def.name} fliehen vor dem Feuer.`, 'good');
+    await Battle.moveAlong(u, Pathfinding.path(game.battle.field, reach, best)); return true;
   }
 };
 // ##### src/battle/stealth.js #####
@@ -8420,6 +8608,7 @@ Object.assign(Battle, {
     Doctrine.ambush(b); Relief.check(b);
     Alarm.roundEnd();
     Abilities.roundEnd();
+    Fire.roundEnd();
     Song.roundEnd();
     if ((b.round - 1) % ROUNDS_PER_TIME === 0) {
       b.time = (b.time + 1) % 4; Weather.apply(b);
@@ -9375,7 +9564,7 @@ const Abilities = {
     if (a.target !== 'SELF' && a.target !== 'ALL_ALLIES' && a.target !== 'ALL_ENEMIES' && !this.validTiles(u, id).length) return 'Kein Ziel';
     return null;
   },
-  actives(u) { return this.list(u, 'ACTIVE').filter(([id]) => id !== 'LichRetreat' && (id !== 'LichTrueName' || TrueName.complete())); },
+  actives(u) { return this.list(u, 'ACTIVE').filter(([id]) => id !== 'LichRetreat' && (id !== 'LichTrueName' || TrueName.complete())).concat(Fire.canIgnite(u) ? [['Ignite', Fire.def()]] : []); },      // fire.js: next to a flame anyone may set things alight
   corpseTiles(u, a) {
     const b = game.battle, f = b.field;
     return [...(b.corpses || new Map()).entries()].filter(([, c]) => c > 0).map(([i]) => f.tiles[i]).filter(t => t && hexDistance(u.q, u.r, t.q, t.r) <= Math.max(1, a.range));
@@ -9383,6 +9572,7 @@ const Abilities = {
   validTiles(u, id) {
     const a = DATA.abilities[id], b = game.battle, f = b.field, from = f.get(u.q, u.r);
     if (a.corpse) return this.corpseTiles(u, a);
+    if (a.effect === 'IGNITE') return Fire.targets(u);
     const inRange = t => { const d = hexDistance(from.q, from.r, t.q, t.r); return d >= (a.target === 'ALLY' ? 0 : 1) && d <= Math.max(1, a.range) && (d <= 1 || Combat.lineOfSight(f, from, t).clear); };
     if (a.target === 'ENEMY') return Battle.alive(u.side === 'player' ? 'enemy' : 'player').map(e => f.get(e.q, e.r)).filter(inRange);
     if (a.target === 'ALLY') return Battle.alive(u.side).map(e => f.get(e.q, e.r)).filter(inRange);
@@ -9421,6 +9611,7 @@ const Abilities = {
       const k = Alarm.lure(t || f.get(u.q, u.r), Math.max(1, a.area), a.name);
       Battle.log(k ? `${k} ${k === 1 ? 'Gruppe geht' : 'Gruppen gehen'} nachsehen.` : 'Niemand achtet darauf.', k ? 'good' : ''); return true;
     }
+    if (a.effect === 'IGNITE') { Fire.ignite(t, u); return true; }
     if (a.effect === 'FOG') { this.fog(t || f.get(u.q, u.r), Math.max(1, a.area), Math.max(1, a.duration)); return true; }
     if (a.effect === 'MODIFY_TERRAIN' && TERRAIN_FLOOR[id]) this.changeGround(t || f.get(u.q, u.r), Math.max(1, a.area), TERRAIN_FLOOR[id], Math.max(1, a.duration));
     const targets = this.affected(u, a, t);
@@ -9530,7 +9721,7 @@ const EnemyAI = {
     const isBallista = u.type === 'balliste' || u.type === 'feldschlange';
     const canMove = (!isBallista || u.idleTurns >= 2) && !(u.reload > 0);      // whoever is loading stands still
     const reach = Pathfinding.reachable(f, u);
-    const spots = canMove ? reach.tiles : [here];
+    let spots = canMove ? reach.tiles : [here];
     await wait(0.2);
     if (game.battle !== b) return;
     // Suspicious defenders only investigate; alarmed ones shout on their first turn.
@@ -9540,6 +9731,9 @@ const EnemyAI = {
     if (b.bellRunner === u && !b.bell && await Alarm.runToBell(u)) return;
     // How well this side fights: see the data (living, automatic).
     const A = u.side === 'enemy' ? LIVING().ai : DATA.automatic;
+    // Fire (fire.js): the weak flee from it; nobody chooses to stand next to it.
+    if (await Fire.flee(u, reach)) return;
+    if (u.side === 'enemy' && game.battle.fire && game.battle.fire.size) spots = spots.filter(t => t === here || !Fire.near(t.q, t.r));
     // 0. Abilities (spells, buffs, summons) from where the unit stands.
     if (Math.random() < A.ability && await Abilities.aiUse(u)) return;
 
@@ -11226,7 +11420,7 @@ function frame(now) {
   for (const m of v.tiles.meshes) m.visible = inBattle;
   if (inBattle) {
     const [pq, pr] = v.cam.pivotTile(); v.tiles.update(pq, pr);
-    BattleView.animate(now); BattleView.updateScenery(now); Torches.update(now);
+    BattleView.animate(now); BattleView.updateScenery(now); Torches.update(now); FireView.update(now, dt);
     // Token mode: K cycles auto / on / off; auto switches on when zoomed far out.
     const tok = game.tokenMode === 'on' || ((game.tokenMode || 'auto') === 'auto' && v.cam.distance > TOKEN_ZOOM);
     const forced = game.tokenMode === 'on';

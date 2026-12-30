@@ -59,6 +59,8 @@ battle/combat.js
 battle/battle_view.js
 battle/house_view.js
 battle/torch_light.js
+battle/fire_view.js
+battle/fire.js
 battle/stealth.js
 battle/arrival.js
 core/sound.js

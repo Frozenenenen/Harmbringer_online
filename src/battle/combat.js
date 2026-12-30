@@ -45,7 +45,7 @@ const Combat = {
         if (info && info.kind === 'city' && ((i === 1 && high(A)) || (i === line.length - 1 && high(B)))) { if (i === line.length - 1) cover = true; continue; }
         return { clear: false };
       }
-      if (i < line.length - 1 && (c.level > maxLevel || (c.solid && !c.low))) return { clear: false };
+      if (i < line.length - 1 && (c.level > maxLevel || (c.solid && !c.low) || Fire.smoky(c))) return { clear: false };      // smoke of a fire hides what is behind
       if (i === line.length - 1 && e && (e[0] === 'COVER' || e[1] === 'COVER')) cover = true;
     }
     return { clear: true, cover };

@@ -69,6 +69,7 @@ Object.assign(Battle, {
     Doctrine.ambush(b); Relief.check(b);
     Alarm.roundEnd();
     Abilities.roundEnd();
+    Fire.roundEnd();
     Song.roundEnd();
     if ((b.round - 1) % ROUNDS_PER_TIME === 0) {
       b.time = (b.time + 1) % 4; Weather.apply(b);

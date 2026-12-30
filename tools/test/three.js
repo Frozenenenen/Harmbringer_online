@@ -32,6 +32,7 @@ export const PointLight = mk();
 export const RGBADepthPacking = mk();
 export const Sprite = mk();
 export const SpriteMaterial = mk();
+export const CircleGeometry = mk();
 export const BoxGeometry = mk();
 export const BufferAttribute = mk();
 export const BufferGeometry = mk();

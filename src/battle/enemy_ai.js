@@ -5,7 +5,7 @@ const EnemyAI = {
     const isBallista = u.type === 'balliste' || u.type === 'feldschlange';
     const canMove = (!isBallista || u.idleTurns >= 2) && !(u.reload > 0);      // whoever is loading stands still
     const reach = Pathfinding.reachable(f, u);
-    const spots = canMove ? reach.tiles : [here];
+    let spots = canMove ? reach.tiles : [here];
     await wait(0.2);
     if (game.battle !== b) return;
     // Suspicious defenders only investigate; alarmed ones shout on their first turn.
@@ -15,6 +15,9 @@ const EnemyAI = {
     if (b.bellRunner === u && !b.bell && await Alarm.runToBell(u)) return;
     // How well this side fights: see the data (living, automatic).
     const A = u.side === 'enemy' ? LIVING().ai : DATA.automatic;
+    // Fire (fire.js): the weak flee from it; nobody chooses to stand next to it.
+    if (await Fire.flee(u, reach)) return;
+    if (u.side === 'enemy' && game.battle.fire && game.battle.fire.size) spots = spots.filter(t => t === here || !Fire.near(t.q, t.r));
     // 0. Abilities (spells, buffs, summons) from where the unit stands.
     if (Math.random() < A.ability && await Abilities.aiUse(u)) return;
 

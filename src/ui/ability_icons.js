@@ -1,6 +1,7 @@
 // Icons of the abilities, the attack and the movement: bold ink drawings (SVG, 32 x 32) that stay readable at 16 pixels.
 // Stroke and fill take the text colour, class "a" the accent (kind of magic). GLYPHS: drawing, ABILITY_ICONS: ability -> [drawing, accent].
 const GLYPHS = {
+  flame: '<path d="M16 31v-9" stroke-width="3.4"/><path class="f" d="M16 22c-6 0-8-4-7-8 1-3 3-4 3-8 3 2 4 4 4 6 1-3 3-5 2-11 5 4 8 9 7 14-1 5-4 7-9 7z"/><path class="a" d="M16 20c-3 0-4-2-3-4l1.5-2.5c.5 1.5 1.5 2 2 2 0-2 1-3 2-4 1 3 1 5 0 6.500-.5 1.500-1.500 2-2.500 2z"/>',
   bomb: '<circle class="f" cx="14" cy="19" r="10"/><path d="M20 11l3-4" stroke-width="3.4"/><path class="a" d="M26 1l1 4 4-1-3 3 3 3-4-1-1 4-1-4-4 1 3-3-3-3 4 1z"/><path class="cut" d="M8 18q1-5 6-6"/>',
   keg: '<path class="f" d="M7 6h18q4 10 0 22H7Q3 16 7 6z"/><path class="cut" d="M5.500 12h21M5.500 21.500h21"/><path d="M16 6q0-4 5-4" stroke-width="2"/><path class="a" d="M23 0l1.500 2.500L27 4l-3 1-1.500 2.500L21 4z"/>',
   flask: '<path class="f" d="M12 3h8v3h-1.500v6L26 25q1 4-3 4H9q-4 0-3-4l7.500-13V6H12z"/><path class="a" d="M10 21h12l2.500 4.500q0 1.500-1.500 1.500H9q-1.500 0-1.500-1.500z"/>',
@@ -49,7 +50,7 @@ const ABILITY_ICONS = {
   LichSoulDrain: ['soul', 'soul'], LichGraveWhisper: ['whisper', 'soul'], LichTrueName: ['crown', 'gold'], LichRetreat: ['door', 'soul'], DeathLightLure: ['light', 'ice'], DeathLightConfusion: ['spiral', 'ice'],
   HexerGraveFog: ['fog', 'soul'], HexerMarrowBolt: ['bolt', 'soul'], SkeletonReassemble: ['bones', 'soul'], ZombieInfect: ['bite', 'poison'], GhoulCorpseEater: ['maw', 'blood'], DeathKnightShieldWall: ['shield', 'soul'],
   NecroRaiseDead: ['raise', 'soul'], FleshGiantCrush: ['crush', 'blood'], FallenSisterGraveWater: ['darkdrop', 'soul'], GraveDruidessBind: ['heartban', 'soul'], DeathHunterCharge: ['lance', 'blood'], BogCorpseMire: ['mire', 'poison'],
-  PeasantMob: ['mob', 'blood'], CrossbowPavise: ['pavise', 'blood'], ClericCenser: ['censer', 'gold'], GrenadierBomb: ['bomb', 'blood'], SapperKeg: ['keg', 'blood'], DoctorTheriac: ['flask', 'poison'], SisterHolyWater: ['holydrop', 'gold'], SisterConsecrate: ['cross', 'gold'], WitchHex: ['eye', 'blood'], DruidMistletoe: ['mistletoe', 'poison'],
+  PeasantMob: ['mob', 'blood'], CrossbowPavise: ['pavise', 'blood'], ClericCenser: ['censer', 'gold'], GrenadierBomb: ['bomb', 'blood'], Ignite: ['flame', 'gold'], SapperKeg: ['keg', 'blood'], DoctorTheriac: ['flask', 'poison'], SisterHolyWater: ['holydrop', 'gold'], SisterConsecrate: ['cross', 'gold'], WitchHex: ['eye', 'blood'], DruidMistletoe: ['mistletoe', 'poison'],
   DruidessGraveRest: ['grave', 'soul'], DruidessEarthBind: ['stones', 'poison'], MoorGrip: ['grip', 'poison'], FromThePeat: ['mire', 'poison'], WispConfusion: ['spiral', 'ice'], WispFalseLight: ['light', 'ice'], HoundPack: ['paw', 'blood'],
   WodeWildHunt: ['antlers', 'blood'], WodeRideThrough: ['horseshoe', 'blood'], WodeHorn: ['horn', 'gold'], DwarfKingForge: ['anvil', 'gold'], DwarfKingTreasureCurse: ['coin', 'gold'], DwarfKingStoneSkin: ['stones', 'blood'],
   HeathQueenLeyBond: ['rings', 'soul'], HeathQueenBloom: ['flower', 'gold'], HeathQueenThorns: ['thorns', 'blood']

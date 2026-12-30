@@ -70,7 +70,7 @@ const Torches = {
     this.markAt = 0; this.down = 0;
   },
   // Battle end: the field and its lights are gone with battleRoot; the sun stops casting.
-  leave() { const v = game.view; if (v.sun) v.sun.castShadow = false; Light.anchor = null; this.list = []; this.pool = []; this.down = 0; this.uniforms.hbTorch.value.forEach(t => t.set(0, 0, 0, 0)); },
+  leave() { FireView.clear(); const v = game.view; if (v.sun) v.sun.castShadow = false; Light.anchor = null; this.list = []; this.pool = []; this.down = 0; this.uniforms.hbTorch.value.forEach(t => t.set(0, 0, 0, 0)); },
   // Fixed torches: beside each door (on the side away from the flag), at the corner of every other house without a door, in gates; at most TORCH.statics.
   places(field) {
     const out = [];
@@ -152,14 +152,14 @@ const Torches = {
     }
     const lit = this.lit(), b = game.battle, power = TORCH.power[b.time] || 0;
     for (const t of this.list) { const on = lit || t.ground; t.flame.visible = t.halo.visible = on; if (on) { const f = 0.85 + 0.15 * Math.sin(now * 0.013 + t.phase) * Math.sin(now * 0.0071 + t.phase * 2); t.flame.scale.set(1, f, 1); t.halo.material.opacity = 0.45 * f; } }
-    const all = (lit ? this.list : this.list.filter(t => t.ground)).concat(this.carried()), piv = game.view.cam.pivot;
+    const all = (lit ? this.list : this.list.filter(t => t.ground)).concat(this.carried(), FireView.sources()), piv = game.view.cam.pivot;
     all.sort((a, c) => a.at.distanceToSquared(piv) - c.at.distanceToSquared(piv));
     this.pool.forEach((L, i) => {
       const t = all[i]; if (!t) { L.intensity = 0; L.position.y = -500; L.shadow.autoUpdate = false; return; }      // unused: no shadow passes
       const f = 0.82 + 0.18 * Math.sin(now * 0.017 + t.phase) * Math.sin(now * 0.0053 + t.phase * 3);
-      L.position.copy(t.at); L.intensity = power * f; L.shadow.autoUpdate = true;
+      L.position.copy(t.at); L.intensity = (t.fire ? Math.max(power, 14) * t.mul : power) * f; L.distance = TORCH.reach * (t.mul || 1); L.shadow.autoUpdate = true;
     });
     const U = this.uniforms.hbTorch.value;
-    for (let i = 0; i < TORCH.max; i++) { const t = all[i + this.pool.length]; if (t) U[i].set(t.at.x, t.at.y - 3, t.at.z, 0.9 * power / 16); else U[i].w = 0; }
+    for (let i = 0; i < TORCH.max; i++) { const t = all[i + this.pool.length]; if (t) U[i].set(t.at.x, t.at.y - 3, t.at.z, 0.9 * (t.fire ? Math.max(power, 14) * t.mul : power) / 16); else U[i].w = 0; }
   }
 };

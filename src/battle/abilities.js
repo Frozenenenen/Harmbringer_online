@@ -155,7 +155,7 @@ const Abilities = {
     if (a.target !== 'SELF' && a.target !== 'ALL_ALLIES' && a.target !== 'ALL_ENEMIES' && !this.validTiles(u, id).length) return 'Kein Ziel';
     return null;
   },
-  actives(u) { return this.list(u, 'ACTIVE').filter(([id]) => id !== 'LichRetreat' && (id !== 'LichTrueName' || TrueName.complete())); },
+  actives(u) { return this.list(u, 'ACTIVE').filter(([id]) => id !== 'LichRetreat' && (id !== 'LichTrueName' || TrueName.complete())).concat(Fire.canIgnite(u) ? [['Ignite', Fire.def()]] : []); },      // fire.js: next to a flame anyone may set things alight
   corpseTiles(u, a) {
     const b = game.battle, f = b.field;
     return [...(b.corpses || new Map()).entries()].filter(([, c]) => c > 0).map(([i]) => f.tiles[i]).filter(t => t && hexDistance(u.q, u.r, t.q, t.r) <= Math.max(1, a.range));
@@ -163,6 +163,7 @@ const Abilities = {
   validTiles(u, id) {
     const a = DATA.abilities[id], b = game.battle, f = b.field, from = f.get(u.q, u.r);
     if (a.corpse) return this.corpseTiles(u, a);
+    if (a.effect === 'IGNITE') return Fire.targets(u);
     const inRange = t => { const d = hexDistance(from.q, from.r, t.q, t.r); return d >= (a.target === 'ALLY' ? 0 : 1) && d <= Math.max(1, a.range) && (d <= 1 || Combat.lineOfSight(f, from, t).clear); };
     if (a.target === 'ENEMY') return Battle.alive(u.side === 'player' ? 'enemy' : 'player').map(e => f.get(e.q, e.r)).filter(inRange);
     if (a.target === 'ALLY') return Battle.alive(u.side).map(e => f.get(e.q, e.r)).filter(inRange);
@@ -201,6 +202,7 @@ const Abilities = {
       const k = Alarm.lure(t || f.get(u.q, u.r), Math.max(1, a.area), a.name);
       Battle.log(k ? `${k} ${k === 1 ? 'Gruppe geht' : 'Gruppen gehen'} nachsehen.` : 'Niemand achtet darauf.', k ? 'good' : ''); return true;
     }
+    if (a.effect === 'IGNITE') { Fire.ignite(t, u); return true; }
     if (a.effect === 'FOG') { this.fog(t || f.get(u.q, u.r), Math.max(1, a.area), Math.max(1, a.duration)); return true; }
     if (a.effect === 'MODIFY_TERRAIN' && TERRAIN_FLOOR[id]) this.changeGround(t || f.get(u.q, u.r), Math.max(1, a.area), TERRAIN_FLOOR[id], Math.max(1, a.duration));
     const targets = this.affected(u, a, t);

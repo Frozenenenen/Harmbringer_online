@@ -75,7 +75,7 @@ Object.assign(BattleView, {
     }
   },
   buildThing(p, root) {
-    const whole = new THREE.Group(), glass = new THREE.Group(); glass.visible = false; root.add(whole, glass);
+    const whole = new THREE.Group(), glass = new THREE.Group(); glass.visible = false; root.add(whole, glass); p.view = { whole, glass };      // fire.js removes burnt things
     this.model(p.kind, p.look, whole, o => { o.scale.setScalar(p.size); o.position.set(p.x, p.y - 0.04 * p.size, p.z); o.rotation.y = p.yaw; });
     if (p.low) return;
     this.model(p.kind, p.look, glass, o => { const m = o.material = o.material.clone(); m.transparent = true; m.opacity = 0.22; m.depthWrite = false; o.castShadow = false; o.scale.setScalar(p.size); o.position.set(p.x, p.y - 0.04 * p.size, p.z); o.rotation.y = p.yaw; });
