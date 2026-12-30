@@ -751,7 +751,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 317, "date": "2026-12-30", "changes": [{"date": "30.12. 18:59", "text": "Lichtstimmung: Sonne und Mond nach der Uhrzeit, Dämmerung, Mondnacht, fahles Totes Land"}, {"date": "30.12. 17:35", "text": "Arbeitsstand: Kampfregeln in Unreal fertig"}, {"date": "30.12. 17:35", "text": "3D-Figuren als Standard: Kampf bemalt, Lich-Armee und Expeditionen auf der Weltkarte als bemalte Figuren"}, {"date": "30.12. 17:20", "text": "3D-Figuren als Standard: Kampf bemalt, Lich-Armee und Expeditionen auf der Weltkarte als bemalte Figuren"}, {"date": "30.12. 17:12", "text": "BUGS: Versionsnummer"}, {"date": "30.12. 17:12", "text": "Kampf: Zug nach dem Fall des Lichs bleibt erhalten, keine negativen Verluste, Glockenläufer wirklich schneller"}, {"date": "30.12. 16:48", "text": "Unreal-Projekt in eigenes Repo umgezogen"}, {"date": "30.12. 16:41", "text": "Unreal: Aufbau in Schichten, Mehrspieler eingeplant, Struktur wird geprüft"}, {"date": "30.12. 16:34", "text": "Umzug nach Unreal: Regelkern in C++ (Schlachtfeld, Wege, Schaden), Vergleich mit dem Browser"}, {"date": "30.12. 14:02", "text": "Ortsbilder von 1471 werden wieder gezeigt"}, {"date": "30.12. 13:44", "text": "Bild Hundert Jahre neu: Mantel geschlossen"}, {"date": "30.12. 13:43", "text": "Debug: Bau und Forschung sofort; Bild Hundert Jahre neu"}]};
+const BUILD = {"version": 318, "date": "2026-12-30", "changes": [{"date": "30.12. 19:22", "text": "Fackeln und Schatten im Kampf: Sonne und Mond werfen Schatten, Fackeln an Türen und Toren, nahe Fackeln als echte Lichter"}, {"date": "30.12. 19:07", "text": "Lichtstimmung: Sonne und Mond nach der Uhrzeit, Dämmerung, Mondnacht, fahles Totes Land"}, {"date": "30.12. 17:35", "text": "Arbeitsstand: Kampfregeln in Unreal fertig"}, {"date": "30.12. 17:35", "text": "3D-Figuren als Standard: Kampf bemalt, Lich-Armee und Expeditionen auf der Weltkarte als bemalte Figuren"}, {"date": "30.12. 17:20", "text": "3D-Figuren als Standard: Kampf bemalt, Lich-Armee und Expeditionen auf der Weltkarte als bemalte Figuren"}, {"date": "30.12. 17:12", "text": "BUGS: Versionsnummer"}, {"date": "30.12. 17:12", "text": "Kampf: Zug nach dem Fall des Lichs bleibt erhalten, keine negativen Verluste, Glockenläufer wirklich schneller"}, {"date": "30.12. 16:48", "text": "Unreal-Projekt in eigenes Repo umgezogen"}, {"date": "30.12. 16:41", "text": "Unreal: Aufbau in Schichten, Mehrspieler eingeplant, Struktur wird geprüft"}, {"date": "30.12. 16:34", "text": "Umzug nach Unreal: Regelkern in C++ (Schlachtfeld, Wege, Schaden), Vergleich mit dem Browser"}, {"date": "30.12. 14:02", "text": "Ortsbilder von 1471 werden wieder gezeigt"}, {"date": "30.12. 13:44", "text": "Bild Hundert Jahre neu: Mantel geschlossen"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -1042,6 +1042,7 @@ class TileRenderer {
         .replace('#include <color_fragment>', `#include <color_fragment>
           vec3 gt = pow(texture(groundTex, vec3((vGround.xz + vGround.y * vec2(0.6, 0.3)) / 20.0, groundLayer)).rgb, vec3(2.2)) * groundTint * 1.3;
           diffuseColor.rgb = gt * diffuseColor.rgb / max(diffuse, vec3(1e-3));`);      // keeps brightness per tile
+      Torches.patchTiles(sh);      // glow of distant torches at night (src/battle/torch_light.js)
     };
     mat.customProgramCacheKey = () => 'ground';
   }
@@ -1543,9 +1544,9 @@ function mergeColored(parts) {
 // Graphics options (menu "Grafik"), kept in the browser.
 // =============================================================================
 const GFX = {
-  PRESETS: { niedrig: { density: 0.35, view: 0.7, res: 1, shadows: false, models: false }, mittel: { density: 0.7, view: 0.85, res: 1.5, shadows: true, models: true }, hoch: { density: 1, view: 1, res: 2, shadows: true, models: true }, ultra: { density: 1.6, view: 1.35, res: 2, shadows: true, models: true } },
+  PRESETS: { niedrig: { density: 0.35, view: 0.7, res: 1, shadows: false, models: false, torches: 0 }, mittel: { density: 0.7, view: 0.85, res: 1.5, shadows: true, models: true, torches: 2 }, hoch: { density: 1, view: 1, res: 2, shadows: true, models: true, torches: 4 }, ultra: { density: 1.6, view: 1.35, res: 2, shadows: true, models: true, torches: 6 } },
   NAMES: { niedrig: 'Niedrig', mittel: 'Mittel', hoch: 'Hoch', ultra: 'Ultra' },
-  v: { density: 1, view: 1, res: 2, shadows: true, models: true, far: true, discs: false },
+  v: { density: 1, view: 1, res: 2, shadows: true, models: true, torches: 4, far: true, discs: false },
   init() { try { Object.assign(this.v, JSON.parse(localStorage.getItem('hb_gfx') || '{}')); } catch (e) { /* storage blocked */ } },
   preset() { return Object.keys(this.PRESETS).find(k => Object.entries(this.PRESETS[k]).every(([a, b]) => this.v[a] === b)) || null; },
   set(o) {
@@ -1563,7 +1564,8 @@ const GFX = {
       ${row('Sichtweite der Objekte', 'Bis wohin die Landschaft bewachsen ist.', btn('view', 0.7, 'Nah') + btn('view', 0.85, 'Mittel') + btn('view', 1, 'Weit') + btn('view', 1.35, 'Sehr weit'))}
       ${row('Objekte beim Herauszoomen', 'Weit draußen auf der Weltkarte Wälder weiter zeigen.', btn('far', true, 'Zeigen') + btn('far', false, 'Ausblenden'))}
       ${row('Gebäude, Bäume, Tiere', 'In der Nähe als 3D-Modelle oder überall als Bilder.', btn('models', true, '3D-Modelle') + btn('models', false, 'Bilder'))}
-      ${row('Schatten', 'Weiche Schatten unter Bäumen und Häusern.', btn('shadows', true, 'An') + btn('shadows', false, 'Aus'))}
+      ${row('Schatten', 'Weiche Schatten unter Bäumen und Häusern; im Kampf werfen Sonne, Mond und Fackeln echte Schatten.', btn('shadows', true, 'An') + btn('shadows', false, 'Aus'))}
+      ${row('Fackellicht im Kampf', 'Wie viele Fackeln nachts echtes Licht (mit Schatten) werfen; alle anderen leuchten nur den Boden an. Gilt ab dem nächsten Kampf.', btn('torches', 0, 'Nur Schein') + btn('torches', 2, '2') + btn('torches', 4, '4') + btn('torches', 6, '6'))}
       ${row('Auflösung', 'Der größte Hebel für schwache Grafikkarten.', btn('res', 0.75, 'Halb') + btn('res', 1, 'Normal') + btn('res', 1.5, 'Hoch') + btn('res', 2, 'Voll'))}
       ${row('Figuren im Kampf', 'Auch mit Taste F im Kampf.', FigureStyle.ORDER.map(k => `<button data-fig="${k}" class="${FigureStyle.get() === k ? 'primary' : ''}">${FigureStyle.NAMES[k]}</button>`).join(''))}
       ${row('Figuren weit draußen', 'Beim Herauszoomen im Kampf.', btn('discs', false, 'Figuren bleiben') + btn('discs', true, 'Scheiben mit Namen'))}
@@ -2268,6 +2270,7 @@ const LIGHT_SHADER = { sun: 0.65, sky: 0.545 };
 
 const Light = {
   cur: null, battleHour: null, fogMul: 1,
+  anchor: null, reach: 0,      // battle: the sun circles the field centre (shadow box of Torches.setup), else the camera pivot
   _c: new THREE.Color(), _d: new THREE.Color(),
   // Target light for an hour (0..24), as plain numbers so it can be blended.
   at(hour) {
@@ -2304,8 +2307,8 @@ const Light = {
     this.write(this.cur);
   },
   write(L) {
-    const v = game.view, p = v.cam.pivot, d = L.dir, S = LIGHT_SHADER;
-    v.sun.position.set(p.x + d[0] * 124, p.y + d[1] * 124, p.z + d[2] * 124); v.sun.target.position.copy(p);
+    const v = game.view, p = this.anchor || v.cam.pivot, d = L.dir, S = LIGHT_SHADER, far = Math.max(124, this.reach * 2);
+    v.sun.position.set(p.x + d[0] * far, p.y + d[1] * far, p.z + d[2] * far); v.sun.target.position.copy(p);
     v.sun.color.fromArray(L.sun); v.sun.intensity = L.si;
     if (v.hemi) { v.hemi.color.fromArray(L.sky); v.hemi.groundColor.fromArray(L.ground); v.hemi.intensity = L.hi; }
     v.scene.fog.color.fromArray(L.fog); if (v.scene.background && v.scene.background.isColor) v.scene.background.fromArray(L.fog);
@@ -7034,6 +7037,131 @@ Object.assign(BattleView, {
     }
   }
 });
+// ##### src/battle/torch_light.js #####
+// =============================================================================
+// Torches and shadows in battle (Kevin, 30.12.2026: "Licht und Schatten mit Fackeln").
+// Three layers, from cheap to dear:
+// 1. Sun and moon cast shadows over the whole field (one shadow pass, GFX "Schatten").
+// 2. Every lit torch warms the ground around it: a glow summed in the tile shader, like baked light, no shadow.
+// 3. The torches nearest the camera become real point lights with shadow cube maps, so a figure walking past
+//    one throws a moving shadow (GFX "Fackellicht": how many). Their glow then leaves layer 2.
+// Torches stand beside doors and in gates, and burn where a figure carries one (part "FackelFlamme").
+// They are lit at night and in the evening (TIMES 0 and 3).
+// =============================================================================
+const TORCH = {
+  max: 24,                 // torches in the ground glow (shader array size)
+  statics: 18,             // fixed torches on a field at most
+  glow: 9,                 // reach of the ground glow (units)
+  color: 0xff9a48,
+  power: { 0: 26, 3: 14 }, // candela of a real torch light by time of day (night, evening)
+  reach: 22,               // range of a real torch light
+  map: 512,                // shadow cube size
+  sunMap: 2048
+};
+
+const Torches = {
+  list: [], pool: [], next: 0, markAt: 0,
+  uniforms: { hbTorch: { value: Array.from({ length: TORCH.max }, () => new THREE.Vector4()) }, hbTorchCol: { value: new THREE.Color(TORCH.color) } },
+  lit() { const b = game.battle; return !!b && (b.time === 0 || b.time === 3); },
+  // Tile shader: add the glow of all torches without a real light (TileRenderer.texture calls this).
+  patchTiles(sh) {
+    sh.uniforms.hbTorch = this.uniforms.hbTorch; sh.uniforms.hbTorchCol = this.uniforms.hbTorchCol;
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nuniform vec4 hbTorch[${TORCH.max}]; uniform vec3 hbTorchCol;`)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        for (int i = 0; i < ${TORCH.max}; i++) { vec4 t = hbTorch[i]; if (t.w <= 0.0) continue;
+          float k = max(0.0, 1.0 - distance(vGround, t.xyz) / ${TORCH.glow.toFixed(1)}); totalEmissiveRadiance += hbTorchCol * diffuseColor.rgb * t.w * k * k; }`);
+  },
+  // Battle start: shadows on, torches placed, light pool made.
+  setup(field) {
+    const v = game.view, root = v.battleRoot, c = hexToWorld(field.cq, field.cr);
+    let rad = 0; for (const t of field.tiles) if (t) { const p = hexToWorld(t.q, t.r); rad = Math.max(rad, Math.hypot(p.x - c.x, p.z - c.z)); }
+    Light.anchor = new THREE.Vector3(c.x, field.tiles.find(t => t) ? field.tiles.find(t => t).y : 0, c.z); Light.reach = rad + 6;
+    v.renderer.shadowMap.enabled = true; v.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    const sun = v.sun, S = sun.shadow.camera; sun.castShadow = !!GFX.v.shadows;
+    sun.shadow.mapSize.set(TORCH.sunMap, TORCH.sunMap); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.04;
+    S.left = S.bottom = -(rad + 6); S.right = S.top = rad + 6; S.near = 1; S.far = Math.max(124, rad * 2) * 2.5; S.updateProjectionMatrix();
+    this.list = this.places(field).map(p => this.post(p, root));
+    this.pool = [];
+    for (let i = 0; i < (GFX.v.torches ?? 4); i++) {
+      const L = new THREE.PointLight(TORCH.color, 0, TORCH.reach, 2); L.castShadow = !!GFX.v.shadows;
+      L.shadow.mapSize.set(TORCH.map, TORCH.map); L.shadow.camera.near = 0.3; L.shadow.camera.far = TORCH.reach; L.shadow.bias = -0.003;
+      L.position.set(c.x, -500, c.z); root.add(L); this.pool.push(L);
+    }
+    this.markAt = 0;
+  },
+  // Battle end: the field and its lights are gone with battleRoot; the sun stops casting.
+  leave() { const v = game.view; if (v.sun) v.sun.castShadow = false; Light.anchor = null; this.list = []; this.pool = []; this.uniforms.hbTorch.value.forEach(t => t.set(0, 0, 0, 0)); },
+  // Fixed torches: beside each door (on the side away from the flag), at the corner of every other house without a door, in gates; at most TORCH.statics.
+  places(field) {
+    const out = [];
+    for (const b of field.buildings) {
+      const P = b.plan, d = P && (P.doors || [])[0];
+      if (!d) { if (P && hash2(Math.round(P.x), Math.round(P.z), 33) < 0.5) out.push({ x: P.x + P.hx + 0.4, y: b.y, z: P.z + P.hz + 0.4, h: hash2(Math.round(P.x), Math.round(P.z), 34) }); continue; }
+      const ew = d.wall === 'E' || d.wall === 'W', s = d.wall === 'E' || d.wall === 'S' ? 0.35 : -0.35;
+      out.push({ x: d.x + (ew ? s : -1.4), y: b.y, z: d.z + (ew ? -1.4 : s), h: hash2(Math.round(d.x), Math.round(d.z), 31) });
+    }
+    for (const t of field.tiles) if (t && t.gate) { const p = hexToWorld(t.q, t.r); out.push({ x: p.x + R * 0.7, y: t.y, z: p.z, h: hash2(t.q, t.r, 32) }); }
+    return out.sort((a, b) => a.h - b.h).slice(0, TORCH.statics);
+  },
+  // A torch on a pole: iron basket, flame and a soft halo. The flame only shows while torches burn.
+  post(p, root) {
+    const g = new THREE.Group(); g.position.set(p.x, p.y, p.z);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 3.2, 5), new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: 0.9 })); pole.position.y = 1.6;
+    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.7, 6), new THREE.MeshBasicMaterial({ color: 0xffb050, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+    flame.position.y = 3.55; flame.userData.noShadow = true;
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.haloTex(), color: 0xff9a48, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
+    halo.scale.setScalar(2.6); halo.position.y = 3.5; halo.userData.noShadow = true;
+    g.add(pole, flame, halo); root.add(g);
+    return { g, flame, halo, at: new THREE.Vector3(p.x, p.y + 3.6, p.z), phase: p.h * 50 };
+  },
+  haloTex() {
+    if (this._halo) return this._halo; const cv = document.createElement('canvas'); cv.width = cv.height = 64; const x = cv.getContext('2d');
+    const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,220,160,1)'); gr.addColorStop(0.35, 'rgba(255,150,60,0.45)'); gr.addColorStop(1, 'rgba(255,120,40,0)');
+    x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return (this._halo = new THREE.CanvasTexture(cv));
+  },
+  // Torches carried by figures: the part "FackelFlamme" of a unit model, looked up once per unit.
+  carried() {
+    const out = [], b = game.battle; if (!b) return out;
+    for (const u of b.units) {
+      if (!u.alive || !u.view) continue;
+      if (u.view.flame === undefined) { let f = null; u.view.group.traverse(o => { if (!f && /FackelFlamme/.test(o.name)) f = o; }); u.view.flame = f; }
+      if (u.view.flame && u.view.flame.visible !== false) out.push({ at: u.view.flame.getWorldPosition(new THREE.Vector3()), phase: u.id * 7.3 || 0, carried: true });
+    }
+    return out;
+  },
+  // Shadows: every solid mesh of the field casts and receives; leaf cards get depth materials that respect their cut-outs.
+  mark() {
+    const on = !!GFX.v.shadows; if (!on) return;
+    const one = o => {
+      if (!(o.isMesh || o.isInstancedMesh) || o.userData.noShadow || o.userData.shadowSet) return; o.userData.shadowSet = true;
+      const m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m || m.isMeshBasicMaterial || m.isSpriteMaterial || m.isShaderMaterial) return;
+      if (m.transparent && m.opacity < 0.95) { o.receiveShadow = true; return; }
+      o.castShadow = o.receiveShadow = true;
+      if (m.alphaTest > 0 && m.map) {
+        o.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: m.map, alphaTest: m.alphaTest });
+        o.customDistanceMaterial = new THREE.MeshDistanceMaterial({ map: m.map, alphaTest: m.alphaTest });
+      }
+    };
+    game.view.battleRoot.traverse(one);
+    for (const m of game.view.tiles.meshes) { m.receiveShadow = true; m.castShadow = true; }
+  },
+  // Every frame in battle: flicker, pick the nearest torches for the real lights, the rest goes to the ground glow.
+  update(now) {
+    if (!game.battle || !game.view.sun) return;
+    if (now > this.markAt) { this.markAt = now + 700; this.mark(); }
+    const lit = this.lit(), b = game.battle, power = TORCH.power[b.time] || 0;
+    for (const t of this.list) { t.flame.visible = t.halo.visible = lit; if (lit) { const f = 0.85 + 0.15 * Math.sin(now * 0.013 + t.phase) * Math.sin(now * 0.0071 + t.phase * 2); t.flame.scale.set(1, f, 1); t.halo.material.opacity = 0.45 * f; } }
+    const all = lit ? this.list.concat(this.carried()) : [], piv = game.view.cam.pivot;
+    all.sort((a, c) => a.at.distanceToSquared(piv) - c.at.distanceToSquared(piv));
+    this.pool.forEach((L, i) => {
+      const t = all[i]; if (!t) { L.intensity = 0; L.position.y = -500; L.shadow.autoUpdate = false; return; }      // unused: no shadow passes
+      const f = 0.82 + 0.18 * Math.sin(now * 0.017 + t.phase) * Math.sin(now * 0.0053 + t.phase * 3);
+      L.position.copy(t.at); L.intensity = power * f; L.shadow.autoUpdate = true;
+    });
+    const U = this.uniforms.hbTorch.value;
+    for (let i = 0; i < TORCH.max; i++) { const t = all[i + this.pool.length]; if (t) U[i].set(t.at.x, t.at.y - 3, t.at.z, 0.9 * power / 16); else U[i].w = 0; }
+  }
+};
 // ##### src/battle/stealth.js #####
 // =============================================================================
 // Stealth 2.0: awareness instead of a switch.
@@ -7204,7 +7332,7 @@ const Weather = {
   },
   // The light itself (sun, sky, fog) follows in Light (src/world/light.js); the old fixed colours in TIMES are no longer used for it.
   apply(b) { Light.battle(b); },
-  reset() { Light.leave(); },
+  reset() { Light.leave(); Torches.leave(); },
   // Start time: rolls with the day and the place; the Wild Hunt only rides at night.
   startTime(node) {
     const c = game.campaign;
@@ -7950,7 +8078,7 @@ const Battle = {
     tr.center = [node.q, node.r];
     tr.rebuild();
     WorldView.setVisible(false);
-    BattleView.init(field);
+    BattleView.init(field); Torches.setup(field);
     b.units.forEach(u => BattleView.createUnit(u)); UnitBook.meet(b.units);
     const cam = game.view.cam;
     cam.before = { distance: cam.distance, yaw: cam.yaw, pitch: cam.pitch };      // restored after the battle
@@ -11055,7 +11183,7 @@ function frame(now) {
   for (const m of v.tiles.meshes) m.visible = inBattle;
   if (inBattle) {
     const [pq, pr] = v.cam.pivotTile(); v.tiles.update(pq, pr);
-    BattleView.animate(now); BattleView.updateScenery(now);
+    BattleView.animate(now); BattleView.updateScenery(now); Torches.update(now);
     // Token mode: K cycles auto / on / off; auto switches on when zoomed far out.
     const tok = game.tokenMode === 'on' || ((game.tokenMode || 'auto') === 'auto' && v.cam.distance > TOKEN_ZOOM);
     const forced = game.tokenMode === 'on';

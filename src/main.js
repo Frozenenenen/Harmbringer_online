@@ -29,7 +29,7 @@ function frame(now) {
   for (const m of v.tiles.meshes) m.visible = inBattle;
   if (inBattle) {
     const [pq, pr] = v.cam.pivotTile(); v.tiles.update(pq, pr);
-    BattleView.animate(now); BattleView.updateScenery(now);
+    BattleView.animate(now); BattleView.updateScenery(now); Torches.update(now);
     // Token mode: K cycles auto / on / off; auto switches on when zoomed far out.
     const tok = game.tokenMode === 'on' || ((game.tokenMode || 'auto') === 'auto' && v.cam.distance > TOKEN_ZOOM);
     const forced = game.tokenMode === 'on';

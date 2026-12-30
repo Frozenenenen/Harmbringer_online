@@ -2,9 +2,9 @@
 // Graphics options (menu "Grafik"), kept in the browser.
 // =============================================================================
 const GFX = {
-  PRESETS: { niedrig: { density: 0.35, view: 0.7, res: 1, shadows: false, models: false }, mittel: { density: 0.7, view: 0.85, res: 1.5, shadows: true, models: true }, hoch: { density: 1, view: 1, res: 2, shadows: true, models: true }, ultra: { density: 1.6, view: 1.35, res: 2, shadows: true, models: true } },
+  PRESETS: { niedrig: { density: 0.35, view: 0.7, res: 1, shadows: false, models: false, torches: 0 }, mittel: { density: 0.7, view: 0.85, res: 1.5, shadows: true, models: true, torches: 2 }, hoch: { density: 1, view: 1, res: 2, shadows: true, models: true, torches: 4 }, ultra: { density: 1.6, view: 1.35, res: 2, shadows: true, models: true, torches: 6 } },
   NAMES: { niedrig: 'Niedrig', mittel: 'Mittel', hoch: 'Hoch', ultra: 'Ultra' },
-  v: { density: 1, view: 1, res: 2, shadows: true, models: true, far: true, discs: false },
+  v: { density: 1, view: 1, res: 2, shadows: true, models: true, torches: 4, far: true, discs: false },
   init() { try { Object.assign(this.v, JSON.parse(localStorage.getItem('hb_gfx') || '{}')); } catch (e) { /* storage blocked */ } },
   preset() { return Object.keys(this.PRESETS).find(k => Object.entries(this.PRESETS[k]).every(([a, b]) => this.v[a] === b)) || null; },
   set(o) {
@@ -22,7 +22,8 @@ const GFX = {
       ${row('Sichtweite der Objekte', 'Bis wohin die Landschaft bewachsen ist.', btn('view', 0.7, 'Nah') + btn('view', 0.85, 'Mittel') + btn('view', 1, 'Weit') + btn('view', 1.35, 'Sehr weit'))}
       ${row('Objekte beim Herauszoomen', 'Weit draußen auf der Weltkarte Wälder weiter zeigen.', btn('far', true, 'Zeigen') + btn('far', false, 'Ausblenden'))}
       ${row('Gebäude, Bäume, Tiere', 'In der Nähe als 3D-Modelle oder überall als Bilder.', btn('models', true, '3D-Modelle') + btn('models', false, 'Bilder'))}
-      ${row('Schatten', 'Weiche Schatten unter Bäumen und Häusern.', btn('shadows', true, 'An') + btn('shadows', false, 'Aus'))}
+      ${row('Schatten', 'Weiche Schatten unter Bäumen und Häusern; im Kampf werfen Sonne, Mond und Fackeln echte Schatten.', btn('shadows', true, 'An') + btn('shadows', false, 'Aus'))}
+      ${row('Fackellicht im Kampf', 'Wie viele Fackeln nachts echtes Licht (mit Schatten) werfen; alle anderen leuchten nur den Boden an. Gilt ab dem nächsten Kampf.', btn('torches', 0, 'Nur Schein') + btn('torches', 2, '2') + btn('torches', 4, '4') + btn('torches', 6, '6'))}
       ${row('Auflösung', 'Der größte Hebel für schwache Grafikkarten.', btn('res', 0.75, 'Halb') + btn('res', 1, 'Normal') + btn('res', 1.5, 'Hoch') + btn('res', 2, 'Voll'))}
       ${row('Figuren im Kampf', 'Auch mit Taste F im Kampf.', FigureStyle.ORDER.map(k => `<button data-fig="${k}" class="${FigureStyle.get() === k ? 'primary' : ''}">${FigureStyle.NAMES[k]}</button>`).join(''))}
       ${row('Figuren weit draußen', 'Beim Herauszoomen im Kampf.', btn('discs', false, 'Figuren bleiben') + btn('discs', true, 'Scheiben mit Namen'))}

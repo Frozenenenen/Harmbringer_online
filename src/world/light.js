@@ -29,6 +29,7 @@ const LIGHT_SHADER = { sun: 0.65, sky: 0.545 };
 
 const Light = {
   cur: null, battleHour: null, fogMul: 1,
+  anchor: null, reach: 0,      // battle: the sun circles the field centre (shadow box of Torches.setup), else the camera pivot
   _c: new THREE.Color(), _d: new THREE.Color(),
   // Target light for an hour (0..24), as plain numbers so it can be blended.
   at(hour) {
@@ -65,8 +66,8 @@ const Light = {
     this.write(this.cur);
   },
   write(L) {
-    const v = game.view, p = v.cam.pivot, d = L.dir, S = LIGHT_SHADER;
-    v.sun.position.set(p.x + d[0] * 124, p.y + d[1] * 124, p.z + d[2] * 124); v.sun.target.position.copy(p);
+    const v = game.view, p = this.anchor || v.cam.pivot, d = L.dir, S = LIGHT_SHADER, far = Math.max(124, this.reach * 2);
+    v.sun.position.set(p.x + d[0] * far, p.y + d[1] * far, p.z + d[2] * far); v.sun.target.position.copy(p);
     v.sun.color.fromArray(L.sun); v.sun.intensity = L.si;
     if (v.hemi) { v.hemi.color.fromArray(L.sky); v.hemi.groundColor.fromArray(L.ground); v.hemi.intensity = L.hi; }
     v.scene.fog.color.fromArray(L.fog); if (v.scene.background && v.scene.background.isColor) v.scene.background.fromArray(L.fog);

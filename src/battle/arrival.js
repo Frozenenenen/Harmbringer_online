@@ -69,7 +69,7 @@ const Weather = {
   },
   // The light itself (sun, sky, fog) follows in Light (src/world/light.js); the old fixed colours in TIMES are no longer used for it.
   apply(b) { Light.battle(b); },
-  reset() { Light.leave(); },
+  reset() { Light.leave(); Torches.leave(); },
   // Start time: rolls with the day and the place; the Wild Hunt only rides at night.
   startTime(node) {
     const c = game.campaign;

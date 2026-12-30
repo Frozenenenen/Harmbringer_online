@@ -43,6 +43,7 @@ class TileRenderer {
         .replace('#include <color_fragment>', `#include <color_fragment>
           vec3 gt = pow(texture(groundTex, vec3((vGround.xz + vGround.y * vec2(0.6, 0.3)) / 20.0, groundLayer)).rgb, vec3(2.2)) * groundTint * 1.3;
           diffuseColor.rgb = gt * diffuseColor.rgb / max(diffuse, vec3(1e-3));`);      // keeps brightness per tile
+      Torches.patchTiles(sh);      // glow of distant torches at night (src/battle/torch_light.js)
     };
     mat.customProgramCacheKey = () => 'ground';
   }

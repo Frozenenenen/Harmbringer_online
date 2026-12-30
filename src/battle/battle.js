@@ -80,7 +80,7 @@ const Battle = {
     tr.center = [node.q, node.r];
     tr.rebuild();
     WorldView.setVisible(false);
-    BattleView.init(field);
+    BattleView.init(field); Torches.setup(field);
     b.units.forEach(u => BattleView.createUnit(u)); UnitBook.meet(b.units);
     const cam = game.view.cam;
     cam.before = { distance: cam.distance, yaw: cam.yaw, pitch: cam.pitch };      // restored after the battle

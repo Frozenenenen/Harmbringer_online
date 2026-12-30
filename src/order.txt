@@ -58,6 +58,7 @@ battle/pathfinding.js
 battle/combat.js
 battle/battle_view.js
 battle/house_view.js
+battle/torch_light.js
 battle/stealth.js
 battle/arrival.js
 core/sound.js

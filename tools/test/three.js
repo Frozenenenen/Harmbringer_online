@@ -24,6 +24,14 @@ function mk(){
     construct(t, args){ const p = mk(); if (args[0] && typeof args[0]==='object' && args[0].nodeType) p.element = args[0]; return p; },
   });
 }
+export const AdditiveBlending = mk();
+export const MeshDepthMaterial = mk();
+export const MeshDistanceMaterial = mk();
+export const PCFSoftShadowMap = mk();
+export const PointLight = mk();
+export const RGBADepthPacking = mk();
+export const Sprite = mk();
+export const SpriteMaterial = mk();
 export const BoxGeometry = mk();
 export const BufferAttribute = mk();
 export const BufferGeometry = mk();

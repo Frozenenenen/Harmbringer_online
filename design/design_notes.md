@@ -589,6 +589,8 @@ Statt prozentualer Mali auf Werte – konkrete Effekte mit klarer Wirkung:
 
 Sonne und Mond folgen der Uhrzeit (`Light`, `LIGHT_KEYS` in `src/world/light.js`): Morgen tief und warm aus Osten, Mittag wie bisher aus Südwesten, Abend golden aus Westen, Dämmerung violett, Nacht kaltes Mondlicht. Weltkarte nach der Stunde der Kampagne, Kampf nach der Tageszeit der Runde, Morgennebel dichter. Totes Land wirkt fahl und grünlich. Übergänge gleiten, nichts springt.
 
+**Fackeln und Schatten im Kampf:** Sonne und Mond werfen Schatten. Nachts und abends brennen Fackeln an Türen, Häusern und Toren; alle wärmen den Boden, die nächsten zur Kamera sind echte Lichter, an denen vorbeilaufende Figuren Schatten werfen. Wie viele, stellt der Spieler im Grafik-Fenster ein.
+
 ### Zeitfortschritt im Kampf
 
 - **Tageszeit ändert sich alle 3 Runden um 6 Stunden** (Hybrid-Variante)
