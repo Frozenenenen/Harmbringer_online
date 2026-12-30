@@ -95,7 +95,7 @@ const Raids = {
     if (Garrisons.defend(t, p)) { this.remove(p.id); if (game.view && game.view.nodeViews) WorldView.refresh(); return; }
     const back = t.faction === p.faction || Campaign.isLiving(t.faction) ? t.faction : p.faction;
     c.owners[t.id] = back;
-    if (c.conqueredDay) delete c.conqueredDay[t.id];
+    if (c.conqueredDay) delete c.conqueredDay[t.id]; Retrospect.note(t.id, true);
     (c.retaken = c.retaken || {})[t.id] = c.dayCount;      // the place grows back to full strength from here
     this.remove(p.id);
     UI.toast(`${t.name} ist verloren! Ein Trupp aus ${NODE_BY_ID[p.originId].name} hat den Ort zurückerobert.`, 6, 'world');

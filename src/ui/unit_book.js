@@ -29,11 +29,16 @@ const UnitBook = {
     el.innerHTML = `<div class="ubStage"><canvas title="Ziehen: drehen · Mausrad: näher"></canvas><div class="ubMoves">${this.moves(type).map(([k, n]) => `<button data-um="${k}">${n}</button>`).join('')}</div></div><div class="ubText">${this.text(type, u)}</div>`;
     el.querySelectorAll('[data-um]').forEach(b => b.onclick = () => this.move(b.dataset.um)); this.stage(type, el.querySelector('canvas'));
   },
+  // Whose people are they in this epoch? The faction with most of them in its places, or several.
+  home(type, u) {
+    const by = {}; let all = 0; for (const n of DATA.nodes) { const k = (n.garrison || {})[type] || 0; if (k) { by[n.faction] = (by[n.faction] || 0) + k; all += k; } }
+    const top = Object.keys(by).sort((a, b) => by[b] - by[a])[0], name = f => esc((DATA.factions[f] || {}).name || ''); return !top ? name(u.faction) : by[top] / all >= 0.6 ? name(top) : 'In vieler Herren Dienst';
+  },
   moves(type) { return RIG_UNITS[type] ? [['walk', 'Gehen'], ['attack', 'Angriff'], ['flinch', 'Getroffen'], ['collapse', 'Fallen']] : []; },
   text(type, u) {
     const own = u.side !== 'enemy', stat = (ic, sign, v, tip) => `<span class="st" title="${tip}">${Art.stat(ic, sign)} ${v}</span>`, ab = (u.abilities || []).filter(id => id !== 'LichTrueName' || TrueName.complete()).map(id => [id, DATA.abilities[id]]).filter(x => x[1]);
     const why = own && type !== 'lich' && Recruitment.blocker(type), c = game.campaign, n = own && c ? c.army.filter(x => x.type === type).length : 0;
-    return `<h3>${esc(u.name)}</h3><p class="small">${own ? 'Untote' : esc((DATA.factions[u.faction] || {}).name || '')}${n ? ` · ${n} in der Armee` : ''}</p><p><i>${esc(u.desc || '')}</i></p>
+    return `<h3>${esc(u.name)}</h3><p class="small">${own ? 'Untote' : this.home(type, u)}${n ? ` · ${n} in der Armee` : ''}</p><p><i>${esc(u.desc || '')}</i></p>
       <div class="ucStats">${stat('leben', '♥', u.hp, 'Lebenspunkte')}${stat('schaden', '⚔', u.damage, `Schaden, ${POWER_NAMES[u.power]}`)}${stat(u.range > 1 ? 'reichweite' : 'nahkampf', '➶', u.range, 'Reichweite')}${stat('bewegung', '👣', u.move, 'Bewegung')}${stat('initiative', '⏱', u.initiative, 'Initiative')}
         ${stat('ruestung', '🛡', DEFENSE_NAMES[u.defense], 'Rüstung')}${u.magicResist ? stat('magieresistenz', '✧', u.magicResist, 'Magieresistenz (5 % je Punkt)') : ''}${u.soulShield ? stat('seelenschild', '⛨', u.soulShield, 'Seelenschild') : ''}</div>
       <p class="small">Sinne: ${Art.stat('auge', '👁')} ${u.sight} · ${Art.stat('ohr', '👂')} ${u.hear} · ${Art.stat('nase', '👃')} ${u.smell}${[u.flying && 'fliegt', u.spectral && 'geht durch Wände', u.counter && 'kontert'].filter(Boolean).map(x => ' · ' + x).join('')}</p>

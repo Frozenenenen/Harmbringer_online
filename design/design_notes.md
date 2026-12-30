@@ -1428,43 +1428,43 @@ Sonderfälle, die die Tabelle nicht ausdrückt (Zweit-Effekte, Bedingungen wie �
 | `DeathLightLure` | Irrlichtern | Totenlicht | Active | Ground / Radius 4 | 6 | Lure (Arcane) | 0 | – | 0 / 2 | Ein Licht auf dem Zielfeld lockt Wachen im Umkreis 4 dorthin; sie schlagen keinen Alarm |
 | `HexerGraveFog` | Grabesnebel | Knochenhexer | Active | Ground / Radius 1 | 4 | Fog (Arcane) | 0 | – (3) | 3 / 3 | Nebel auf dem Zielfeld und seinen Nachbarn für 3 Runden: Wer darin steht, wird nur aus 1 Feld gesehen; Fernangriffe auf ihn −50 % |
 | `HexerMarrowBolt` | Markbolzen | Knochenhexer | Active | Enemy / SinglePoint | 4 | Damage (Soul) | 5 | Cursed (2) | 2 / 1 | 5 Seelenschaden je Hexer; das Ziel ist 2 Züge verflucht (−25 % Schaden) |
-| `LichRetreat` | Rückzug | Lich | Active | Self / SinglePoint | 0 | Teleport (Arcane) | 0 | Marked (1) | 0 / 0 | Lich verlässt nach 1 Runde das Feld; in der Rückzugsrunde Marked |
-| `SkeletonReassemble` | Wiederzusammensetzen | Skelett | OnDeath | Self / SinglePoint | 0 | Heal (Heal) | 5 | – | 0 / 0 | Einmal pro Kampf mit 5 HP wieder aufstehen; nicht nach Blunt- oder Holy-Tod |
+| `LichRetreat` | Rückzug | Lich | Active | Self / SinglePoint | 0 | Teleport (Arcane) | 0 | Marked (1) | 0 / 0 | Lich verlässt nach 1 Runde das Feld; in der Rückzugsrunde ist er markiert (+25 % Schaden) |
+| `SkeletonReassemble` | Wiederzusammensetzen | Skelett | OnDeath | Self / SinglePoint | 0 | Heal (Heal) | 5 | – | 0 / 0 | Steht einmal je Kampf mit 5 LP wieder auf; nicht, wenn Wucht oder Heiliges ihn zerschlug |
 | `ZombieInfect` | Seuchenbiss | Zombie, Seuchenvogt, Schlangenkönig, Ertrunkener | OnDamageDealt | Enemy / SinglePoint | 1 | ApplyStatus (Poison) | 2 | Poisoned (2) | 0 / 0 | Getroffenes Ziel wird vergiftet |
-| `GhoulCorpseEater` | Leichenfresser | Ghul | Active | Ground / SinglePoint | 1 | Heal (Heal) | 8 | – | 0 / 2 | Frisst angrenzende Leiche: +8 HP, die Leiche ist als Beute verloren *(braucht Leiche)* |
+| `GhoulCorpseEater` | Leichenfresser | Ghul | Active | Ground / SinglePoint | 1 | Heal (Heal) | 8 | – | 0 / 2 | Frisst angrenzende Leiche: +8 LP, die Leiche ist als Beute verloren *(braucht Leiche)* |
 | `DeathKnightShieldWall` | Schildwall | Todesritter, Gruftfürst, Hünenkönig, Oberst der Seuchenkommission | Active | Ally / Radius 1 | 0 | ApplyStatus (Blunt) | 5 | Shielded (1) | 2 / 2 | Todesritter und Nachbarn erhalten Schild 5 bis zum nächsten Zug |
 | `NecroRaiseDead` | Totenruf | Nekromant, Ratsherr von Rungholt | Active | Ground / SinglePoint | 3 | Summon (Soul) | 1 | – | 4 / 2 | Verbraucht Leiche auf Zielfeld, erzeugt 1 Skelett *(braucht Leiche)* |
 | `FleshGiantCrush` | Zermalmen | Fleischriese, Hünenkönig, Schlangenkönig, Blanker Hans | Active | Enemy / Cone 1 | 1 | Damage (Blunt) | 10 | Stunned (1) | 3 / 2 | Trifft 3 Felder im Kegel, betäubt |
-| `PeasantMob` | Rottenmut | Widukinds Schatten, Bauer, Sachsenkrieger, Lutki | OnTurnStart | Self / SinglePoint | 0 | ApplyStatus (Pierce) | 0 | Enhanced (1) | 0 / 0 | Enhanced, wenn mind. 2 Bauern angrenzen |
-| `CrossbowPavise` | Setzschild | Lüneburger Armbrustschütze, Knochenschütze | Passive | Self / SinglePoint | 0 | ModifyTerrain (Pierce) | 0 | – | 0 / 0 | Wenn nicht bewegt: Kante zur Angriffsrichtung zählt als Cover |
-| `ClericCenser` | Weihrauch | Ophan, Seraph, Kleriker, Grabbruder, Hexenjäger, Pestarzt | Active | AllEnemies / Radius 1 | 0 | Damage (Holy) | 4 | – | 2 / 1 | 4 Holy-Schaden an alle angrenzenden Feinde |
+| `PeasantMob` | Rottenmut | Widukinds Schatten, Bauer, Sachsenkrieger, Lutki | OnTurnStart | Self / SinglePoint | 0 | ApplyStatus (Pierce) | 0 | Enhanced (1) | 0 / 0 | Schlägt härter zu, wenn mindestens 2 Bauern daneben stehen |
+| `CrossbowPavise` | Setzschild | Lüneburger Armbrustschütze, Knochenschütze | Passive | Self / SinglePoint | 0 | ModifyTerrain (Pierce) | 0 | – | 0 / 0 | Wenn nicht bewegt: Nach vorn zählt sein Schild als Deckung |
+| `ClericCenser` | Weihrauch | Ophan, Seraph, Kleriker, Grabbruder, Hexenjäger, Pestarzt | Active | AllEnemies / Radius 1 | 0 | Damage (Holy) | 4 | – | 2 / 1 | 4 heiliger Schaden an alle angrenzenden Feinde |
 | `GrenadierBomb` | Handgranate | Grenadier, Oberst der Seuchenkommission | Active | Ground / Radius 1 | 3 | Damage (Fire) | 5 | – | 2 / 2 | 5 Feuerschaden auf ein Feld und alle angrenzenden |
-| `DoctorTheriac` | Theriak | Pestarzt | Active | Ally / SinglePoint | 2 | Heal (Heal) | 7 | – | 2 / 0 | Heilt Verbündeten um 7 HP |
+| `DoctorTheriac` | Theriak | Pestarzt | Active | Ally / SinglePoint | 2 | Heal (Heal) | 7 | – | 2 / 0 | Heilt Verbündeten um 7 LP |
 | `SapperKeg` | Pulverfass | Mineur | Active | Ground / Radius 1 | 2 | Damage (Siege) | 14 | Slowed (1) | 0 / 99 | Einmal je Schlacht: 14 Belagerungsschaden auf ein Feld und alle angrenzenden, verlangsamt |
-| `SisterHolyWater` | Weihwasser | Heideschwester, Großmeister vom Grabe, Prädikant | Active | Ally / SinglePoint | 2 | Heal (Heal) | 6 | – | 2 / 0 | Heilt Verbündeten um 6 HP |
-| `SisterConsecrate` | Geweihter Boden | Seraph, Heideschwester, Großmeister vom Grabe, Prädikant, Der Hexenrichter | Active | Ground / Radius 1 | 2 | ModifyTerrain (Holy) | 2 | – (3) | 3 / 3 | Felder werden 3 Runden HolyGround: 2 Holy-Schaden pro Runde an Untote |
+| `SisterHolyWater` | Weihwasser | Heideschwester, Großmeister vom Grabe, Prädikant | Active | Ally / SinglePoint | 2 | Heal (Heal) | 6 | – | 2 / 0 | Heilt Verbündeten um 6 LP |
+| `SisterConsecrate` | Geweihter Boden | Seraph, Heideschwester, Großmeister vom Grabe, Prädikant, Der Hexenrichter | Active | Ground / Radius 1 | 2 | ModifyTerrain (Holy) | 2 | – (3) | 3 / 3 | Felder sind 3 Runden geweiht: Untote darauf erleiden 2 heiligen Schaden je Runde |
 | `WitchHex` | Hexenschuss | Cherub, Hexe, Erbin der Sieben, Mittagsfrau, Wattjungfrau, Aschenhexe | Active | Enemy / SinglePoint | 4 | ApplyStatus (Arcane) | 0 | Marked (2) | 2 / 1 | Ziel nimmt 2 Züge lang +25 % Schaden |
-| `DruidMistletoe` | Mistelsegen | Druide, Schlangenkönig | Active | Ally / SinglePoint | 3 | ApplyStatus (Heal) | 3 | Regeneration (3) | 2 / 1 | Verbündeter regeneriert 3 HP pro Zug |
-| `DruidessGraveRest` | Grabesruhe | Hügelgrab-Druidin, Rusalka, Der Hexenrichter | Active | Enemy / SinglePoint | 4 | ApplyStatus (Arcane) | 0 | Cursed (2) | 3 / 2 | Nur gegen Untote: -25 % Schaden |
-| `DruidessEarthBind` | Erdbindung | Hügelgrab-Druidin, Grabdruidin | Active | Ground / SinglePoint | 3 | ModifyTerrain (Arcane) | 0 | – (2) | 2 / 3 | Feld wird 2 Runden unpassierbar, Kanten ringsum Cover |
-| `MoorGrip` | Moorgriff | Ratsherr von Rungholt, Moorgeist, Moorleiche, Wasserleiche, Wassermann | Active | Enemy / SinglePoint | 1 | ApplyStatus (Blunt) | 0 | Slowed (2) | 2 / 1 | Slowed 2 Züge; auf Mud/Swamp/Bog zusätzlich Stunned 1 Zug |
+| `DruidMistletoe` | Mistelsegen | Druide, Schlangenkönig | Active | Ally / SinglePoint | 3 | ApplyStatus (Heal) | 3 | Regeneration (3) | 2 / 1 | Verbündeter heilt 3 LP je Zug |
+| `DruidessGraveRest` | Grabesruhe | Hügelgrab-Druidin, Rusalka, Der Hexenrichter | Active | Enemy / SinglePoint | 4 | ApplyStatus (Arcane) | 0 | Cursed (2) | 3 / 2 | Nur gegen Untote: −25 % Schaden |
+| `DruidessEarthBind` | Erdbindung | Hügelgrab-Druidin, Grabdruidin | Active | Ground / SinglePoint | 3 | ModifyTerrain (Arcane) | 0 | – (2) | 2 / 3 | Feld wird 2 Runden unpassierbar, ringsum entsteht Deckung |
+| `MoorGrip` | Moorgriff | Ratsherr von Rungholt, Moorgeist, Moorleiche, Wasserleiche, Wassermann | Active | Enemy / SinglePoint | 1 | ApplyStatus (Blunt) | 0 | Slowed (2) | 2 / 1 | Verlangsamt 2 Züge; auf Schlamm, Sumpf und Moor zusätzlich 1 Zug betäubt |
 | `FromThePeat` | Aus dem Torf | Moorgeist, Wassermann | OnTurnStart | Self / SinglePoint | 0 | ApplyStatus (Blunt) | 4 | Shielded (1) | 0 / 0 | Auf Moorboden zu Zugbeginn Schild 4 *(nur auf Mud, Swamp, Bog)* |
 | `WispConfusion` | Verwirrung | Irrlicht, Wattjungfrau | Passive | AllEnemies / Ring 1 | 0 | ApplyStatus (Arcane) | 0 | Confused (1) | 0 / 0 | Feinde auf Nachbarfeldern bewegen sich zufällig |
 | `WispFalseLight` | Falsches Licht | Irrlicht | OnDeath | Ground / SinglePoint | 0 | Summon (Arcane) | 1 | – (1) | 0 / 0 | Trugbild für 1 Runde, zieht Angriffe auf sich |
-| `HoundPack` | Meute | Schwarzer Hund, Wodansrabe | OnTurnStart | Self / SinglePoint | 0 | ApplyStatus (Rend) | 0 | Enhanced (1) | 0 / 0 | Enhanced, wenn ein anderer Schwarzer Hund angrenzt |
+| `HoundPack` | Meute | Schwarzer Hund, Wodansrabe | OnTurnStart | Self / SinglePoint | 0 | ApplyStatus (Rend) | 0 | Enhanced (1) | 0 / 0 | Beißt härter zu, wenn ein anderer Schwarzer Hund daneben steht |
 | `WodeWildHunt` | Wilde Jagd | Der Wode, Hackelberg | Active | Ground / SinglePoint | 2 | Summon (Soul) | 2 | – | 5 / 4 | Beschwört 2 Schwarze Hunde |
 | `WodeRideThrough` | Durchreiten | Der Wode, Hackelberg | Active | Enemy / Line 3 | 3 | Damage (Pierce) | 12 | – | 3 / 2 | Reitet 3 Felder in Linie, trifft alle darauf, endet am Linienende |
 | `WodeHorn` | Jagdhorn | Bronzezeitlicher Reiterfürst, Widukinds Schatten, Der Wode, Hackelberg, Blanker Hans, Der Hexenrichter, Oberst der Seuchenkommission | Active | AllAllies / Radius 3 | 0 | ApplyStatus (Arcane) | 0 | Hasted (2) | 2 / 3 | Verbündete im Radius 3 werden beschleunigt |
 | `DwarfKingForge` | Runenschmiede | Hügelgrab-Zwergenkönig, Klabautermann | Active | Ally / SinglePoint | 1 | ApplyStatus (Blunt) | 8 | Shielded (2) | 2 / 1 | Verbündeter erhält Schild 8 |
 | `DwarfKingTreasureCurse` | Schatzfluch | Hügelgrab-Zwergenkönig | OnDamageTaken | Enemy / SinglePoint | 0 | ApplyStatus (Arcane) | 0 | Cursed (2) | 0 / 0 | Wer den Zwergenkönig trifft, wird verflucht |
 | `DwarfKingStoneSkin` | Steinhaut | Hügelgrab-Zwergenkönig | OnTurnStart | Self / SinglePoint | 0 | ApplyStatus (Blunt) | 4 | Shielded (1) | 0 / 0 | Auf Steinboden zu Zugbeginn Schild 4 *(nur auf StoneFloor, CellarFloor, RawStone)* |
-| `HeathQueenLeyBond` | Ley-Bund | Die Heidekönigin | Passive | Self / SinglePoint | 0 | ApplyStatus (Arcane) | 10 | Shielded (0) | 0 / 0 | Kampfbeginn: +10 SoulShield pro lebendem Randmitglied des Heide-Pantheons |
-| `HeathQueenBloom` | Heideblüte | Die Heidekönigin | Active | AllAllies / Radius 2 | 0 | Heal (Heal) | 6 | – | 4 / 2 | Heilt alle Verbündeten im Radius 2 um 6 HP |
-| `HeathQueenThorns` | Dornenkrone | Die Heidekönigin, Blanker Hans | Active | Ground / Radius 1 | 4 | ModifyTerrain (Pierce) | 3 | Slowed (3) | 4 / 3 | Dornen-Gelände 3 Runden: Slowed und 3 Pierce-Schaden pro Runde für Feinde darauf |
-| `BogCorpseMire` | Moorheilung | Moorleiche, Wasserleiche | OnTurnStart | Self / SinglePoint | 0 | Heal (Heal) | 3 | – | 0 / 0 | Heilt sich auf Moorboden zu Zugbeginn um 3 HP *(nur auf Mud, Swamp, Bog)* |
+| `HeathQueenLeyBond` | Ley-Bund | Die Heidekönigin | Passive | Self / SinglePoint | 0 | ApplyStatus (Arcane) | 10 | Shielded (0) | 0 / 0 | Kampfbeginn: +10 Seelenschild je lebendem Mitglied des Heide-Pantheons |
+| `HeathQueenBloom` | Heideblüte | Die Heidekönigin | Active | AllAllies / Radius 2 | 0 | Heal (Heal) | 6 | – | 4 / 2 | Heilt alle Verbündeten im Radius 2 um 6 LP |
+| `HeathQueenThorns` | Dornenkrone | Die Heidekönigin, Blanker Hans | Active | Ground / Radius 1 | 4 | ModifyTerrain (Pierce) | 3 | Slowed (3) | 4 / 3 | Dornen-Gelände 3 Runden: Feinde darauf sind verlangsamt und erleiden 3 Stichschaden je Runde |
+| `BogCorpseMire` | Moorheilung | Moorleiche, Wasserleiche | OnTurnStart | Self / SinglePoint | 0 | Heal (Heal) | 3 | – | 0 / 0 | Heilt sich auf Moorboden zu Zugbeginn um 3 LP *(nur auf Mud, Swamp, Bog)* |
 | `DeathLightConfusion` | Totenirrlicht | Totenlicht | Passive | AllEnemies / Ring 2 | 0 | ApplyStatus (Arcane) | 0 | Confused (1) | 0 / 0 | Lebende Feinde im Umkreis 2 bewegen sich zufällig |
-| `FallenSisterGraveWater` | Grabwasser | Gefallene Schwester | Active | Ally / SinglePoint | 2 | Heal (Soul) | 6 | – | 2 / 0 | Heilt verbündeten Untoten um 6 HP |
-| `GraveDruidessBind` | Lebensbann | Grabdruidin | Active | Enemy / SinglePoint | 4 | ApplyStatus (Arcane) | 0 | Cursed (2) | 3 / 2 | Nur gegen Lebende: -25 % Schaden |
+| `FallenSisterGraveWater` | Grabwasser | Gefallene Schwester | Active | Ally / SinglePoint | 2 | Heal (Soul) | 6 | – | 2 / 0 | Heilt verbündeten Untoten um 6 LP |
+| `GraveDruidessBind` | Lebensbann | Grabdruidin | Active | Enemy / SinglePoint | 4 | ApplyStatus (Arcane) | 0 | Cursed (2) | 3 / 2 | Nur gegen Lebende: −25 % Schaden |
 | `DeathHunterCharge` | Todesritt | Bronzezeitlicher Reiterfürst, Totenjäger, Wilder Jäger, Der Kopflose vom Grasbrook | Active | Enemy / Line 2 | 2 | Damage (Pierce) | 9 | – | 3 / 2 | Reitet 2 Felder in Linie, trifft alle darauf |
 <!--GEN:ABILITIES:END-->
 

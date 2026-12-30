@@ -313,6 +313,8 @@
   .losses { display: flex; flex-wrap: wrap; gap: 6px 14px; } .lossRow { display: flex; gap: 6px; align-items: center; min-width: 150px; }
   .lossRow .portrait { width: 40px; height: 40px; }
   .deeds { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: flex-start; } .deedHero { display: flex; gap: 10px; align-items: center; } .deedHero .portrait { width: 92px; height: 92px; }
+  #rtMap { display: block; width: 100%; border: 1px solid #6b5a3c; } .rtBar { display: flex; gap: 10px; align-items: center; margin: 8px 0 2px; } .rtBar input { flex: 1; accent-color: #5a2d82; } .rtBar button { width: 44px; } #rtText { margin: 2px 0 6px; min-height: 1.4em; }
+  .rtSums { display: flex; flex-wrap: wrap; gap: 6px 48px; } .rtSums p { margin: 3px 0; }
   .deedList { flex: 1; min-width: 240px; } .deedList p { margin: 4px 0; font-size: 13px; } .deedRow { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; } .deedRow .portrait { width: 34px; height: 34px; } .deedRow > span { flex: 1; } .deedRow i { display: block; height: 5px; margin: 2px 0; border-radius: 3px; background: linear-gradient(90deg, #7a4fae, #c79bff); }
   .cost { white-space: nowrap; margin-right: 4px; } .cost.short { color: #b0302a; font-weight: bold; }
   .upgrades { margin-top: 3px; border-left: 3px solid #c9a227; padding-left: 6px; } .upg { font-size: 12px; margin: 2px 0; } .upg.own { opacity: .75; }
@@ -411,7 +413,7 @@
 <!-- ?v=… forces browsers (GitHub Pages caches 10 min) to load data that matches this index.html.
      tools/make_version.py sets it from the content of each file. -->
 <script src="data/heightmap.js?v=deba3fbd"></script>
-<script src="data/world_data.js?v=5374b0e2"></script>
+<script src="data/world_data.js?v=c5a994a0"></script>
 <script src="data/era_1471.js?v=bae031d2"></script>
 <script src="data/era_1571.js?v=38b741b0"></script>
 <script src="data/era_1671.js?v=c96c514b"></script>
@@ -419,7 +421,7 @@
 <script src="data/world_models.js?v=f0a2d876"></script>
 <script src="data/ground_textures.js?v=13235cc0"></script>
 <script src="data/portraits.js?v=32f70eed"></script>
-<script src="data/ui_art.js?v=d5ec38c9"></script>
+<script src="data/ui_art.js?v=766c91a2"></script>
 <script src="data/figure_styles.js?v=5297d930"></script>
 <script type="importmap">
 { "imports": {
@@ -646,7 +648,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 299, "date": "2026-12-30", "changes": [{"date": "30.12. 09:43", "text": "Alle 91 Figuren bemalt: Menschen, Untote, Geister und Tiere neu, zwölf neue Einheiten, Papier und Rahmen je Epoche"}, {"date": "30.12. 06:55", "text": "Epoche 1671 (New Game+++), Heldentaten nach der Schlacht"}, {"date": "30.12. 06:27", "text": "Neue Epoche 1571 (New Game++), Einheitenbuch und Werkzeuge für bemalte Figuren"}, {"date": "30.12. 01:12", "text": "Werkzeuge für farbige Figuren aus Bildern, Gelenke für Körper aus einem Stück"}, {"date": "29.12. 23:40", "text": "Wappen der Welfen: Sachsenross statt Löwe"}, {"date": "29.12. 23:36", "text": "Wappen der Hexen: Kessel und Besen statt Mondsichel"}, {"date": "29.12. 23:29", "text": "Zinnfiguren: Haare, Flügel, Lich und Schatten sauberer; Flaggen größer, Wappenschild an Pappfiguren"}, {"date": "29.12. 23:00", "text": "Alle 79 Zinnfiguren neu und beweglich, Wappen, Trachten und Flaggen der Fraktionen"}, {"date": "29.12. 21:41", "text": "Zwölf Lebende neu mit Gesichtern und Bewegung"}, {"date": "29.12. 21:06", "text": "Sechs neue Figuren mit Bewegung, Köpfe und Kleidung ohne Durchstechen, feinste Stufe nicht mehr auf Pages"}, {"date": "29.12. 19:45", "text": "Bewegliche Arme und Beine für fünf Skelette: Laufen, Schlagen, Schießen, Schleudern, Trommeln"}, {"date": "29.12. 19:32", "text": "Figuren größer, Skelette mit dickeren Knochen"}]};
+const BUILD = {"version": 300, "date": "2026-12-30", "changes": [{"date": "30.12. 10:13", "text": "Rückblick auf den Feldzug, Fähigkeitstexte auf Deutsch, 41 Bilder für 1571"}, {"date": "30.12. 09:46", "text": "Alle 91 Figuren bemalt: Menschen, Untote, Geister und Tiere neu, zwölf neue Einheiten, Papier und Rahmen je Epoche"}, {"date": "30.12. 06:55", "text": "Epoche 1671 (New Game+++), Heldentaten nach der Schlacht"}, {"date": "30.12. 06:27", "text": "Neue Epoche 1571 (New Game++), Einheitenbuch und Werkzeuge für bemalte Figuren"}, {"date": "30.12. 01:12", "text": "Werkzeuge für farbige Figuren aus Bildern, Gelenke für Körper aus einem Stück"}, {"date": "29.12. 23:40", "text": "Wappen der Welfen: Sachsenross statt Löwe"}, {"date": "29.12. 23:36", "text": "Wappen der Hexen: Kessel und Besen statt Mondsichel"}, {"date": "29.12. 23:29", "text": "Zinnfiguren: Haare, Flügel, Lich und Schatten sauberer; Flaggen größer, Wappenschild an Pappfiguren"}, {"date": "29.12. 23:00", "text": "Alle 79 Zinnfiguren neu und beweglich, Wappen, Trachten und Flaggen der Fraktionen"}, {"date": "29.12. 21:41", "text": "Zwölf Lebende neu mit Gesichtern und Bewegung"}, {"date": "29.12. 21:06", "text": "Sechs neue Figuren mit Bewegung, Köpfe und Kleidung ohne Durchstechen, feinste Stufe nicht mehr auf Pages"}, {"date": "29.12. 19:45", "text": "Bewegliche Arme und Beine für fünf Skelette: Laufen, Schlagen, Schießen, Schleudern, Trommeln"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -2753,7 +2755,7 @@ const Raids = {
     if (Garrisons.defend(t, p)) { this.remove(p.id); if (game.view && game.view.nodeViews) WorldView.refresh(); return; }
     const back = t.faction === p.faction || Campaign.isLiving(t.faction) ? t.faction : p.faction;
     c.owners[t.id] = back;
-    if (c.conqueredDay) delete c.conqueredDay[t.id];
+    if (c.conqueredDay) delete c.conqueredDay[t.id]; Retrospect.note(t.id, true);
     (c.retaken = c.retaken || {})[t.id] = c.dayCount;      // the place grows back to full strength from here
     this.remove(p.id);
     UI.toast(`${t.name} ist verloren! Ein Trupp aus ${NODE_BY_ID[p.originId].name} hat den Ort zurückerobert.`, 6, 'world');
@@ -8615,7 +8617,7 @@ Object.assign(Battle, {
     const nameFound = !node.encounter && !!DATA.trueName.fragments[node.id] && !plundered;
     const heirWas = !node.encounter && !!Song.heir(node) && !plundered;
     const factionWasLiving = !node.encounter && Campaign.isLiving(Campaign.owner(node)) ? Campaign.owner(node) : null;
-    if (!node.encounter) { c.owners[node.id] = 'UNDEAD'; (c.conqueredDay = c.conqueredDay || {})[node.id] = c.dayCount; }
+    if (!node.encounter) { c.owners[node.id] = 'UNDEAD'; (c.conqueredDay = c.conqueredDay || {})[node.id] = c.dayCount; Retrospect.note(node.id); }
     setTimeout(() => Narrator.hint('Nach dem Sieg: Im Hügelgrab (Taste H) kannst du neue Untote rekrutieren und Gebäude bauen. Eroberte Orte wie Städte und Klöster sind auch Rekrutierungsorte.', 'victory'), 3200);
     if (!node.encounter) Story.on('firstConquest');
     if (!node.encounter && !node.finale) {
@@ -9313,7 +9315,7 @@ const UI = {
     }
     const F = [['all', 'Alles'], ['world', 'Welt'], ['battle', 'Kämpfe'], ['story', 'Erzählung'], ['info', 'Sonstiges']];
     this.modal(`${Art.banner('chronik')}<h2>Chronik</h2><div class="newsFilter">${F.map(([k, n]) => `<button data-nf="${k}" class="${k === filter ? 'on' : ''}">${n}</button>`).join('')}</div>
-      ${html || '<p class="small">Noch nichts verzeichnet.</p>'}`, [{ label: 'Schließen', primary: true, action: () => {} }]);
+      ${html || '<p class="small">Noch nichts verzeichnet.</p>'}`, [{ label: 'Der Zug des Lichs', keepOpen: true, action: () => Retrospect.open(() => this.openNews(filter)) }, { label: 'Schließen', primary: true, action: () => {} }]);
     document.querySelectorAll('[data-nf]').forEach(b => b.onclick = () => this.openNews(b.dataset.nf));
     c.newsUnread = 0; this.newsBadge();
   },
@@ -9948,11 +9950,16 @@ const UnitBook = {
     el.innerHTML = `<div class="ubStage"><canvas title="Ziehen: drehen · Mausrad: näher"></canvas><div class="ubMoves">${this.moves(type).map(([k, n]) => `<button data-um="${k}">${n}</button>`).join('')}</div></div><div class="ubText">${this.text(type, u)}</div>`;
     el.querySelectorAll('[data-um]').forEach(b => b.onclick = () => this.move(b.dataset.um)); this.stage(type, el.querySelector('canvas'));
   },
+  // Whose people are they in this epoch? The faction with most of them in its places, or several.
+  home(type, u) {
+    const by = {}; let all = 0; for (const n of DATA.nodes) { const k = (n.garrison || {})[type] || 0; if (k) { by[n.faction] = (by[n.faction] || 0) + k; all += k; } }
+    const top = Object.keys(by).sort((a, b) => by[b] - by[a])[0], name = f => esc((DATA.factions[f] || {}).name || ''); return !top ? name(u.faction) : by[top] / all >= 0.6 ? name(top) : 'In vieler Herren Dienst';
+  },
   moves(type) { return RIG_UNITS[type] ? [['walk', 'Gehen'], ['attack', 'Angriff'], ['flinch', 'Getroffen'], ['collapse', 'Fallen']] : []; },
   text(type, u) {
     const own = u.side !== 'enemy', stat = (ic, sign, v, tip) => `<span class="st" title="${tip}">${Art.stat(ic, sign)} ${v}</span>`, ab = (u.abilities || []).filter(id => id !== 'LichTrueName' || TrueName.complete()).map(id => [id, DATA.abilities[id]]).filter(x => x[1]);
     const why = own && type !== 'lich' && Recruitment.blocker(type), c = game.campaign, n = own && c ? c.army.filter(x => x.type === type).length : 0;
-    return `<h3>${esc(u.name)}</h3><p class="small">${own ? 'Untote' : esc((DATA.factions[u.faction] || {}).name || '')}${n ? ` · ${n} in der Armee` : ''}</p><p><i>${esc(u.desc || '')}</i></p>
+    return `<h3>${esc(u.name)}</h3><p class="small">${own ? 'Untote' : this.home(type, u)}${n ? ` · ${n} in der Armee` : ''}</p><p><i>${esc(u.desc || '')}</i></p>
       <div class="ucStats">${stat('leben', '♥', u.hp, 'Lebenspunkte')}${stat('schaden', '⚔', u.damage, `Schaden, ${POWER_NAMES[u.power]}`)}${stat(u.range > 1 ? 'reichweite' : 'nahkampf', '➶', u.range, 'Reichweite')}${stat('bewegung', '👣', u.move, 'Bewegung')}${stat('initiative', '⏱', u.initiative, 'Initiative')}
         ${stat('ruestung', '🛡', DEFENSE_NAMES[u.defense], 'Rüstung')}${u.magicResist ? stat('magieresistenz', '✧', u.magicResist, 'Magieresistenz (5 % je Punkt)') : ''}${u.soulShield ? stat('seelenschild', '⛨', u.soulShield, 'Seelenschild') : ''}</div>
       <p class="small">Sinne: ${Art.stat('auge', '👁')} ${u.sight} · ${Art.stat('ohr', '👂')} ${u.hear} · ${Art.stat('nase', '👃')} ${u.smell}${[u.flying && 'fliegt', u.spectral && 'geht durch Wände', u.counter && 'kontert'].filter(Boolean).map(x => ' · ' + x).join('')}</p>
@@ -9995,6 +10002,98 @@ const UnitBook = {
   },
   stop() { const S = this.now; if (!S) return; this.now = null; S.sc.traverse(o => { if (o.isMesh && o.material && o !== S.disc) o.material.dispose(); }); S.re.dispose(); if (S.re.forceContextLoss) S.re.forceContextLoss(); }
 };
+// ##### src/ui/retrospect.js #####
+// =============================================================================
+// Retrospect: the campaign drawn again on an old map, day by day (chronicle and end window).
+// c.trail: { d: day, id: place, lost?: true }, written when a place falls or is lost again.
+// =============================================================================
+const Retrospect = {
+  SECONDS: 14,                 // the whole campaign, however long it was
+  note(id, lost) { const c = game.campaign; (c.trail = c.trail || []).push(lost ? { d: c.dayCount, id, lost: true } : { d: c.dayCount, id }); },
+  // Older saves and places taken by a second player only have the day of conquest.
+  events() {
+    const c = game.campaign, T = (c.trail || []).filter(e => NODE_BY_ID[e.id]), have = new Set(T.map(e => e.id));
+    for (const [id, d] of Object.entries(c.conqueredDay || {})) if (!have.has(id) && NODE_BY_ID[id] && id !== PHYLACTERY.id) T.push({ d, id });
+    return T.map((e, i) => [e, i]).sort((a, b) => a[0].d - b[0].d || a[1] - b[1]).map(x => x[0]);
+  },
+  open(back) {
+    const E = this.events(), c = game.campaign, last = Math.max(1, c.dayCount);
+    UI.modal(`<h2>Der Zug des Lichs</h2>${E.length ? `<canvas id="rtMap" width="1200" height="640"></canvas>
+      <div class="rtBar"><button id="rtPlay" title="Abspielen oder anhalten">▶</button><input id="rtDay" type="range" min="0" max="${last}" step="0.05" value="0" aria-label="Tag"></div>
+      <p id="rtText"></p>${this.sums(E)}` : '<p>Noch ist kein Ort gefallen. Der Lich sitzt in seinem Grab und hat viel vor.</p>'}`,
+      [{ label: back ? 'Zurück' : 'Schließen', primary: true, keepOpen: !!back, action: () => { this.stop(); if (back) back(); } }]);
+    $('modalBody').classList.add('wide'); if (!E.length) return;
+    this.E = E; this.last = last; this.frame = this.crop(E); this.ground = this.paper(); this.day = 0;
+    $('rtDay').oninput = () => { this.stop(); this.show(+$('rtDay').value); };
+    $('rtPlay').onclick = () => this.timer ? this.stop() : this.play();
+    this.show(0); this.play();
+  },
+  play() {
+    if (this.day >= this.last) this.day = 0;
+    let t = performance.now(); $('rtPlay').textContent = '❚❚';
+    const step = now => {
+      if (!$('rtMap')) { this.timer = 0; return; }                       // the window was closed
+      this.show(Math.min(this.last, this.day + Math.min(200, now - t) / 1000 * this.last / this.SECONDS)); t = now;
+      this.timer = this.day < this.last ? requestAnimationFrame(step) : 0; if (!this.timer) this.stop();
+    };
+    this.timer = requestAnimationFrame(step);
+  },
+  stop() { cancelAnimationFrame(this.timer); this.timer = 0; if ($('rtPlay')) $('rtPlay').textContent = '▶'; },
+  // The part of the land the campaign saw, in tiles.
+  crop(E) {
+    const P = [PHYLACTERY, ...E.map(e => NODE_BY_ID[e.id])], q = P.map(n => n.q), r = P.map(n => n.r), mid = a => (Math.min(...a) + Math.max(...a)) / 2;
+    const k = Math.min(Math.max((Math.max(...q) - Math.min(...q) + 160) / 1200, (Math.max(...r) - Math.min(...r) + 160) / 640, 0.3), WIDTH / 1200, HEIGHT / 640);
+    const inside = (m, size, all) => Math.min(Math.max(0, m - size / 2), all - size);
+    return { k, q: inside(mid(q), 1200 * k, WIDTH), r: inside(mid(r), 640 * k, HEIGHT) };
+  },
+  at(n) { const f = this.frame; return [(n.q - f.q) / f.k, (n.r - f.r) / f.k]; },
+  // The colors of the land, bleached to an old map; drawn once.
+  paper() {
+    const cv = document.createElement('canvas'), f = this.frame; cv.width = 1200; cv.height = 640; const x = cv.getContext('2d');
+    x.drawImage(Minimap.full, f.q, f.r, 1200 * f.k, 640 * f.k, 0, 0, 1200, 640);
+    x.fillStyle = 'rgba(236,222,186,.62)'; x.fillRect(0, 0, 1200, 640);
+    const g = x.createRadialGradient(600, 320, 260, 600, 320, 720); g.addColorStop(0, 'rgba(70,45,15,0)'); g.addColorStop(1, 'rgba(70,45,15,.5)'); x.fillStyle = g; x.fillRect(0, 0, 1200, 640);
+    return cv;
+  },
+  show(day) {
+    this.day = day; const cv = $('rtMap'), x = cv.getContext('2d'), E = this.E.filter(e => e.d <= day), now = E[E.length - 1], held = new Map(); for (const e of E) held.set(e.id, !e.lost);
+    $('rtDay').value = day; x.drawImage(this.ground, 0, 0); if (!Minimap.symbols) Minimap.initSymbols();
+    this.trail(x, E, day); this.places(x, held);
+    const n = now && NODE_BY_ID[now.id], fresh = n && day - now.d < this.last / this.SECONDS;
+    if (fresh) { const [px, py] = this.at(n), a = (day - now.d) / (this.last / this.SECONDS); x.strokeStyle = now.lost ? `rgba(170,30,20,${1 - a})` : `rgba(90,45,130,${1 - a})`; x.lineWidth = 4; x.beginPath(); x.arc(px, py, 10 + 34 * a, 0, Math.PI * 2); x.stroke(); }
+    const d = Math.floor(day), taken = [...held.values()].filter(Boolean).length;
+    $('rtText').innerHTML = `<b>Tag ${d + 1}</b> · ${Campaign.dateString(d)} · ${taken} ${taken === 1 ? 'Ort' : 'Orte'} im Besitz${n ? ` · zuletzt <b>${esc(n.name)}</b> ${now.lost ? 'verloren' : 'erobert'}` : ''}`;
+  },
+  // The way from place to place; the newest leg grows, old legs fade.
+  trail(x, E, day) {
+    const W = [PHYLACTERY, ...E.filter(e => !e.lost).map(e => NODE_BY_ID[e.id])]; x.lineCap = x.lineJoin = 'round';
+    for (let i = 1; i < W.length; i++) {
+      const [ax, ay] = this.at(W[i - 1]), [bx, by] = this.at(W[i]), bend = (i % 2 ? 1 : -1) * 0.09, mx = (ax + bx) / 2 - (by - ay) * bend, my = (ay + by) / 2 + (bx - ax) * bend, age = W.length - 1 - i;
+      x.strokeStyle = `rgba(74,32,112,${Math.max(0.28, 0.95 - age * 0.06)})`; x.lineWidth = Math.max(2, 5 - age * 0.3); x.beginPath(); x.moveTo(ax, ay); x.quadraticCurveTo(mx, my, bx, by); x.stroke();
+    }
+  },
+  // Taken places violet with their names, the other known ones pale; big ones are named first, nothing overlaps.
+  places(x, held) {
+    const boxes = [], L = DATA.nodes.filter(n => held.has(n.id) || Campaign.isRevealed(n)), rank = n => (n === PHYLACTERY ? 1000 : 0) + (held.get(n.id) ? 200 : 0) + (n.size || 0);
+    for (const n of L) {
+      const [px, py] = this.at(n), s = Minimap.symbols[n.id], own = held.get(n.id) || n === PHYLACTERY; x.globalAlpha = own ? 1 : held.has(n.id) ? 0.9 : 0.4;
+      x.fillStyle = own ? '#5a2d82' : DATA.factions[n.faction].color; x.strokeStyle = own ? '#f0e2b8' : '#2b2116'; x.lineWidth = own ? 2.5 : 1; Minimap.symbolPath(x, s.shape, px, py, s.size * (own ? 1.15 : 0.8)); x.fill(); x.stroke();
+    }
+    x.globalAlpha = 1; x.font = '21px "IM Fell English", Georgia, serif'; x.textAlign = 'center';
+    for (const n of L.filter(n => held.has(n.id) || n === PHYLACTERY).sort((a, b) => rank(b) - rank(a))) {
+      const [px, py] = this.at(n), w = x.measureText(n.name).width / 2 + 3, y = py - Minimap.symbols[n.id].size - 7, b = [px - w, y - 18, px + w, y + 5];
+      if (boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) continue; boxes.push(b);
+      x.lineWidth = 4; x.strokeStyle = 'rgba(240,230,202,.92)'; x.fillStyle = held.get(n.id) === false ? '#8a2418' : '#2b2116'; x.strokeText(n.name, px, y); x.fillText(n.name, px, y);
+    }
+  },
+  // Below the map: who lost most, and which undead made themselves a name.
+  sums(E) {
+    const by = {}; for (const e of E) if (!e.lost) { const f = NODE_BY_ID[e.id].faction; by[f] = (by[f] || 0) + 1; }
+    const F = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 4), D = Object.entries(game.campaign.deeds || {}).filter(([t, d]) => DATA.units[t] && d.slain).sort((a, b) => b[1].slain - a[1].slain).slice(0, 4), lost = E.filter(e => e.lost).length;
+    return `<div class="rtSums"><div><h3>Wen es traf</h3>${F.map(([f, n]) => `<p>${Art.crest(f, 22) || ''} <b>${esc(DATA.factions[f].name)}</b>: ${n} ${n === 1 ? 'Ort' : 'Orte'}</p>`).join('')}${lost ? `<p class="small">Wieder verloren: ${lost}</p>` : ''}</div>
+      ${D.length ? `<div><h3>Wer es tat</h3>${D.map(([t, d]) => `<div class="deedRow">${portraitHtml(t, DATA.units[t])}<span><b>${esc(DATA.units[t].name)}</b><br><span class="small">${d.slain} erschlagen${Deeds.title(t) ? `, ${Deeds.title(t)}` : ''}</span></span></div>`).join('')}</div>` : ''}</div>`;
+  },
+};
 // ##### src/ui/ending.js #####
 // UI: endings and the hundred years of sleep.
 Object.assign(UI, {
@@ -10026,6 +10125,7 @@ Object.assign(UI, {
       <tr><td>Ruhm</td><td><b>+${glory}</b> (insgesamt ${Glory.total()}, ${esc(Glory.rank().name)})</td></tr></table>`,
       [{ label: Era.later() ? `Hundert Jahre schlafen (${Era.later()})` : `Noch einmal erwachen (${Era.year}, Runde ${Era.level + 1})`, primary: true, keepOpen: true, action: () => this.sleep() },
         { label: 'Neues Spiel', keepOpen: true, action: () => Glory.choose('Neues Spiel', Era.BASE, 'Erwachen', newGame, () => this.showEndModal()) },
+        { label: 'Rückblick', keepOpen: true, action: () => Retrospect.open(() => this.showEndModal()) },
         ...(TrueName.complete() ? [{ label: 'Anders entscheiden', action: () => this.chooseEnding() }] : []),
         ...(named ? [] : [{ label: 'Weiter umherziehen', action: () => { game.mode = 'world'; } }])]);
   },

@@ -5,41 +5,41 @@ LichTrueName,Der wahre Name,Active,AllEnemies,Radius,99,0,ApplyStatus,Arcane,0,C
 DeathLightLure,Irrlichtern,Active,Ground,Radius,4,6,Lure,Arcane,0,None,0,0,2,False,(),Ein Licht auf dem Zielfeld lockt Wachen im Umkreis 4 dorthin; sie schlagen keinen Alarm
 HexerGraveFog,Grabesnebel,Active,Ground,Radius,1,4,Fog,Arcane,0,None,3,3,3,False,(),"Nebel auf dem Zielfeld und seinen Nachbarn für 3 Runden: Wer darin steht, wird nur aus 1 Feld gesehen; Fernangriffe auf ihn −50 %"
 HexerMarrowBolt,Markbolzen,Active,Enemy,SinglePoint,0,4,Damage,Soul,5,Cursed,2,2,1,False,(),5 Seelenschaden je Hexer; das Ziel ist 2 Züge verflucht (−25 % Schaden)
-LichRetreat,Rückzug,Active,Self,SinglePoint,0,0,Teleport,Arcane,0,Marked,1,0,0,False,(),Lich verlässt nach 1 Runde das Feld; in der Rückzugsrunde Marked
-SkeletonReassemble,Wiederzusammensetzen,OnDeath,Self,SinglePoint,0,0,Heal,Heal,5,None,0,0,0,False,(),Einmal pro Kampf mit 5 HP wieder aufstehen; nicht nach Blunt- oder Holy-Tod
+LichRetreat,Rückzug,Active,Self,SinglePoint,0,0,Teleport,Arcane,0,Marked,1,0,0,False,(),Lich verlässt nach 1 Runde das Feld; in der Rückzugsrunde ist er markiert (+25 % Schaden)
+SkeletonReassemble,Wiederzusammensetzen,OnDeath,Self,SinglePoint,0,0,Heal,Heal,5,None,0,0,0,False,(),"Steht einmal je Kampf mit 5 LP wieder auf; nicht, wenn Wucht oder Heiliges ihn zerschlug"
 ZombieInfect,Seuchenbiss,OnDamageDealt,Enemy,SinglePoint,0,1,ApplyStatus,Poison,2,Poisoned,2,0,0,False,(),Getroffenes Ziel wird vergiftet
-GhoulCorpseEater,Leichenfresser,Active,Ground,SinglePoint,0,1,Heal,Heal,8,None,0,0,2,True,(),"Frisst angrenzende Leiche: +8 HP, die Leiche ist als Beute verloren"
+GhoulCorpseEater,Leichenfresser,Active,Ground,SinglePoint,0,1,Heal,Heal,8,None,0,0,2,True,(),"Frisst angrenzende Leiche: +8 LP, die Leiche ist als Beute verloren"
 DeathKnightShieldWall,Schildwall,Active,Ally,Radius,1,0,ApplyStatus,Blunt,5,Shielded,1,2,2,False,(),Todesritter und Nachbarn erhalten Schild 5 bis zum nächsten Zug
 NecroRaiseDead,Totenruf,Active,Ground,SinglePoint,0,3,Summon,Soul,1,None,0,4,2,True,(),"Verbraucht Leiche auf Zielfeld, erzeugt 1 Skelett"
 FleshGiantCrush,Zermalmen,Active,Enemy,Cone,1,1,Damage,Blunt,10,Stunned,1,3,2,False,(),"Trifft 3 Felder im Kegel, betäubt"
-PeasantMob,Rottenmut,OnTurnStart,Self,SinglePoint,0,0,ApplyStatus,Pierce,0,Enhanced,1,0,0,False,(),"Enhanced, wenn mind. 2 Bauern angrenzen"
-CrossbowPavise,Setzschild,Passive,Self,SinglePoint,0,0,ModifyTerrain,Pierce,0,None,0,0,0,False,(),Wenn nicht bewegt: Kante zur Angriffsrichtung zählt als Cover
-ClericCenser,Weihrauch,Active,AllEnemies,Radius,1,0,Damage,Holy,4,None,0,2,1,False,(),4 Holy-Schaden an alle angrenzenden Feinde
+PeasantMob,Rottenmut,OnTurnStart,Self,SinglePoint,0,0,ApplyStatus,Pierce,0,Enhanced,1,0,0,False,(),"Schlägt härter zu, wenn mindestens 2 Bauern daneben stehen"
+CrossbowPavise,Setzschild,Passive,Self,SinglePoint,0,0,ModifyTerrain,Pierce,0,None,0,0,0,False,(),Wenn nicht bewegt: Nach vorn zählt sein Schild als Deckung
+ClericCenser,Weihrauch,Active,AllEnemies,Radius,1,0,Damage,Holy,4,None,0,2,1,False,(),4 heiliger Schaden an alle angrenzenden Feinde
 GrenadierBomb,Handgranate,Active,Ground,Radius,1,3,Damage,Fire,5,None,0,2,2,False,(),5 Feuerschaden auf ein Feld und alle angrenzenden
-DoctorTheriac,Theriak,Active,Ally,SinglePoint,0,2,Heal,Heal,7,None,0,2,0,False,(),Heilt Verbündeten um 7 HP
+DoctorTheriac,Theriak,Active,Ally,SinglePoint,0,2,Heal,Heal,7,None,0,2,0,False,(),Heilt Verbündeten um 7 LP
 SapperKeg,Pulverfass,Active,Ground,Radius,1,2,Damage,Siege,14,Slowed,1,0,99,False,(),"Einmal je Schlacht: 14 Belagerungsschaden auf ein Feld und alle angrenzenden, verlangsamt"
-SisterHolyWater,Weihwasser,Active,Ally,SinglePoint,0,2,Heal,Heal,6,None,0,2,0,False,(),Heilt Verbündeten um 6 HP
-SisterConsecrate,Geweihter Boden,Active,Ground,Radius,1,2,ModifyTerrain,Holy,2,None,3,3,3,False,(),Felder werden 3 Runden HolyGround: 2 Holy-Schaden pro Runde an Untote
+SisterHolyWater,Weihwasser,Active,Ally,SinglePoint,0,2,Heal,Heal,6,None,0,2,0,False,(),Heilt Verbündeten um 6 LP
+SisterConsecrate,Geweihter Boden,Active,Ground,Radius,1,2,ModifyTerrain,Holy,2,None,3,3,3,False,(),Felder sind 3 Runden geweiht: Untote darauf erleiden 2 heiligen Schaden je Runde
 WitchHex,Hexenschuss,Active,Enemy,SinglePoint,0,4,ApplyStatus,Arcane,0,Marked,2,2,1,False,(),Ziel nimmt 2 Züge lang +25 % Schaden
-DruidMistletoe,Mistelsegen,Active,Ally,SinglePoint,0,3,ApplyStatus,Heal,3,Regeneration,3,2,1,False,(),Verbündeter regeneriert 3 HP pro Zug
-DruidessGraveRest,Grabesruhe,Active,Enemy,SinglePoint,0,4,ApplyStatus,Arcane,0,Cursed,2,3,2,False,(),Nur gegen Untote: -25 % Schaden
-DruidessEarthBind,Erdbindung,Active,Ground,SinglePoint,0,3,ModifyTerrain,Arcane,0,None,2,2,3,False,(),"Feld wird 2 Runden unpassierbar, Kanten ringsum Cover"
-MoorGrip,Moorgriff,Active,Enemy,SinglePoint,0,1,ApplyStatus,Blunt,0,Slowed,2,2,1,False,(),Slowed 2 Züge; auf Mud/Swamp/Bog zusätzlich Stunned 1 Zug
+DruidMistletoe,Mistelsegen,Active,Ally,SinglePoint,0,3,ApplyStatus,Heal,3,Regeneration,3,2,1,False,(),Verbündeter heilt 3 LP je Zug
+DruidessGraveRest,Grabesruhe,Active,Enemy,SinglePoint,0,4,ApplyStatus,Arcane,0,Cursed,2,3,2,False,(),Nur gegen Untote: −25 % Schaden
+DruidessEarthBind,Erdbindung,Active,Ground,SinglePoint,0,3,ModifyTerrain,Arcane,0,None,2,2,3,False,(),"Feld wird 2 Runden unpassierbar, ringsum entsteht Deckung"
+MoorGrip,Moorgriff,Active,Enemy,SinglePoint,0,1,ApplyStatus,Blunt,0,Slowed,2,2,1,False,(),"Verlangsamt 2 Züge; auf Schlamm, Sumpf und Moor zusätzlich 1 Zug betäubt"
 FromThePeat,Aus dem Torf,OnTurnStart,Self,SinglePoint,0,0,ApplyStatus,Blunt,4,Shielded,1,0,0,False,"(""Mud"",""Swamp"",""Bog"")",Auf Moorboden zu Zugbeginn Schild 4
 WispConfusion,Verwirrung,Passive,AllEnemies,Ring,1,0,ApplyStatus,Arcane,0,Confused,1,0,0,False,(),Feinde auf Nachbarfeldern bewegen sich zufällig
 WispFalseLight,Falsches Licht,OnDeath,Ground,SinglePoint,0,0,Summon,Arcane,1,None,1,0,0,False,(),"Trugbild für 1 Runde, zieht Angriffe auf sich"
-HoundPack,Meute,OnTurnStart,Self,SinglePoint,0,0,ApplyStatus,Rend,0,Enhanced,1,0,0,False,(),"Enhanced, wenn ein anderer Schwarzer Hund angrenzt"
+HoundPack,Meute,OnTurnStart,Self,SinglePoint,0,0,ApplyStatus,Rend,0,Enhanced,1,0,0,False,(),"Beißt härter zu, wenn ein anderer Schwarzer Hund daneben steht"
 WodeWildHunt,Wilde Jagd,Active,Ground,SinglePoint,0,2,Summon,Soul,2,None,0,5,4,False,(),Beschwört 2 Schwarze Hunde
 WodeRideThrough,Durchreiten,Active,Enemy,Line,3,3,Damage,Pierce,12,None,0,3,2,False,(),"Reitet 3 Felder in Linie, trifft alle darauf, endet am Linienende"
 WodeHorn,Jagdhorn,Active,AllAllies,Radius,3,0,ApplyStatus,Arcane,0,Hasted,2,2,3,False,(),Verbündete im Radius 3 werden beschleunigt
 DwarfKingForge,Runenschmiede,Active,Ally,SinglePoint,0,1,ApplyStatus,Blunt,8,Shielded,2,2,1,False,(),Verbündeter erhält Schild 8
 DwarfKingTreasureCurse,Schatzfluch,OnDamageTaken,Enemy,SinglePoint,0,0,ApplyStatus,Arcane,0,Cursed,2,0,0,False,(),"Wer den Zwergenkönig trifft, wird verflucht"
 DwarfKingStoneSkin,Steinhaut,OnTurnStart,Self,SinglePoint,0,0,ApplyStatus,Blunt,4,Shielded,1,0,0,False,"(""StoneFloor"",""CellarFloor"",""RawStone"")",Auf Steinboden zu Zugbeginn Schild 4
-HeathQueenLeyBond,Ley-Bund,Passive,Self,SinglePoint,0,0,ApplyStatus,Arcane,10,Shielded,0,0,0,False,(),Kampfbeginn: +10 SoulShield pro lebendem Randmitglied des Heide-Pantheons
-HeathQueenBloom,Heideblüte,Active,AllAllies,Radius,2,0,Heal,Heal,6,None,0,4,2,False,(),Heilt alle Verbündeten im Radius 2 um 6 HP
-HeathQueenThorns,Dornenkrone,Active,Ground,Radius,1,4,ModifyTerrain,Pierce,3,Slowed,3,4,3,False,(),Dornen-Gelände 3 Runden: Slowed und 3 Pierce-Schaden pro Runde für Feinde darauf
-BogCorpseMire,Moorheilung,OnTurnStart,Self,SinglePoint,0,0,Heal,Heal,3,None,0,0,0,False,"(""Mud"",""Swamp"",""Bog"")",Heilt sich auf Moorboden zu Zugbeginn um 3 HP
+HeathQueenLeyBond,Ley-Bund,Passive,Self,SinglePoint,0,0,ApplyStatus,Arcane,10,Shielded,0,0,0,False,(),Kampfbeginn: +10 Seelenschild je lebendem Mitglied des Heide-Pantheons
+HeathQueenBloom,Heideblüte,Active,AllAllies,Radius,2,0,Heal,Heal,6,None,0,4,2,False,(),Heilt alle Verbündeten im Radius 2 um 6 LP
+HeathQueenThorns,Dornenkrone,Active,Ground,Radius,1,4,ModifyTerrain,Pierce,3,Slowed,3,4,3,False,(),Dornen-Gelände 3 Runden: Feinde darauf sind verlangsamt und erleiden 3 Stichschaden je Runde
+BogCorpseMire,Moorheilung,OnTurnStart,Self,SinglePoint,0,0,Heal,Heal,3,None,0,0,0,False,"(""Mud"",""Swamp"",""Bog"")",Heilt sich auf Moorboden zu Zugbeginn um 3 LP
 DeathLightConfusion,Totenirrlicht,Passive,AllEnemies,Ring,2,0,ApplyStatus,Arcane,0,Confused,1,0,0,False,(),Lebende Feinde im Umkreis 2 bewegen sich zufällig
-FallenSisterGraveWater,Grabwasser,Active,Ally,SinglePoint,0,2,Heal,Soul,6,None,0,2,0,False,(),Heilt verbündeten Untoten um 6 HP
-GraveDruidessBind,Lebensbann,Active,Enemy,SinglePoint,0,4,ApplyStatus,Arcane,0,Cursed,2,3,2,False,(),Nur gegen Lebende: -25 % Schaden
+FallenSisterGraveWater,Grabwasser,Active,Ally,SinglePoint,0,2,Heal,Soul,6,None,0,2,0,False,(),Heilt verbündeten Untoten um 6 LP
+GraveDruidessBind,Lebensbann,Active,Enemy,SinglePoint,0,4,ApplyStatus,Arcane,0,Cursed,2,3,2,False,(),Nur gegen Lebende: −25 % Schaden
 DeathHunterCharge,Todesritt,Active,Enemy,Line,2,2,Damage,Pierce,9,None,0,3,2,False,(),"Reitet 2 Felder in Linie, trifft alle darauf"

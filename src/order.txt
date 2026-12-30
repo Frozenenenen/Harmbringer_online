@@ -77,6 +77,7 @@ ui/header.js
 ui/place_info.js
 ui/recruit.js
 ui/unit_book.js
+ui/retrospect.js
 ui/ending.js
 ui/battle_ui.js
 ui/action_deck.js

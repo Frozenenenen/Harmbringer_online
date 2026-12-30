@@ -40,7 +40,7 @@ const UI = {
     }
     const F = [['all', 'Alles'], ['world', 'Welt'], ['battle', 'Kämpfe'], ['story', 'Erzählung'], ['info', 'Sonstiges']];
     this.modal(`${Art.banner('chronik')}<h2>Chronik</h2><div class="newsFilter">${F.map(([k, n]) => `<button data-nf="${k}" class="${k === filter ? 'on' : ''}">${n}</button>`).join('')}</div>
-      ${html || '<p class="small">Noch nichts verzeichnet.</p>'}`, [{ label: 'Schließen', primary: true, action: () => {} }]);
+      ${html || '<p class="small">Noch nichts verzeichnet.</p>'}`, [{ label: 'Der Zug des Lichs', keepOpen: true, action: () => Retrospect.open(() => this.openNews(filter)) }, { label: 'Schließen', primary: true, action: () => {} }]);
     document.querySelectorAll('[data-nf]').forEach(b => b.onclick = () => this.openNews(b.dataset.nf));
     c.newsUnread = 0; this.newsBadge();
   },
