@@ -202,6 +202,19 @@ units = [
    20,6,4,3,5,3,"Holy",1,F,"Unarmored",4,3, 4,4,2,3,2,1,F,F,0, ab=("SisterHolyWater","SisterConsecrate")),
  U("WitchJudge","Der Hexenrichter","Unique","Commander","Clergy","Hat vierhundert Urteile unterschrieben und jedes gelesen. Eines hat er noch frei.",
    95,9,6,4,16,1,"Fire",1,T,"Heavy",6,12, 6,4,5,2,1,2,F,F,0, ab=("SisterConsecrate","DruidessGraveRest","WodeHorn")),
+ # --- Epoche 1671 (30.12.2026): stehende Heere, Seuchenkommission, Tote des Dreißigjährigen Kriegs ---
+ U("Marauder","Marodeur","Warrior","Melee","Undead","Hat auf jeder Seite gedient und überall etwas mitgehen lassen. Schlägt zu, greift zu, ist weg.",
+   21,0,6,5,9,1,"Rend",1,T,"Light",0,0, 4,3,1,2,2,1,F,F,-15, l=3),
+ U("Sapper","Mineur","Warrior","Siege","Undead","Unter einer Festung verschüttet und trotzdem weitergegraben. Bricht Mauern und trägt ein Fass, das er genau einmal braucht.",
+   30,0,3,3,15,1,"Siege",1,T,"Medium",0,0, 3,3,1,3,2,1,F,F,-25, l=3, k=2, s=1, ab=("SapperKeg",)),
+ U("Grenadier","Grenadier","Warrior","Ranged","Hanse","Wirft eiserne Kugeln mit brennender Lunte über jede Mauer. Wer im Haufen steht, hat Pech.",
+   27,4,4,3,10,3,"Fire",1,T,"Medium",0,0, 5,2,1,3,1,1,F,F,0, ab=("GrenadierBomb",)),
+ U("Cuirassier","Kürassier","Warrior","Tank","Guelphs","Schwerer Reiter mit Brustpanzer, Degen und Pistolen. Kommt im Galopp und meint es ernst.",
+   42,0,7,6,14,1,"Pierce",1,T,"Heavy",0,0, 5,3,1,3,2,3,F,F,0),
+ U("PlagueDoctor","Pestarzt","Warrior","Support","Clergy","Schnabel voller Lavendel, Tasche voller Theriak. Heilt die Lebenden und räuchert die Toten aus.",
+   22,7,5,3,7,2,"Fire",1,F,"Light",3,2, 4,3,2,1,3,1,F,F,0, ab=("DoctorTheriac","ClericCenser")),
+ U("FortressCommander","Oberst der Seuchenkommission","Unique","Commander","Clergy","Unter vier Fahnen gedient, auf jeder Seite einmal gewonnen. Tote schrecken ihn nicht, Akten schon.",
+   120,8,6,4,18,1,"Pierce",1,T,"Heavy",4,8, 6,4,2,3,1,2,F,F,0, ab=("WodeHorn","DeathKnightShieldWall","GrenadierBomb")),
 ]
 
 # Abilities for the mythic factions (reusing the designed ability set): name -> (abilities, energy)
@@ -315,6 +328,13 @@ GAME_UNITS = [
  ("hexenjaeger", "WitchHunter", dict(era=1571, shape="cone", color="#1a1a1e")),
  ("praedikant", "Preacher", dict(era=1571, shape="cone", color="#3a2a3e")),
  ("hexenrichter", "WitchJudge", dict(era=1571, traits=["GUARD"], shape="octahedron", color="#8a1a1a")),
+ # Epoche 1671
+ ("marodeur", "Marauder", dict(era=1671, traits=["HITRUN"], shape="capsule", color="#7a4a5a")),
+ ("mineur", "Sapper", dict(era=1671, shape="box", color="#7a5a3a")),
+ ("grenadier", "Grenadier", dict(era=1671, shape="cylinder", color="#4a6a8a")),
+ ("kuerassier", "Cuirassier", dict(era=1671, traits=["CHARGE"], shape="box", color="#5a5a62")),
+ ("pestarzt", "PlagueDoctor", dict(era=1671, shape="cone", color="#4a4a2a")),
+ ("kommandant", "FortressCommander", dict(era=1671, traits=["GUARD"], shape="octahedron", color="#b08a3a")),
 ]
 
 # ---------- Abilities ----------
@@ -358,6 +378,12 @@ abilities = [
    desc="Wenn nicht bewegt: Kante zur Angriffsrichtung zählt als Cover"),
  A("ClericCenser","Weihrauch","Active","AllEnemies","Radius",1,0,"Damage","Holy",4,en=2,cd=1,
    desc="4 Holy-Schaden an alle angrenzenden Feinde"),
+ A("GrenadierBomb","Handgranate","Active","Ground","Radius",1,3,"Damage","Fire",5,en=2,cd=2,
+   desc="5 Feuerschaden auf ein Feld und alle angrenzenden"),
+ A("DoctorTheriac","Theriak","Active","Ally","SinglePoint",0,2,"Heal","Heal",7,en=2,
+   desc="Heilt Verbündeten um 7 HP"),
+ A("SapperKeg","Pulverfass","Active","Ground","Radius",1,2,"Damage","Siege",14,"Slowed",1,cd=99,
+   desc="Einmal je Schlacht: 14 Belagerungsschaden auf ein Feld und alle angrenzenden, verlangsamt"),
  A("SisterHolyWater","Weihwasser","Active","Ally","SinglePoint",0,2,"Heal","Heal",6,en=2,
    desc="Heilt Verbündeten um 6 HP"),
  A("SisterConsecrate","Geweihter Boden","Active","Ground","Radius",1,2,"ModifyTerrain","Holy",2,"None",3,en=3,cd=3,

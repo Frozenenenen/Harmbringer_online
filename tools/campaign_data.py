@@ -30,6 +30,8 @@ buildings = [
  B("Ossuary_1","Beinhaus",1,20,20,4,0,3, effect="Ab 1471. Knochen und Leichen pro Tag"),
  B("AshCellar_1","Aschenkeller",1,30,30,8,0,3,"DeadHall_1", produces=("AshWitch",), effect="Ab 1571. Erst eine Brandstätte erobern"),
  B("GallowsYard_1","Galgenhof",1,30,25,3,0,3, produces=("GallowsMan",), effect="Ab 1571. Erst einen Galgen erobern"),
+ B("SapTunnel_1","Minengang",1,40,35,6,0,3,"Arsenal_1", produces=("Sapper",), effect="Ab 1671. Erst eine Grube oder Festung erobern"),
+ B("BaggageTrain_1","Tross der Toten",1,25,30,3,0,3, produces=("Marauder",), effect="Ab 1671. Erst ein Schlachtfeld des großen Kriegs erobern"),
  B("BoneForge_1","Knochenschmiede",1,20,30,4,0,3,"BoneWorkshop_1","Know_DwarfForge",
    effect="Todesritter +2 SoulShield dauerhaft"),
  B("HeathAltar_1","Heidealtar",1,30,20,10,10,5,"KnowledgeAltar_1","Know_HeathQueen",

@@ -36,7 +36,7 @@
 28. [Kampagnen-Struktur (Idee)](#kampagnen-struktur-idee)
 29. [Heide-Kampagne: Basis, Wissen, Begegnungen](#heide-kampagne-basis-wissen-begegnungen)
 30. [Startort der ersten Kampagne](#startort-der-ersten-kampagne)
-31. [New Game+ (1471 und 1571 eingebaut, spätere Epochen Entwurf)](#new-game-1471-und-1571-eingebaut-spätere-epochen-entwurf)
+31. [New Game+ (1471, 1571 und 1671 eingebaut, spätere Epochen Entwurf)](#new-game-1471-1571-und-1671-eingebaut-spätere-epochen-entwurf)
 32. [Offene Fragen / Später entscheiden](#offene-fragen--später-entscheiden)
 33. [TODO (Implementierung)](#todo-implementierung)
 34. [Sicht- und Sinne-System](#sicht--und-sinne-system)
@@ -1378,6 +1378,12 @@ Prozentwert = wie viel des Schadens tatsächlich ankommt.
 | Hexenjäger | Clergy | Warrior / Melee | 1 | 26 | 4 | 6 | 4 | 10 | 1 | Fire | Medium | 4 / 3 | 6/4/4 | 1/1 | – | +0 | – |
 | Prädikant | Clergy | Warrior / Support | 1 | 20 | 6 | 4 | 3 | 5 | 3 | Holy | Unarmored | 4 / 3 | 4/4/2 | 3/2 | – | +0 | – |
 | Der Hexenrichter | Clergy | Unique / Commander | 2 | 95 | 9 | 6 | 4 | 16 | 1 | Fire | Heavy | 6 / 12 | 6/4/5 | 2/1 | – | +0 | – |
+| Marodeur | Undead | Warrior / Melee | 1 | 21 | 0 | 6 | 5 | 9 | 1 | Rend | Light | 0 / 0 | 4/3/1 | 2/2 | – | -15 | 3L |
+| Mineur | Undead | Warrior / Siege | 1 | 30 | 0 | 3 | 3 | 15 | 1 | Siege | Medium | 0 / 0 | 3/3/1 | 3/2 | – | -25 | 3L 2K 1S |
+| Grenadier | Hanse | Warrior / Ranged | 1 | 27 | 4 | 4 | 3 | 10 | 3 | Fire | Medium | 0 / 0 | 5/2/1 | 3/1 | – | +0 | – |
+| Kürassier | Guelphs | Warrior / Tank | 3 | 42 | 0 | 7 | 6 | 14 | 1 | Pierce | Heavy | 0 / 0 | 5/3/1 | 3/2 | – | +0 | – |
+| Pestarzt | Clergy | Warrior / Support | 1 | 22 | 7 | 5 | 3 | 7 | 2 | Fire | Light | 3 / 2 | 4/3/2 | 1/3 | – | +0 | – |
+| Oberst der Seuchenkommission | Clergy | Unique / Commander | 2 | 120 | 8 | 6 | 4 | 18 | 1 | Pierce | Heavy | 4 / 8 | 6/4/2 | 3/1 | – | +0 | – |
 <!--GEN:UNITS:END-->
 
 **Neue Lich-Einheiten in Kürze:**
@@ -1426,12 +1432,15 @@ Sonderfälle, die die Tabelle nicht ausdrückt (Zweit-Effekte, Bedingungen wie �
 | `SkeletonReassemble` | Wiederzusammensetzen | Skelett | OnDeath | Self / SinglePoint | 0 | Heal (Heal) | 5 | – | 0 / 0 | Einmal pro Kampf mit 5 HP wieder aufstehen; nicht nach Blunt- oder Holy-Tod |
 | `ZombieInfect` | Seuchenbiss | Zombie, Seuchenvogt, Schlangenkönig, Ertrunkener | OnDamageDealt | Enemy / SinglePoint | 1 | ApplyStatus (Poison) | 2 | Poisoned (2) | 0 / 0 | Getroffenes Ziel wird vergiftet |
 | `GhoulCorpseEater` | Leichenfresser | Ghul | Active | Ground / SinglePoint | 1 | Heal (Heal) | 8 | – | 0 / 2 | Frisst angrenzende Leiche: +8 HP, die Leiche ist als Beute verloren *(braucht Leiche)* |
-| `DeathKnightShieldWall` | Schildwall | Todesritter, Gruftfürst, Hünenkönig | Active | Ally / Radius 1 | 0 | ApplyStatus (Blunt) | 5 | Shielded (1) | 2 / 2 | Todesritter und Nachbarn erhalten Schild 5 bis zum nächsten Zug |
+| `DeathKnightShieldWall` | Schildwall | Todesritter, Gruftfürst, Hünenkönig, Oberst der Seuchenkommission | Active | Ally / Radius 1 | 0 | ApplyStatus (Blunt) | 5 | Shielded (1) | 2 / 2 | Todesritter und Nachbarn erhalten Schild 5 bis zum nächsten Zug |
 | `NecroRaiseDead` | Totenruf | Nekromant, Ratsherr von Rungholt | Active | Ground / SinglePoint | 3 | Summon (Soul) | 1 | – | 4 / 2 | Verbraucht Leiche auf Zielfeld, erzeugt 1 Skelett *(braucht Leiche)* |
 | `FleshGiantCrush` | Zermalmen | Fleischriese, Hünenkönig, Schlangenkönig, Blanker Hans | Active | Enemy / Cone 1 | 1 | Damage (Blunt) | 10 | Stunned (1) | 3 / 2 | Trifft 3 Felder im Kegel, betäubt |
 | `PeasantMob` | Rottenmut | Widukinds Schatten, Bauer, Sachsenkrieger, Lutki | OnTurnStart | Self / SinglePoint | 0 | ApplyStatus (Pierce) | 0 | Enhanced (1) | 0 / 0 | Enhanced, wenn mind. 2 Bauern angrenzen |
 | `CrossbowPavise` | Setzschild | Lüneburger Armbrustschütze, Knochenschütze | Passive | Self / SinglePoint | 0 | ModifyTerrain (Pierce) | 0 | – | 0 / 0 | Wenn nicht bewegt: Kante zur Angriffsrichtung zählt als Cover |
-| `ClericCenser` | Weihrauch | Ophan, Seraph, Kleriker, Grabbruder, Hexenjäger | Active | AllEnemies / Radius 1 | 0 | Damage (Holy) | 4 | – | 2 / 1 | 4 Holy-Schaden an alle angrenzenden Feinde |
+| `ClericCenser` | Weihrauch | Ophan, Seraph, Kleriker, Grabbruder, Hexenjäger, Pestarzt | Active | AllEnemies / Radius 1 | 0 | Damage (Holy) | 4 | – | 2 / 1 | 4 Holy-Schaden an alle angrenzenden Feinde |
+| `GrenadierBomb` | Handgranate | Grenadier, Oberst der Seuchenkommission | Active | Ground / Radius 1 | 3 | Damage (Fire) | 5 | – | 2 / 2 | 5 Feuerschaden auf ein Feld und alle angrenzenden |
+| `DoctorTheriac` | Theriak | Pestarzt | Active | Ally / SinglePoint | 2 | Heal (Heal) | 7 | – | 2 / 0 | Heilt Verbündeten um 7 HP |
+| `SapperKeg` | Pulverfass | Mineur | Active | Ground / Radius 1 | 2 | Damage (Siege) | 14 | Slowed (1) | 0 / 99 | Einmal je Schlacht: 14 Belagerungsschaden auf ein Feld und alle angrenzenden, verlangsamt |
 | `SisterHolyWater` | Weihwasser | Heideschwester, Großmeister vom Grabe, Prädikant | Active | Ally / SinglePoint | 2 | Heal (Heal) | 6 | – | 2 / 0 | Heilt Verbündeten um 6 HP |
 | `SisterConsecrate` | Geweihter Boden | Seraph, Heideschwester, Großmeister vom Grabe, Prädikant, Der Hexenrichter | Active | Ground / Radius 1 | 2 | ModifyTerrain (Holy) | 2 | – (3) | 3 / 3 | Felder werden 3 Runden HolyGround: 2 Holy-Schaden pro Runde an Untote |
 | `WitchHex` | Hexenschuss | Cherub, Hexe, Erbin der Sieben, Mittagsfrau, Wattjungfrau, Aschenhexe | Active | Enemy / SinglePoint | 4 | ApplyStatus (Arcane) | 0 | Marked (2) | 2 / 1 | Ziel nimmt 2 Züge lang +25 % Schaden |
@@ -1445,7 +1454,7 @@ Sonderfälle, die die Tabelle nicht ausdrückt (Zweit-Effekte, Bedingungen wie �
 | `HoundPack` | Meute | Schwarzer Hund, Wodansrabe | OnTurnStart | Self / SinglePoint | 0 | ApplyStatus (Rend) | 0 | Enhanced (1) | 0 / 0 | Enhanced, wenn ein anderer Schwarzer Hund angrenzt |
 | `WodeWildHunt` | Wilde Jagd | Der Wode, Hackelberg | Active | Ground / SinglePoint | 2 | Summon (Soul) | 2 | – | 5 / 4 | Beschwört 2 Schwarze Hunde |
 | `WodeRideThrough` | Durchreiten | Der Wode, Hackelberg | Active | Enemy / Line 3 | 3 | Damage (Pierce) | 12 | – | 3 / 2 | Reitet 3 Felder in Linie, trifft alle darauf, endet am Linienende |
-| `WodeHorn` | Jagdhorn | Bronzezeitlicher Reiterfürst, Widukinds Schatten, Der Wode, Hackelberg, Blanker Hans, Der Hexenrichter | Active | AllAllies / Radius 3 | 0 | ApplyStatus (Arcane) | 0 | Hasted (2) | 2 / 3 | Verbündete im Radius 3 werden beschleunigt |
+| `WodeHorn` | Jagdhorn | Bronzezeitlicher Reiterfürst, Widukinds Schatten, Der Wode, Hackelberg, Blanker Hans, Der Hexenrichter, Oberst der Seuchenkommission | Active | AllAllies / Radius 3 | 0 | ApplyStatus (Arcane) | 0 | Hasted (2) | 2 / 3 | Verbündete im Radius 3 werden beschleunigt |
 | `DwarfKingForge` | Runenschmiede | Hügelgrab-Zwergenkönig, Klabautermann | Active | Ally / SinglePoint | 1 | ApplyStatus (Blunt) | 8 | Shielded (2) | 2 / 1 | Verbündeter erhält Schild 8 |
 | `DwarfKingTreasureCurse` | Schatzfluch | Hügelgrab-Zwergenkönig | OnDamageTaken | Enemy / SinglePoint | 0 | ApplyStatus (Arcane) | 0 | Cursed (2) | 0 / 0 | Wer den Zwergenkönig trifft, wird verflucht |
 | `DwarfKingStoneSkin` | Steinhaut | Hügelgrab-Zwergenkönig | OnTurnStart | Self / SinglePoint | 0 | ApplyStatus (Blunt) | 4 | Shielded (1) | 0 / 0 | Auf Steinboden zu Zugbeginn Schild 4 *(nur auf StoneFloor, CellarFloor, RawStone)* |
@@ -2952,6 +2961,8 @@ Beantwortet die offene Frage „Welche Gebäude-Typen in der Basis konkret?". St
 | Beinhaus | 1 | 20L 20K 4S | 3 | – | – | Ab 1471. Knochen und Leichen pro Tag |
 | Aschenkeller | 1 | 30L 30K 8S | 3 | Totenhalle 1 | Aschenhexe | Ab 1571. Erst eine Brandstätte erobern |
 | Galgenhof | 1 | 30L 25K 3S | 3 | – | Galgenmann | Ab 1571. Erst einen Galgen erobern |
+| Minengang | 1 | 40L 35K 6S | 3 | Zeughaus der Toten 1 | Mineur | Ab 1671. Erst eine Grube oder Festung erobern |
+| Tross der Toten | 1 | 25L 30K 3S | 3 | – | Marodeur | Ab 1671. Erst ein Schlachtfeld des großen Kriegs erobern |
 | Knochenschmiede | 1 | 20L 30K 4S | 3 | Knochenwerkstatt 1 + Zwergenschmiede | – | Todesritter +2 SoulShield dauerhaft |
 | Heidealtar | 1 | 30L 20K 10S 10E | 5 | Wissensaltar 1 + Herz der Heide | – | Eigene Untote heilen auf Heather-Feldern 2 HP/Runde. Pantheon-Synergien der Heide |
 <!--GEN:BUILDINGS:END-->
@@ -3180,7 +3191,7 @@ Nixen und verwandte Wassergeister können an allen größeren Flüssen vorkommen
 
 ---
 
-## New Game+ (1471 und 1571 eingebaut, spätere Epochen Entwurf)
+## New Game+ (1471, 1571 und 1671 eingebaut, spätere Epochen Entwurf)
 
 *Entwurf vom 18.11.2026, 1471 eingebaut am 27.12.2026 auf Kevins Wunsch.*
 
@@ -3204,7 +3215,7 @@ Start: nach dem Sieg am Brocken „Hundert Jahre schlafen (1471)“, zum Testen 
 
 ### Eingebaut: 1571 (30.12.2026, Vorschlag von Claude, Kevin hat ihn noch nicht gesehen)
 
-Start: nach einem Sieg in 1471 oder F3 → „Zeitsprung“. Daten: `tools/eras/1571.js`, Texte daneben → `python tools/build_era.py 1571`. **Epochen liegen übereinander:** 1571 = 1371 + 1471 + 1571 (`Era.layers`), jede Datei enthält nur, was sich ändert. Test: `tools/test/era1571.js`.
+Start: nach einem Sieg in 1471 oder F3 → „Zeitsprung“. Daten: `tools/eras/1571.js`, Texte daneben → `python tools/build_era.py 1571`. **Epochen liegen übereinander:** 1571 = 1371 + 1471 + 1571 (`Era.layers`), jede Datei enthält nur, was sich ändert. Test: `tools/test/later_eras.js 1571`.
 
 - **Die Zeit:** Hungerjahre 1570–72, Allerheiligenflut (1. November 1570), zwei Kirchen, die ersten großen Hexenprozesse, Ende des Dreikronenkriegs. Dörfer sind kleiner, der Lich beginnt mit mehr Leichen.
 - **Der Dreh:** Das Feuer auf dem Brocken haben diesmal nicht die Hexen angezündet, sondern die Hexenjäger. Der Lich wacht auf und stellt fest, dass andere mit seiner Rache schneller waren. Am Brocken stehen Hexenkönigin und Hexenjäger zum ersten Mal auf derselben Seite. Die Hebamme der Bronzezeit (erste Erinnerung) zeigt: Das Bannlied war einmal ein Wiegenlied.
@@ -3219,6 +3230,19 @@ Der Rest dieses Kapitels ist der ursprüngliche Entwurf; wo er abweicht, gilt di
 **Idee in einem Satz:** Nach dem Sieg am Brocken beginnt ein neuer Feldzug auf derselben Karte, **hundert Jahre später** (Abschnitt 7). Der Lich verliert fast alles, nimmt aber ein **Vermächtnis** mit. Die Lebenden **erinnern sich** und sind besser vorbereitet. Wer will, legt sich freiwillig **Heimsuchungen** auf, für mehr Ruhm.
 
 ### Erzählung
+
+### Eingebaut: 1671 (30.12.2026, Vorschlag von Claude, Kevin hat ihn noch nicht gesehen)
+
+Start: nach einem Sieg in 1571 oder F3 → „Zeitsprung“. Daten: `tools/eras/1671.js` und Texte daneben → `python tools/build_era.py 1671`, liegt über 1371 + 1471 + 1571. Test: `tools/test/later_eras.js 1671`.
+
+- **Die Zeit:** 23 Jahre nach dem Dreißigjährigen Krieg. Leere Dörfer (Besatzung −20 %), volle Festungen, stehende Heere, Schweden an der Küste, die Herzöge liegen vor Braunschweig (historisch: Mai und Juni 1671).
+- **Der Dreh:** Aus den Hexenjägern ist eine Behörde geworden, die **Seuchenkommission**. Die Verordnung: Tote werden sofort verbrannt. **Neue Regel** (`burnt` in den Epochen-Daten, `Battle.victoryLoot`): Städte und Kirchen geben 45 %, Dörfer 20 % weniger Leichen, dafür bleibt je 12 bzw. 20 Gefallene eine Seele. Leichen kommen jetzt vor allem von den Schlachtfeldern des Kriegs und aus dem Meer.
+- **Das Ende:** Die Hexenkönigin hat das Lied halb vergessen, der Lich summt ihr, was fehlt. Der nächste, der die Glut anbläst, ist ein frierender Schreiber.
+- **Orte:** 228. Zehn neu: Lützen, Breitenfeld, Massengrab von Wittstock, Lutter am Barenberge, Dessauer Brücke, Elbufer unterhalb von Magdeburg, Alt-Nordstrand (Burchardiflut 1634), Glückstadt, Quarantäne am Zollenspieker, Kalkgruben im Elm. Rund 65 veränderte, darunter Magdeburg (Guerickes Halbkugeln), Hamburg (Hennig Brands Phosphor, 1669), Wolfenbüttel (Bibliothek), Osnabrück (Friedenssaal), Münster (Bischof von Galen), Rinteln (Hexengutachten), Stralsund, Wismar, Altona, Kiel.
+- **Fraktionen:** Schweden neu (Wappen drei Kronen), Fürstbischöfe, Seuchenkommission, Kurbrandenburg; Lüneburg und Uelzen gehören den Welfen, Oldenburg Dänemark, Magdeburg, Halberstadt und Minden Brandenburg.
+- **Einheiten:** Marodeur und Mineur (Untote), Grenadier, Kürassier, Pestarzt, Oberst der Seuchenkommission. Neue Fähigkeiten: Handgranate, Pulverfass (einmal je Schlacht), Theriak.
+- **Gebäude:** Minengang (Mineur, erst eine Grube oder Festung erobern), Tross der Toten (Marodeur, erst ein Schlachtfeld erobern), Beinhaus Stufe 3. **Forschung:** 6 Fragen, 12 Antworten. **Pfade:** Dreißig Jahre, Das Nichts.
+- **Balance** (Bot, gemischt, 100 Tage): volles Vermächtnis 30 Orte, ohne Vermächtnis 15 (1571: 37 und 12).
 
 Das Ende des ersten Feldzugs deutet es schon an: Der Lich schläft, weil seine Rache erfüllt ist, aber auf dem Brocken bläst ein Mädchen in die letzte Glut. Hundert Jahre später (1471, 1571, 1671) tanzen dort wieder Hexen, Erbinnen dieses Mädchens. Ihr Feuer weckt seinen Hass, und er steht geschwächt wieder auf, um erneut Rache zu nehmen. Der Kreislauf trägt jedes weitere New Game+. Die Lebenden haben aus dem ersten Zug gelernt: Kirche, Hanse und Fürsten halten zusammen, und ein neuer Gegenspieler ist unterwegs. Neue Story-Bilder für Erwachen und Ende, der Chronist zitiert aus „dem ersten Buch“.
 

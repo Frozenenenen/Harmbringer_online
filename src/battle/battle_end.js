@@ -130,7 +130,7 @@ Object.assign(Battle, {
       if (!e.army.length) { c.expeditions = Expeditions.list().filter(x => x !== e); if (UI.activeArmy === e.id) UI.activeArmy = 'lich'; }
       this.saved = null;
     }
-    html += this.lossesHtml(b, result);
+    html += Deeds.html(b, Deeds.record(b)) + this.lossesHtml(b, result);
     swapRes();
     Campaign.advanceHours(hours);
     html += `<p class="small">Der Kampf dauerte ${b.round} ${b.round === 1 ? 'Runde' : 'Runden'} (etwa ${hours} Stunden). Jetzt: ${Campaign.clockString(c.dayCount, Campaign.hour())}.</p>`;

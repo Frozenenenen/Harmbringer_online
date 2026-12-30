@@ -144,12 +144,13 @@ Object.assign(Battle, {
     // Soul shield pool absorbs any damage first and does not regenerate during the battle.
     const absorbed = Math.min(target.shield || 0, dmg);
     target.shield = (target.shield || 0) - absorbed;
-    const before = stackCount(target);
+    const before = stackCount(target), real = absorbed + Math.min(Math.max(0, target.hp), dmg - absorbed);
     target.hp -= dmg - absorbed;
     Song.hit(target, dmg);
     let deaths = before - stackCount(target);
     if (deaths) { const i = game.battle.field.index(game.battle.field.get(target.q, target.r)); game.battle.corpses.set(i, (game.battle.corpses.get(i) || 0) + deaths); if (target.side === 'enemy' && game.battle.bodies) game.battle.bodies.add(i); }
     if (target.hp <= 0 && Abilities.beforeDeath(target, power)) deaths = before - stackCount(target);
+    Deeds.hit(target, killer, real, deaths);
     BattleView.updateHp(target);
     if (dmg > 0 && power) { BattleView.burst(target, power); Sfx.hit(power); if (target.hp > 0) BattleView.recoil(target); }
     BattleView.syncCorpses();

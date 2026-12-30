@@ -13,7 +13,7 @@ const HERALDRY = {
   askanier: { field: '#2f5f8a', ink: '#ddd8c8', trim: '#ddd8c8', charge: 'bear' }, brandenburg: { field: '#e2dccb', ink: '#a32a24', trim: '#2f5f8a', main: '#2f5f8a', chest: '#e2dccb', charge: 'eagle' },
   grafen: { field: '#c0603a', ink: '#eee6d4', trim: '#e8dfca', charge: 'nettle' }, mecklenburg: { field: '#3b8fb0', ink: '#1c1a1c', trim: '#d8b24a', charge: 'bull' },
   wettiner: { field: '#a8842c', ink: '#1c1814', trim: '#241f1a', charge: 'lion2', bars: 0.13 }, klerus: { field: '#e6e0cc', ink: '#8a2a2a', trim: '#8a2a2a', charge: 'keys' },
-  daenemark: { field: '#a03030', ink: '#dcb850', trim: '#dcb850', charge: 'lions' }, dithmarschen: { field: '#4a7a3a', ink: '#ece4cf', trim: '#ece4cf', charge: 'arms' }, orden: { field: '#ddd9cf', ink: '#1a1a1e', trim: '#ddd9cf', main: '#1e1e24', chest: '#ddd9cf', charge: 'cross' },
+  daenemark: { field: '#a03030', ink: '#dcb850', trim: '#dcb850', charge: 'lions' }, schweden: { field: '#2a5a9a', ink: '#dcb850', trim: '#dcb850', charge: 'crowns' }, dithmarschen: { field: '#4a7a3a', ink: '#ece4cf', trim: '#ece4cf', charge: 'arms' }, orden: { field: '#ddd9cf', ink: '#1a1a1e', trim: '#ddd9cf', main: '#1e1e24', chest: '#ddd9cf', charge: 'cross' },
   wodan: { field: '#6a6a72', ink: '#16161a', trim: '#16161a', charge: 'raven' }, hexen: { field: '#3e5a3a', ink: '#ddd6b8', trim: '#ddd6b8', charge: 'cauldron', wild: true }, spreewald: { field: '#3f8a7a', ink: '#e0d8b0', trim: '#e0d8b0', charge: 'snake', wild: true },
   wattenmeer: { field: '#4a6a8a', ink: '#d6c484', trim: '#d6c484', charge: 'bell', wild: true }, heidegeister: { field: '#7a5a4a', ink: '#d9b6d0', trim: '#d9b6d0', charge: 'heather', wild: true },
   untote: { field: '#3f1f5e', ink: '#ddd6c4', trim: '#ddd6c4', charge: 'skull' }
@@ -29,6 +29,8 @@ const CHARGES = {
   bull: { p: ['50,96 40,94 35,86 36,74 30,60 26,48 27,38 20,40 10,36 6,30 16,28 26,31 33,28 50,26 67,28 74,31 84,28 94,30 90,36 80,40 73,38 74,48 70,60 64,74 65,86 60,94', '26,33 14,28 6,16 8,2 14,0 14,12 20,20 34,26', '74,33 86,28 94,16 92,2 86,0 86,12 80,20 66,26'], gold: ['34,24 30,6 39,14 44,3 50,13 56,3 61,14 70,6 66,24'], cut: [['36,48 43,51', 3.4], ['64,48 57,51', 3.4], ['43,84 45,87', 3], ['57,84 55,87', 3], ['44,92 56,92', 1.6]] },
   cog: { p: ['4,66 14,70 14,62 24,62 24,71 76,71 76,60 88,60 88,69 97,64 88,86 78,92 22,92 11,84'], l: [['50,8 50,72', 3.2], ['50,16 90,62', 1.2], ['50,16 10,62', 1.2]], white: ['24,20 76,20 80,38 76,58 24,58 20,38'], red: ['24,20 37,20 36,58 24,58 20,38', '50,20 63,20 64,58 50,58'], gold: ['50,2 66,6 50,12'], cut: [['14,78 86,78', 1.4], ['18,85 82,85', 1.4]] },
   keys: { l: [['22,96 70,26', 6], ['78,96 30,26', 6], ['70,26 74,14 66,4 54,6 52,16 60,20', 5]], ring: [[27, 18, 10, 5]], p: ['72,72 84,63 88,69 82,73 86,79 80,83 77,79'] },
+  crowns: { sub: ['crown', 2, 4, 0.46, 'crown', 52, 4, 0.46, 'crown', 27, 52, 0.46] },
+  crown: { p: ['12,84 8,30 30,54 50,10 70,54 92,30 88,84', '10,90 90,90 90,100 10,100'], dots: [[8, 24, 7], [50, 6, 7], [92, 24, 7]] },
   arms: { l: [['20,96 78,20', 5], ['80,96 26,16', 5]], p: ['84,4 86,22 72,28 70,16', '10,24 26,0 46,8 38,16 32,26 24,32'] },
   cross: { p: ['40,2 60,2 56,34 98,30 98,50 56,46 62,98 38,98 44,46 2,50 2,30 44,34'] },
   raven: { p: ['2,28 16,20 22,12 34,8 44,14 50,26 64,34 82,52 98,72 96,78 80,72 84,84 72,78 64,70 58,74 58,88 66,92 50,92 53,76 46,74 44,90 50,95 34,94 39,74 28,64 22,48 22,34 14,30'], cut: [['28,18 31,18', 2.6], ['44,38 58,50 76,64', 1.5], ['38,46 52,60 66,66', 1.5]] },
@@ -52,7 +54,7 @@ const Heraldry = {
   time: { value: 0 }, yaw: { value: 0 }, tex: {}, mats: {},
   // Name of the arms of a faction in this epoch (like the crests of the interface).
   key(f) { const a = (Era.data && Era.data.art) || {}; return a[f] || this.NAMES[f] || null; },
-  NAMES: { UNDEAD: 'untote', HANSE: 'hanse', GUELPHS: 'welfen', ASKANIER: 'askanier', CLERGY: 'klerus', WITCHES: 'hexen', GRAFEN: 'grafen', MECKLENBURG: 'mecklenburg', WETTINER: 'wettiner', WODAN: 'wodan', SPREEWALD: 'spreewald', WATTENMEER: 'wattenmeer', HEATHSPIRITS: 'heidegeister', DAENEMARK: 'daenemark', DITHMARSCHEN: 'dithmarschen', ORDEN: 'orden' },
+  NAMES: { UNDEAD: 'untote', HANSE: 'hanse', GUELPHS: 'welfen', ASKANIER: 'askanier', CLERGY: 'klerus', WITCHES: 'hexen', GRAFEN: 'grafen', MECKLENBURG: 'mecklenburg', WETTINER: 'wettiner', WODAN: 'wodan', SPREEWALD: 'spreewald', WATTENMEER: 'wattenmeer', HEATHSPIRITS: 'heidegeister', DAENEMARK: 'daenemark', SCHWEDEN: 'schweden', DITHMARSCHEN: 'dithmarschen', ORDEN: 'orden' },
   of(f) { return HERALDRY[this.key(f)] || null; },
   points(s) { return (s[0] === '@' ? CHARGE_PATHS[s.slice(1)] : s).split(' ').map(p => p.split(',').map(Number)); },
   // Draws a charge into the square x, y, size. back: colour of the ground, for eyes and lines.

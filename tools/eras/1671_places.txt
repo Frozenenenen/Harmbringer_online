@@ -1,0 +1,54 @@
+# id|landmark for the pictures (English)|story text (German)
+soltau|a small half-ruined town on a heath with open doors and roofless houses|In Soltau standen alle Türen offen. Es sei einfacher so, erklärte der Bürgermeister, sonst müsse man sie immer neu machen.
+undeloh|a tiny heath village with a wooden church and two inhabited farms|Undeloh hat noch neun Leute und eine Glocke. Sie läuteten, aus Gewohnheit, und sahen dann nach, wer kam.
+lueneburg|a brick town with a fortress on a chalk hill above it|Der Kommandant auf dem Kalkberg hatte seine Kanonen auf die Stadt gerichtet, wie befohlen. Es dauerte eine Weile, sie umzudrehen.
+uelzen|a walled brick town with a new church spire and brewery chimneys|Zweimal abgebrannt, zweimal aufgebaut. Die Uelzener sahen ihn kommen und trugen zuerst das Bier hinaus.
+celle|a white palace with a small theatre, orange trees in tubs|Im Schlosstheater von Celle gab man etwas mit einem steinernen Gast. Als die Tür aufging, klatschten sie. Der Lich verbeugte sich, man ist ja kein Unmensch.
+hannover|a walled brick town with new ramparts and a palace on the river|In Hannover beten Hof und Stadt verschieden und haben einander versprochen, nicht darüber zu reden. Über ihn redeten sie auch nicht. Er war schon in der Marktkirche.
+braunschweig|a besieged brick city, trenches zigzagging towards the walls, tents and cannons all around|Vor Braunschweig lagen zwei Heere, eins davon war angemeldet. Die Herzöge und der Rat schickten gleichzeitig jemanden, der fragte, auf wessen Seite er stehe.
+wolfenbuettel|a round library hall with galleries of books and a huge wooden book wheel|Der Bibliothekar bat um Ruhe. Es war das erste Mal in dreitausend Jahren, dass das jemand vom Lich verlangte, und er hielt sich daran.
+helmstedt|a Renaissance university hall with a stair tower and students in capes|Professor Conring bewies in dieser Nacht aus den Quellen, dass es den Lich nicht geben könne. Der Lich hörte bis zum Schluss zu. Es war schlüssig.
+hildesheim|a town of half-timbered houses with several church towers and patched walls|In Hildesheim stehen viertausend Häuser und wohnen fünftausend Leute. In dieser Nacht zogen noch welche ein.
+goslar|a slate-roofed town below a hollow mountain|Im Kaiserhaus lagert Korn. Der Lich ging hinein, sah sich um und ging wieder. Er weiß, wie das ist.
+hamburg|a huge star-shaped fortress city with ship masts and a glowing flask in a cellar window|Zweiundzwanzig Bastionen, jede nach einem Ratsherrn benannt. In einem Keller am Michaelisplatz leuchtete eine Flasche, und der Mann davor sagte: „Es ist kein Gold. Aber sehen Sie.“
+luebeck|a brick city with seven spires and an empty council chamber with many chairs|Im Hansesaal stehen siebzig Stühle. Er setzte sich auf einen. Es war beschlussfähig, zum ersten Mal seit langem.
+bremen|a walled river city with new bastions and a stone Roland|Der Roland von Bremen schaut zum Dom, damit der Bischof nicht wiederkommt. In dieser Nacht drehte er den Kopf, nur ein wenig.
+stade|a small fortified port town with Swedish flags and a brick granary on the water|Im Schwedenspeicher lag Brot für ein halbes Jahr und ein Verwalter, der abschloss. Er verlangte einen Beleg. Der Lich hatte keinen.
+verden|a cathedral used as a storehouse with hay carts|Im Dom von Verden steht das Heu bis zum Gewölbe. Die Schweden sagen, es sei der trockenste Stall, den sie je hatten.
+wismar|a Baltic port ringed with bastions, Swedish soldiers, a court building|Das Tribunal von Wismar prüfte den Fall in erster Instanz. Es kam zum Ergebnis, dass Tote nicht prozessfähig sind. Sie waren da schon im Saal.
+stralsund|a city on an island between ponds and sea, with chains painted on a gate|Wallenstein hatte geschworen und war gegangen. Der Lich schwor nichts. Das war vielleicht der Unterschied.
+pasewalk|a small burnt town with new thin houses among ruins|Pasewalk hatte schon eine Nacht wie diese. Sie löschten das Licht, legten sich hin und warteten, dass es vorbeiging. Es ging vorbei.
+rostock|a brick port town with a university and merchants' gables|In Rostock disputierten sie, ob der Mond bewohnt sei. Er blieb bis zum Ende und stimmte mit ab.
+schwerin|a red brick island palace in a lake with closed shutters|Der Herzog ist in Paris und hat einen Brief geschrieben, man solle nichts verändern. Der Lich änderte nur die Besatzung.
+magdeburg|a rebuilt city among ruins, two teams of horses pulling at a copper sphere|Aus viertausend Menschen im Dom, die der Sieger verschonte, sind wieder fünftausend geworden. Sie kennen den Anblick. Niemand schrie. Das war ihm unangenehm.
+halberstadt|a cathedral with a timetable on the door and half-timbered houses|Am Dom hängt der Stundenplan. Für nach Mitternacht war nichts eingetragen.
+minden|a fortress town at a river bend with a cathedral and earthworks|Der Kommandant von Minden hatte Anweisung, die Festung bis zum letzten Mann zu halten. Der letzte Mann hieß Hansen und war dagegen.
+halle|a salt town with a cathedral palace and brine houses|Der Prinz in Halle fühlte sich nicht wohl. Drei Gesandte erkundigten sich täglich. In dieser Nacht fragte ein vierter.
+berlin|a twin town with new bastions, a palace and an avenue of very small trees|Die Linden vor dem Schloss waren so hoch wie ein Kind. Der Lich ging außen herum. Der Oberst seiner Skelette bekam Anweisung, dasselbe zu tun.
+potsdam|a small palace under construction in a swamp with wooden piles|Zweitausend Pfähle hatten sie in den Sumpf gerammt und nicht gefragt, wer da liegt. Er stellte sie vor.
+spandau|a finished square citadel with four bastions and a round tower|Vier Bastionen ohne toten Winkel. Der Baumeister hatte recht behalten: Es war kein einziger tot, bis dahin.
+leipzig|a trading town at fair time with coffee sellers and book stalls|Auf der Messe wurde etwas Schwarzes, Heißes verkauft, das wach hält. Der Lich ließ sich eine Tasse geben. Er hielt sie eine Weile.
+dresden|a palace with an opera house, towers and bastions by a river|Im Opernhaus sang ein Mann aus Italien so hoch, dass zwei Geister gerührt waren. Man wartete die Arie ab.
+wittenberg|a small fortified university town with a castle church|Die Theologen von Wittenberg erklärten ihn für ketzerisch, die von Helmstedt für unmöglich. Es kam darüber zum Streit, und er ging unbemerkt vorbei.
+muenster|a cathedral town with a new citadel shaped like a star, cannons being cast from bells|Der Bischof schrieb gerade ein Gedicht auf Latein, als die Kanonen anfingen. Er reimte es zu Ende. Er hat beides gelernt.
+osnabrueck|a town hall with portraits of envoys on the walls and a long table|Zweiundvierzig Gesandte hängen im Friedenssaal, alle mit demselben Gesicht: Man habe das Beste herausgeholt.
+paderborn|a cathedral with an empty silver shrine|Die Kuratoren zeigten ihm die leeren Sockel der zwölf Apostel. Der Lich sah ein, dass hier schon jemand gründlicher gewesen war.
+rinteln|a small university town with lecture hall and piles of files|Die Fakultät trat zusammen und begutachtete ihn, vierzehn Seiten, einstimmig. Dann stellte jemand fest, dass man auch jemanden brauchte, der ihn festnimmt.
+kassel|a palace with a park and water stairs on a hill|Die Landgräfin fragte, was er wolle, was es koste und wie lange es dauere. Er war solche Gespräche nicht gewohnt.
+emden|a port with Dutch soldiers and empty quays|Die Garnison ist holländisch, der Rat ist calvinistisch, der Graf ist nicht zu Hause. Es dauerte bis zum Morgen, bis sich jemand zuständig fühlte.
+kiel|a small university in an old monastery by a fjord, a dissecting table|Hundertvierzig Studenten standen um den Tisch und warteten auf die zweite Leiche ihres Lebens. Sie kam zu Fuß.
+altona|a lively free port with taverns and four different churches next to a fortress city|In der Großen Freiheit steht neben jeder Kirche eine andere. Man fragte ihn nur, welche er brauche.
+rendsburg|a fortress on a river island with cranes and earthworks|Die Eider war gerade umgeleitet und fand nicht zurück. Die Toten gingen im alten Bett, es war leer und führte genau vor das Tor.
+heide|a very large market square with farmers with muskets|Auf dem Markt von Heide standen sie im Haufen. Man wechselte ein paar Worte, man kannte sich ja nun.
+grabwacht|a sentry box beside a ruined chapel on a heath, a man writing at a table|Der Posten meldete, wie vorgeschrieben: Hügel in Bewegung. Er setzte Datum und Uhrzeit darunter und wartete auf Antwort.
+suepplingenburg|a grey basilica used as an office, wagons of white lime, clerks at long tables|Drei Schreiber hoben gleichzeitig den Kopf. „Haben Sie einen Termin?“, fragte der mittlere. „Seit dreitausend Jahren“, sagte der Lich.
+brandstaette|a clearing with eleven young birch trees and bread on a stone|Elf Birken, hundert Jahre alt, in einem Kreis, den keiner gepflanzt hat. Auf dem Stein lag Brot. Er legte etwas dazu.
+breitenfeld|a wide ploughed field with bones and cannonballs in the furrows, a farmer with a sieve|Der Bauer hatte einen Haufen für Knochen und einen für Kugeln. Er fragte, ob der Herr von der Kommission sei. Ein Haufen stand auf und dankte ihm.
+wittstock_feld|a grass hill with rows of graves and birch trees|Hundertfünfundzwanzig Mann, nach Größe geordnet, die Arme verschränkt. Jemand hatte sich Mühe gegeben. „Rechts um“, sagte jemand auf Schottisch.
+lutter|a hilly battlefield with sunken cannons in a stream|Der König von Dänemark hatte hier drei Pferde verloren und das vierte behalten. Die Kanonen liegen im Bach. Man musste sie nur ausgießen.
+dessauer_bruecke|earthworks at a wooden bridge over a wide river|Graf Mansfeld starb in voller Rüstung im Stehen, das ist überliefert. Seine Leute starben hier, im Liegen, das steht nirgends.
+magdeburger_elbe|a wide river bank with pale figures between willows, burnt towers in the distance|Sie saßen am Ufer in Reihen, die Füße im Wasser, und sahen nach der Stadt. „Ist es noch derselbe Tag?“, fragte eine Frau.
+alt_nordstrand|drowned farms and church roofs in the wadden sea at low tide|Ein Baumeister aus Holland hatte in der Nacht gerade noch geschrieben, der Deich halte. Er hat sich entschuldigt. Er tut es immer noch, bei jeder Ebbe.
+glueckstadt|a planned star-shaped town with a hexagonal market and empty streets|Es ist alles da: Hafen, Kirche, sechseckiger Markt. Nur Menschen fehlten. Er hatte welche mitgebracht.
+zollenspieker|a ferry house on a wide river with barred windows, plague doctors, yellow flags|Neununddreißig Tage saß der Kaufmann schon im Fährhaus. „Morgen“, hatte der Arzt gesagt. In der Nacht kam der Lich.
+kalkgruben|four smoking lime kilns in a beech forest with wagons|Vier Öfen, elf Knechte und ein Arzt mit Schnabel, der jeden Wagen abhakte. Der Lich sah in den ersten hinein. „Zu heiß“, sagte er. „Man wird sie alle neu zusammensetzen müssen.“

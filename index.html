@@ -306,6 +306,8 @@
   .loot .cost { font-size: 16px; margin-right: 12px; } .loot .resIcon { width: 20px; height: 20px; }
   .losses { display: flex; flex-wrap: wrap; gap: 6px 14px; } .lossRow { display: flex; gap: 6px; align-items: center; min-width: 150px; }
   .lossRow .portrait { width: 40px; height: 40px; }
+  .deeds { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: flex-start; } .deedHero { display: flex; gap: 10px; align-items: center; } .deedHero .portrait { width: 92px; height: 92px; }
+  .deedList { flex: 1; min-width: 240px; } .deedList p { margin: 4px 0; font-size: 13px; } .deedRow { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; } .deedRow .portrait { width: 34px; height: 34px; } .deedRow > span { flex: 1; } .deedRow i { display: block; height: 5px; margin: 2px 0; border-radius: 3px; background: linear-gradient(90deg, #7a4fae, #c79bff); }
   .cost { white-space: nowrap; margin-right: 4px; } .cost.short { color: #b0302a; font-weight: bold; }
   .upgrades { margin-top: 3px; border-left: 3px solid #c9a227; padding-left: 6px; } .upg { font-size: 12px; margin: 2px 0; } .upg.own { opacity: .75; }
   .upg button { font-size: 11px; padding: 1px 6px; margin-left: 4px; }
@@ -403,9 +405,10 @@
 <!-- ?v=… forces browsers (GitHub Pages caches 10 min) to load data that matches this index.html.
      tools/make_version.py sets it from the content of each file. -->
 <script src="data/heightmap.js?v=deba3fbd"></script>
-<script src="data/world_data.js?v=6906d4da"></script>
+<script src="data/world_data.js?v=5374b0e2"></script>
 <script src="data/era_1471.js?v=bae031d2"></script>
-<script src="data/era_1571.js?v=5daf1e2b"></script>
+<script src="data/era_1571.js?v=38b741b0"></script>
+<script src="data/era_1671.js?v=c96c514b"></script>
 <script src="data/world_objects.js?v=aa62d8ee"></script>
 <script src="data/world_models.js?v=f0a2d876"></script>
 <script src="data/ground_textures.js?v=13235cc0"></script>
@@ -600,7 +603,8 @@ const Era = {
   infoRow(node) {
     if (!this.data) return '';
     const row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`, H = this.data.hunter;
-    return (this.data.press.nodes.includes(node.id) ? row('Druckerei', Campaign.isEnemy(node) ? `Ihre Flugblätter lassen die Bedrohung überall ${Math.round(this.data.press.threatPer * 100)} % schneller steigen.` : 'Die Presse steht still.') : '')
+    const F = this.data.burnt && Campaign.isEnemy(node) && this.data.burnt[node.type];
+    return (F ? row('Verordnung', `Gefallene werden sofort verbrannt: ${Math.round((1 - F.corpses) * 100)} % weniger Leichen, dafür je ${F.killsPerSoul} Gefallene 1 Seele.`) : '') + (this.data.press.nodes.includes(node.id) ? row('Druckerei', Campaign.isEnemy(node) ? `Ihre Flugblätter lassen die Bedrohung überall ${Math.round(this.data.press.threatPer * 100)} % schneller steigen.` : 'Die Presse steht still.') : '')
       + (Campaign.isEnemy(node) && this.veterans('stats') > 0 ? row('Gewarnt', `Sie wissen, was er kann: Lebenspunkte und Schaden +${Math.round(this.veterans('stats') * 100)} %.`) : '')
       + (node.id === H.seat && Campaign.isEnemy(node) ? row(esc(DATA.factions[H.faction].name), 'Von hier zieht der Jagdzug aus, der den Lich verfolgt. Fällt die Burg, endet die Jagd.') : '');
   },
@@ -636,7 +640,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 297, "date": "2026-12-30", "changes": [{"date": "30.12. 06:24", "text": "Neue Epoche 1571 (New Game++), Einheitenbuch und Werkzeuge für bemalte Figuren"}, {"date": "30.12. 01:12", "text": "Werkzeuge für farbige Figuren aus Bildern, Gelenke für Körper aus einem Stück"}, {"date": "29.12. 23:40", "text": "Wappen der Welfen: Sachsenross statt Löwe"}, {"date": "29.12. 23:36", "text": "Wappen der Hexen: Kessel und Besen statt Mondsichel"}, {"date": "29.12. 23:29", "text": "Zinnfiguren: Haare, Flügel, Lich und Schatten sauberer; Flaggen größer, Wappenschild an Pappfiguren"}, {"date": "29.12. 23:00", "text": "Alle 79 Zinnfiguren neu und beweglich, Wappen, Trachten und Flaggen der Fraktionen"}, {"date": "29.12. 21:41", "text": "Zwölf Lebende neu mit Gesichtern und Bewegung"}, {"date": "29.12. 21:06", "text": "Sechs neue Figuren mit Bewegung, Köpfe und Kleidung ohne Durchstechen, feinste Stufe nicht mehr auf Pages"}, {"date": "29.12. 19:45", "text": "Bewegliche Arme und Beine für fünf Skelette: Laufen, Schlagen, Schießen, Schleudern, Trommeln"}, {"date": "29.12. 19:32", "text": "Figuren größer, Skelette mit dickeren Knochen"}, {"date": "29.12. 19:17", "text": "Fünf Skelette neu aus Blender mit drei Detailstufen, Figuren-Baukasten"}, {"date": "29.12. 18:15", "text": "Lich: Versionsnummer in der Notiz berichtigt"}]};
+const BUILD = {"version": 298, "date": "2026-12-30", "changes": [{"date": "30.12. 06:52", "text": "Epoche 1671 (New Game+++), Heldentaten nach der Schlacht"}, {"date": "30.12. 06:27", "text": "Neue Epoche 1571 (New Game++), Einheitenbuch und Werkzeuge für bemalte Figuren"}, {"date": "30.12. 01:12", "text": "Werkzeuge für farbige Figuren aus Bildern, Gelenke für Körper aus einem Stück"}, {"date": "29.12. 23:40", "text": "Wappen der Welfen: Sachsenross statt Löwe"}, {"date": "29.12. 23:36", "text": "Wappen der Hexen: Kessel und Besen statt Mondsichel"}, {"date": "29.12. 23:29", "text": "Zinnfiguren: Haare, Flügel, Lich und Schatten sauberer; Flaggen größer, Wappenschild an Pappfiguren"}, {"date": "29.12. 23:00", "text": "Alle 79 Zinnfiguren neu und beweglich, Wappen, Trachten und Flaggen der Fraktionen"}, {"date": "29.12. 21:41", "text": "Zwölf Lebende neu mit Gesichtern und Bewegung"}, {"date": "29.12. 21:06", "text": "Sechs neue Figuren mit Bewegung, Köpfe und Kleidung ohne Durchstechen, feinste Stufe nicht mehr auf Pages"}, {"date": "29.12. 19:45", "text": "Bewegliche Arme und Beine für fünf Skelette: Laufen, Schlagen, Schießen, Schleudern, Trommeln"}, {"date": "29.12. 19:32", "text": "Figuren größer, Skelette mit dickeren Knochen"}, {"date": "29.12. 19:17", "text": "Fünf Skelette neu aus Blender mit drei Detailstufen, Figuren-Baukasten"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -1476,7 +1480,7 @@ const HERALDRY = {
   askanier: { field: '#2f5f8a', ink: '#ddd8c8', trim: '#ddd8c8', charge: 'bear' }, brandenburg: { field: '#e2dccb', ink: '#a32a24', trim: '#2f5f8a', main: '#2f5f8a', chest: '#e2dccb', charge: 'eagle' },
   grafen: { field: '#c0603a', ink: '#eee6d4', trim: '#e8dfca', charge: 'nettle' }, mecklenburg: { field: '#3b8fb0', ink: '#1c1a1c', trim: '#d8b24a', charge: 'bull' },
   wettiner: { field: '#a8842c', ink: '#1c1814', trim: '#241f1a', charge: 'lion2', bars: 0.13 }, klerus: { field: '#e6e0cc', ink: '#8a2a2a', trim: '#8a2a2a', charge: 'keys' },
-  daenemark: { field: '#a03030', ink: '#dcb850', trim: '#dcb850', charge: 'lions' }, dithmarschen: { field: '#4a7a3a', ink: '#ece4cf', trim: '#ece4cf', charge: 'arms' }, orden: { field: '#ddd9cf', ink: '#1a1a1e', trim: '#ddd9cf', main: '#1e1e24', chest: '#ddd9cf', charge: 'cross' },
+  daenemark: { field: '#a03030', ink: '#dcb850', trim: '#dcb850', charge: 'lions' }, schweden: { field: '#2a5a9a', ink: '#dcb850', trim: '#dcb850', charge: 'crowns' }, dithmarschen: { field: '#4a7a3a', ink: '#ece4cf', trim: '#ece4cf', charge: 'arms' }, orden: { field: '#ddd9cf', ink: '#1a1a1e', trim: '#ddd9cf', main: '#1e1e24', chest: '#ddd9cf', charge: 'cross' },
   wodan: { field: '#6a6a72', ink: '#16161a', trim: '#16161a', charge: 'raven' }, hexen: { field: '#3e5a3a', ink: '#ddd6b8', trim: '#ddd6b8', charge: 'cauldron', wild: true }, spreewald: { field: '#3f8a7a', ink: '#e0d8b0', trim: '#e0d8b0', charge: 'snake', wild: true },
   wattenmeer: { field: '#4a6a8a', ink: '#d6c484', trim: '#d6c484', charge: 'bell', wild: true }, heidegeister: { field: '#7a5a4a', ink: '#d9b6d0', trim: '#d9b6d0', charge: 'heather', wild: true },
   untote: { field: '#3f1f5e', ink: '#ddd6c4', trim: '#ddd6c4', charge: 'skull' }
@@ -1492,6 +1496,8 @@ const CHARGES = {
   bull: { p: ['50,96 40,94 35,86 36,74 30,60 26,48 27,38 20,40 10,36 6,30 16,28 26,31 33,28 50,26 67,28 74,31 84,28 94,30 90,36 80,40 73,38 74,48 70,60 64,74 65,86 60,94', '26,33 14,28 6,16 8,2 14,0 14,12 20,20 34,26', '74,33 86,28 94,16 92,2 86,0 86,12 80,20 66,26'], gold: ['34,24 30,6 39,14 44,3 50,13 56,3 61,14 70,6 66,24'], cut: [['36,48 43,51', 3.4], ['64,48 57,51', 3.4], ['43,84 45,87', 3], ['57,84 55,87', 3], ['44,92 56,92', 1.6]] },
   cog: { p: ['4,66 14,70 14,62 24,62 24,71 76,71 76,60 88,60 88,69 97,64 88,86 78,92 22,92 11,84'], l: [['50,8 50,72', 3.2], ['50,16 90,62', 1.2], ['50,16 10,62', 1.2]], white: ['24,20 76,20 80,38 76,58 24,58 20,38'], red: ['24,20 37,20 36,58 24,58 20,38', '50,20 63,20 64,58 50,58'], gold: ['50,2 66,6 50,12'], cut: [['14,78 86,78', 1.4], ['18,85 82,85', 1.4]] },
   keys: { l: [['22,96 70,26', 6], ['78,96 30,26', 6], ['70,26 74,14 66,4 54,6 52,16 60,20', 5]], ring: [[27, 18, 10, 5]], p: ['72,72 84,63 88,69 82,73 86,79 80,83 77,79'] },
+  crowns: { sub: ['crown', 2, 4, 0.46, 'crown', 52, 4, 0.46, 'crown', 27, 52, 0.46] },
+  crown: { p: ['12,84 8,30 30,54 50,10 70,54 92,30 88,84', '10,90 90,90 90,100 10,100'], dots: [[8, 24, 7], [50, 6, 7], [92, 24, 7]] },
   arms: { l: [['20,96 78,20', 5], ['80,96 26,16', 5]], p: ['84,4 86,22 72,28 70,16', '10,24 26,0 46,8 38,16 32,26 24,32'] },
   cross: { p: ['40,2 60,2 56,34 98,30 98,50 56,46 62,98 38,98 44,46 2,50 2,30 44,34'] },
   raven: { p: ['2,28 16,20 22,12 34,8 44,14 50,26 64,34 82,52 98,72 96,78 80,72 84,84 72,78 64,70 58,74 58,88 66,92 50,92 53,76 46,74 44,90 50,95 34,94 39,74 28,64 22,48 22,34 14,30'], cut: [['28,18 31,18', 2.6], ['44,38 58,50 76,64', 1.5], ['38,46 52,60 66,66', 1.5]] },
@@ -1515,7 +1521,7 @@ const Heraldry = {
   time: { value: 0 }, yaw: { value: 0 }, tex: {}, mats: {},
   // Name of the arms of a faction in this epoch (like the crests of the interface).
   key(f) { const a = (Era.data && Era.data.art) || {}; return a[f] || this.NAMES[f] || null; },
-  NAMES: { UNDEAD: 'untote', HANSE: 'hanse', GUELPHS: 'welfen', ASKANIER: 'askanier', CLERGY: 'klerus', WITCHES: 'hexen', GRAFEN: 'grafen', MECKLENBURG: 'mecklenburg', WETTINER: 'wettiner', WODAN: 'wodan', SPREEWALD: 'spreewald', WATTENMEER: 'wattenmeer', HEATHSPIRITS: 'heidegeister', DAENEMARK: 'daenemark', DITHMARSCHEN: 'dithmarschen', ORDEN: 'orden' },
+  NAMES: { UNDEAD: 'untote', HANSE: 'hanse', GUELPHS: 'welfen', ASKANIER: 'askanier', CLERGY: 'klerus', WITCHES: 'hexen', GRAFEN: 'grafen', MECKLENBURG: 'mecklenburg', WETTINER: 'wettiner', WODAN: 'wodan', SPREEWALD: 'spreewald', WATTENMEER: 'wattenmeer', HEATHSPIRITS: 'heidegeister', DAENEMARK: 'daenemark', SCHWEDEN: 'schweden', DITHMARSCHEN: 'dithmarschen', ORDEN: 'orden' },
   of(f) { return HERALDRY[this.key(f)] || null; },
   points(s) { return (s[0] === '@' ? CHARGE_PATHS[s.slice(1)] : s).split(' ').map(p => p.split(',').map(Number)); },
   // Draws a charge into the square x, y, size. back: colour of the ground, for eyes and lines.
@@ -5035,7 +5041,7 @@ const WEBP_ART = new Set(UI_ART.webp || []);
 const artPath = (name, sub = '') => { const base = name.replace(/\.jpg$/, ''), i = base.lastIndexOf('/') + 1; return `assets/${base.slice(0, i)}${sub}${base.slice(i)}.${WEBP_ART.has(base) ? 'webp' : 'jpg'}`; };
 const FACTION_ART = { UNDEAD: 'untote', HANSE: 'hanse', GUELPHS: 'welfen', ASKANIER: 'askanier', CLERGY: 'klerus', WITCHES: 'hexen', GRAFEN: 'grafen',
   MECKLENBURG: 'mecklenburg', WETTINER: 'wettiner', WODAN: 'wodan', SPREEWALD: 'spreewald', WATTENMEER: 'wattenmeer', HEATHSPIRITS: 'heidegeister',
-  DAENEMARK: 'daenemark', DITHMARSCHEN: 'dithmarschen', ORDEN: 'orden' };
+  DAENEMARK: 'daenemark', SCHWEDEN: 'schweden', DITHMARSCHEN: 'dithmarschen', ORDEN: 'orden' };
 const RES_ART = { corpses: 'res_leichen', bones: 'res_knochen', souls: 'res_seelen', knowledge: 'res_wissen', command: 'res_kommando' };
 const Art = {
   // Menu choice: drawn unit pictures (default) or the renders of the 3D figures (data/portraits.js).
@@ -5072,6 +5078,9 @@ function portraitHtml(type, def) {
 // Icons of the abilities, the attack and the movement: bold ink drawings (SVG, 32 x 32) that stay readable at 16 pixels.
 // Stroke and fill take the text colour, class "a" the accent (kind of magic). GLYPHS: drawing, ABILITY_ICONS: ability -> [drawing, accent].
 const GLYPHS = {
+  bomb: '<circle class="f" cx="14" cy="19" r="10"/><path d="M20 11l3-4" stroke-width="3.4"/><path class="a" d="M26 1l1 4 4-1-3 3 3 3-4-1-1 4-1-4-4 1 3-3-3-3 4 1z"/><path class="cut" d="M8 18q1-5 6-6"/>',
+  keg: '<path class="f" d="M7 6h18q4 10 0 22H7Q3 16 7 6z"/><path class="cut" d="M5.500 12h21M5.500 21.500h21"/><path d="M16 6q0-4 5-4" stroke-width="2"/><path class="a" d="M23 0l1.500 2.500L27 4l-3 1-1.500 2.500L21 4z"/>',
+  flask: '<path class="f" d="M12 3h8v3h-1.500v6L26 25q1 4-3 4H9q-4 0-3-4l7.500-13V6H12z"/><path class="a" d="M10 21h12l2.500 4.500q0 1.500-1.500 1.500H9q-1.500 0-1.500-1.500z"/>',
   sword: '<path class="f" d="M24 3h5v5L15 22l-5-5z"/><path d="M7 15l10 10" stroke-width="3.4"/><path d="M11 21l-5 5" stroke-width="3.4"/><circle class="f" cx="5.4" cy="26.6" r="2.4"/>',
   bow: '<path d="M8 3Q29 3 29 24" stroke-width="3"/><path d="M8 3l21 21" stroke-width="1.3"/><path d="M4 28L21 11" stroke-width="2.4"/><path class="f" d="M26 6l-9 2.6 6.4 6.4z"/><path d="M4 28v-6M4 28h6" stroke-width="2.4"/>',
   boot: '<path class="f" d="M9 3h9v13c2 4 10 3 11 9v2H9z"/><path d="M8 29.4h22" stroke-width="2.4"/><path class="cut" d="M9.5 8h8M9.5 12h8"/>',
@@ -5117,7 +5126,7 @@ const ABILITY_ICONS = {
   LichSoulDrain: ['soul', 'soul'], LichGraveWhisper: ['whisper', 'soul'], LichTrueName: ['crown', 'gold'], LichRetreat: ['door', 'soul'], DeathLightLure: ['light', 'ice'], DeathLightConfusion: ['spiral', 'ice'],
   HexerGraveFog: ['fog', 'soul'], HexerMarrowBolt: ['bolt', 'soul'], SkeletonReassemble: ['bones', 'soul'], ZombieInfect: ['bite', 'poison'], GhoulCorpseEater: ['maw', 'blood'], DeathKnightShieldWall: ['shield', 'soul'],
   NecroRaiseDead: ['raise', 'soul'], FleshGiantCrush: ['crush', 'blood'], FallenSisterGraveWater: ['darkdrop', 'soul'], GraveDruidessBind: ['heartban', 'soul'], DeathHunterCharge: ['lance', 'blood'], BogCorpseMire: ['mire', 'poison'],
-  PeasantMob: ['mob', 'blood'], CrossbowPavise: ['pavise', 'blood'], ClericCenser: ['censer', 'gold'], SisterHolyWater: ['holydrop', 'gold'], SisterConsecrate: ['cross', 'gold'], WitchHex: ['eye', 'blood'], DruidMistletoe: ['mistletoe', 'poison'],
+  PeasantMob: ['mob', 'blood'], CrossbowPavise: ['pavise', 'blood'], ClericCenser: ['censer', 'gold'], GrenadierBomb: ['bomb', 'blood'], SapperKeg: ['keg', 'blood'], DoctorTheriac: ['flask', 'poison'], SisterHolyWater: ['holydrop', 'gold'], SisterConsecrate: ['cross', 'gold'], WitchHex: ['eye', 'blood'], DruidMistletoe: ['mistletoe', 'poison'],
   DruidessGraveRest: ['grave', 'soul'], DruidessEarthBind: ['stones', 'poison'], MoorGrip: ['grip', 'poison'], FromThePeat: ['mire', 'poison'], WispConfusion: ['spiral', 'ice'], WispFalseLight: ['light', 'ice'], HoundPack: ['paw', 'blood'],
   WodeWildHunt: ['antlers', 'blood'], WodeRideThrough: ['horseshoe', 'blood'], WodeHorn: ['horn', 'gold'], DwarfKingForge: ['anvil', 'gold'], DwarfKingTreasureCurse: ['coin', 'gold'], DwarfKingStoneSkin: ['stones', 'blood'],
   HeathQueenLeyBond: ['rings', 'soul'], HeathQueenBloom: ['flower', 'gold'], HeathQueenThorns: ['thorns', 'blood']
@@ -5139,10 +5148,10 @@ const LIVERY = {
   ritter: { Kasel: ['arms', 1], Schurz: ['arms', 1], Schild: ['shield', 1] },
   spiessknecht: { Hose: ['half', 1], Aermel: ['half', 1], Barett: ['main', 1], Beinling: ['trim', 0.8] },
   buechsenschuetze: { Kittel: ['half', 1], Barett: ['main', 1], Beinling: ['trim', 0.8] },
-  sachsenkrieger: { Schild: ['shield', 1] }, musketier: {}
+  sachsenkrieger: { Schild: ['shield', 1] }, musketier: {}, grenadier: {}, kuerassier: {}
 };
 // Bodies made of one piece (painted pictures): everything that is painted in strong woad blue takes the colours of the faction.
-const LIVERY_BODY = { bauer: 'main', stadtwache: 'half', armbrust: 'arms', ritter: 'arms', spiessknecht: 'half', buechsenschuetze: 'half', musketier: 'half' };
+const LIVERY_BODY = { bauer: 'main', stadtwache: 'half', armbrust: 'arms', ritter: 'arms', spiessknecht: 'half', buechsenschuetze: 'half', musketier: 'half', grenadier: 'half', kuerassier: 'arms' };
 const LIVERY_FLAG = { balliste: [-0.62, -0.35], feldschlange: [-0.3, -0.75] };      // engines carry a flag: place beside the middle (a human is 1 high)
 const LIVERY_KIND = { main: 1, trim: 2, half: 3, arms: 4, shield: 5 };
 const Livery = {
@@ -5456,9 +5465,10 @@ const RIG_UNITS = {
   widukind: { attack: 'slash', arms: 0.5 }, kopfloser: { attack: 'slash', stride: 0.7 }, grossmeister: { attack: 'slash', cast: 'castL' }, gruftfuerst: { attack: 'slash', stride: 0.85 }, huenenkoenig: { attack: 'slash', arms: 0.5, stride: 0.85 }, ritter: { attack: 'slash', arms: 0.4 },
   musketier: { attack: 'gun', shoots: true, smoke: true, run: { 'weapon.x': 0.25 } }, hexenjaeger: { attack: 'slash', cast: 'castL', arms: 0.4 }, praedikant: { attack: 'castL', cast: 'castL', shoots: true, spell: true, stride: 0.55 },
   hexenrichter: { attack: 'cast', cast: 'castL', stride: 0.6 }, aschenhexe: { attack: 'castL', cast: 'castL', shoots: true, spell: true, stride: 0.7 }, galgenmann: { attack: 'claw', arms: 0.6 },
+  grenadier: { attack: 'castL', cast: 'castL', shoots: true, arms: 0.7 }, pestarzt: { attack: 'castL', cast: 'castL', shoots: true, spell: true, stride: 0.6 }, kommandant: { attack: 'slash', cast: 'castL', arms: 0.4, stride: 0.8 }, marodeur: { attack: 'slash', arms: 0.7 }, mineur: { attack: 'claw', cast: 'castL', stride: 0.7 },
   // Mounts, animals, flyers
   leichenhund: { attack: 'bite' }, schwarzer_hund: { attack: 'bite' }, wodansrabe: { attack: 'bite', wings: [0.45, 0.7, 11] }, knochendrache: { attack: 'bite', stride: 0.5, wings: [0.22, 0.6, 5] }, schlangenkoenig: { attack: 'bite', cast: 'bite', shoots: true, spell: true },
-  knochenreiter: { attack: 'thrust' }, reiterfuerst: { attack: 'slash', cast: 'castL' }, grabritter: { attack: 'slash' }, wilder_jaeger: { attack: 'stab' },
+  knochenreiter: { attack: 'thrust' }, reiterfuerst: { attack: 'slash', cast: 'castL' }, grabritter: { attack: 'slash' }, kuerassier: { attack: 'slash' }, wilder_jaeger: { attack: 'stab' },
   // Spirits, angels, engines
   geist: { attack: 'claw', gait: 'float' }, irrlicht: { attack: 'flare', cast: 'flare' }, totenlicht: { attack: 'flare', cast: 'flare' }, moorgeist: { attack: 'claw', gait: 'glide', arms: 0.4 }, blanker_hans: { attack: 'fist', cast: 'fist', shoots: true, spell: true, gait: 'glide' },
   cherub: { attack: 'slash', cast: 'castL', gait: 'float' }, seraph: { attack: 'cast', cast: 'cast', shoots: true, spell: true, gait: 'float' }, ophan: { attack: 'flare', cast: 'flare' },
@@ -5477,7 +5487,7 @@ const RIG_PARTS = { Becken: 'hip', Rippen: 'chest', Kopf: 'head', Helm: 'head', 
   Leib: 'body', Haupt: 'neck', Schweif: 'tail', Hoerner: 'neck', Sattel: 'body', Zaum: 'neck', Schabracke: 'body', Rossstirn: 'neck', Fluegel: 'wing', Unterfluegel: 'wing', Klaue: 'body',
   Nebelfaden: 'hip', SchwertFlamme: 'wristR', Loewe: 'head', Ochse: 'head', Adler: 'head', Strahlenkranz: 'head', Kopffluegel: 'chest', Fussfluegel: 'hip', Welle: 'hip', Gischt: 'hip', Schilf: 'chest', Schilfgras: 'hip', Flammen: 'hip', Kerze: 'body', Augen: 'body',
   Gestell: 'body', Schaft: 'body', Seilbuendel: 'body', Lafette: 'body', Bogenarm: 'arm', Bolzen: 'bolt', Rohr: 'barrel', Fuellung: 'barrel', Totenarm: 'barrel', Totenhand: 'barrel',
-  Fackel: 'wristL', FackelFlamme: 'wristL', Hammer: 'wristR', Pike: 'wristR', Stab: 'wristR', Knochenstab: 'wristR', Sargdeckel: 'wristL', Buechse: 'weapon', Nebel: 'orb', Kette: 'lantern', Laterne: 'lantern' };
+  Fackel: 'wristL', FackelFlamme: 'wristL', Kugel: 'wristL', Glut: 'wristL', Hacke: 'wristR', Hammer: 'wristR', Pike: 'wristR', Stab: 'wristR', Knochenstab: 'wristR', Sargdeckel: 'wristL', Buechse: 'weapon', Nebel: 'orb', Kette: 'lantern', Laterne: 'lantern' };
 // Cloth that bends with several bones (Rig.cloth).
 const RIG_CLOTH = { Rock: 'shirt', Strang: 'cord', Hals: 'neck', Gugel: 'hood', Haube: 'hood', Sehne: 'string', Kittel: 'shirt', Kettenhemd: 'shirt', Robe: 'shirt', AermelR: 'sleeveR', AermelL: 'sleeveL', Schurz: 'shirt', Kasel: 'shirt', Rumpf: 'shirt', Schleier: 'hood', BeinlingR: 'stockingR', BeinlingL: 'stockingL', HoseR: 'hoseR', HoseL: 'hoseL', Umhang: 'cape' };
 // ##### src/battle/rig.js #####
@@ -7195,7 +7205,7 @@ const Sfx = {
 // one surprise hit dies without a sound. Priests, witches and druids sense the dead: double
 // hearing and smell, they never sleep and shout twice as far.
 // =============================================================================
-const SENSE_TYPES = new Set(['hexe', 'erbin', 'brockenhexe', 'druidin', 'druide', 'heidekoenigin', 'zwergenkoenig', 'priester', 'moench', 'kleriker', 'heideschwester', 'praedikant', 'hexenjaeger', 'hexenrichter']);
+const SENSE_TYPES = new Set(['hexe', 'erbin', 'brockenhexe', 'druidin', 'druide', 'heidekoenigin', 'zwergenkoenig', 'priester', 'moench', 'kleriker', 'heideschwester', 'praedikant', 'hexenjaeger', 'hexenrichter', 'pestarzt', 'kommandant']);
 const ALARM = { surpriseBonus: 1.25 };
 // Playstyles: traits are special rules of a unit type (data: units[*].traits), auras belong to
 // commanders (units[*].aura) and hold for the whole battle if the commander takes part.
@@ -8250,12 +8260,13 @@ Object.assign(Battle, {
     // Soul shield pool absorbs any damage first and does not regenerate during the battle.
     const absorbed = Math.min(target.shield || 0, dmg);
     target.shield = (target.shield || 0) - absorbed;
-    const before = stackCount(target);
+    const before = stackCount(target), real = absorbed + Math.min(Math.max(0, target.hp), dmg - absorbed);
     target.hp -= dmg - absorbed;
     Song.hit(target, dmg);
     let deaths = before - stackCount(target);
     if (deaths) { const i = game.battle.field.index(game.battle.field.get(target.q, target.r)); game.battle.corpses.set(i, (game.battle.corpses.get(i) || 0) + deaths); if (target.side === 'enemy' && game.battle.bodies) game.battle.bodies.add(i); }
     if (target.hp <= 0 && Abilities.beforeDeath(target, power)) deaths = before - stackCount(target);
+    Deeds.hit(target, killer, real, deaths);
     BattleView.updateHp(target);
     if (dmg > 0 && power) { BattleView.burst(target, power); Sfx.hit(power); if (target.hp > 0) BattleView.recoil(target); }
     BattleView.syncCorpses();
@@ -8514,7 +8525,7 @@ Object.assign(Battle, {
       if (!e.army.length) { c.expeditions = Expeditions.list().filter(x => x !== e); if (UI.activeArmy === e.id) UI.activeArmy = 'lich'; }
       this.saved = null;
     }
-    html += this.lossesHtml(b, result);
+    html += Deeds.html(b, Deeds.record(b)) + this.lossesHtml(b, result);
     swapRes();
     Campaign.advanceHours(hours);
     html += `<p class="small">Der Kampf dauerte ${b.round} ${b.round === 1 ? 'Runde' : 'Runden'} (etwa ${hours} Stunden). Jetzt: ${Campaign.clockString(c.dayCount, Campaign.hour())}.</p>`;
@@ -8554,9 +8565,10 @@ Object.assign(Battle, {
 Object.assign(Battle, {
   // Corpses, bones, souls and the fixed reward of the place; a silent victory brings more.
   victoryLoot(b, c, node, fx) {
-    const corpses = Math.floor(b.kills.reduce((s, k) => s + ECON.corpsesPerKill * k.quality, 0) * (1 + (fx.lootCorpsesPct || 0)) * (Affliction.on('lean') ? DATA.afflictions.lean.corpses : 1));
+    const burnt = !node.encounter && Era.data && Era.data.burnt && Era.data.burnt[node.type]; b.burnt = burnt ? { share: 1 - burnt.corpses, souls: Math.floor(b.kills.length / burnt.killsPerSoul) } : null;      // from 1671 on the living burn their fallen
+    const corpses = Math.floor(b.kills.reduce((s, k) => s + ECON.corpsesPerKill * k.quality, 0) * (1 + (fx.lootCorpsesPct || 0)) * (Affliction.on('lean') ? DATA.afflictions.lean.corpses : 1) * (burnt ? burnt.corpses : 1));
     const bones = Math.floor(b.kills.length * ECON.bonesPerKill * (1 + (fx.lootBonesPct || 0)));
-    const souls = b.kills.filter(k => k.soul).length * ECON.soulsPerSoulKill + (fx.soulsPerVictory || 0);
+    const souls = b.kills.filter(k => k.soul).length * ECON.soulsPerSoulKill + (fx.soulsPerVictory || 0) + (b.burnt ? b.burnt.souls : 0);
     const knowledgeBonus = fx.knowledgePerVictory || 0;
     // Burnt earth: a place plundered before yields only half of its fixed reward each time.
     const plundered = (c.plundered = c.plundered || {})[node.id] || 0;
@@ -8702,6 +8714,7 @@ Object.assign(Battle, {
       : `<h2>Sieg bei ${node.name}</h2><p>${node.name} gehört nun den Untoten. ${b.kills.length} Feinde gefallen.</p>`;
     if (b.silent) html += `<p class="good"><b>Lautlos.</b> Niemand hat Alarm geschlagen: Die Bedrohung steigt durch diesen Angriff nicht, und es bleibt mehr zu holen (+${Math.round(STEALTH.silentLoot * 100)} % Leichen und Knochen).</p>`;
     else if (b.bell) html += `<p class="small">Die Glocke hat geläutet – das Umland weiß Bescheid (Bedrohung +${STEALTH.bellThreat}).</p>`;
+    if (b.burnt) html += `<p class="small">Noch während des Kampfes brannten die Scheiterhaufen: ${Math.round(b.burnt.share * 100)} % der Gefallenen sind verloren${b.burnt.souls ? `, aus dem Rauch blieben ${b.burnt.souls} Seelen` : ''}.</p>`;
     html += `
 <h3>Beute</h3><p class="loot">${Object.entries(loot).filter(([, v]) => v > 0).map(([k, v]) => `<span class="cost">${resIcon(k, 20)}<b>${v}</b> ${RESOURCE_NAMES[k]}</span>`).join(' ') || 'nichts'}</p>${Object.values(recycled).some(v => v > 0) ? `<p class="small">Davon aus den eigenen Gefallenen zurückgewonnen: ${costHtml(recycled)}</p>` : ''}
       <p class="small">Die Überlebenden sammeln neue Kraft: +${Math.round(healShare * 100)} % ihrer Lebenspunkte (${healed} LP insgesamt).</p>${found}${ancestorText}${pantheonText}`;
@@ -8757,6 +8770,47 @@ Object.assign(Battle, {
     return `<h3>Verluste</h3>${losses.length ? `<div class="losses">${losses.map(l => `<div class="lossRow" title="${esc(DATA.units[l.type].name)}: ${l.n} von ${l.of} verloren">${portraitHtml(l.type, DATA.units[l.type])}<span><b>−${l.n}</b> ${esc(DATA.units[l.type].name)}<br><span class="small">${l.of - l.n} von ${l.of} übrig</span></span></div>`).join('')}</div>` : '<p class="small">Keine – alle Untoten haben den Kampf überstanden.</p>'}`;
   },
 });
+// ##### src/battle/deeds.js #####
+// =============================================================================
+// Deeds: what every kind of undead did, in this battle (result window: hero of the battle) and in the whole campaign
+// (campaign field `deeds`, shown in the book of units).
+// =============================================================================
+const DEED_TITLES = [[25, 'verhasst'], [75, 'gefürchtet'], [200, 'berüchtigt'], [500, 'sagenhaft']];      // enemies slain by one kind -> its name in the land
+const Deeds = {
+  row(b, u) { const m = b.deeds || (b.deeds = new Map()); let r = m.get(u); if (!r) m.set(u, r = { type: u.type, side: u.side, dealt: 0, slain: 0, took: 0 }); return r; },
+  // Called for every hit: `dmg` as far as it still found life, `deaths` creatures of the stack.
+  hit(target, killer, dmg, deaths) {
+    const b = game.battle; if (!b) return; this.row(b, target).took += dmg;
+    if (killer && killer.side !== target.side) { const r = this.row(b, killer); r.dealt += dmg; r.slain += deaths; }
+  },
+  // Stacks of one kind together, the strongest first.
+  list(b, side = 'player') {
+    const by = {}; for (const r of (b.deeds || new Map()).values()) if (r.side === side) { const x = by[r.type] = by[r.type] || { type: r.type, dealt: 0, slain: 0, took: 0 }; x.dealt += r.dealt; x.slain += r.slain; x.took += r.took; }
+    return Object.values(by).sort((a, z) => z.dealt - a.dealt || z.took - a.took);
+  },
+  // After the battle: into the campaign. Returns the kinds that earned a new name.
+  record(b) {
+    const c = game.campaign, D = c.deeds = c.deeds || {}, risen = [], there = new Set(b.units.filter(u => u.side === 'player' && !u.summoned).map(u => u.type));
+    const done = Object.fromEntries(this.list(b).map(r => [r.type, r]));
+    for (const t of there) { const d = D[t] = D[t] || { battles: 0, slain: 0, dealt: 0 }, was = this.title(t), r = done[t]; d.battles++; if (r) { d.slain += r.slain; d.dealt += Math.round(r.dealt); } if (this.title(t) !== was) risen.push(t); }
+    return risen;
+  },
+  title(t) { const d = ((game.campaign && game.campaign.deeds) || {})[t], hit = d && DEED_TITLES.filter(([n]) => d.slain >= n).pop(); return hit ? hit[1] : ''; },
+  // Result window: the hero of the battle large, the others as bars, below the most dangerous enemy.
+  html(b, risen) {
+    const L = this.list(b).filter(r => r.dealt > 0), foe = this.list(b, 'enemy')[0]; if (!L.length) return '';
+    const name = t => esc(DATA.units[t].name), max = L[0].dealt, of = n => `${n} ${n === 1 ? 'Feind' : 'Feinde'} erschlagen`, hero = L[0];
+    const bar = r => `<div class="deedRow">${portraitHtml(r.type, DATA.units[r.type])}<span><b>${name(r.type)}</b><i style="width:${Math.max(3, Math.round(r.dealt / max * 100))}%"></i><span class="small">${Math.round(r.dealt)} Schaden · ${of(r.slain)}</span></span></div>`;
+    return `<h3>Heldentaten</h3><div class="deeds"><div class="deedHero">${portraitHtml(hero.type, DATA.units[hero.type])}<span><span class="small">Held der Schlacht</span><br><b>${name(hero.type)}</b><br><span class="small">${Math.round(hero.dealt)} Schaden<br>${of(hero.slain)}</span></span></div>
+      <div class="deedList">${L.slice(1, 6).map(bar).join('')}${foe && foe.dealt > 0 ? `<p class="small">Gefährlichster Gegner: <b>${name(foe.type)}</b> (${Math.round(foe.dealt)} Schaden)</p>` : ''}</div></div>
+      ${risen.length ? `<p class="good">${risen.map(t => `<b>${name(t)}</b> ist im Land nun ${this.title(t)}.`).join(' ')}</p>` : ''}`;
+  },
+  // One line for the book of units.
+  line(t) {
+    const d = ((game.campaign && game.campaign.deeds) || {})[t]; if (!d || !d.battles) return '';
+    const T = this.title(t); return `<p class="ubDeeds small">Auf diesem Feldzug: ${d.battles} ${d.battles === 1 ? 'Schlacht' : 'Schlachten'}, ${d.slain} ${d.slain === 1 ? 'Feind' : 'Feinde'} erschlagen${T ? ` · im Land <b>${T}</b>` : ''}</p>`;
+  },
+};
 // ##### src/battle/abilities.js #####
 // =============================================================================
 // EnemyAI (PROMPT 8.5)
@@ -9896,7 +9950,7 @@ const UnitBook = {
       <div class="ucStats">${stat('leben', '♥', u.hp, 'Lebenspunkte')}${stat('schaden', '⚔', u.damage, `Schaden, ${POWER_NAMES[u.power]}`)}${stat(u.range > 1 ? 'reichweite' : 'nahkampf', '➶', u.range, 'Reichweite')}${stat('bewegung', '👣', u.move, 'Bewegung')}${stat('initiative', '⏱', u.initiative, 'Initiative')}
         ${stat('ruestung', '🛡', DEFENSE_NAMES[u.defense], 'Rüstung')}${u.magicResist ? stat('magieresistenz', '✧', u.magicResist, 'Magieresistenz (5 % je Punkt)') : ''}${u.soulShield ? stat('seelenschild', '⛨', u.soulShield, 'Seelenschild') : ''}</div>
       <p class="small">Sinne: ${Art.stat('auge', '👁')} ${u.sight} · ${Art.stat('ohr', '👂')} ${u.hear} · ${Art.stat('nase', '👃')} ${u.smell}${[u.flying && 'fliegt', u.spectral && 'geht durch Wände', u.counter && 'kontert'].filter(Boolean).map(x => ' · ' + x).join('')}</p>
-      ${traitHtml(u) ? `<p>${traitHtml(u)}</p>` : ''}${ab.map(([id, a]) => `<p class="ubAb">${abilityIcon(id, 22)} <b>${esc(a.name)}</b><br><span class="small">${esc(a.desc || '')}</span></p>`).join('')}
+      ${own ? Deeds.line(type) : ''}${traitHtml(u) ? `<p>${traitHtml(u)}</p>` : ''}${ab.map(([id, a]) => `<p class="ubAb">${abilityIcon(id, 22)} <b>${esc(a.name)}</b><br><span class="small">${esc(a.desc || '')}</span></p>`).join('')}
       ${own && type !== 'lich' && c ? `<p class="small">${u.commandPoints < 0 ? `+${-u.commandPoints} Kommando (Anführer)` : `${u.commandPoints} Kommando`} · Kosten: ${costHtml(u.cost, c.resources)}${why ? `<br>${esc(why)}` : ''}</p>` : ''}`;
   },
   // ----- the turning figure: a small stage of its own, drawn only while the book is open -----

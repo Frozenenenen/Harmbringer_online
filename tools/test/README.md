@@ -5,8 +5,9 @@
 - `harness.js` – gemeinsamer Unterbau (Attrappen, fester Zufall, alle Namen des Spiels unter `window.__T`). Neue Tests hiermit schreiben.
 - `names.js` – unbekannte Namen und Aufrufe, die es nicht gibt, ohne zu spielen.
 - `save.js` – Speichern, Laden, Speicherplätze, kaputte Spielstände.
-- `windows.js` – alle Fenster und alle Orte in 1371 und 1471: keine Fehler, kein „undefined“.
-- `era.js` – New Game+.
+- `windows.js` – alle Fenster und alle Orte in allen Epochen: keine Fehler, kein „undefined“.
+- `era.js` – New Game+ 1471. `later_eras.js 1571|1671` – spätere Epochen: Schichten, Orte, Forschung, Jagdzug, Probekämpfe.
+- `unitbook.js` – Einheitenbuch, alle Seiten. `deeds.js` – Heldentaten nach der Schlacht.
 - `compare.js` – alte gegen neue Fassung: gleiche Zufallszahlen, elf Kämpfe, alle Orte und Fenster müssen gleich sein. Für Umbauten ohne Spieländerung.
 
 ## Einzelne Werkzeuge

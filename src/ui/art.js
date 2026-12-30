@@ -8,7 +8,7 @@ const WEBP_ART = new Set(UI_ART.webp || []);
 const artPath = (name, sub = '') => { const base = name.replace(/\.jpg$/, ''), i = base.lastIndexOf('/') + 1; return `assets/${base.slice(0, i)}${sub}${base.slice(i)}.${WEBP_ART.has(base) ? 'webp' : 'jpg'}`; };
 const FACTION_ART = { UNDEAD: 'untote', HANSE: 'hanse', GUELPHS: 'welfen', ASKANIER: 'askanier', CLERGY: 'klerus', WITCHES: 'hexen', GRAFEN: 'grafen',
   MECKLENBURG: 'mecklenburg', WETTINER: 'wettiner', WODAN: 'wodan', SPREEWALD: 'spreewald', WATTENMEER: 'wattenmeer', HEATHSPIRITS: 'heidegeister',
-  DAENEMARK: 'daenemark', DITHMARSCHEN: 'dithmarschen', ORDEN: 'orden' };
+  DAENEMARK: 'daenemark', SCHWEDEN: 'schweden', DITHMARSCHEN: 'dithmarschen', ORDEN: 'orden' };
 const RES_ART = { corpses: 'res_leichen', bones: 'res_knochen', souls: 'res_seelen', knowledge: 'res_wissen', command: 'res_kommando' };
 const Art = {
   // Menu choice: drawn unit pictures (default) or the renders of the 3D figures (data/portraits.js).

@@ -68,6 +68,7 @@ battle/battle_turns.js
 battle/battle_actions.js
 battle/battle_end.js
 battle/battle_result.js
+battle/deeds.js
 battle/abilities.js
 battle/enemy_ai.js
 ui/ui.js

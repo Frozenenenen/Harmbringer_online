@@ -12,10 +12,10 @@ const LIVERY = {
   ritter: { Kasel: ['arms', 1], Schurz: ['arms', 1], Schild: ['shield', 1] },
   spiessknecht: { Hose: ['half', 1], Aermel: ['half', 1], Barett: ['main', 1], Beinling: ['trim', 0.8] },
   buechsenschuetze: { Kittel: ['half', 1], Barett: ['main', 1], Beinling: ['trim', 0.8] },
-  sachsenkrieger: { Schild: ['shield', 1] }, musketier: {}
+  sachsenkrieger: { Schild: ['shield', 1] }, musketier: {}, grenadier: {}, kuerassier: {}
 };
 // Bodies made of one piece (painted pictures): everything that is painted in strong woad blue takes the colours of the faction.
-const LIVERY_BODY = { bauer: 'main', stadtwache: 'half', armbrust: 'arms', ritter: 'arms', spiessknecht: 'half', buechsenschuetze: 'half', musketier: 'half' };
+const LIVERY_BODY = { bauer: 'main', stadtwache: 'half', armbrust: 'arms', ritter: 'arms', spiessknecht: 'half', buechsenschuetze: 'half', musketier: 'half', grenadier: 'half', kuerassier: 'arms' };
 const LIVERY_FLAG = { balliste: [-0.62, -0.35], feldschlange: [-0.3, -0.75] };      // engines carry a flag: place beside the middle (a human is 1 high)
 const LIVERY_KIND = { main: 1, trim: 2, half: 3, arms: 4, shield: 5 };
 const Livery = {

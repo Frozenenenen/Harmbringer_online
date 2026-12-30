@@ -20,7 +20,6 @@ ARM = {'ghul': ((0, 1.50), (-.17, 1.58), (-.44, 1.42), (-.53, 1.08), (-.55, .92)
  'zombie': ((0, 1.50), (-.20, 1.42), (-.33, 1.13), (-.42, .92), (-.46, .84), (.22, 1.40), (.39, 1.10), (.46, .78), (.49, .71)),
  'nachtvogt': ((0, 1.62), (-.25, 1.50), (-.35, 1.28), (-.33, 1.08), (-.35, .98), (.20, 1.50), (.30, 1.24), (.43, 1.08), (.48, 1.03)),
  'widukind': ((0, 1.56), (-.24, 1.43), (-.31, 1.14), (-.41, .98), (-.44, .93), (.24, 1.43), (.34, 1.15), (.42, 1.0), (.46, .93)),
- 'ratsherr': ((.05, 1.46), (-.23, 1.35), (-.38, 1.04), (-.47, .80), (-.51, .69), (.30, 1.35), (.44, 1.06), (.53, .85), (.54, .73)),
  'kopfloser': ((.02, 1.48), (-.25, 1.33), (-.31, 1.12), (-.38, .90), (-.37, .79), (.30, 1.33), (.42, 1.13), (.49, .90), (.51, .79)),
  'ertrunkener': ((.02, 1.50), (-.15, 1.40), (-.24, 1.15), (-.42, 1.0), (-.50, .98), (.26, 1.38), (.33, 1.10), (.46, 1.05), (.53, 1.09)),
  'buechsenschuetze': ((0, 1.53),), 'spiessknecht': ((0, 1.55),),
@@ -48,6 +47,8 @@ ARM = {'ghul': ((0, 1.50), (-.17, 1.58), (-.44, 1.42), (-.53, 1.08), (-.55, .92)
  'klabautermann': ((0, 1.25), (-0.32, 1.17), (-0.5, 0.92), (-0.6, 0.7), (-0.64, 0.62), (0.3, 1.17), (0.46, 0.9), (0.56, 0.66), (0.58, 0.58)),
  'blanker_hans': ((0, 1.5), (-0.34, 1.33), (-0.47, 1.04), (-0.59, 0.76), (-0.63, 0.68), (0.34, 1.33), (0.46, 1.04), (0.6, 0.74), (0.65, 0.66)),
  'hexe': ((0, 1.46), (-0.185, 1.39), (-0.28, 1.17), (-0.34, 1.02), (-0.39, 0.98), (0.19, 1.39), (0.3, 1.18), (0.39, 1.02), (0.44, 0.985)),
+ 'ratsherr': ((0.06, 1.46), (-0.25, 1.33), (-0.38, 1.06), (-0.45, 0.86), (-0.47, 0.7), (0.34, 1.33), (0.46, 1.06), (0.53, 0.84), (0.54, 0.68)),
+ 'fleischriese': ((0, 1.6), (-0.4, 1.42), (-0.5, 1.08), (-0.58, 0.78), (-0.6, 0.62), (0.36, 1.42), (0.48, 1.1), (0.55, 0.82), (0.56, 0.64)),
  'nachzehrer': ((0, 1.42),), 'grabdruidin': ((0, 1.48),), 'seuchenvogt': ((0, 1.46),), 'moorleiche': ((0, 1.44),)}
 def leib(f, name, **k): return koerper(f, os.path.join(M, f'{name}.glb'), punkte={**dict(zip(['neck'] + [a + s for s in 'RL' for a in ('shoulder', 'elbow', 'wrist', 'hand')], ARM.get(name, ()))), **k.pop('punkte', {})}, **k)
 
@@ -127,7 +128,7 @@ def kerze(h=.0016): s = Clay((-.03, -.03, -.09), (.03, .03, .20), h); s.cap((0, 
 def grabdruidin():
     f = Fig('grabdruidin'); leib(f, 'grabdruidin', H=2.02, hand=.14, saum=.10, hals=.735, hands=(G((-.36, -.34, 1.12), D(-.2, -.3, 1)), G((.31, -.38, 1.16), D(.2, -.4, 1))), poles=AB, chest=(5, 0, -6), head=(-2, 0, -5), feet=ROCK); held(f, 'Sichel', sickle(), 'gold', 2., axis=D(-.2, -.3, 1), x=(.3, -1, 0)); return held(f, 'Kraeuter', herbs(.24, 18, 5), (.50, .80, .14, (.86, .72, .42)), 2.4, 'L', D(.2, -.4, 1))
 def fleischriese():
-    f = Fig('fleischriese'); leib(f, 'fleischriese', H=1.80, arm_r=.24, hand=.20, saum=.52, hands=(O((-.62, -.28, .86), (.1, -.3, -1), (.8, .2, -.2)), O((.60, -.32, .92), (-.1, -.4, -1), (-.8, .2, -.2))), poles=((-1, .5, -.1), (1, .5, -.1)), chest=(6, 0, -4), head=(-4, 0, 4)); return fertig(f, 1.45)
+    f = Fig('fleischriese'); leib(f, 'fleischriese', H=1.80, frei=[(-.46, .44, .3, 1.04), (-.43, .37, 1.0, 1.20), (-.36, .32, 1.1, 1.4)], arm_r=.24, hand=.20, saum=.52, hands=(O((-.62, -.28, .86), (.1, -.3, -1), (.8, .2, -.2)), O((.60, -.32, .92), (-.1, -.4, -1), (-.8, .2, -.2))), poles=((-1, .5, -.1), (1, .5, -.1)), chest=(6, 0, -4), head=(-4, 0, 4)); return fertig(f, 1.45)
 def nachtvogt():
     f = Fig('nachtvogt'); ax = D(-.06, -.10, -1); q = V(-.32, -.33, 1.10); leib(f, 'nachtvogt', H=2.04, hand=.14, saum=.56, hands=(G(q, ax), G((.34, -.24, 1.02), D(.4, 0, 1))), poles=((-1, .5, -.4), (1, .5, -.3)), chest=(3, 0, -5), head=(1, 0, 4), feet=((-.16, .02, -14), (.16, -.02, 14))); return fertig(ding(f, 'Richtschwert', sword(1.00, .042, .24, .115, 0, seed=8), SILBER, 2.8, frame(ax, (1, 0, 0)), q), 1.06)
 def seuchenvogt():
@@ -135,7 +136,7 @@ def seuchenvogt():
 def widukind():
     f = Fig('widukind'); J = leib(f, 'widukind', H=1.90, hand=.14, saum=.24, hands=(G((-.38, -.34, 1.13), ZIEL), G((.36, -.34, 1.12), (0, .15, 1))), poles=AB, chest=(2, 0, -8), head=(-3, 0, 4), feet=FUSS); held(f, 'Sax', seax(.52), SILBER, 1.8, axis=ZIEL, x=(0, -1, 0)); return fertig(ding(f, 'Schild', round_shield(.29, seed=9), ROT, 3., rot(6, 0, 20), J['handL'] + V(.045, -.085, 0)), 1.10)
 def ratsherr():
-    f = Fig('ratsherr'); leib(f, 'ratsherr', H=1.84, arm_r=.15, saum=.08, hands=(O((-.36, -.42, 1.22), (.05, -.9, .3), (.2, -.2, -1)), O((.38, -.32, 1.06), (.1, -.8, -.3), (-.4, 0, -1))), poles=((-1, .4, -.5), (1, .4, -.6)), chest=(0, 0, -6), head=(-2, 0, 4), feet=ROCK); return fertig(f, 1.06)
+    f = Fig('ratsherr'); leib(f, 'ratsherr', frei=[(-.36, -.15, .1, .80), (-.39, -.30, .1, .60)], H=1.84, arm_r=.15, saum=.08, hands=(O((-.36, -.42, 1.22), (.05, -.9, .3), (.2, -.2, -1)), O((.38, -.32, 1.06), (.1, -.8, -.3), (-.4, 0, -1))), poles=((-1, .4, -.5), (1, .4, -.6)), chest=(0, 0, -6), head=(-2, 0, 4), feet=ROCK); return fertig(f, 1.06)
 def kopfloser():
     from parts import skull_clay
     from relics import axe
@@ -167,7 +168,7 @@ def mittagsfrau():
     f = Fig('mittagsfrau'); leib(f, 'mittagsfrau', H=1.84, hand=.15, saum=.16, hands=(G((-.40, -.32, 1.26), D(-.2, -.5, 1)), O((.40, -.28, .98), (.1, -.5, -1), (-.6, 0, -.6))), poles=AB, chest=(4, 0, -6), head=(0, 0, -4), feet=ROCK); return fertig(held(f, 'Sichel', sickle(.21), SILBER, 2.6, axis=D(-.2, -.5, 1), x=(.2, -1, 0)), 1.08)
 # ---- heath, hunt ----
 def moorgeist():
-    f = Fig('moorgeist'); leib(f, 'moorgeist', H=1.80, arm_r=.22, beine=False, hands=(O((-.62, -.40, .80), (0, -.6, -.8), (.6, 0, -.6)), O((.60, -.30, .72), (0, -.4, -1), (-.8, 0, -.3))), poles=((-1, .4, -.2), (1, .4, -.2)), chest=(5, 0, 0)); return fertig(f, 1.28)
+    f = Fig('moorgeist'); leib(f, 'moorgeist', H=1.80, arm_r=.22, hands=(O((-.62, -.40, .80), (0, -.6, -.8), (.6, 0, -.6)), O((.60, -.30, .72), (0, -.4, -1), (-.8, 0, -.3))), poles=((-1, .4, -.2), (1, .4, -.2)), chest=(5, 0, 0)); return fertig(f, 1.28)
 def wode():
     from relics import spear, raven
     f = Fig('wode'); J = leib(f, 'wode', H=1.94, hand=.14, saum=.19, hands=(G((-.40, -.30, 1.20)), HUEFTE), poles=((-1, .6, -.5), (1, .5, -.2)), chest=(-1, 0, -8), head=(-1, 0, 6), feet=FUSS); held(f, 'Speer', spear(-1.18, 1.0, .36), SILBER, 2.4, x=None); return fertig(ding(f, 'Rabe', raven(), 'dark', 2., rot(0, 0, -20), J['shoulderL'] + V(.04, .02, .13)), 1.28)
@@ -220,6 +221,18 @@ def aschenhexe():
     p = J['handL'] + V(.01, -.05, .06); f.clay('Nebel', flames([p + V(.03 * np.cos(a), .03 * np.sin(a), 0) for a in np.arange(5) * 1.257], .24, .030, 21, (0, .1, 1), .0030), FEUER, 2.4); return fertig(f, 1.02)
 def galgenmann():
     f = Fig('galgenmann'); leib(f, 'galgenmann', H=1.86, saum=.0, hands=(O((-.46, -.26, .94), (-.05, -.4, -1), (.8, 0, -.3)), O((.40, -.42, 1.10), (0, -1, -.1), (-.2, 0, -1))), poles=((-1, .4, -.2), (1, .3, -.5)), chest=(6, 0, -8), head=(0, 0, 0), feet=((-.17, .08, -20), (.15, -.14, 8))); return fertig(f, 1.04)
+# ---- epoch 1671 ----
+def lunte(f, p): f.clay('Glut', flames([p, p + V(.008, 0, .004)], .07, .012, 5, (0, 0, 1), .0022), FEUER, .8); return f
+def grenadier():
+    f = Fig('grenadier'); J = leib(f, 'grenadier', H=2.06, hand=.14, saum=.50, hands=(G((-.40, -.26, 1.00), D(-.1, -.3, 1)), G((.44, -.10, 1.60), D(.1, .05, 1))), poles=((-1, .5, -.4), (1, .1, -.3)), chest=(-2, 0, 10), head=(0, 0, -8), feet=((-.17, -.12, -8), (.17, .12, 16))); p = J['handL'] + V(.01, -.01, .075); ding(f, 'Kugel', bomb(), DUNKEL, 1.6, rot(8, 0, 0), p); return fertig(lunte(f, p + V(.022, 0, .135)), 1.02)
+def pestarzt():
+    f = Fig('pestarzt'); leib(f, 'pestarzt', H=1.96, hand=.14, saum=.10, hands=(G((-.40, -.32, 1.12)), O((.36, -.36, 1.24), (.1, -.9, .2), (-.2, -.2, -1))), poles=AB, chest=(5, 0, -4), head=(4, 0, -4), feet=ROCK); held(f, 'Stab', staff(-1.08, .55, kind='knorrig'), HOLZ, 2.2); return fertig(schwenk(f, 'Rauchfass', censer(), GOLD), 1.0)
+def kommandant():
+    f = Fig('kommandant'); leib(f, 'kommandant', H=1.98, arm_r=.16, hand=.14, saum=.56, hands=(G((-.42, -.34, 1.12), ZIEL), HUEFTE), poles=((-1, .6, -.5), (1, .5, -.2)), chest=(0, 0, -6), head=(-1, 0, 4), feet=FUSS); return fertig(held(f, 'Schwert', sword(.90, .022, .12, .12, 0, seed=91), SILBER, 2., axis=ZIEL, x=(1, 0, 0)), 1.14)
+def marodeur():
+    ax = D(-.35, -.30, 1); f = Fig('marodeur'); leib(f, 'marodeur', H=1.88, hand=.14, saum=.0, hands=(G((-.44, -.30, 1.16), ax), O((.40, -.34, 1.02), (0, -.8, -.4), (-.4, 0, .9))), poles=((-1, .4, -.3), (1, .4, -.4)), chest=(7, 0, -10), head=(-4, 0, 6), feet=((-.18, .10, -20), (.15, -.14, 8))); return fertig(held(f, 'Schwert', sword(.92, .016, .12, .10, 4, seed=92), EISEN, 1.9, axis=ax, x=(1, 0, 0)), 1.0)
+def mineur():
+    ax = D(.30, -.25, 1); f = Fig('mineur'); leib(f, 'mineur', H=1.70, arm_r=.17, hand=.15, saum=.0, hands=(G((-.36, -.36, .92), ax), G((.24, -.40, 1.12), ax)), poles=((-1, .4, -.2), (1, .4, -.3)), chest=(8, 0, -4), head=(-6, 0, 0), feet=((-.18, .06, -16), (.17, -.08, 14))); return fertig(ding(f, 'Hacke', pickaxe(-.40, .52), EISEN, 2.2, frame(ax, (1, .2, 0)), f.J['handR'] + ax * .06), 1.0)
 # ---- animals and riders ----
 from koerper import tier, flieger
 def leichenhund(): f = Fig('leichenhund'); tier(f, os.path.join(M, 'leichenhund.glb'), 1.0); return dummy_(f)
@@ -234,5 +247,8 @@ def grabritter():
 def wilder_jaeger():
     from relics import spear
     f = Fig('wilder_jaeger'); tier(f, os.path.join(M, 'ross_jagd.glb'), 1.95, tris=8., **ROSS); ax = D(-.10, -.75, .30); z = 1.50; leib(f, 'wilder_jaeger', H=2.02, hand=.16, saum=.0, hals=.76, sitz=(0, .06, z), hands=(G((-.40, -.12, z + .66), ax), O((.22, -.40, z + .22), (0, -1, 0), (-1, 0, 0))), poles=((-1, .4, -.3), (1, .5, -.4)), feet=((-.40, -.20, -8, z - .74), (.40, -.20, 8, z - .74)), tris=9.); f.mehr = 1.3; return held(f, 'Speer', spear(-.95, 1.05, .34), SILBER, 2., axis=ax, x=None)
+def kuerassier():
+    f = Fig('kuerassier'); tier(f, os.path.join(M, 'ross_kuerass.glb'), 1.95, tris=8., **ROSS); ax = D(-.12, -.45, .80); z = 1.50; leib(f, 'kuerassier', H=1.86, hand=.16, saum=.0, sitz=(0, .06, z), hands=(G((-.42, -.24, z + .62), ax), O((.20, -.40, z + .20), (0, -1, 0), (-1, 0, 0))), poles=((-1, .3, -.4), (.8, .5, -.4)), feet=((-.40, -.20, -8, z - .74), (.40, -.20, 8, z - .74)), tris=9.); f.mehr = 1.3
+    return held(f, 'Schwert', sword(.92, .026, .11, .10, 0, seed=93), SILBER, 2., axis=ax, x=(0, 1, 0))
 UNITS = {k: v for k, v in list(globals().items()) if callable(v) and k in """bauer stadtwache armbrust ritter buechsenschuetze spiessknecht moench priester kleriker heideschwester grabbruder grossmeister seraph cherub ghul zombie geist nachzehrer moorleiche wasserleiche gefallene_schwester grabdruidin fleischriese nachtvogt seuchenvogt widukind ratsherr kopfloser ertrunkener
-hexe druide druidin rattenfaenger erbin heidekoenigin brockenhexe mittagsfrau moorgeist wode zwergenkoenig sachsenkrieger hackelberg irrlicht lutki wassermann rusalka schlangenkoenig wattjungfrau klabautermann blanker_hans leichenhund schwarzer_hund wodansrabe grabritter wilder_jaeger musketier hexenjaeger praedikant hexenrichter aschenhexe galgenmann""".split()}
+hexe druide druidin rattenfaenger erbin heidekoenigin brockenhexe mittagsfrau moorgeist wode zwergenkoenig sachsenkrieger hackelberg irrlicht lutki wassermann rusalka schlangenkoenig wattjungfrau klabautermann blanker_hans leichenhund schwarzer_hund wodansrabe grabritter wilder_jaeger musketier hexenjaeger praedikant hexenrichter aschenhexe galgenmann grenadier pestarzt kommandant kuerassier marodeur mineur""".split()}

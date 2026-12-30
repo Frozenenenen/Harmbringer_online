@@ -298,3 +298,19 @@ Auftrag Kevin: „Kommando insgesamt mal auf das 5-fache erhöhen. Im Erhalt und
 | nur Grabdruidinnen | 33 → 50 | 54 → 71 |
 
 Der Abstand zwischen schwächster und stärkster dieser Armeen schrumpft im Stand „mitte“ von 33–96 % auf 50–88 %. Offen: Volle Armeen gewinnen weiter fast alles, das löst kein Einheitenpreis.
+
+## Epochen 1571 und 1671 (30.12.2026)
+
+Kampagnen-Bot, 100 Tage, je ein Lauf (`node tools/test/campaign.js <stil> 100 1 <Saat> <Epoche> voll|leer`):
+
+| Lauf | Orte an Tag 10 | 20 | 40 | 60 | 100 | übrige Armee nach Sieg |
+|-|-|-|-|-|-|-|
+| 1571 gemischt, volles Vermächtnis | 3 | 10 | 17 | 25 | 37 | 0,98 |
+| 1571 masse, voll | 7 | 11 | 19 | 24 | 40 | 0,97 |
+| 1571 pulver, voll | 5 | 10 | 20 | 23 | 33 | 0,96 |
+| 1571 gemischt, ohne | 4 | 6 | 7 | 10 | 12 | 0,82 |
+| 1671 gemischt, voll | 4 | 8 | 14 | 20 | 30 | 0,96 |
+| 1671 gemischt, ohne | 3 | 4 | 8 | 10 | 15 | 0,84 |
+
+Beide liegen im Rahmen von 1471 (34 und 19 Orte). Danach `veterans` in 1571 von 2,4 auf 2,8 % angehoben (nicht nachgemessen). Die Verbrennungs-Regel in 1671 bremst spürbar. Offen wie in 1471: Mit vollem Vermächtnis bleiben volle Armeen spät zu stark.
+

@@ -13,7 +13,7 @@ window.HARMBRINGER_ERAS[1571] = {
   growth: { VILLAGE: 0.95, WORLDLY: 1.12, CHRISTIAN: 1.05, MYTHIC: 1.05 },
   arms: { ladder: { spiessknecht: { to: "musketier", kind: "light" }, armbrust: { to: "musketier", kind: "light" }, buechsenschuetze: { to: "musketier", kind: "light" }, moench: { to: "praedikant", kind: "light" }, grabbruder: { to: "hexenjaeger", kind: "light" }, hexenjaeger: { to: "grabritter", kind: "heavy" } },
     factions: { ORDEN: { bauer: { to: "grabbruder", kind: "light" }, stadtwache: { to: "hexenjaeger", kind: "light" }, musketier: { to: "hexenjaeger", kind: "heavy" }, spiessknecht: { to: "hexenjaeger", kind: "heavy" } } } },
-  veterans: { stats: 0.024 },
+  veterans: { stats: 0.028 },
   loopGrowth: 0.2,
   swaps: [
     { from: "armbrust", to: "musketier", share: 0.6, minSize: 16 },

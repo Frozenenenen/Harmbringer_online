@@ -2,9 +2,10 @@
 Object.assign(Battle, {
   // Corpses, bones, souls and the fixed reward of the place; a silent victory brings more.
   victoryLoot(b, c, node, fx) {
-    const corpses = Math.floor(b.kills.reduce((s, k) => s + ECON.corpsesPerKill * k.quality, 0) * (1 + (fx.lootCorpsesPct || 0)) * (Affliction.on('lean') ? DATA.afflictions.lean.corpses : 1));
+    const burnt = !node.encounter && Era.data && Era.data.burnt && Era.data.burnt[node.type]; b.burnt = burnt ? { share: 1 - burnt.corpses, souls: Math.floor(b.kills.length / burnt.killsPerSoul) } : null;      // from 1671 on the living burn their fallen
+    const corpses = Math.floor(b.kills.reduce((s, k) => s + ECON.corpsesPerKill * k.quality, 0) * (1 + (fx.lootCorpsesPct || 0)) * (Affliction.on('lean') ? DATA.afflictions.lean.corpses : 1) * (burnt ? burnt.corpses : 1));
     const bones = Math.floor(b.kills.length * ECON.bonesPerKill * (1 + (fx.lootBonesPct || 0)));
-    const souls = b.kills.filter(k => k.soul).length * ECON.soulsPerSoulKill + (fx.soulsPerVictory || 0);
+    const souls = b.kills.filter(k => k.soul).length * ECON.soulsPerSoulKill + (fx.soulsPerVictory || 0) + (b.burnt ? b.burnt.souls : 0);
     const knowledgeBonus = fx.knowledgePerVictory || 0;
     // Burnt earth: a place plundered before yields only half of its fixed reward each time.
     const plundered = (c.plundered = c.plundered || {})[node.id] || 0;
@@ -150,6 +151,7 @@ Object.assign(Battle, {
       : `<h2>Sieg bei ${node.name}</h2><p>${node.name} gehört nun den Untoten. ${b.kills.length} Feinde gefallen.</p>`;
     if (b.silent) html += `<p class="good"><b>Lautlos.</b> Niemand hat Alarm geschlagen: Die Bedrohung steigt durch diesen Angriff nicht, und es bleibt mehr zu holen (+${Math.round(STEALTH.silentLoot * 100)} % Leichen und Knochen).</p>`;
     else if (b.bell) html += `<p class="small">Die Glocke hat geläutet – das Umland weiß Bescheid (Bedrohung +${STEALTH.bellThreat}).</p>`;
+    if (b.burnt) html += `<p class="small">Noch während des Kampfes brannten die Scheiterhaufen: ${Math.round(b.burnt.share * 100)} % der Gefallenen sind verloren${b.burnt.souls ? `, aus dem Rauch blieben ${b.burnt.souls} Seelen` : ''}.</p>`;
     html += `
 <h3>Beute</h3><p class="loot">${Object.entries(loot).filter(([, v]) => v > 0).map(([k, v]) => `<span class="cost">${resIcon(k, 20)}<b>${v}</b> ${RESOURCE_NAMES[k]}</span>`).join(' ') || 'nichts'}</p>${Object.values(recycled).some(v => v > 0) ? `<p class="small">Davon aus den eigenen Gefallenen zurückgewonnen: ${costHtml(recycled)}</p>` : ''}
       <p class="small">Die Überlebenden sammeln neue Kraft: +${Math.round(healShare * 100)} % ihrer Lebenspunkte (${healed} LP insgesamt).</p>${found}${ancestorText}${pantheonText}`;

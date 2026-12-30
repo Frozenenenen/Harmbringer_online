@@ -37,7 +37,7 @@ const UnitBook = {
       <div class="ucStats">${stat('leben', '♥', u.hp, 'Lebenspunkte')}${stat('schaden', '⚔', u.damage, `Schaden, ${POWER_NAMES[u.power]}`)}${stat(u.range > 1 ? 'reichweite' : 'nahkampf', '➶', u.range, 'Reichweite')}${stat('bewegung', '👣', u.move, 'Bewegung')}${stat('initiative', '⏱', u.initiative, 'Initiative')}
         ${stat('ruestung', '🛡', DEFENSE_NAMES[u.defense], 'Rüstung')}${u.magicResist ? stat('magieresistenz', '✧', u.magicResist, 'Magieresistenz (5 % je Punkt)') : ''}${u.soulShield ? stat('seelenschild', '⛨', u.soulShield, 'Seelenschild') : ''}</div>
       <p class="small">Sinne: ${Art.stat('auge', '👁')} ${u.sight} · ${Art.stat('ohr', '👂')} ${u.hear} · ${Art.stat('nase', '👃')} ${u.smell}${[u.flying && 'fliegt', u.spectral && 'geht durch Wände', u.counter && 'kontert'].filter(Boolean).map(x => ' · ' + x).join('')}</p>
-      ${traitHtml(u) ? `<p>${traitHtml(u)}</p>` : ''}${ab.map(([id, a]) => `<p class="ubAb">${abilityIcon(id, 22)} <b>${esc(a.name)}</b><br><span class="small">${esc(a.desc || '')}</span></p>`).join('')}
+      ${own ? Deeds.line(type) : ''}${traitHtml(u) ? `<p>${traitHtml(u)}</p>` : ''}${ab.map(([id, a]) => `<p class="ubAb">${abilityIcon(id, 22)} <b>${esc(a.name)}</b><br><span class="small">${esc(a.desc || '')}</span></p>`).join('')}
       ${own && type !== 'lich' && c ? `<p class="small">${u.commandPoints < 0 ? `+${-u.commandPoints} Kommando (Anführer)` : `${u.commandPoints} Kommando`} · Kosten: ${costHtml(u.cost, c.resources)}${why ? `<br>${esc(why)}` : ''}</p>` : ''}`;
   },
   // ----- the turning figure: a small stage of its own, drawn only while the book is open -----

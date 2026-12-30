@@ -3,7 +3,7 @@
 const { open } = require('./harness');
 (async () => {
   let bad = 0;
-  for (const era of [0, 1471, 1571]) {
+  for (const era of [0, 1471, 1571, 1671]) {
     const { br, pg, errs, quiet } = await open({ before: era ? `localStorage.setItem('harmbringer_save_v1', JSON.stringify({ era: ${era}, ngLevel: 1 }))` : null }); await quiet();
     const r = await pg.evaluate(async () => {
       const T = window.__T, { game, UI, DATA, Campaign, NODE_BY_ID } = T, out = [], body = () => document.getElementById('modalBody'), wait = ms => new Promise(r => setTimeout(r, ms));

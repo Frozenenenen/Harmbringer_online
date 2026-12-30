@@ -61,7 +61,8 @@ const Era = {
   infoRow(node) {
     if (!this.data) return '';
     const row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`, H = this.data.hunter;
-    return (this.data.press.nodes.includes(node.id) ? row('Druckerei', Campaign.isEnemy(node) ? `Ihre Flugblätter lassen die Bedrohung überall ${Math.round(this.data.press.threatPer * 100)} % schneller steigen.` : 'Die Presse steht still.') : '')
+    const F = this.data.burnt && Campaign.isEnemy(node) && this.data.burnt[node.type];
+    return (F ? row('Verordnung', `Gefallene werden sofort verbrannt: ${Math.round((1 - F.corpses) * 100)} % weniger Leichen, dafür je ${F.killsPerSoul} Gefallene 1 Seele.`) : '') + (this.data.press.nodes.includes(node.id) ? row('Druckerei', Campaign.isEnemy(node) ? `Ihre Flugblätter lassen die Bedrohung überall ${Math.round(this.data.press.threatPer * 100)} % schneller steigen.` : 'Die Presse steht still.') : '')
       + (Campaign.isEnemy(node) && this.veterans('stats') > 0 ? row('Gewarnt', `Sie wissen, was er kann: Lebenspunkte und Schaden +${Math.round(this.veterans('stats') * 100)} %.`) : '')
       + (node.id === H.seat && Campaign.isEnemy(node) ? row(esc(DATA.factions[H.faction].name), 'Von hier zieht der Jagdzug aus, der den Lich verfolgt. Fällt die Burg, endet die Jagd.') : '');
   },
