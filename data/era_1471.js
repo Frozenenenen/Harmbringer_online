@@ -276,7 +276,7 @@ window.HARMBRINGER_ERAS[1471] = {
     brocken: { on: "battle", at: "brocken", title: "Der Brocken", slides: [
       { img: "e1471_brocken.jpg", title: "Der Brocken", text: "Sieben Frauen, ein Feuer, dasselbe Lied. Er kannte jede Strophe. Er hätte mitsingen können." } ] },
     erinnerung_1: { on: "memory", conquests: 6, title: "Der Schwur", slides: [
-      { img: "e1471_orden_schwur.jpg", title: "Der Schwur", text: "Als er schlief, krochen vier Männer ins Hügelgrab und fanden eine zerbrochene Krone. Sie hätten sie verkaufen können. Stattdessen legten sie die Hände darauf und schworen, zu warten. Ihre Söhne schworen auch. Es ist seltsam, sagte der Lich, von Fremden so sehr gemeint zu sein." } ] },
+      { img: "e1471_orden_schwur.jpg", title: "Der Schwur", text: "Während der Lich schlief, stiegen vier Männer in sein Hügelgrab und fanden seine zerbrochene Krone. Sie legten die Hände darauf und schworen: Steht er wieder auf, vernichten wir ihn. Ihre Söhne schworen dasselbe, dann deren Söhne. So entstand der Orden vom Grabe. Der Lich war beinahe gerührt. Hundert Jahre lang hatte jemand auf ihn gewartet." } ] },
     erinnerung_2: { on: "memory", conquests: 18, title: "Der Totentanz", slides: [
       { img: "e1471_totentanz.jpg", title: "Der Totentanz", text: "In einer Kirche malte einer die Toten an die Wand, wie sie tanzen, mit Papst, mit König, mit Bauer. Er hatte nie einen gesehen. Der Lich stand hinten in der Tür und sah eine Weile zu. Die Knie, dachte er, stimmen nicht." } ] },
     erinnerung_3: { on: "memory", conquests: 35, title: "Die Hexenkönigin", slides: [
