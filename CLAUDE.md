@@ -4,7 +4,7 @@ Fantasy-Taktikspiel mit norddeutscher Mythologie: Ein Lich erwacht 1371 im Hüge
 
 ## Plattform und Orte
 
-- **Umzug nach Unreal 5.9** (Kevin, 30.12.2026: „Ja, definitiv umziehen“): Neues entsteht in Unreal, Aufbau, Schichten, Mehrspieler und Reihenfolge in `unreal/README.md` (verbindlich). Mehrspieler ist von Anfang an eingeplant: Der Gastgeber rechnet, Regelkern ohne globalen Zustand. Die Browser-Fassung bekommt nur noch Fehlerbehebungen und dient als Vergleich für die Regeln (`bash unreal/Tests/run.sh`, vor jedem Commit an `unreal/`). Unreal-Projekt auf Kevins PC: `C:\Projekte\Unreal\Harmbringer`.
+- **Umzug nach Unreal 5.9** (Kevin, 30.12.2026: „Ja, definitiv umziehen“): Das neue Spiel entsteht im privaten Repo `Frozenenenen/Harmbringer` (Aufbau und Reihenfolge dort in `README.md`). Diese Browser-Fassung bekommt nur noch Fehlerbehebungen und dient als Vergleich für die Regeln; Design-Dokument und Übergabe-Notiz bleiben vorerst hier.
 - **GitHub:** `Frozenenenen/Harmbringer_online` (dieses Repo), veröffentlicht über GitHub Pages: https://frozenenenen.github.io/Harmbringer_online/
 - **Claude-Projekt „Hambringer-Browser“** enthält Kopien von Design-Dokument und Daten. Quelle der Wahrheit ist dieses Repo.
 - **Altes Godot-Projekt** (lokal `C:\Projekte\Godot\HarmbringerGodot`, GitHub `Frozenenenen/HarmbringerGodot`): **nur lesen, nie schreiben.** Es dient als Quelle für Texturen (`Textures/Tiles`, `Textures/World`) und die alte Höhenkarte (`Maps/Heightmap.png`).

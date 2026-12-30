@@ -9,10 +9,10 @@ Stand: 27.12.2026 · letzte veröffentlichte Version: 308 (neue Welt, erste Fass
 
 Kevin nach der Probeszene (Nachtkampf auf dem Heidehof): „Ja, definitiv umziehen“. Zeit ist kein Problem, „Hauptsache es wird am Ende auch schön“.
 
-- **Stand:** Probeszene liegt auf Kevins PC. Vom Regelkern in C++ sind Gelände, Schlachtfeld, Wege, Sichtlinien und Schadensformel fertig; 408 Schlachtfelder stimmen mit dem Browser überein (`bash unreal/Tests/run.sh`). In Unreal selbst noch nicht übersetzt.
-- **Struktur und Mehrspieler** (Kevin, 30.12., 16:37 und 16:39): früh einplanen. Festgelegt in `unreal/README.md`: Regelkern in Schichten, Befehle hinein und Ereignisse heraus, Gastgeber rechnet, Besitzer je Einheit.
-- **Als Nächstes:** Rundenablauf mit Befehlen und Ereignissen, Fähigkeiten, Schleichen und Alarm, Gegner-KI. Aufbau und Reihenfolge: `unreal/README.md`.
-- **Offen bei Kevin:** eigenes GitHub-Repo für das Unreal-Projekt (Modelle und Bilder sprengen dieses hier).
+- **Stand:** Probeszene liegt auf Kevins PC. Vom Regelkern in C++ sind Gelände, Schlachtfeld, Wege, Sichtlinien und Schadensformel fertig; 408 Schlachtfelder stimmen mit dem Browser überein (`bash Tests/run.sh` im neuen Repo). In Unreal selbst noch nicht übersetzt.
+- **Struktur und Mehrspieler** (Kevin, 30.12., 16:37 und 16:39): früh einplanen. Festgelegt in dessen `README.md`: Regelkern in Schichten, Befehle hinein und Ereignisse heraus, Gastgeber rechnet, Besitzer je Einheit.
+- **Als Nächstes:** Rundenablauf mit Befehlen und Ereignissen, Fähigkeiten, Schleichen und Alarm, Gegner-KI. Aufbau und Reihenfolge: `README.md` im neuen Repo.
+- **Repo:** `Frozenenenen/Harmbringer` (Kevin, 30.12., 16:45), privat, neu begonnen; der alte Unreal-Versuch ist samt Verlauf gelöscht.
 
 ## Bemalte Figuren, Epochen 1571 und 1671, Einheitenbuch (30.12.2026)
 
