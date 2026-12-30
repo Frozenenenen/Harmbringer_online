@@ -63,15 +63,15 @@ const Story = {
     const end = state === 'SURPRISE' ? '_ahnungslos' : '_aufruhr', time = hour >= 18 || hour < 6 ? '_nacht' : '_tag';
     return { ...S, state, slides: S.slides.map(s => { const base = s.img.replace(/\.jpg$/, ''), f = [base + end + time, base + end].find(n => (UI_ART.story || []).includes(n)); return f ? { ...s, img: f + '.jpg' } : s; }) };
   },
-  // Later epochs: their own picture of the place first (any state and time of day), then the one of 1371.
+  // Later epochs: the newest epoch first, in it the scene of the story before the picture of the place (any state and time of day); last the one of 1371.
   eraVariant(S, state, hour) {
     if (!Era.data) return S;
-    const has = n => (UI_ART.story || []).includes(n), time = hour >= 18 || hour < 6 ? ['_nacht', '_tag'] : ['_tag', '_nacht'], ends = state === 'SURPRISE' ? ['_ahnungslos', '_aufruhr'] : ['_aufruhr', '_ahnungslos'];
+    const has = n => (UI_ART.story || []).includes(n) || WEBP_ART.has('story/' + n), time = hour >= 18 || hour < 6 ? ['_nacht', '_tag'] : ['_tag', '_nacht'], ends = state === 'SURPRISE' ? ['_ahnungslos', '_aufruhr'] : ['_aufruhr', '_ahnungslos'];
     const list = b => [b + ends[0] + time[0], b + ends[0] + time[1], b + ends[0], ...(state ? [] : [b]), ...(state ? [b] : []), b + ends[1] + time[0], b + ends[1] + time[1], b + ends[1]];
     const slides = S.slides.map(s => {
       const own = s.img.replace(/\.jpg$/, ''), place = S.on === 'battle' && S.at;
       if (!state && has(own)) return s;
-      const f = (place ? [...Era.prefixes.flatMap(p => list(`${p}ort_${S.at}`)), own, ...list('ort_' + S.at)] : [own]).find(has);
+      const f = (place ? [...Era.prefixes.flatMap(p => [...(own.startsWith(p) ? [own] : []), ...list(`${p}ort_${S.at}`)]), own, ...list('ort_' + S.at)] : [own]).find(has);
       return f ? { ...s, img: f + '.jpg' } : s;
     });
     return { ...S, state, slides };

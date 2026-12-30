@@ -524,7 +524,7 @@
 <script src="data/world_models.js?v=f0a2d876"></script>
 <script src="data/ground_textures.js?v=13235cc0"></script>
 <script src="data/portraits.js?v=32f70eed"></script>
-<script src="data/ui_art.js?v=32798d56"></script>
+<script src="data/ui_art.js?v=e627827c"></script>
 <script src="data/figure_styles.js?v=8b31c08f"></script>
 <script type="importmap">
 { "imports": {
@@ -751,7 +751,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 307, "date": "2026-12-30", "changes": [{"date": "30.12. 13:43", "text": "Bild Hundert Jahre neu: Mantel geschlossen"}, {"date": "30.12. 13:43", "text": "Debug: Bau und Forschung sofort; Bild Hundert Jahre neu"}, {"date": "30.12. 13:38", "text": "Spielstände: jeder Feldzug auf eigenem Platz, Nachfrage bei fünf vollen"}, {"date": "30.12. 13:25", "text": "Debug: Zeitsprung in jede Epoche, Feldzug beenden, Rückkehr zum gesicherten Feldzug"}, {"date": "30.12. 13:09", "text": "Oberfläche düster und farbig: schwarzes Pergament, Pigmente je Fenster, gezeichnete Rahmen je Epoche"}, {"date": "30.12. 12:51", "text": "Aufgeräumt: Story-Bilder als WebP, alte Godot-Figuren aus dem Repo"}, {"date": "30.12. 11:26", "text": "Alle Bilder für 1571 und 1671, Kürassier als Pappfigur, Wirkungen im Inventar auf Deutsch"}, {"date": "30.12. 10:15", "text": "Rückblick auf den Feldzug, Fähigkeitstexte auf Deutsch, 41 Bilder für 1571"}, {"date": "30.12. 09:46", "text": "Alle 91 Figuren bemalt: Menschen, Untote, Geister und Tiere neu, zwölf neue Einheiten, Papier und Rahmen je Epoche"}, {"date": "30.12. 06:55", "text": "Epoche 1671 (New Game+++), Heldentaten nach der Schlacht"}, {"date": "30.12. 06:27", "text": "Neue Epoche 1571 (New Game++), Einheitenbuch und Werkzeuge für bemalte Figuren"}, {"date": "30.12. 01:12", "text": "Werkzeuge für farbige Figuren aus Bildern, Gelenke für Körper aus einem Stück"}]};
+const BUILD = {"version": 308, "date": "2026-12-30", "changes": [{"date": "30.12. 13:57", "text": "Ortsbilder von 1471 werden wieder gezeigt"}, {"date": "30.12. 13:44", "text": "Bild Hundert Jahre neu: Mantel geschlossen"}, {"date": "30.12. 13:43", "text": "Debug: Bau und Forschung sofort; Bild Hundert Jahre neu"}, {"date": "30.12. 13:38", "text": "Spielstände: jeder Feldzug auf eigenem Platz, Nachfrage bei fünf vollen"}, {"date": "30.12. 13:25", "text": "Debug: Zeitsprung in jede Epoche, Feldzug beenden, Rückkehr zum gesicherten Feldzug"}, {"date": "30.12. 13:09", "text": "Oberfläche düster und farbig: schwarzes Pergament, Pigmente je Fenster, gezeichnete Rahmen je Epoche"}, {"date": "30.12. 12:51", "text": "Aufgeräumt: Story-Bilder als WebP, alte Godot-Figuren aus dem Repo"}, {"date": "30.12. 11:26", "text": "Alle Bilder für 1571 und 1671, Kürassier als Pappfigur, Wirkungen im Inventar auf Deutsch"}, {"date": "30.12. 10:15", "text": "Rückblick auf den Feldzug, Fähigkeitstexte auf Deutsch, 41 Bilder für 1571"}, {"date": "30.12. 09:46", "text": "Alle 91 Figuren bemalt: Menschen, Untote, Geister und Tiere neu, zwölf neue Einheiten, Papier und Rahmen je Epoche"}, {"date": "30.12. 06:55", "text": "Epoche 1671 (New Game+++), Heldentaten nach der Schlacht"}, {"date": "30.12. 06:27", "text": "Neue Epoche 1571 (New Game++), Einheitenbuch und Werkzeuge für bemalte Figuren"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -4757,15 +4757,15 @@ const Story = {
     const end = state === 'SURPRISE' ? '_ahnungslos' : '_aufruhr', time = hour >= 18 || hour < 6 ? '_nacht' : '_tag';
     return { ...S, state, slides: S.slides.map(s => { const base = s.img.replace(/\.jpg$/, ''), f = [base + end + time, base + end].find(n => (UI_ART.story || []).includes(n)); return f ? { ...s, img: f + '.jpg' } : s; }) };
   },
-  // Later epochs: their own picture of the place first (any state and time of day), then the one of 1371.
+  // Later epochs: the newest epoch first, in it the scene of the story before the picture of the place (any state and time of day); last the one of 1371.
   eraVariant(S, state, hour) {
     if (!Era.data) return S;
-    const has = n => (UI_ART.story || []).includes(n), time = hour >= 18 || hour < 6 ? ['_nacht', '_tag'] : ['_tag', '_nacht'], ends = state === 'SURPRISE' ? ['_ahnungslos', '_aufruhr'] : ['_aufruhr', '_ahnungslos'];
+    const has = n => (UI_ART.story || []).includes(n) || WEBP_ART.has('story/' + n), time = hour >= 18 || hour < 6 ? ['_nacht', '_tag'] : ['_tag', '_nacht'], ends = state === 'SURPRISE' ? ['_ahnungslos', '_aufruhr'] : ['_aufruhr', '_ahnungslos'];
     const list = b => [b + ends[0] + time[0], b + ends[0] + time[1], b + ends[0], ...(state ? [] : [b]), ...(state ? [b] : []), b + ends[1] + time[0], b + ends[1] + time[1], b + ends[1]];
     const slides = S.slides.map(s => {
       const own = s.img.replace(/\.jpg$/, ''), place = S.on === 'battle' && S.at;
       if (!state && has(own)) return s;
-      const f = (place ? [...Era.prefixes.flatMap(p => list(`${p}ort_${S.at}`)), own, ...list('ort_' + S.at)] : [own]).find(has);
+      const f = (place ? [...Era.prefixes.flatMap(p => [...(own.startsWith(p) ? [own] : []), ...list(`${p}ort_${S.at}`)]), own, ...list('ort_' + S.at)] : [own]).find(has);
       return f ? { ...s, img: f + '.jpg' } : s;
     });
     return { ...S, state, slides };
