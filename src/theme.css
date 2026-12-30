@@ -10,11 +10,11 @@
     --malachite: #3c6550; --cinnabar: #85362d; --lapis: #394f78; --orpiment: #83642c; --folium: #573d78; --verdigris: #2f6062; --madder: #6f3349; --lead: #474f5e;
     --parchment: var(--hud); --parchment-dark: var(--hud-lift); --ink: var(--silver); --ink-soft: var(--silver-soft); --lift: var(--hud-lift); --bg: #0b0810;
     --undead: #b79be0; --blood: #d9776a; --gold: var(--gilt); --tone: var(--folium);
-    --rahmen: url(assets/ui/rahmen/rahmen_1371.webp); --ecke: 113; --dick: 1; --leiste: url(assets/ui/rahmen/leiste_1371.webp); --frame: 0 14px 50px #000, 0 0 0 1px #000;
+    --rahmen: url(assets/ui/rahmen/rahmen_1371.webp); --ecke: 113; --dick: 1; --leiste: url(assets/ui/rahmen/leiste_1371.webp); --leiste-v: url(assets/ui/rahmen/leiste_1371_v.webp); --frame: 0 14px 50px #000, 0 0 0 1px #000;
   }
-  :root[data-era="1471"] { --hud: #28131a; --hud-deep: #12070a; --hud-lift: #43242d; --silver: #dacdc0; --silver-soft: #b09a97; --rahmen: url(assets/ui/rahmen/rahmen_1471.webp); --ecke: 166; --dick: 1.35; --leiste: url(assets/ui/rahmen/leiste_1471.webp); }
-  :root[data-era="1571"] { --hud: #11231f; --hud-deep: #06100e; --hud-lift: #213c35; --silver: #cfd1c0; --silver-soft: #94a69c; --rahmen: url(assets/ui/rahmen/rahmen_1571.webp); --ecke: 138; --dick: 1.15; --leiste: url(assets/ui/rahmen/leiste_1571.webp); }
-  :root[data-era="1671"] { --hud: #151c2c; --hud-deep: #080c15; --hud-lift: #29344d; --silver: #cbcfd6; --silver-soft: #98a1b2; --rahmen: url(assets/ui/rahmen/rahmen_1671.webp); --ecke: 110; --dick: 1; --leiste: url(assets/ui/rahmen/leiste_1671.webp); }
+  :root[data-era="1471"] { --hud: #28131a; --hud-deep: #12070a; --hud-lift: #43242d; --silver: #dacdc0; --silver-soft: #b09a97; --rahmen: url(assets/ui/rahmen/rahmen_1471.webp); --ecke: 166; --dick: 1.35; --leiste: url(assets/ui/rahmen/leiste_1471.webp); --leiste-v: url(assets/ui/rahmen/leiste_1471_v.webp); }
+  :root[data-era="1571"] { --hud: #11231f; --hud-deep: #06100e; --hud-lift: #213c35; --silver: #cfd1c0; --silver-soft: #94a69c; --rahmen: url(assets/ui/rahmen/rahmen_1571.webp); --ecke: 138; --dick: 1.15; --leiste: url(assets/ui/rahmen/leiste_1571.webp); --leiste-v: url(assets/ui/rahmen/leiste_1571_v.webp); }
+  :root[data-era="1671"] { --hud: #151c2c; --hud-deep: #080c15; --hud-lift: #29344d; --silver: #cbcfd6; --silver-soft: #98a1b2; --rahmen: url(assets/ui/rahmen/rahmen_1671.webp); --ecke: 110; --dick: 1; --leiste: url(assets/ui/rahmen/leiste_1671.webp); --leiste-v: url(assets/ui/rahmen/leiste_1671_v.webp); }
   /* The land itself sinks into the dark at the edges. */
   #app::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(5,3,9,.62) 100%); }
 
@@ -24,7 +24,8 @@
   /* Small strips stay plain, or the screen swarms with bones. */
   #initBar .panel, #roundInfo, #toast, #edgeTip, #debugTools, #abilityBar, #coopAsk { border: 1px solid color-mix(in srgb, var(--gilt) 75%, #000); border-image: none; box-shadow: 0 0 0 2px #060409, 0 4px 16px rgba(0,0,0,.8); }
   #initBar:not(.hidden) ~ #toast { top: 108px; }
-  #sidebar { border: 0; border-left: 14px solid; border-image: var(--rahmen) 0 0 0 var(--ecke) / 0 0 0 14px round; box-shadow: -4px 0 20px #000; }
+  #sidebar { border: 0; border-left: 14px solid; border-image: var(--leiste-v) 0 0 0 128 / 0 0 0 14px round; box-shadow: -4px 0 20px #000; bottom: var(--bar); }      /* one unbroken strip like the bar below (Kevin, 30.12.2026) */
+  #bottomBar { right: 0; }      /* the bar runs under the sidebar: its line goes through, the sidebar's ends on it */
   #bottomBar, #battleBar { border: 0; border-top: 14px solid; border-image: var(--leiste) 128 0 0 0 / 14px 0 0 0 round; box-shadow: 0 -5px 20px rgba(0,0,0,.8); }
   :root { --bar: 54px; } #battleBar, #battleButtons { height: 56px; } #battleButtons { padding-top: 14px; } #unitCard { bottom: 64px; } #abilityBar { bottom: 50px; }
   #sidebar #minimap { border: calc(10px * var(--dick)) solid; border-image: var(--rahmen) var(--ecke) / calc(10px * var(--dick)) round; background: #000; } #minimap canvas { filter: saturate(.7) brightness(.82); }
