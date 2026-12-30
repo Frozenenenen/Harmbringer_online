@@ -2,9 +2,3 @@ __pycache__/
 tools/worldmap_out/
 data/pewter_near/
 kampf_ui.png
-# Unreal: generated
-unreal/Content/Data/
-unreal/Binaries/
-unreal/Intermediate/
-unreal/Saved/
-unreal/DerivedDataCache/
