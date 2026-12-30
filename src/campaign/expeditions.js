@@ -197,11 +197,7 @@ const Expeditions = {
   createView(e) {
     const v = game.view, group = new THREE.Group(), col = DATA.factions.UNDEAD.color;
     const flag = Heraldry.flag('UNDEAD', { pole: 11.5, w: 3.6, h: 3.2 }); flag.position.set(-2.2, 0, 0); group.add(flag); group.userData.flag = flag;
-    Figures.load(e.leader).then(tpl => {
-      const body = tpl ? tpl.clone(true) : new THREE.Mesh(new THREE.OctahedronGeometry(0.5), new THREE.MeshStandardMaterial({ color: col }));
-      body.scale.setScalar(7); body.position.y = 0.6; group.add(body);
-      const ped = new THREE.Mesh(new THREE.CylinderGeometry(3, 3.3, 0.6, 6), new THREE.MeshStandardMaterial({ color: col })); ped.position.y = 0.3; group.add(ped);
-    });
+    WorldFigure.make(e.leader, 7).then(f => group.add(f || new THREE.Mesh(new THREE.OctahedronGeometry(3.5), new THREE.MeshStandardMaterial({ color: col }))));
     const el = document.createElement('div'); el.className = 'nodeLabel';
     el.addEventListener('click', ev => { ev.stopPropagation(); if (game.mode === 'world') { UI.activeArmy = e.id; UI.renderArmies(); UI.selectNode(e.nodeId); } });
     const label = new CSS2DObject(el); label.position.y = 13; group.add(label);

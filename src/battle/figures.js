@@ -6,6 +6,18 @@ const FIGURE_HUMAN = 1.8;
 // All figures of both styles are a little larger (Kevin, 29.12.2026); giants already cover their neighbours and grow less. h: height, a human is 1.
 const figureSize = h => 1.2 - 0.15 * Math.min(1, Math.max(0, (h - 1.3) / 0.9));
 const FIGURE_SCALE = {};                       // per-unit correction if ever needed
+// Leaders on the world map (Lich army, expeditions): the painted 3D figure if there is one, else the
+// kit figure, on a hexagonal pedestal in the undead colour. Resolves null when there is no figure at all.
+const WorldFigure = {
+  async make(type, scale) {
+    await Promise.all([Figures.load(type), FigureStyle.load(type, 'pewter')]);
+    const tpl = FigureStyle.pewter[type] || Figures.templates[type]; if (!tpl) return null;
+    const g = new THREE.Group(), body = tpl.clone(true), col = DATA.factions.UNDEAD.color;
+    body.scale.setScalar(scale * figureSize(tpl.userData.height || 1) / 1.2); body.position.y = 0.6;
+    const ped = new THREE.Mesh(new THREE.CylinderGeometry(3, 3.3, 0.6, 6), new THREE.MeshStandardMaterial({ color: col })); ped.position.y = 0.3;
+    g.add(ped, body); return g;
+  }
+};
 // Unit figures (slimmed Godot models). Each lives in data/figures/<type>.js as base64 GLB and is
 // loaded on demand with a <script> tag, which also works under file:// (fetch would not).
 const Figures = {
@@ -59,13 +71,13 @@ const Figures = {
 };
 // =============================================================================
 // Figure styles on the battlefield (player's choice, key F or menu): 'card' = drawn cardboard figures
-// (data/cards/<unit>.js), 'pewter' = generated 3D figures (data/pewter/<unit>.js). Units without a
+// (data/cards/<unit>.js), 'pewter' = generated 3D figures (data/pewter/<unit>.js, default). Units without a
 // figure in the chosen style fall back to the low-poly kit figure from build_units.py.
 // =============================================================================
 const FigureStyle = {
   ORDER: ['card', 'pewter'], NAMES: { card: 'Pappe', pewter: 'Bemalt' },
   cards: {}, pewter: {},
-  get() { if (!this.now) { try { this.now = localStorage.getItem('hb_figures'); } catch (e) { /* storage blocked */ } if (!this.NAMES[this.now]) this.now = 'card'; } return this.now; },
+  get() { if (!this.now) { try { this.now = localStorage.getItem('hb_figStyle'); } catch (e) { /* storage blocked */ } if (!this.NAMES[this.now]) this.now = 'pewter'; } return this.now; },
   script(src) { return new Promise(res => { const el = document.createElement('script'); el.src = src; el.onload = () => res(true); el.onerror = () => res(false); document.head.appendChild(el); }); },
   async load(type, st = this.get()) {
     if (st === 'card' && !(type in this.cards)) {
@@ -154,7 +166,7 @@ const FigureStyle = {
   },
   async cycle() {
     this.now = this.ORDER[(this.ORDER.indexOf(this.get()) + 1) % this.ORDER.length];
-    try { localStorage.setItem('hb_figures', this.now); } catch (e) { /* storage blocked */ }
+    try { localStorage.setItem('hb_figStyle', this.now); } catch (e) { /* storage blocked */ }
     if (this.onChange) this.onChange();
     UI.toast(`Figuren: ${this.NAMES[this.now]}`, 3);
     const b = game.battle; if (!b || b.busy) return;

@@ -6,7 +6,7 @@ const REPO = path.join(__dirname, '..', '..'), TD = process.env.THREE_DIR || '/h
 (async () => {
   const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), pg = await br.newPage({ viewport: { width: 1280, height: 720 } }); const errs = [];
   pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0, 600)); });
-  await pg.addInitScript(s => { localStorage.setItem('hb_figures', s); }, STYLE); if (process.env.TOT) await pg.addInitScript(() => { window.__dead = true; });      // TOT=1: the place belongs to the undead
+  await pg.addInitScript(s => { localStorage.setItem('hb_figStyle', s); }, STYLE); if (process.env.TOT) await pg.addInitScript(() => { window.__dead = true; });      // TOT=1: the place belongs to the undead
   await pg.route(/^https:/, r => { const u = r.request().url(), m = u.match(/three@0\.160\.0\/(.*)$/); if (!m) return r.abort(); r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(path.join(TD, m[1].split('?')[0]), 'utf8') }); });
   await pg.route('**/index.html', r => { let h = fs.readFileSync(path.join(REPO, 'index.html'), 'utf8').replace(/,\s*"integrity": \{[^}]*\}/, ''); const i = h.lastIndexOf('</script>');
     h = h.slice(0, i) + '\nwindow.__T = { Battle, DATA, NODE_BY_ID, game, Narrator, UI, SaveGame, Sfx, Campaign, startGame, Fow, Settlements, WorldModels, OBJECT_KINDS };\n' + h.slice(i);

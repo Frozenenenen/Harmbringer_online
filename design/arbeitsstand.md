@@ -20,7 +20,7 @@ Kevin (30.12., 17:16): Dieser Chat ist für die Online-Version zuständig, der a
 
 - **Kampf:** Figurenstil „Bemalt“ (3D) ist jetzt voreingestellt statt „Pappe“. Neuer Speicherschlüssel `hb_figStyle` (statt `hb_figures`), damit eine alte Wahl „Pappe“ einmal zurückgesetzt wird. Umschalten weiter mit F oder im Grafik-Fenster.
 - **Weltkarte:** Die Lich-Armee war noch ein violetter Achtflächner mit Krone; jetzt steht dort der bemalte Lich auf einem Sockel (`WorldFigure.make`), wie bei den Expeditionen. Die Expeditionen nehmen jetzt auch die bemalte Figur ihres Anführers (vorher die Baukasten-Figur). Der Achtflächner bleibt nur, bis die Figur geladen ist.
-- Getestet nur mit Attrappen statt Three.js (keine Fehler); Größe auf der Weltkarte von Kevin prüfen lassen.
+- Code in `src/battle/figures.js` (`FigureStyle`, `WorldFigure`), `src/world/world_view.js`, `src/campaign/expeditions.js`. `tools/test/all.js` grün bis auf `walls`, `ground`, `farview` (brauchen echtes three.js, in dieser Sitzung ohne Netz nicht vorhanden). Größe auf der Weltkarte von Kevin prüfen lassen.
 
 ## Bemalte Figuren, Epochen 1571 und 1671, Einheitenbuch (30.12.2026)
 

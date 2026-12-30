@@ -27,7 +27,7 @@ const WorldView = {
       label.position.y = (3 + fr * 0.3) / 8;          // the pillar parent is scaled by 8 in height
       v.nodeViews[node.id] = { pillar, label, el };
     }
-    // Army figure: a violet Lich-like shape.
+    // Army figure: a violet Lich-like shape until the painted Lich figure is loaded (WorldFigure).
     const fig = new THREE.Group();
     const body = new THREE.Mesh(new THREE.OctahedronGeometry(2.4), new THREE.MeshStandardMaterial({ color: 0x5a2d82, emissive: 0x2a0f45, roughness: 0.5, flatShading: true }));
     body.scale.y = 1.6; body.position.y = 4.2;
@@ -37,6 +37,7 @@ const WorldView = {
     v.army = fig;
     v.armyBody = body;
     v.worldRoot.add(fig);
+    WorldFigure.make('lich', 7).then(f => { if (!f || v.army !== fig) return; fig.remove(body, crown); fig.add(f); v.armyBody = null; });
     this.placeArmy();
     this.refresh();
   },

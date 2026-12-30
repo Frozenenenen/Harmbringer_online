@@ -5,7 +5,7 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
 // A new browser for every ten figures: their textures fill the memory.
 const some = async (from, count) => {
   const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), pg = await br.newPage({ viewport: { width: 1200, height: 800 } }); pg.on('pageerror', e => console.log(e.message));
-  await pg.addInitScript(() => { localStorage.setItem('hb_figures', 'pewter'); localStorage.setItem('harmbringer_save_v1', JSON.stringify({ era: 1671, ngLevel: 1 })); });
+  await pg.addInitScript(() => { localStorage.setItem('hb_figStyle', 'pewter'); localStorage.setItem('harmbringer_save_v1', JSON.stringify({ era: 1671, ngLevel: 1 })); });
   await pg.route(/^https:/, r => { const m = r.request().url().match(/three@0\.160\.0\/(.*)$/); if (!m) return r.abort(); r.fulfill({ contentType: 'application/javascript', body: fs.readFileSync(path.join(TD, m[1].split('?')[0]), 'utf8') }); });
   await pg.route('**/index.html', r => { let h = fs.readFileSync(path.join(REPO, 'index.html'), 'utf8').replace(/,\s*"integrity": \{[^}]*\}/, ''); const i = h.lastIndexOf('</script>'); h = h.slice(0, i) + '\nwindow.__T = { DATA, UnitBook, Figures, FigureStyle, THREE };\n' + h.slice(i); r.fulfill({ contentType: 'text/html', body: h.replace(/function frame\(now\) \{\s*requestAnimationFrame\(frame\);/, 'function frame(now) {') }); });
   await pg.goto('file://' + REPO + '/index.html'); await pg.waitForFunction(() => window.__T, null, { timeout: 90000 }); await pg.waitForTimeout(1000);
