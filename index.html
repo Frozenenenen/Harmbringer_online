@@ -751,7 +751,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 308, "date": "2026-12-30", "changes": [{"date": "30.12. 13:57", "text": "Ortsbilder von 1471 werden wieder gezeigt"}, {"date": "30.12. 13:44", "text": "Bild Hundert Jahre neu: Mantel geschlossen"}, {"date": "30.12. 13:43", "text": "Debug: Bau und Forschung sofort; Bild Hundert Jahre neu"}, {"date": "30.12. 13:38", "text": "Spielstände: jeder Feldzug auf eigenem Platz, Nachfrage bei fünf vollen"}, {"date": "30.12. 13:25", "text": "Debug: Zeitsprung in jede Epoche, Feldzug beenden, Rückkehr zum gesicherten Feldzug"}, {"date": "30.12. 13:09", "text": "Oberfläche düster und farbig: schwarzes Pergament, Pigmente je Fenster, gezeichnete Rahmen je Epoche"}, {"date": "30.12. 12:51", "text": "Aufgeräumt: Story-Bilder als WebP, alte Godot-Figuren aus dem Repo"}, {"date": "30.12. 11:26", "text": "Alle Bilder für 1571 und 1671, Kürassier als Pappfigur, Wirkungen im Inventar auf Deutsch"}, {"date": "30.12. 10:15", "text": "Rückblick auf den Feldzug, Fähigkeitstexte auf Deutsch, 41 Bilder für 1571"}, {"date": "30.12. 09:46", "text": "Alle 91 Figuren bemalt: Menschen, Untote, Geister und Tiere neu, zwölf neue Einheiten, Papier und Rahmen je Epoche"}, {"date": "30.12. 06:55", "text": "Epoche 1671 (New Game+++), Heldentaten nach der Schlacht"}, {"date": "30.12. 06:27", "text": "Neue Epoche 1571 (New Game++), Einheitenbuch und Werkzeuge für bemalte Figuren"}]};
+const BUILD = {"version": 312, "date": "2026-12-30", "changes": [{"date": "30.12. 17:08", "text": "Kampf: Zug nach dem Fall des Lichs bleibt erhalten, keine negativen Verluste, Glockenläufer wirklich schneller"}, {"date": "30.12. 16:48", "text": "Unreal-Projekt in eigenes Repo umgezogen"}, {"date": "30.12. 16:41", "text": "Unreal: Aufbau in Schichten, Mehrspieler eingeplant, Struktur wird geprüft"}, {"date": "30.12. 16:34", "text": "Umzug nach Unreal: Regelkern in C++ (Schlachtfeld, Wege, Schaden), Vergleich mit dem Browser"}, {"date": "30.12. 14:02", "text": "Ortsbilder von 1471 werden wieder gezeigt"}, {"date": "30.12. 13:44", "text": "Bild Hundert Jahre neu: Mantel geschlossen"}, {"date": "30.12. 13:43", "text": "Debug: Bau und Forschung sofort; Bild Hundert Jahre neu"}, {"date": "30.12. 13:38", "text": "Spielstände: jeder Feldzug auf eigenem Platz, Nachfrage bei fünf vollen"}, {"date": "30.12. 13:25", "text": "Debug: Zeitsprung in jede Epoche, Feldzug beenden, Rückkehr zum gesicherten Feldzug"}, {"date": "30.12. 13:09", "text": "Oberfläche düster und farbig: schwarzes Pergament, Pigmente je Fenster, gezeichnete Rahmen je Epoche"}, {"date": "30.12. 12:51", "text": "Aufgeräumt: Story-Bilder als WebP, alte Godot-Figuren aus dem Repo"}, {"date": "30.12. 11:26", "text": "Alle Bilder für 1571 und 1671, Kürassier als Pappfigur, Wirkungen im Inventar auf Deutsch"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -7518,7 +7518,7 @@ const Alarm = {
   async runToBell(e) {
     const b = game.battle, f = b.field, spot = e.bellAt;
     if (!spot || b.bell) return false;
-    if (hexDistance(e.q, e.r, spot.q, spot.r) > 0 && !(await this.walk(e, spot, moveOf(e) * (Affliction.on('bells') ? 2 : 1)))) { b.bellRunner = null; e.bellAt = null; BattleView.updateHp(e); return false; }
+    if (hexDistance(e.q, e.r, spot.q, spot.r) > 0 && !(await this.walk(e, spot, moveOf(e) * (Affliction.on('bells') ? 2 : 1), true))) { b.bellRunner = null; e.bellAt = null; BattleView.updateHp(e); return false; }
     if (game.battle !== b || !e.alive) return true;
     if (hexDistance(e.q, e.r, spot.q, spot.r) === 0) {
       b.bell = true; b.bellRunner = null; e.bellAt = null;
@@ -7531,9 +7531,9 @@ const Alarm = {
     return true;
   },
   // Walk towards `to` (at most `limit` movement). Sets the facing; false if no step closer was possible.
-  async walk(e, to, limit) {
+  async walk(e, to, limit, run = false) {
     const b = game.battle, f = b.field, here = f.get(e.q, e.r);
-    const reach = Pathfinding.reachable(f, e, Math.max(1, Math.min(limit, moveOf(e))));
+    const reach = Pathfinding.reachable(f, e, Math.max(1, run ? limit : Math.min(limit, moveOf(e))));
     const d = t => hexDistance(t.q, t.r, to.q, to.r);
     const dest = reach.tiles.filter(t => !t.unit || t.unit === e).sort((x, y) => d(x) - d(y) || reach.cost.get(f.index(x)) - reach.cost.get(f.index(y)))[0];
     if (!dest || dest === here || d(dest) >= d(here)) return false;
@@ -8147,7 +8147,8 @@ Object.assign(Battle, {
     u.hasMoved = false; u.hasAttacked = false; u.movedThisTurn = false; u.steps = 0; u.hitrun = false;
     b.abilityMode = null;
     if (u.side === 'player' && (u.type === b.leader || b.leaderFallen) && b.retreatPending) { this.finish('retreat'); return; }
-    if (Abilities.turnStart(u)) { if (b.over) return; UI.updateBattle(); await wait(0.5); if (game.battle === b && !b.over) this.endTurn(); return; }
+    b.opening = true; const lost = Abilities.turnStart(u); b.opening = false;      // whoever dies here loses only this turn, see kill()
+    if (lost) { if (b.over) return; UI.updateBattle(); await wait(0.5); if (game.battle === b && !b.over) this.endTurn(); return; }
     UI.updateBattle();
     if (u.side === 'player' && !b.auto) {
       this.computeOptions();
@@ -8419,7 +8420,7 @@ Object.assign(Battle, {
     Song.hit(target, dmg);
     let deaths = before - stackCount(target);
     if (deaths) { const i = game.battle.field.index(game.battle.field.get(target.q, target.r)); game.battle.corpses.set(i, (game.battle.corpses.get(i) || 0) + deaths); if (target.side === 'enemy' && game.battle.bodies) game.battle.bodies.add(i); }
-    if (target.hp <= 0 && Abilities.beforeDeath(target, power)) deaths = before - stackCount(target);
+    if (target.hp <= 0 && Abilities.beforeDeath(target, power)) deaths = Math.max(0, before - stackCount(target));      // more may stand up than fell
     Deeds.hit(target, killer, real, deaths);
     BattleView.updateHp(target);
     if (dmg > 0 && power) { BattleView.burst(target, power); Sfx.hit(power); if (target.hp > 0) BattleView.recoil(target); }
@@ -8513,7 +8514,7 @@ Object.assign(Battle, {
       UI.toast(`${who} ist gefallen – überlebt ein Untoter, steht er nach dem Kampf wieder auf.`, 5, false);
       this.clearOptions(); UI.updateBattle();
       // Fell while it was his own turn and nothing else is running: hand on to the next unit.
-      if (b.current === u && !b.busy) setTimeout(() => { if (game.battle === b && !b.over && b.current === u) this.endTurn(); }, 300);
+      if (b.current === u && !b.busy && !b.opening) setTimeout(() => { if (game.battle === b && !b.over && b.current === u) this.endTurn(); }, 300);
     }
     Song.fallen(u);
     Abilities.afterDeath(u);

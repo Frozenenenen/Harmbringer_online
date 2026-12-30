@@ -46,7 +46,8 @@ Object.assign(Battle, {
     u.hasMoved = false; u.hasAttacked = false; u.movedThisTurn = false; u.steps = 0; u.hitrun = false;
     b.abilityMode = null;
     if (u.side === 'player' && (u.type === b.leader || b.leaderFallen) && b.retreatPending) { this.finish('retreat'); return; }
-    if (Abilities.turnStart(u)) { if (b.over) return; UI.updateBattle(); await wait(0.5); if (game.battle === b && !b.over) this.endTurn(); return; }
+    b.opening = true; const lost = Abilities.turnStart(u); b.opening = false;      // whoever dies here loses only this turn, see kill()
+    if (lost) { if (b.over) return; UI.updateBattle(); await wait(0.5); if (game.battle === b && !b.over) this.endTurn(); return; }
     UI.updateBattle();
     if (u.side === 'player' && !b.auto) {
       this.computeOptions();

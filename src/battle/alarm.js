@@ -119,7 +119,7 @@ const Alarm = {
   async runToBell(e) {
     const b = game.battle, f = b.field, spot = e.bellAt;
     if (!spot || b.bell) return false;
-    if (hexDistance(e.q, e.r, spot.q, spot.r) > 0 && !(await this.walk(e, spot, moveOf(e) * (Affliction.on('bells') ? 2 : 1)))) { b.bellRunner = null; e.bellAt = null; BattleView.updateHp(e); return false; }
+    if (hexDistance(e.q, e.r, spot.q, spot.r) > 0 && !(await this.walk(e, spot, moveOf(e) * (Affliction.on('bells') ? 2 : 1), true))) { b.bellRunner = null; e.bellAt = null; BattleView.updateHp(e); return false; }
     if (game.battle !== b || !e.alive) return true;
     if (hexDistance(e.q, e.r, spot.q, spot.r) === 0) {
       b.bell = true; b.bellRunner = null; e.bellAt = null;
@@ -132,9 +132,9 @@ const Alarm = {
     return true;
   },
   // Walk towards `to` (at most `limit` movement). Sets the facing; false if no step closer was possible.
-  async walk(e, to, limit) {
+  async walk(e, to, limit, run = false) {
     const b = game.battle, f = b.field, here = f.get(e.q, e.r);
-    const reach = Pathfinding.reachable(f, e, Math.max(1, Math.min(limit, moveOf(e))));
+    const reach = Pathfinding.reachable(f, e, Math.max(1, run ? limit : Math.min(limit, moveOf(e))));
     const d = t => hexDistance(t.q, t.r, to.q, to.r);
     const dest = reach.tiles.filter(t => !t.unit || t.unit === e).sort((x, y) => d(x) - d(y) || reach.cost.get(f.index(x)) - reach.cost.get(f.index(y)))[0];
     if (!dest || dest === here || d(dest) >= d(here)) return false;
