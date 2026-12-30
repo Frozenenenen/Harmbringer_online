@@ -1,4 +1,15 @@
 // UI: selection on the map, inventory, armies and the panel of a place.
+// Every effect of artifacts, places, research, paths and buildings in words (inventory). true = a switch without a number.
+const EFFECT_NAMES = { lichHp: 'Lich LP', lichDamage: 'Lich Schaden', lichShield: 'Lich Seelenschild', undeadHpPct: 'Untote LP', undeadDamagePct: 'Untote Schaden', undeadMr: 'Untote Magieresistenz', undeadIni: 'Untote Initiative',
+  fodderHpPct: 'Billige Untote LP', fodderDamagePct: 'Billige Untote Schaden', eliteHpPct: 'Krieger und Maschinen LP', eliteDamagePct: 'Krieger und Maschinen Schaden', eliteShield: 'Krieger und Maschinen Seelenschild', leaderGuard: 'Schutz der Anführer', damageTakenPct: 'Erlittener Schaden', regenPct: 'Heilung je Zug',
+  gunDamagePct: 'Feuerwaffen Schaden', gunReload: 'Sofort nachladen', surprisePct: 'Überraschungsschläge', abilityPct: 'Fähigkeiten', energy: 'Energie', energyRegen: 'Energie je Zug', cooldown: 'Abklingzeiten', move: 'Bewegung', rangedRange: 'Reichweite der Fernkämpfer', chargePct: 'Schaden je gelaufenem Feld', dreadPct: 'Schaden der Lebenden', noise: 'Lautstärke', scentPct: 'Geruch', sightCut: 'Sicht der Wachen', sneakMove: 'Leise Gangart',
+  travelPct: 'Reisetempo', commandLimit: 'Kommando', healPct: 'Heilung nach Sieg', soulsPerVictory: 'Seelen pro Sieg', knowledgePerVictory: 'Wissen pro Sieg', lootBonesPct: 'Knochen aus Kämpfen', lootCorpsesPct: 'Leichen aus Kämpfen', threatPct: 'Bedrohung', desertPct: 'Besatzungen',
+  attackPlan: 'Angriffsplan', gunPoison: 'Vergiftete Schüsse', gunSlow: 'Schüsse verlangsamen', dreadLong: 'Furcht den ganzen Kampf' };
+const EFFECT_SWITCH = ['attackPlan', 'gunPoison', 'gunSlow', 'dreadLong'], EFFECT_LESS = ['dreadPct', 'desertPct', 'cooldown', 'sightCut'], EFFECT_SHARE = ['leaderGuard', 'gunReload'];
+const effectText = fx => Object.entries(fx).filter(([k, v]) => v && EFFECT_NAMES[k]).map(([k, v]) => {
+  if (EFFECT_SWITCH.includes(k)) return EFFECT_NAMES[k];
+  const n = EFFECT_LESS.includes(k) ? -Math.abs(v) : v, pct = k.endsWith('Pct') || EFFECT_SHARE.includes(k); return `${EFFECT_NAMES[k]} ${n < 0 ? '−' : '+'}${pct ? Math.round(Math.abs(n) * 100) + ' %' : Math.abs(n)}`;
+}).join(' · ');
 Object.assign(UI, {
   layoutInfo() {},
   clearSelection() {
@@ -86,11 +97,7 @@ Object.assign(UI, {
     const sites = owned.length ? '<ul>' + owned.map(n => `<li><b>${esc(n.name)}</b>: ${DATA.specials[n.special].text || DATA.artifacts[DATA.specials[n.special].artifact].name + ' geborgen'}</li>`).join('') + '</ul>'
       : '<p class="small">Noch keine besonderen Orte erobert.</p>';
     const fx = Campaign.effects();
-    const NAMES = { lichHp: 'Lich LP', lichDamage: 'Lich Schaden', lichShield: 'Lich Seelenschild', undeadHpPct: 'Untote LP', undeadDamagePct: 'Untote Schaden',
-      undeadMr: 'Untote Magieresistenz', undeadIni: 'Untote Initiative', travelPct: 'Reisetempo', commandLimit: 'Kommando', healPct: 'Heilung nach Sieg',
-      soulsPerVictory: 'Seelen pro Sieg', knowledgePerVictory: 'Wissen pro Sieg', lootBonesPct: 'Knochen aus Kämpfen', lootCorpsesPct: 'Leichen aus Kämpfen' };
-    const fmt = (k, v) => k.endsWith('Pct') ? `+${Math.round(v * 100)} %` : `+${v}`;
-    const total = Object.entries(fx).filter(([, v]) => v).map(([k, v]) => `${NAMES[k] || k} ${fmt(k, v)}`).join(' · ') || 'keine';
+    const total = effectText(fx) || 'keine';
     const income = {};
     for (const n of owned) for (const [k, v] of Object.entries(DATA.specials[n.special].income || {})) income[k] = (income[k] || 0) + v;
     const inc = Object.entries(income).map(([k, v]) => `${v} ${RESOURCE_NAMES[k]}`).join(', ') || 'keins';

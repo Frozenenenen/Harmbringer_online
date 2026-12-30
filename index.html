@@ -313,6 +313,7 @@
   .losses { display: flex; flex-wrap: wrap; gap: 6px 14px; } .lossRow { display: flex; gap: 6px; align-items: center; min-width: 150px; }
   .lossRow .portrait { width: 40px; height: 40px; }
   .deeds { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: flex-start; } .deedHero { display: flex; gap: 10px; align-items: center; } .deedHero .portrait { width: 92px; height: 92px; }
+  .modal a, #info a { color: #5a2d82; } .modal a:hover, #info a:hover { color: #8a2418; }
   #rtMap { display: block; width: 100%; border: 1px solid #6b5a3c; } .rtBar { display: flex; gap: 10px; align-items: center; margin: 8px 0 2px; } .rtBar input { flex: 1; accent-color: #5a2d82; } .rtBar button { width: 44px; } #rtText { margin: 2px 0 6px; min-height: 1.4em; }
   .rtSums { display: flex; flex-wrap: wrap; gap: 6px 48px; } .rtSums p { margin: 3px 0; }
   .deedList { flex: 1; min-width: 240px; } .deedList p { margin: 4px 0; font-size: 13px; } .deedRow { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; } .deedRow .portrait { width: 34px; height: 34px; } .deedRow > span { flex: 1; } .deedRow i { display: block; height: 5px; margin: 2px 0; border-radius: 3px; background: linear-gradient(90deg, #7a4fae, #c79bff); }
@@ -421,8 +422,8 @@
 <script src="data/world_models.js?v=f0a2d876"></script>
 <script src="data/ground_textures.js?v=13235cc0"></script>
 <script src="data/portraits.js?v=32f70eed"></script>
-<script src="data/ui_art.js?v=766c91a2"></script>
-<script src="data/figure_styles.js?v=5297d930"></script>
+<script src="data/ui_art.js?v=88d93a37"></script>
+<script src="data/figure_styles.js?v=8b31c08f"></script>
 <script type="importmap">
 { "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -648,7 +649,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 300, "date": "2026-12-30", "changes": [{"date": "30.12. 10:13", "text": "Rückblick auf den Feldzug, Fähigkeitstexte auf Deutsch, 41 Bilder für 1571"}, {"date": "30.12. 09:46", "text": "Alle 91 Figuren bemalt: Menschen, Untote, Geister und Tiere neu, zwölf neue Einheiten, Papier und Rahmen je Epoche"}, {"date": "30.12. 06:55", "text": "Epoche 1671 (New Game+++), Heldentaten nach der Schlacht"}, {"date": "30.12. 06:27", "text": "Neue Epoche 1571 (New Game++), Einheitenbuch und Werkzeuge für bemalte Figuren"}, {"date": "30.12. 01:12", "text": "Werkzeuge für farbige Figuren aus Bildern, Gelenke für Körper aus einem Stück"}, {"date": "29.12. 23:40", "text": "Wappen der Welfen: Sachsenross statt Löwe"}, {"date": "29.12. 23:36", "text": "Wappen der Hexen: Kessel und Besen statt Mondsichel"}, {"date": "29.12. 23:29", "text": "Zinnfiguren: Haare, Flügel, Lich und Schatten sauberer; Flaggen größer, Wappenschild an Pappfiguren"}, {"date": "29.12. 23:00", "text": "Alle 79 Zinnfiguren neu und beweglich, Wappen, Trachten und Flaggen der Fraktionen"}, {"date": "29.12. 21:41", "text": "Zwölf Lebende neu mit Gesichtern und Bewegung"}, {"date": "29.12. 21:06", "text": "Sechs neue Figuren mit Bewegung, Köpfe und Kleidung ohne Durchstechen, feinste Stufe nicht mehr auf Pages"}, {"date": "29.12. 19:45", "text": "Bewegliche Arme und Beine für fünf Skelette: Laufen, Schlagen, Schießen, Schleudern, Trommeln"}]};
+const BUILD = {"version": 301, "date": "2026-12-30", "changes": [{"date": "30.12. 11:23", "text": "Alle Bilder für 1571 und 1671, Kürassier als Pappfigur, Wirkungen im Inventar auf Deutsch"}, {"date": "30.12. 10:15", "text": "Rückblick auf den Feldzug, Fähigkeitstexte auf Deutsch, 41 Bilder für 1571"}, {"date": "30.12. 09:46", "text": "Alle 91 Figuren bemalt: Menschen, Untote, Geister und Tiere neu, zwölf neue Einheiten, Papier und Rahmen je Epoche"}, {"date": "30.12. 06:55", "text": "Epoche 1671 (New Game+++), Heldentaten nach der Schlacht"}, {"date": "30.12. 06:27", "text": "Neue Epoche 1571 (New Game++), Einheitenbuch und Werkzeuge für bemalte Figuren"}, {"date": "30.12. 01:12", "text": "Werkzeuge für farbige Figuren aus Bildern, Gelenke für Körper aus einem Stück"}, {"date": "29.12. 23:40", "text": "Wappen der Welfen: Sachsenross statt Löwe"}, {"date": "29.12. 23:36", "text": "Wappen der Hexen: Kessel und Besen statt Mondsichel"}, {"date": "29.12. 23:29", "text": "Zinnfiguren: Haare, Flügel, Lich und Schatten sauberer; Flaggen größer, Wappenschild an Pappfiguren"}, {"date": "29.12. 23:00", "text": "Alle 79 Zinnfiguren neu und beweglich, Wappen, Trachten und Flaggen der Fraktionen"}, {"date": "29.12. 21:41", "text": "Zwölf Lebende neu mit Gesichtern und Bewegung"}, {"date": "29.12. 21:06", "text": "Sechs neue Figuren mit Bewegung, Köpfe und Kleidung ohne Durchstechen, feinste Stufe nicht mehr auf Pages"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -9554,6 +9555,17 @@ Object.assign(UI, {
 });
 // ##### src/ui/place_info.js #####
 // UI: selection on the map, inventory, armies and the panel of a place.
+// Every effect of artifacts, places, research, paths and buildings in words (inventory). true = a switch without a number.
+const EFFECT_NAMES = { lichHp: 'Lich LP', lichDamage: 'Lich Schaden', lichShield: 'Lich Seelenschild', undeadHpPct: 'Untote LP', undeadDamagePct: 'Untote Schaden', undeadMr: 'Untote Magieresistenz', undeadIni: 'Untote Initiative',
+  fodderHpPct: 'Billige Untote LP', fodderDamagePct: 'Billige Untote Schaden', eliteHpPct: 'Krieger und Maschinen LP', eliteDamagePct: 'Krieger und Maschinen Schaden', eliteShield: 'Krieger und Maschinen Seelenschild', leaderGuard: 'Schutz der Anführer', damageTakenPct: 'Erlittener Schaden', regenPct: 'Heilung je Zug',
+  gunDamagePct: 'Feuerwaffen Schaden', gunReload: 'Sofort nachladen', surprisePct: 'Überraschungsschläge', abilityPct: 'Fähigkeiten', energy: 'Energie', energyRegen: 'Energie je Zug', cooldown: 'Abklingzeiten', move: 'Bewegung', rangedRange: 'Reichweite der Fernkämpfer', chargePct: 'Schaden je gelaufenem Feld', dreadPct: 'Schaden der Lebenden', noise: 'Lautstärke', scentPct: 'Geruch', sightCut: 'Sicht der Wachen', sneakMove: 'Leise Gangart',
+  travelPct: 'Reisetempo', commandLimit: 'Kommando', healPct: 'Heilung nach Sieg', soulsPerVictory: 'Seelen pro Sieg', knowledgePerVictory: 'Wissen pro Sieg', lootBonesPct: 'Knochen aus Kämpfen', lootCorpsesPct: 'Leichen aus Kämpfen', threatPct: 'Bedrohung', desertPct: 'Besatzungen',
+  attackPlan: 'Angriffsplan', gunPoison: 'Vergiftete Schüsse', gunSlow: 'Schüsse verlangsamen', dreadLong: 'Furcht den ganzen Kampf' };
+const EFFECT_SWITCH = ['attackPlan', 'gunPoison', 'gunSlow', 'dreadLong'], EFFECT_LESS = ['dreadPct', 'desertPct', 'cooldown', 'sightCut'], EFFECT_SHARE = ['leaderGuard', 'gunReload'];
+const effectText = fx => Object.entries(fx).filter(([k, v]) => v && EFFECT_NAMES[k]).map(([k, v]) => {
+  if (EFFECT_SWITCH.includes(k)) return EFFECT_NAMES[k];
+  const n = EFFECT_LESS.includes(k) ? -Math.abs(v) : v, pct = k.endsWith('Pct') || EFFECT_SHARE.includes(k); return `${EFFECT_NAMES[k]} ${n < 0 ? '−' : '+'}${pct ? Math.round(Math.abs(n) * 100) + ' %' : Math.abs(n)}`;
+}).join(' · ');
 Object.assign(UI, {
   layoutInfo() {},
   clearSelection() {
@@ -9641,11 +9653,7 @@ Object.assign(UI, {
     const sites = owned.length ? '<ul>' + owned.map(n => `<li><b>${esc(n.name)}</b>: ${DATA.specials[n.special].text || DATA.artifacts[DATA.specials[n.special].artifact].name + ' geborgen'}</li>`).join('') + '</ul>'
       : '<p class="small">Noch keine besonderen Orte erobert.</p>';
     const fx = Campaign.effects();
-    const NAMES = { lichHp: 'Lich LP', lichDamage: 'Lich Schaden', lichShield: 'Lich Seelenschild', undeadHpPct: 'Untote LP', undeadDamagePct: 'Untote Schaden',
-      undeadMr: 'Untote Magieresistenz', undeadIni: 'Untote Initiative', travelPct: 'Reisetempo', commandLimit: 'Kommando', healPct: 'Heilung nach Sieg',
-      soulsPerVictory: 'Seelen pro Sieg', knowledgePerVictory: 'Wissen pro Sieg', lootBonesPct: 'Knochen aus Kämpfen', lootCorpsesPct: 'Leichen aus Kämpfen' };
-    const fmt = (k, v) => k.endsWith('Pct') ? `+${Math.round(v * 100)} %` : `+${v}`;
-    const total = Object.entries(fx).filter(([, v]) => v).map(([k, v]) => `${NAMES[k] || k} ${fmt(k, v)}`).join(' · ') || 'keine';
+    const total = effectText(fx) || 'keine';
     const income = {};
     for (const n of owned) for (const [k, v] of Object.entries(DATA.specials[n.special].income || {})) income[k] = (income[k] || 0) + v;
     const inc = Object.entries(income).map(([k, v]) => `${v} ${RESOURCE_NAMES[k]}`).join(', ') || 'keins';
