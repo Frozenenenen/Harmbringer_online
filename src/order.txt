@@ -15,6 +15,7 @@ world/objects.js
 world/vegetation.js
 world/camera.js
 world/scene.js
+world/light.js
 campaign/campaign.js
 campaign/campaign_army.js
 campaign/campaign_places.js

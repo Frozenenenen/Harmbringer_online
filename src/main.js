@@ -41,9 +41,8 @@ function frame(now) {
   } else if (game.tokensShown) { game.tokensShown = false; document.body.classList.remove('tokens'); }
   updateTweens(dt);
   // Fog: dense enough that the edge of the tile window disappears.
-  v.scene.fog.density = v.cam.distance <= ZOOM_NEAR ? 0.76 / (v.cam.distance + ZOOM_NEAR) : 0.38 / v.cam.distance;
-  v.sun.position.set(v.cam.pivot.x - 60, v.cam.pivot.y + 90, v.cam.pivot.z + 60);
-  v.sun.target.position.copy(v.cam.pivot);
+  v.scene.fog.density = (v.cam.distance <= ZOOM_NEAR ? 0.76 / (v.cam.distance + ZOOM_NEAR) : 0.38 / v.cam.distance) * Light.fogMul;
+  Light.update(dt);      // sun or moon, sky and fog after the hour (src/world/light.js)
   if (!inBattle) {
     if (Blight.refresh()) v.vegetation.reset();
     v.terrain.update(v.cam.pivot, v.sun, v.scene.fog, v.cam.distance); v.vegetation.update(v.cam.pivot, v.cam.distance, v.camera); Settlements.select();

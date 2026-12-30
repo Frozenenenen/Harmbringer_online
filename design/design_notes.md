@@ -585,6 +585,10 @@ Statt prozentualer Mali auf Werte – konkrete Effekte mit klarer Wirkung:
 
 **Lesbarkeit bei Nacht:** Szene wird dunkler, Einheiten nicht. Fraktions-Leuchtfarbe (Emissive) und Sockel bleiben bei jeder Tageszeit gleich hell, damit Taktik nie an schlechter Sicht des *Spielers* scheitert – nur an schlechter Sicht der *Einheiten*.
 
+### Lichtstimmung (30.12.2026)
+
+Sonne und Mond folgen der Uhrzeit (`Light`, `LIGHT_KEYS` in `src/world/light.js`): Morgen tief und warm aus Osten, Mittag wie bisher aus Südwesten, Abend golden aus Westen, Dämmerung violett, Nacht kaltes Mondlicht. Weltkarte nach der Stunde der Kampagne, Kampf nach der Tageszeit der Runde, Morgennebel dichter. Totes Land wirkt fahl und grünlich. Übergänge gleiten, nichts springt.
+
 ### Zeitfortschritt im Kampf
 
 - **Tageszeit ändert sich alle 3 Runden um 6 Stunden** (Hybrid-Variante)

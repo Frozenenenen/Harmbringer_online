@@ -67,18 +67,9 @@ const Weather = {
     const diff = Math.min((dir - b.wind + 6) % 6, (b.wind - dir + 6) % 6);
     return enemy.def.smell * (diff <= 1 ? 1.5 : diff >= 2 ? 0.5 : 1);
   },
-  apply(b) {
-    const v = game.view, t = TIMES[b.time];
-    v.sun.color.setHex(t.sun[0]); v.sun.intensity = t.sun[1];
-    if (v.hemi) { v.hemi.color.setHex(t.hemi[0]); v.hemi.intensity = t.hemi[1]; }
-    v.scene.fog.color.setHex(t.fog);
-    if (v.scene.background && v.scene.background.setHex) v.scene.background.setHex(t.fog);
-  },
-  reset() {
-    const v = game.view; v.sun.color.setHex(0xffe2b8); v.sun.intensity = 1.9;
-    if (v.hemi) { v.hemi.color.setHex(0xe8dcc0); v.hemi.intensity = 1.1; }
-    v.scene.fog.color.setHex(BG_COLOR); if (v.scene.background && v.scene.background.setHex) v.scene.background.setHex(BG_COLOR);
-  },
+  // The light itself (sun, sky, fog) follows in Light (src/world/light.js); the old fixed colours in TIMES are no longer used for it.
+  apply(b) { Light.battle(b); },
+  reset() { Light.leave(); },
   // Start time: rolls with the day and the place; the Wild Hunt only rides at night.
   startTime(node) {
     const c = game.campaign;
