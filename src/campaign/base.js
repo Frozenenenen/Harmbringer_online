@@ -79,7 +79,7 @@ const Upgrades = {
     if (Coop.role === 'guest') Coop.cmd({ op: 'upgrade', id });
     const c = game.campaign;
     for (const [k, v] of Object.entries(u.cost)) c.resources[k] -= v;
-    c.research = { id, daysLeft: this.days(u) };
+    c.research = { id, daysLeft: this.days(u) }; if (c.debugInstant) { c.research.daysLeft = 1; this.day(); SaveGame.save(); UI.updateHeader(); return Base.open(); }      // debug switch
     UI.toast(`Forschung begonnen: ${u.name} (${c.research.daysLeft} ${c.research.daysLeft === 1 ? 'Tag' : 'Tage'}).`, 4); SaveGame.save(); UI.updateHeader(); Base.open();
   },
   day() {
@@ -130,7 +130,7 @@ const Base = {
     if (Coop.role === 'guest') Coop.cmd({ op: 'build', k });
     const c = game.campaign, next = DATA.baseBuildings[k].levels[this.level(k)];
     for (const [r, v] of Object.entries(next.cost || {})) c.resources[r] -= v;
-    c.construction = { k, level: this.level(k) + 1, daysLeft: next.days || 1 };
+    c.construction = { k, level: this.level(k) + 1, daysLeft: next.days || 1 }; if (c.debugInstant) { c.construction.daysLeft = 1; this.day(); }      // debug switch
     SaveGame.save(); UI.updateHeader(); this.open();
   },
   day() {

@@ -751,7 +751,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 305, "date": "2026-12-30", "changes": [{"date": "30.12. 13:35", "text": "Spielstände: jeder Feldzug auf eigenem Platz, Nachfrage bei fünf vollen"}, {"date": "30.12. 13:25", "text": "Debug: Zeitsprung in jede Epoche, Feldzug beenden, Rückkehr zum gesicherten Feldzug"}, {"date": "30.12. 13:09", "text": "Oberfläche düster und farbig: schwarzes Pergament, Pigmente je Fenster, gezeichnete Rahmen je Epoche"}, {"date": "30.12. 12:51", "text": "Aufgeräumt: Story-Bilder als WebP, alte Godot-Figuren aus dem Repo"}, {"date": "30.12. 11:26", "text": "Alle Bilder für 1571 und 1671, Kürassier als Pappfigur, Wirkungen im Inventar auf Deutsch"}, {"date": "30.12. 10:15", "text": "Rückblick auf den Feldzug, Fähigkeitstexte auf Deutsch, 41 Bilder für 1571"}, {"date": "30.12. 09:46", "text": "Alle 91 Figuren bemalt: Menschen, Untote, Geister und Tiere neu, zwölf neue Einheiten, Papier und Rahmen je Epoche"}, {"date": "30.12. 06:55", "text": "Epoche 1671 (New Game+++), Heldentaten nach der Schlacht"}, {"date": "30.12. 06:27", "text": "Neue Epoche 1571 (New Game++), Einheitenbuch und Werkzeuge für bemalte Figuren"}, {"date": "30.12. 01:12", "text": "Werkzeuge für farbige Figuren aus Bildern, Gelenke für Körper aus einem Stück"}, {"date": "29.12. 23:40", "text": "Wappen der Welfen: Sachsenross statt Löwe"}, {"date": "29.12. 23:36", "text": "Wappen der Hexen: Kessel und Besen statt Mondsichel"}]};
+const BUILD = {"version": 306, "date": "2026-12-30", "changes": [{"date": "30.12. 13:39", "text": "Debug: Bau und Forschung sofort; Bild Hundert Jahre neu"}, {"date": "30.12. 13:38", "text": "Spielstände: jeder Feldzug auf eigenem Platz, Nachfrage bei fünf vollen"}, {"date": "30.12. 13:25", "text": "Debug: Zeitsprung in jede Epoche, Feldzug beenden, Rückkehr zum gesicherten Feldzug"}, {"date": "30.12. 13:09", "text": "Oberfläche düster und farbig: schwarzes Pergament, Pigmente je Fenster, gezeichnete Rahmen je Epoche"}, {"date": "30.12. 12:51", "text": "Aufgeräumt: Story-Bilder als WebP, alte Godot-Figuren aus dem Repo"}, {"date": "30.12. 11:26", "text": "Alle Bilder für 1571 und 1671, Kürassier als Pappfigur, Wirkungen im Inventar auf Deutsch"}, {"date": "30.12. 10:15", "text": "Rückblick auf den Feldzug, Fähigkeitstexte auf Deutsch, 41 Bilder für 1571"}, {"date": "30.12. 09:46", "text": "Alle 91 Figuren bemalt: Menschen, Untote, Geister und Tiere neu, zwölf neue Einheiten, Papier und Rahmen je Epoche"}, {"date": "30.12. 06:55", "text": "Epoche 1671 (New Game+++), Heldentaten nach der Schlacht"}, {"date": "30.12. 06:27", "text": "Neue Epoche 1571 (New Game++), Einheitenbuch und Werkzeuge für bemalte Figuren"}, {"date": "30.12. 01:12", "text": "Werkzeuge für farbige Figuren aus Bildern, Gelenke für Körper aus einem Stück"}, {"date": "29.12. 23:40", "text": "Wappen der Welfen: Sachsenross statt Löwe"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -3137,7 +3137,7 @@ const Upgrades = {
     if (Coop.role === 'guest') Coop.cmd({ op: 'upgrade', id });
     const c = game.campaign;
     for (const [k, v] of Object.entries(u.cost)) c.resources[k] -= v;
-    c.research = { id, daysLeft: this.days(u) };
+    c.research = { id, daysLeft: this.days(u) }; if (c.debugInstant) { c.research.daysLeft = 1; this.day(); SaveGame.save(); UI.updateHeader(); return Base.open(); }      // debug switch
     UI.toast(`Forschung begonnen: ${u.name} (${c.research.daysLeft} ${c.research.daysLeft === 1 ? 'Tag' : 'Tage'}).`, 4); SaveGame.save(); UI.updateHeader(); Base.open();
   },
   day() {
@@ -3188,7 +3188,7 @@ const Base = {
     if (Coop.role === 'guest') Coop.cmd({ op: 'build', k });
     const c = game.campaign, next = DATA.baseBuildings[k].levels[this.level(k)];
     for (const [r, v] of Object.entries(next.cost || {})) c.resources[r] -= v;
-    c.construction = { k, level: this.level(k) + 1, daysLeft: next.days || 1 };
+    c.construction = { k, level: this.level(k) + 1, daysLeft: next.days || 1 }; if (c.debugInstant) { c.construction.daysLeft = 1; this.day(); }      // debug switch
     SaveGame.save(); UI.updateHeader(); this.open();
   },
   day() {
@@ -10781,6 +10781,7 @@ const Debug = {
       ${[['corpses', 100], ['bones', 1000], ['souls', 20], ['knowledge', 5]].map(([k, v]) => `<button data-dres="${k}" data-v="${v}" title="+${v} ${RESOURCE_NAMES[k]}">${resIcon(k)}+${v}</button>`).join('')}
       <button data-dres="all" title="Von allem viel">Alles ×10</button>
       <div style="flex-basis:100%"></div><button id="dbgRecruit" title="Rekrutieren wie im Hügelgrab, egal wo die Armee steht">Rekrutieren aus der Ferne</button>
+      <button id="dbgInstant" class="${c.debugInstant ? 'primary' : ''}" title="Schließt den laufenden Bau und die laufende Forschung ab; solange an, ist alles Neue sofort fertig">Bau und Forschung sofort: ${c.debugInstant ? 'an' : 'aus'}</button>
       <button id="dbgFog" class="${c.debugNoFog ? 'primary' : ''}" title="Nebel des Krieges auf der Weltkarte an- oder ausschalten">Nebel des Krieges ${c.debugNoFog ? 'aus' : 'an'}</button>
       <div style="flex-basis:100%"></div><b>Epoche</b> <button id="dbgEra" title="Testfeldzug in 1371, 1471, 1571 oder 1671 beginnen, auf Wunsch mit Forschung, Heer und eroberten Orten">Zeitsprung …</button>
       <button id="dbgEnd" title="Den Sieg am Brocken auslösen: Ende, hundert Jahre Schlaf, nächste Epoche mit dem Erbe dieses Feldzugs">Feldzug beenden</button>
@@ -10793,6 +10794,11 @@ const Debug = {
     });
     $('dbgRecruit').onclick = () => { if (game.mode !== 'world') return; Recruitment.remote = true; UI.openRecruit(); };
     $('dbgEra').onclick = () => DebugEra.open(); $('dbgEnd').onclick = () => DebugEra.finish(); if ($('dbgBack')) $('dbgBack').onclick = () => DebugEra.restore();
+    $('dbgInstant').onclick = () => {
+      c.debugInstant = !c.debugInstant;
+      if (c.debugInstant) { if (c.construction) { c.construction.daysLeft = 1; Base.day(); } if (c.research) { c.research.daysLeft = 1; Upgrades.day(); } }
+      SaveGame.save(); UI.updateHeader(); UI.renderInfo(); this.tools(true);
+    };
     $('dbgFog').onclick = () => { c.debugNoFog = !c.debugNoFog; Fow.sig = ''; SaveGame.save(); this.tools(true); };
     const apply = v => { c.debugCommand = v; SaveGame.save(); UI.updateHeader(); UI.renderInfo(); this.tools(true); };
     el.querySelectorAll('[data-dc]').forEach(b => b.onclick = () => {

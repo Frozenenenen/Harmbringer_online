@@ -30,6 +30,7 @@ const Debug = {
       ${[['corpses', 100], ['bones', 1000], ['souls', 20], ['knowledge', 5]].map(([k, v]) => `<button data-dres="${k}" data-v="${v}" title="+${v} ${RESOURCE_NAMES[k]}">${resIcon(k)}+${v}</button>`).join('')}
       <button data-dres="all" title="Von allem viel">Alles ×10</button>
       <div style="flex-basis:100%"></div><button id="dbgRecruit" title="Rekrutieren wie im Hügelgrab, egal wo die Armee steht">Rekrutieren aus der Ferne</button>
+      <button id="dbgInstant" class="${c.debugInstant ? 'primary' : ''}" title="Schließt den laufenden Bau und die laufende Forschung ab; solange an, ist alles Neue sofort fertig">Bau und Forschung sofort: ${c.debugInstant ? 'an' : 'aus'}</button>
       <button id="dbgFog" class="${c.debugNoFog ? 'primary' : ''}" title="Nebel des Krieges auf der Weltkarte an- oder ausschalten">Nebel des Krieges ${c.debugNoFog ? 'aus' : 'an'}</button>
       <div style="flex-basis:100%"></div><b>Epoche</b> <button id="dbgEra" title="Testfeldzug in 1371, 1471, 1571 oder 1671 beginnen, auf Wunsch mit Forschung, Heer und eroberten Orten">Zeitsprung …</button>
       <button id="dbgEnd" title="Den Sieg am Brocken auslösen: Ende, hundert Jahre Schlaf, nächste Epoche mit dem Erbe dieses Feldzugs">Feldzug beenden</button>
@@ -42,6 +43,11 @@ const Debug = {
     });
     $('dbgRecruit').onclick = () => { if (game.mode !== 'world') return; Recruitment.remote = true; UI.openRecruit(); };
     $('dbgEra').onclick = () => DebugEra.open(); $('dbgEnd').onclick = () => DebugEra.finish(); if ($('dbgBack')) $('dbgBack').onclick = () => DebugEra.restore();
+    $('dbgInstant').onclick = () => {
+      c.debugInstant = !c.debugInstant;
+      if (c.debugInstant) { if (c.construction) { c.construction.daysLeft = 1; Base.day(); } if (c.research) { c.research.daysLeft = 1; Upgrades.day(); } }
+      SaveGame.save(); UI.updateHeader(); UI.renderInfo(); this.tools(true);
+    };
     $('dbgFog').onclick = () => { c.debugNoFog = !c.debugNoFog; Fow.sig = ''; SaveGame.save(); this.tools(true); };
     const apply = v => { c.debugCommand = v; SaveGame.save(); UI.updateHeader(); UI.renderInfo(); this.tools(true); };
     el.querySelectorAll('[data-dc]').forEach(b => b.onclick = () => {
