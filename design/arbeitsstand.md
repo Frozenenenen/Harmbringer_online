@@ -14,6 +14,14 @@ Kevin nach der Probeszene (Nachtkampf auf dem Heidehof): „Ja, definitiv umzieh
 - **Als Nächstes:** Rundenablauf mit Befehlen und Ereignissen, Fähigkeiten, Schleichen und Alarm, Gegner-KI. Aufbau und Reihenfolge: `README.md` im neuen Repo.
 - **Repo:** `Frozenenenen/Harmbringer` (Kevin, 30.12., 16:45), privat, neu begonnen; der alte Unreal-Versuch ist samt Verlauf gelöscht.
 
+## Zuständigkeit und 3D-Figuren als Standard (30.12.2026, abends)
+
+Kevin (30.12., 17:16): Dieser Chat ist für die Online-Version zuständig, der andere Chat für den Umbau zu Unreal.
+
+- **Kampf:** Figurenstil „Bemalt“ (3D) ist jetzt voreingestellt statt „Pappe“. Neuer Speicherschlüssel `hb_figStyle` (statt `hb_figures`), damit eine alte Wahl „Pappe“ einmal zurückgesetzt wird. Umschalten weiter mit F oder im Grafik-Fenster.
+- **Weltkarte:** Die Lich-Armee war noch ein violetter Achtflächner mit Krone; jetzt steht dort der bemalte Lich auf einem Sockel (`WorldFigure.make`), wie bei den Expeditionen. Die Expeditionen nehmen jetzt auch die bemalte Figur ihres Anführers (vorher die Baukasten-Figur). Der Achtflächner bleibt nur, bis die Figur geladen ist.
+- Getestet nur mit Attrappen statt Three.js (keine Fehler); Größe auf der Weltkarte von Kevin prüfen lassen.
+
 ## Bemalte Figuren, Epochen 1571 und 1671, Einheitenbuch (30.12.2026)
 
 Kevin (Nacht auf den 30.12.): „Die Skelette sind alle gut. Die Leichenuntoten sind alle fürchterlich schlecht. Kein Mensch wirkt ansatzweise lebendig und Engel haben keine Flügel.“ „Mehr Asymmetrie bei den Untoten.“ „Wenn du nichts mehr hast, denk dir was zum UI aus oder für andere Zeitepochen (newgame+++).“
@@ -23,7 +31,7 @@ Kevin (Nacht auf den 30.12.): „Die Skelette sind alle gut. Die Leichenuntoten 
 - **Einheitenbuch** (U), **Heldentaten** nach der Schlacht und **Rückblick** (Chronik → „Der Zug des Lichs“, auch im Schlussfenster) sind eingebaut.
 - **Oberfläche düster mit gezeichneten Rahmen** (Kevin, 30.12., 12:53): `src/theme.css`, Rahmen je Epoche; Urteil über die Umsetzung steht aus.
 - **Platz auf GitHub Pages:** am 30.12. aufgeräumt (alle Story-Bilder WebP, alte Godot-Figuren aus dem Repo), rund 850 MB von 1 GB belegt.
-- **Entscheidungen für Kevin:** Gefallen 1571 (Bündnis der Lebenden gegen den Lich) und 1671 (Seuchenkommission, weniger Leichen)? Soll der Lich in 1571 mit den verfolgten Hexen ein Bündnis schließen können? Soll „Bemalt“ der voreingestellte Figurenstil werden (jetzt: Pappe)?
+- **Entscheidungen für Kevin:** Gefallen 1571 (Bündnis der Lebenden gegen den Lich) und 1671 (Seuchenkommission, weniger Leichen)? Soll der Lich in 1571 mit den verfolgten Hexen ein Bündnis schließen können?
 
 ## Fraktionen an Farben und Wappen erkennen (29.12.2026)
 
