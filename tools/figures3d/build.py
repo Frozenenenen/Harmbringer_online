@@ -3,9 +3,12 @@ Sculpture -> three levels (LEVELS triangles) -> colour and normals baked in one 
 import bpy, bmesh, sys, os, time, json, struct, base64, numpy as np
 from mathutils.bvhtree import BVHTree
 from mathutils import Vector
-D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); OUT = os.path.join(D, 'out'); os.makedirs(OUT, exist_ok=True)
+from mathutils.kdtree import KDTree
+D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); OUT = os.path.join(D, os.environ.get('AUSGABE', 'out')); os.makedirs(OUT, exist_ok=True)
 import shot
-LEVELS = (20000, 6500, 2200); TEX = (1024, 512, 256); AT = [0, 20, 80]; GAP = 6.; SS = (1, 2, 4)      # SS: far levels are baked larger and shrunk, otherwise mail and wood grain flicker
+from glbout import glb
+import koerper as KP
+LEVELS = [20000, 6500, 2200]; TEX = [1024, 512, 256]; AT = [0, 20, 80]; GAP = 6.; SS = (1, 2, 4)      # SS: far levels are baked larger and shrunk, otherwise mail and wood grain flicker
 lin = lambda c: np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
 
 def mesh(name, p, q, col=None, uv=None):
@@ -49,14 +52,18 @@ def bake(k, L, H):
         i = bpy.data.images.new(f'{n}{k}', TEX[k] * SS[k], TEX[k] * SS[k]); i.generated_color = (.5, .5, 1, 1) if n == 'normal' else (.34, .34, .33, 1);      # places where the ray misses keep this colour
         x = N.new('ShaderNodeTexImage'); x.image = i; N.active = x
         if n == 'normal': i.colorspace_settings.name = 'Non-Color'
-        sc.cycles.samples = s; sel([H, L], L); bpy.ops.object.bake(type=kind, use_clear=False)
+        sc.cycles.samples = s; sel([*H, L], L); bpy.ops.object.bake(type=kind, use_clear=False)
         while i.size[0] > TEX[k]: i.scale(i.size[0] // 2, i.size[1] // 2)
         I.append(i)
     return I
-def extract(L, tree, k):
+def extract(L, tree, k, f=None, near=None):
     """Points for the game: one per point and texture place, with soft shadow from all parts as colour."""
     me = L.data; v = arr(me.vertices, 'co', 3); vn = arr(me.vertices, 'normal', 3) if False else None; T = arr(me.loops, 'vertex_index', 1, np.int32); uv = arr(me.uv_layers[0].data, 'uv', 2); nl = arr(me.corner_normals, 'vector', 3); part = arr(me.attributes['teil'].data, 'value', 1, np.int32); v = v - np.stack([part * GAP, 0 * part, 0 * part], 1)
-    n = np.zeros_like(v); np.add.at(n, T, nl); n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9; g = np.random.default_rng(1).normal(size=(28, 3)); g /= np.linalg.norm(g, axis=1, keepdims=True); occ = np.zeros(len(v)); R = .32
+    n = np.zeros_like(v); np.add.at(n, T, nl); n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9; bone = None
+    if near is not None:      # body of one piece: shares of the nearest point of the model, then into the pose
+        X = f.leib; own = part == len(f.parts); bone = np.zeros((len(v), 4), np.uint8); share = np.zeros((len(v), 4), np.float32); hit = np.array([near.find(p)[1] for p in v[own]]); bone[own], share[own] = X['idx'][hit], X['w'][hit]; v = v.astype(float); v[own], n[own] = KP.bend(v[own], n[own], bone[own], share[own], X['T'])
+    if tree is None: tree = BVHTree.FromPolygons([tuple(map(float, x)) for x in v], T.reshape(-1, 3).tolist(), all_triangles=True)
+    g = np.random.default_rng(1).normal(size=(28, 3)); g /= np.linalg.norm(g, axis=1, keepdims=True); occ = np.zeros(len(v)); R = .32
     for i in range(len(v)):
         p, q = v[i], n[i]; o = Vector(p + q * .010); s = 0.
         for d in g:
@@ -65,25 +72,23 @@ def extract(L, tree, k):
         occ[i] = s / len(g)
     if k: occ = np.where(occ > .72, .35, occ)      # simplified shapes: such a point lies inside the fine figure, not in a shadow
     key = np.concatenate([T[:, None], np.round(uv * 65535).astype(np.int64)], 1); _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True); idx = inv.ravel().astype(np.uint32); polys = arr(me.polygons, 'loop_total', 1, np.int32); assert (polys == 3).all(), 'not all triangles'
-    return v[T[first]], n[T[first]], uv[first], np.clip(1.06 - (.88, .88, .6)[k] * occ[T[first]], .42, 1), idx, part[T[first]]
-def glb(p, n, uv, ao, idx, part, extras, imgs):
-    """Small GLB: whole numbers instead of floats (KHR_mesh_quantization), pictures as WebP. _TEIL: number of the part (extras.teile = names, extras.gelenke = joints) for moving limbs."""
-    p = np.stack([p[:, 0], p[:, 2], -p[:, 1]], 1); n = np.stack([n[:, 0], n[:, 2], -n[:, 1]], 1); lo, hi = p.min(0), p.max(0); c, s = (lo + hi) / 2, float((hi - lo).max() / 2 * 1.0001); P = np.round((p - c) / s * 32767).astype(np.int16); Z = lambda a, t, k: np.concatenate([a, np.zeros((len(a), k), t)], 1).astype(t); uv = np.stack([uv[:, 0], 1 - uv[:, 1]], 1)
-    B = [np.concatenate([P, part[:, None].astype(np.int16)], 1).tobytes(), Z(np.round(n * 127), np.int8, 1).tobytes(), np.round(np.clip(uv, 0, 1) * 65535).astype(np.uint16).tobytes(), np.round(np.stack([ao, ao, ao, ao * 0 + 1], 1) * 255).astype(np.uint8).tobytes(), idx.astype(np.uint16 if len(p) < 65536 else np.uint32).tobytes(), *imgs]; V_, off = [], 0
-    for i, b in enumerate(B): V_.append({'buffer': 0, 'byteOffset': off, 'byteLength': len(b), **({'byteStride': (8, 4, 4, 4)[i]} if i < 4 else {})}); B[i] = b + b'\0' * (-len(b) % 4); off += len(B[i])
-    A = [dict(bufferView=0, componentType=5122, normalized=True, count=len(p), type='VEC3', min=[int(x) / 32767 for x in P.min(0)], max=[int(x) / 32767 for x in P.max(0)]), dict(bufferView=1, componentType=5120, normalized=True, count=len(p), type='VEC3'), dict(bufferView=2, componentType=5123, normalized=True, count=len(p), type='VEC2'), dict(bufferView=3, componentType=5121, normalized=True, count=len(p), type='VEC4'), dict(bufferView=4, componentType=5123 if len(p) < 65536 else 5125, count=len(idx), type='SCALAR'), dict(bufferView=0, byteOffset=6, componentType=5123, count=len(p), type='SCALAR')]
-    A[0]['min'], A[0]['max'] = [int(x) for x in P.min(0)], [int(x) for x in P.max(0)]
-    j = dict(asset=dict(version='2.0'), extensionsUsed=['KHR_mesh_quantization'], extensionsRequired=['KHR_mesh_quantization'], scene=0, scenes=[dict(nodes=[0])], nodes=[dict(mesh=0, translation=[float(x) for x in c], scale=[s] * 3)], meshes=[dict(primitives=[dict(attributes=dict(POSITION=0, NORMAL=1, TEXCOORD_0=2, COLOR_0=3, _TEIL=5), indices=4, material=0)], extras=extras)], accessors=A, bufferViews=V_, buffers=[dict(byteLength=off)], images=[dict(bufferView=5, mimeType='image/webp'), dict(bufferView=6, mimeType='image/webp')], textures=[dict(source=0), dict(source=1)], materials=[dict(pbrMetallicRoughness=dict(baseColorTexture=dict(index=1), metallicFactor=0, roughnessFactor=.6), normalTexture=dict(index=0))])
-    t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); b = b''.join(B); return b'glTF' + struct.pack('<II', 2, 28 + len(t) + len(b)) + struct.pack('<I', len(t)) + b'JSON' + t + struct.pack('<I', len(b)) + b'BIN\0' + b
-
+    return v[T[first]], n[T[first]], uv[first], np.clip(1.06 - (.88, .88, .6)[k] * occ[T[first]], .42, 1), idx, part[T[first]], *(() if bone is None else (bone[T[first]], share[T[first]])), tree
 def look(f, LV, imgs):
     """Picture for checking, lit like the game: near version from three sides, below seen from above, then middle and far."""
     sc = bpy.context.scene; [setattr(o, 'hide_render', True) for o in sc.objects if o.type == 'MESH']; x = 0
-    for k, (v, n, uv, ao, idx, _) in enumerate(LV):
+    for k, (v, n, uv, ao, idx, *_) in enumerate(LV):
         m = bpy.data.materials.new('Blick'); m.use_nodes = True; N, K = m.node_tree.nodes, m.node_tree.links; B = next(q for q in N if q.type == 'BSDF_PRINCIPLED'); t, tn, mul, at, nm = N.new('ShaderNodeTexImage'), N.new('ShaderNodeTexImage'), N.new('ShaderNodeMixRGB'), N.new('ShaderNodeAttribute'), N.new('ShaderNodeNormalMap'); t.image, tn.image = imgs[k][1], imgs[k][0]; at.attribute_name = 'farbe'; mul.blend_type = 'MULTIPLY'; mul.inputs[0].default_value = 1
         K.new(t.outputs[0], mul.inputs[1]); K.new(at.outputs['Color'], mul.inputs[2]); K.new(mul.outputs[0], B.inputs['Base Color']); K.new(tn.outputs[0], nm.inputs['Color']); K.new(nm.outputs[0], B.inputs['Normal']); B.inputs['Roughness'].default_value = .6; T = idx.reshape(-1, 3); inv = np.repeat(ao[:, None], 3, 1); inv = np.where(inv <= .0031308, inv * 12.92, 1.055 * np.maximum(inv, 0) ** (1 / 2.4) - .055)
         for a in ((-25, 35, 180) if k == 0 else (-25,)): c, s = np.cos(np.radians(-a)), np.sin(np.radians(-a)); o = mesh('Blick', v @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]]) + [x, 0, 0], T, inv, uv[T]); o.data.materials.append(m); x += 1.25
     sc.cycles.samples = 24; w = x - 1.25; sc.camera = None; shot.shot(os.path.join(OUT, f.name + '_1.jpg'), look=(w / 2, 0, .92), yaw=0, elev=10, dist=12, lens=66, res=(1500, 560)); shot.shot(os.path.join(OUT, f.name + '_2.jpg'), look=(w / 2, 0, .85), yaw=0, elev=52, dist=12, lens=66, res=(1500, 500))
+
+def weld(o): b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.remove_doubles(b, verts=b.verts, dist=2e-5); b.to_mesh(o.data); b.free()
+def body_source(X, i, parts):
+    """The model from the picture with its own colours and normals, pulled apart like the other parts."""
+    uv = np.stack([X['uv'][:, 0], 1 - X['uv'][:, 1]], 1); o = mesh('Vorlage', X['p'] + np.array([i * GAP, 0, 0]), X['t'], None, uv[X['t'].ravel()]); o.data.normals_split_custom_set_from_vertices([tuple(map(float, x)) for x in X['n']]); m = bpy.data.materials.new('V'); m.use_nodes = True; N, K = m.node_tree.nodes, m.node_tree.links; B = next(q for q in N if q.type == 'BSDF_PRINCIPLED'); O = next(q for q in N if q.type == 'OUTPUT_MATERIAL'); T = []
+    for n in ('farbe', 'normal'):
+        p = os.path.join(OUT, f'_{os.getpid()}_{n}.png'); open(p, 'wb').write(X['img'][n]); im = bpy.data.images.load(p); im.pack(); os.remove(p); t = N.new('ShaderNodeTexImage'); t.image = im; T.append(t)
+    T[1].image.colorspace_settings.name = 'Non-Color'; nm = N.new('ShaderNodeNormalMap'); e = N.new('ShaderNodeEmission'); add = N.new('ShaderNodeAddShader'); B.inputs['Base Color'].default_value = (0, 0, 0, 1); K.new(T[1].outputs[0], nm.inputs['Color']); K.new(nm.outputs[0], B.inputs['Normal']); K.new(T[0].outputs[0], e.inputs[0]); K.new(B.outputs[0], add.inputs[0]); K.new(e.outputs[0], add.inputs[1]); K.new(add.outputs[0], O.inputs[0]); o.data.materials.append(m); return o
 
 def build(name, make):
     t = time.time(); bpy.ops.wm.read_factory_settings(use_empty=True); shot.studio(); sc = bpy.context.scene; f = make(); say = lambda s: print(f'{name}: {s} {time.time() - t:.0f} s', flush=True); say('Teile')
@@ -92,20 +97,21 @@ def build(name, make):
         o = mesh(P[0], P[1] + np.array([i * GAP, 0, 0], np.float32), P[2], None, P[4])
         if P[4] is not None: b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.remove_doubles(b, verts=b.verts, dist=2e-5); b.to_mesh(o.data); b.free()      # closes the crown of hoods
         return o
-    src = [source(i, P) for i, P in enumerate(f.parts)]; [setattr(o, 'hide_render', True) for o in src]; LV, imgs = [], []; tree = None; say(f'{len(P3)} Punkte')
+    src = [source(i, P) for i, P in enumerate(f.parts)]; X = getattr(f, 'leib', None); high = [H]; parts = list(f.parts); near = None
+    for Z in ([dict(X, name='Koerper')] if X else []) + getattr(f, 'beilagen', []): high.append(body_source(Z, len(parts), parts)); parts.append((Z['name'], Z['p'], Z['t'], None, None, Z['tris'])); src.append(mesh(Z['name'], Z['p'] + np.array([(len(parts) - 1) * GAP, 0, 0]), Z['t'])); weld(src[-1])
+    if X: near = KDTree(len(X['p'])); [near.insert(p, i) for i, p in enumerate(X['p'])]; near.balance(); TEX[:], LEVELS[:] = (2048, 1024, 256), (20000, 7600, 4000)
+    [setattr(o, 'hide_render', True) for o in src]; LV, imgs = [], []; tree = None; say(f'{len(P3)} Punkte')
     for k in range(3):
-        L, src = level(k, src, f.parts, f.far, f.mehr, f.J.get('head'), f.mid); say(f'Stufe {k}: {len(L.data.polygons)}'); imgs.append(bake(k, L, H)); L.hide_render = True; say('gebacken')
-        if tree is None:
-            me = L.data; v = arr(me.vertices, 'co', 3); part = arr(me.attributes['teil'].data, 'value', 1, np.int32); v[:, 0] -= part * GAP; tree = BVHTree.FromPolygons([tuple(map(float, x)) for x in v], arr(me.loops, 'vertex_index', 1, np.int32).reshape(-1, 3).tolist(), all_triangles=True)
-        LV.append(extract(L, tree, k)); say('Schatten')
-    G = []; extras = dict(teile=[P[0] for P in f.parts], gelenke={a: [round(float(b[0]), 4), round(float(b[2]), 4), round(float(-b[1]), 4)] for a, b in f.J.items() if np.shape(b) == (3,)})
+        L, src = level(k, src, parts, f.far, f.mehr, f.J.get('head'), f.mid); say(f'Stufe {k}: {len(L.data.polygons)}'); imgs.append(bake(k, L, high)); L.hide_render = True; say('gebacken'); *lv, tree = extract(L, tree, k, f, near); LV.append(lv); say('Schatten')
+    G = []; extras = dict(teile=[P[0] for P in parts], **(dict(knochen=KP.BONES) if X else {}), gelenke={a: [round(float(b[0]), 4), round(float(b[2]), 4), round(float(-b[1]), 4)] for a, b in f.J.items() if np.shape(b) == (3,)})
     for k in range(3):
         W = []
         for i, q in zip(imgs[k], (88, 82)): p = os.path.join(OUT, f'{name}_{i.name}.webp'); i.pack(); i.file_format = 'WEBP'; i.save(filepath=p, quality=q, save_copy=True); W.append(open(p, 'rb').read())
-        G.append(glb(*LV[k], extras, W))
+        v = LV[k]; G.append(glb(*v[:6], extras, W, *v[6:], rough=.8 if X else .6))
     js = json.dumps({'at': AT, 'lod': [base64.b64encode(g).decode() for g in G]}, separators=(',', ':')); open(os.path.join(OUT, name + '.js'), 'w').write(f'(window.HARMBRINGER_PEWTER = window.HARMBRINGER_PEWTER || {{}}).{name} = {js};\n'); say(f'{[len(g) // 1024 for g in G]} KB'); look(f, LV, imgs); [os.remove(os.path.join(OUT, x)) for x in os.listdir(OUT) if x.startswith(name + '_') and x.endswith('.webp')]; say('fertig')
 
 if __name__ == '__main__':
     import importlib, glob
     ALL = {}; [ALL.update(importlib.import_module(os.path.basename(p)[:-3]).UNITS) for p in sorted(glob.glob(os.path.join(D, 'units_*.py')))]
+    if os.environ.get('FARBE'): ALL.update(importlib.import_module('farbig').UNITS)
     for n in os.environ.get('FIGUREN', '').split(): build(n, ALL[n])

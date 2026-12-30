@@ -52,8 +52,9 @@ const Rig = {
     const N = mesh.userData.teile, t = g.attributes._teil, p = g.attributes.position, id = n => rig.list.indexOf(rig.bones[n]), idx = new Uint8Array(t.count * 4), w = new Float32Array(t.count * 4);
     const y = i => p.getY(i) * mesh.scale.y + mesh.position.y, sum = N.map(() => [0, 0]); for (let i = 0; i < t.count; i++) { const s = sum[t.getX(i)]; s[0] += y(i); s[1]++; }
     const main = N.map((n, k) => { const side = /[RL]$/.test(n) ? n.slice(-1) : '', b = this.beastPart(rig, n) || RIG_PARTS[n] || (side && RIG_PARTS[n.slice(0, -1)] ? RIG_PARTS[n.slice(0, -1)] + side : sum[k][0] / Math.max(1, sum[k][1]) > 1.05 ? 'chest' : 'hip'); return rig.bones[b] ? b : rig.bones.chest ? 'chest' : 'body'; });
-    const v = new THREE.Vector3();
+    const v = new THREE.Vector3(), own = g.attributes._knochen, share = g.attributes._gewicht, names = (mesh.userData.knochen || []).map(id);      // bodies of one piece bring their own shares
     for (let i = 0; i < t.count; i++) {
+      if (own && share.getX(i) > 0) { for (let c = 0; c < 4; c++) { idx[i * 4 + c] = Math.max(0, names[own.getComponent(i, c)]); w[i * 4 + c] = share.getComponent(i, c); } continue; }
       const n = N[t.getX(i)]; v.fromBufferAttribute(p, i).multiply(mesh.scale).add(mesh.position);
       const W = RIG_CLOTH[n] ? this.cloth(rig, RIG_CLOTH[n], v) : [[main[t.getX(i)], 1]]; W.forEach(([b, k], c) => { idx[i * 4 + c] = id(b); w[i * 4 + c] = k; });
     }
