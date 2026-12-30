@@ -173,7 +173,7 @@ function initInput() {
   canvas.addEventListener('lostpointercapture', () => { inp.rmb = false; });
   window.addEventListener('pointercancel', releaseAll);
   document.addEventListener('visibilitychange', () => { if (document.hidden) releaseAll(); });
-  document.addEventListener('mouseleave', () => { inp.overCanvas = inp.overBar = false; });
+  document.addEventListener('mouseleave', () => { inp.overCanvas = false; });
   window.addEventListener('pointerup', e => {
     if (e.button === 2) inp.rmb = false;
     if (e.button === 0 && e.target === canvas && Math.hypot(e.clientX - inp.downX, e.clientY - inp.downY) < 6) onLeftClick(e);
@@ -188,8 +188,6 @@ function initInput() {
       inp.lastX = e.clientX; inp.lastY = e.clientY;
     }
     inp.mx = e.clientX; inp.my = e.clientY; inp.overCanvas = e.target === canvas;
-    // The bars cover the right and lower screen edge: the outermost strip still scrolls there, unless something is dragged.
-    inp.overBar = !inp.overCanvas && !e.buttons && !!(e.target.closest && e.target.closest('#sidebar, #header, #bottomBar, #battleBar, #battleButtons'));
     if (e.target === canvas) onHover(e); else { $('edgeTip').classList.add('hidden'); if (game.mode === 'battle' && !(e.target.closest && e.target.closest('#initBar'))) UI.renderHoverCard(null); }
   });
   canvas.addEventListener('wheel', e => { e.preventDefault(); game.view.cam.zoom(e.deltaY); }, { passive: false });

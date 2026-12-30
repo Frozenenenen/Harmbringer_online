@@ -2,6 +2,30 @@
 // Main loop and start-up
 // =============================================================================
 let lastTime = performance.now(), fpsAcc = 0, fpsFrames = 0, miniAcc = 0;
+// The part of the screen that shows the map (Kevin, 30.12.2026): the window minus the bars along its edges – the
+// sidebar on the right, the bar below. Edge scrolling happens at the border of this area, never over the bars.
+const EDGE_BARS = ['#sidebar', '#bottomBar', '#battleBar'], EDGE = { screen: 10, inner: 22 };
+function viewRect() {
+  const now = performance.now(); if (viewRect.at && now - viewRect.at < 250) return viewRect.r;
+  let l = 0, t = 0, r = innerWidth, b = innerHeight;
+  for (const sel of EDGE_BARS) {
+    const el = document.querySelector(sel); if (!el || el.offsetParent === null) continue; const x = el.getBoundingClientRect(); if (x.width < 2 || x.height < 2) continue;
+    if (x.right >= innerWidth - 2 && x.height > innerHeight * 0.5) r = Math.min(r, x.left);
+    else if (x.left <= 2 && x.height > innerHeight * 0.5) l = Math.max(l, x.right);
+    else if (x.bottom >= innerHeight - 2 && x.width > innerWidth * 0.3) b = Math.min(b, x.top);
+    else if (x.top <= 2 && x.width > innerWidth * 0.3) t = Math.max(t, x.bottom);
+  }
+  viewRect.at = now; return (viewRect.r = { l, t, r, b });
+}
+// Camera keys plus the edge the mouse rests at. A border next to a bar has a wider strip: there the mouse is not stopped by the screen edge.
+function edgeKeys(inp, keys) {
+  if (inp.rmb || !inp.overCanvas || !document.hasFocus() || !(game.mode === 'world' || game.mode === 'battle') || !$('modal').classList.contains('hidden')) return keys;
+  const V = viewRect(), x = inp.mx, y = inp.my; if (x < V.l || x >= V.r || y < V.t || y >= V.b) return keys;
+  const w = side => (side ? EDGE.inner : EDGE.screen), edge = new Set(keys);
+  if (x <= V.l + w(V.l > 0)) edge.add('KeyA'); if (x >= V.r - 1 - w(V.r < innerWidth)) edge.add('KeyD');
+  if (y <= V.t + w(V.t > 0)) edge.add('KeyW'); if (y >= V.b - 1 - w(V.b < innerHeight)) edge.add('KeyS');
+  return edge.size !== keys.size ? edge : keys;
+}
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - lastTime) / 1000);
@@ -10,17 +34,7 @@ function frame(now) {
   if (fpsAcc >= 0.5) { game.fps = fpsFrames / fpsAcc; fpsAcc = 0; fpsFrames = 0; }
   const v = game.view;
   let keys = (game.mode === 'world' || game.mode === 'battle' || game.mode === 'travel' || game.mode === 'end') ? game.input.keys : new Set();
-  // Mouse at the screen edge moves the camera (over the 3D view or the bars, not while rotating).
-  // Over a bar it starts after a moment, so a quick move to a button does not shift the map.
-  const inp = game.input, E = 10;
-  const atEdge = inp.mx <= E || inp.my <= E || inp.mx >= innerWidth - 1 - E || inp.my >= innerHeight - 1 - E;
-  inp.barTime = inp.overBar && atEdge ? (inp.barTime || 0) + dt : 0;
-  if ((inp.overCanvas || inp.barTime > 0.2) && !inp.rmb && document.hasFocus() && (game.mode === 'world' || game.mode === 'battle') && $('modal').classList.contains('hidden')) {
-    const edge = new Set(keys);
-    if (inp.mx <= E) edge.add('KeyA'); if (inp.mx >= innerWidth - 1 - E) edge.add('KeyD');
-    if (inp.my <= E) edge.add('KeyW'); if (inp.my >= innerHeight - 1 - E) edge.add('KeyS');
-    if (edge.size !== keys.size) keys = edge;
-  }
+  keys = edgeKeys(game.input, keys);      // mouse at the edge of the visible map moves the camera
   v.cam.update(dt, keys); Heraldry.time.value = (now / 1000) % 1000; Heraldry.yaw.value = v.cam.yaw + 0.3;
   // World map: landscape mesh. Battle: hex tiles (the battlefield is an instanced hex area).
   const inBattle = !!game.battle;
