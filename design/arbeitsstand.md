@@ -9,9 +9,9 @@ Stand: 27.12.2026 · letzte veröffentlichte Version: 312 (neue Welt, erste Fass
 
 Kevin nach der Probeszene (Nachtkampf auf dem Heidehof): „Ja, definitiv umziehen“. Zeit ist kein Problem, „Hauptsache es wird am Ende auch schön“.
 
-- **Stand:** Probeszene liegt auf Kevins PC. Vom Regelkern in C++ sind Gelände, Schlachtfeld, Wege, Sichtlinien und Schadensformel fertig; 408 Schlachtfelder stimmen mit dem Browser überein (`bash Tests/run.sh` im neuen Repo). In Unreal selbst noch nicht übersetzt.
+- **Stand:** Probeszene liegt auf Kevins PC. Der Regelkern in C++ kann ganze Kämpfe: Aufstellung, Runden, Befehle und Ereignisse, Fähigkeiten, Schleichen und Alarm, Gegner-KI, Doktrinen, Lied, alle vier Epochen. 408 Schlachtfelder und 1.200 nachgespielte Kämpfe stimmen mit dem Browser überein (`bash Tests/run.sh` im neuen Repo). In Unreal selbst noch nicht übersetzt.
 - **Struktur und Mehrspieler** (Kevin, 30.12., 16:37 und 16:39): früh einplanen. Festgelegt in dessen `README.md`: Regelkern in Schichten, Befehle hinein und Ereignisse heraus, Gastgeber rechnet, Besitzer je Einheit.
-- **Als Nächstes:** Rundenablauf mit Befehlen und Ereignissen, Fähigkeiten, Schleichen und Alarm, Gegner-KI. Aufbau und Reihenfolge: `README.md` im neuen Repo.
+- **Als Nächstes:** in Unreal übersetzen, dann den Kampf dort darstellen und spielbar machen, danach die Feldzugsregeln. Aufbau und Reihenfolge: `README.md` im neuen Repo.
 - **Repo:** `Frozenenenen/Harmbringer` (Kevin, 30.12., 16:45), privat, neu begonnen; der alte Unreal-Versuch ist samt Verlauf gelöscht.
 
 ## Zuständigkeit und 3D-Figuren als Standard (30.12.2026, abends)
