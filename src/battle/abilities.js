@@ -202,7 +202,7 @@ const Abilities = {
       const k = Alarm.lure(t || f.get(u.q, u.r), Math.max(1, a.area), a.name);
       Battle.log(k ? `${k} ${k === 1 ? 'Gruppe geht' : 'Gruppen gehen'} nachsehen.` : 'Niemand achtet darauf.', k ? 'good' : ''); return true;
     }
-    if (a.effect === 'IGNITE') { Fire.ignite(t, u); return true; }
+    if (a.effect === 'IGNITE') { Fire.ignite(Fire.pick(t, u), u); return true; }
     if (a.effect === 'FOG') { this.fog(t || f.get(u.q, u.r), Math.max(1, a.area), Math.max(1, a.duration)); return true; }
     if (a.effect === 'MODIFY_TERRAIN' && TERRAIN_FLOOR[id]) this.changeGround(t || f.get(u.q, u.r), Math.max(1, a.area), TERRAIN_FLOOR[id], Math.max(1, a.duration));
     const targets = this.affected(u, a, t);

@@ -97,13 +97,15 @@ const BattleView = {
         (alwaysShown ? game.view.battleRoot : this.optionalEdges).add(mesh);
         this.edgeMeshes.push(mesh);
         if (type === 'COVER' && !alwaysShown) {
-          const h = hash2(t.q, t.r, 910 + d), kind = h < 0.34 ? 'k_steinmauer' : h < 0.62 ? 'k_flechtzaun' : h < 0.72 ? 'k_faesser' : h < 0.82 ? 'k_kisten' : h < 0.9 ? 'k_karren2' : ((game.battle || {}).node || {}).type === 'CHRISTIAN' ? 'k_sarkophag' : 'k_scheiterhaufen', size = { k_sarkophag: R * 0.6, k_scheiterhaufen: R * 0.62, k_steinmauer: R * 1.02, k_flechtzaun: R * 1.02, k_faesser: R * 0.5, k_kisten: R * 0.42, k_karren2: R * 0.8 }[kind];
+          const h = hash2(t.q, t.r, 910 + d), kind = this.coverKind(t, d), size = { k_sarkophag: R * 0.6, k_scheiterhaufen: R * 0.62, k_steinmauer: R * 1.02, k_flechtzaun: R * 1.02, k_faesser: R * 0.5, k_kisten: R * 0.42, k_karren2: R * 0.8 }[kind];
           WorldModels.prop(kind, h, o => { o.scale.setScalar(size); if (kind === 'k_steinmauer') o.scale.y *= 1.6; o.position.set(p.x + ed.x * INRADIUS, lo - 0.05, p.z + ed.z * INRADIUS); o.rotation.y = -d * Math.PI / 3 + (kind === 'k_steinmauer' ? Math.PI / 2 : 0); props.add(o); });
         }
       }
     }
     this.optionalEdges.visible = game.showEdges;
   },
+  // What stands on a cover edge drawn from tile t (the one with the smaller index): field wall, wattle fence, barrels, ... (fire.js asks too).
+  coverKind(t, d) { const h = hash2(t.q, t.r, 910 + d); return h < 0.34 ? 'k_steinmauer' : h < 0.62 ? 'k_flechtzaun' : h < 0.72 ? 'k_faesser' : h < 0.82 ? 'k_kisten' : h < 0.9 ? 'k_karren2' : ((game.battle || {}).node || {}).type === 'CHRISTIAN' ? 'k_sarkophag' : 'k_scheiterhaufen'; },
   rebuildEdges(field) {
     for (const m of this.edgeMeshes) if (m.parent) m.parent.remove(m);
     for (const g of [this.optionalEdges, this.coverProps]) if (g && g.parent) g.parent.remove(g);

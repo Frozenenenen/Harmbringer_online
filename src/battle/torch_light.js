@@ -88,8 +88,7 @@ const Torches = {
     const g = new THREE.Group(); g.position.set(p.x, p.y, p.z);
     if (kind !== 'pole') return this.small(g, root, kind, p);
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 3.2, 5), new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: 0.9 })); pole.position.y = 1.6;
-    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.7, 6), new THREE.MeshBasicMaterial({ color: 0xffb050, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
-    flame.position.y = 3.55; flame.userData.noShadow = true;
+    const flame = FireView.flame(1.2); flame.position.y = 3.25;      // the same soft flames as fires
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.haloTex(), color: 0xff9a48, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
     halo.scale.setScalar(2.6); halo.position.y = 3.5; halo.userData.noShadow = true;
     g.add(pole, flame, halo); root.add(g);
@@ -98,11 +97,11 @@ const Torches = {
   // Hand torch (child of a guard's figure, in his left hand) or a torch lying on the ground.
   small(g, root, kind, p) {
     const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 1.1, 5), new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: 0.9 }));
-    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.5, 6), new THREE.MeshBasicMaterial({ color: 0xffb050, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const flame = FireView.flame(kind === 'hand' ? 0.8 : 0.7);
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.haloTex(), color: 0xff9a48, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
     flame.userData.noShadow = halo.userData.noShadow = true; halo.scale.setScalar(2);
-    if (kind === 'hand') { g.position.set(0.55, 1.5, 0.3); g.rotation.z = -0.25; stick.position.y = 0; flame.position.y = 0.75; halo.position.y = 0.75; }
-    else { g.rotation.y = p.h * Math.PI * 2; stick.rotation.z = Math.PI / 2 - 0.12; stick.position.set(0, 0.12, 0); flame.rotation.z = -Math.PI / 2 + 0.5; flame.position.set(0.68, 0.22, 0); halo.position.set(0.7, 0.3, 0); }
+    if (kind === 'hand') { g.position.set(0.55, 1.5, 0.3); g.rotation.z = -0.25; stick.position.y = 0; flame.position.y = 0.5; halo.position.y = 0.75; }
+    else { g.rotation.y = p.h * Math.PI * 2; stick.rotation.z = Math.PI / 2 - 0.12; stick.position.set(0, 0.12, 0); flame.position.set(0.62, 0.1, 0); halo.position.set(0.7, 0.3, 0); }
     g.add(stick, flame, halo); root.add(g);
     return { g, flame, halo, at: new THREE.Vector3(), phase: (p.h || 0) * 50, moving: true };
   },
@@ -118,7 +117,7 @@ const Torches = {
       if (!u.view) continue;
       if (u.view.torch && (!u.torch || !u.alive)) { u.view.torch.g.removeFromParent(); u.view.torch = null; }
       if (u.torch && u.alive && !u.view.torch) u.view.torch = this.post({ x: 0, y: 0, z: 0, h: (u.id || 0) * 0.37 % 1 }, u.view.group, 'hand');
-      if (u.view.torch) { const t = u.view.torch; t.flame.getWorldPosition(t.at); t.flame.visible = t.halo.visible = true; out.push(t); }
+      if (u.view.torch) { const t = u.view.torch; t.flame.getWorldPosition(t.at); t.flame.visible = t.halo.visible = true; FireView.flicker(t.flame, performance.now(), 1); out.push(t); }
       if (!u.alive) continue;
       if (u.view.flame === undefined) { let f = null; u.view.group.traverse(o => { if (!f && /FackelFlamme/.test(o.name)) f = o; }); u.view.flame = f; }
       if (u.view.flame && u.view.flame.visible !== false) out.push({ at: u.view.flame.getWorldPosition(new THREE.Vector3()), phase: u.id * 7.3 || 0, carried: true });
@@ -151,7 +150,7 @@ const Torches = {
       const lying = this.post({ x: p.x, y: t ? t.y : 0, z: p.z, h: d.h }, game.view.battleRoot, 'ground'); lying.flame.getWorldPosition(lying.at); lying.ground = true; this.list.push(lying);
     }
     const lit = this.lit(), b = game.battle, power = TORCH.power[b.time] || 0;
-    for (const t of this.list) { const on = lit || t.ground; t.flame.visible = t.halo.visible = on; if (on) { const f = 0.85 + 0.15 * Math.sin(now * 0.013 + t.phase) * Math.sin(now * 0.0071 + t.phase * 2); t.flame.scale.set(1, f, 1); t.halo.material.opacity = 0.45 * f; } }
+    for (const t of this.list) { const on = lit || t.ground; t.flame.visible = t.halo.visible = on; if (on) { const f = 0.85 + 0.15 * Math.sin(now * 0.013 + t.phase) * Math.sin(now * 0.0071 + t.phase * 2); FireView.flicker(t.flame, now); t.halo.material.opacity = 0.45 * f; } }
     const all = (lit ? this.list : this.list.filter(t => t.ground)).concat(this.carried(), FireView.sources()), piv = game.view.cam.pivot;
     all.sort((a, c) => a.at.distanceToSquared(piv) - c.at.distanceToSquared(piv));
     this.pool.forEach((L, i) => {

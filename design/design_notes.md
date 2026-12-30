@@ -593,7 +593,7 @@ Sonne und Mond folgen der Uhrzeit (`Light`, `LIGHT_KEYS` in `src/world/light.js`
 
 **Wachen mit Fackeln:** Nachts und abends tragen Posten und Streifen eine Fackel. Sie sehen damit 2 Felder weiter (gleicht die Nacht aus), sind aber von Weitem zu erkennen. Wird eine Wache alarmiert oder stirbt sie, lässt sie die Fackel fallen; die brennt am Boden weiter. Bei Tagesanbruch stecken sie sie weg.
 
-**Feuer:** Wer neben einer Flamme steht (Fackel an Tür oder Tor, fallengelassene Wachfackel, ein Brand), kann Heuhaufen, Holzstapel, Karren, Bienenkörbe oder ein Fachwerkhaus daneben anzünden („Anzünden“, kostet den Angriff; Geister können es nicht). Feuer verletzt jede Runde, wer darin oder daneben steht, springt mit dem Wind auf Brennbares nebenan über und hinterlässt Asche; ausgebrannte Häuser bleiben ohne Dach. Rauch nimmt die Sicht. Wachen, die das Feuer sehen, kommen nachsehen – eine Ablenkung beim Schleichen. Bauern und Bürger fliehen vor dem Feuer, kein Lebender stellt sich freiwillig daneben.
+**Feuer:** Wer neben einer Flamme steht (Fackel an Tür oder Tor, fallengelassene Wachfackel, ein Brand), kann Heuhaufen, Holzstapel, Karren, Bienenkörbe, ein Fachwerkhaus, Zäune, Fässer, Kisten oder eine Palisade daneben anzünden („Anzünden“, kostet den Angriff; Geister können es nicht). Feuer verletzt jede Runde, wer darin oder daneben steht, springt mit dem Wind auf Brennbares nebenan über und hinterlässt Asche; ausgebrannte Häuser bleiben ohne Dach. Rauch nimmt die Sicht. Wachen, die das Feuer sehen, kommen nachsehen – eine Ablenkung beim Schleichen. Kein Lebender bleibt in der Hitze stehen: Wer von außerhalb zuschlagen kann, tut das, die anderen fliehen heraus. Verbrannte Zäune und Palisaden hinterlassen eine Lücke.
 
 ### Zeitfortschritt im Kampf
 

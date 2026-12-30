@@ -17,7 +17,7 @@ const EnemyAI = {
     const A = u.side === 'enemy' ? LIVING().ai : DATA.automatic;
     // Fire (fire.js): the weak flee from it; nobody chooses to stand next to it.
     if (await Fire.flee(u, reach)) return;
-    if (u.side === 'enemy' && game.battle.fire && game.battle.fire.size) spots = spots.filter(t => t === here || !Fire.near(t.q, t.r));
+    if (u.side === 'enemy' && game.battle.fire && game.battle.fire.size) { const cool = spots.filter(t => !Fire.near(t.q, t.r)); spots = cool.length ? cool : [here]; }      // never stay in the heat
     // 0. Abilities (spells, buffs, summons) from where the unit stands.
     if (Math.random() < A.ability && await Abilities.aiUse(u)) return;
 

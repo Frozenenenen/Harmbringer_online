@@ -751,7 +751,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 321, "date": "2026-12-30", "changes": [{"date": "30.12. 20:24", "text": "Feuer im Kampf: Anzünden neben einer Flamme, Heu, Holz, Karren und Fachwerkhäuser brennen Stück für Stück, Rauch, Ablenkung, Flucht"}, {"date": "30.12. 19:42", "text": "Wachen mit Fackeln: nachts Sicht +2, Fackel fällt bei Alarm oder Tod und brennt am Boden weiter"}, {"date": "30.12. 19:31", "text": "Erinnerung „Der Schwur“ (1471) verständlich erzählt"}, {"date": "30.12. 19:29", "text": "Fackeln und Schatten im Kampf: Sonne und Mond werfen Schatten, Fackeln an Türen und Toren, nahe Fackeln als echte Lichter"}, {"date": "30.12. 19:07", "text": "Lichtstimmung: Sonne und Mond nach der Uhrzeit, Dämmerung, Mondnacht, fahles Totes Land"}, {"date": "30.12. 17:35", "text": "Arbeitsstand: Kampfregeln in Unreal fertig"}, {"date": "30.12. 17:35", "text": "3D-Figuren als Standard: Kampf bemalt, Lich-Armee und Expeditionen auf der Weltkarte als bemalte Figuren"}, {"date": "30.12. 17:20", "text": "3D-Figuren als Standard: Kampf bemalt, Lich-Armee und Expeditionen auf der Weltkarte als bemalte Figuren"}, {"date": "30.12. 17:12", "text": "BUGS: Versionsnummer"}, {"date": "30.12. 17:12", "text": "Kampf: Zug nach dem Fall des Lichs bleibt erhalten, keine negativen Verluste, Glockenläufer wirklich schneller"}, {"date": "30.12. 16:48", "text": "Unreal-Projekt in eigenes Repo umgezogen"}, {"date": "30.12. 16:41", "text": "Unreal: Aufbau in Schichten, Mehrspieler eingeplant, Struktur wird geprüft"}]};
+const BUILD = {"version": 322, "date": "2026-12-30", "changes": [{"date": "30.12. 20:58", "text": "Feuer: weiche Flammen, Zäune, Fässer und Palisaden brennen, Lebende bleiben nie in der Hitze"}, {"date": "30.12. 20:31", "text": "Feuer im Kampf: Anzünden neben einer Flamme, Heu, Holz, Karren und Fachwerkhäuser brennen Stück für Stück, Rauch, Ablenkung, Flucht"}, {"date": "30.12. 19:42", "text": "Wachen mit Fackeln: nachts Sicht +2, Fackel fällt bei Alarm oder Tod und brennt am Boden weiter"}, {"date": "30.12. 19:31", "text": "Erinnerung „Der Schwur“ (1471) verständlich erzählt"}, {"date": "30.12. 19:29", "text": "Fackeln und Schatten im Kampf: Sonne und Mond werfen Schatten, Fackeln an Türen und Toren, nahe Fackeln als echte Lichter"}, {"date": "30.12. 19:07", "text": "Lichtstimmung: Sonne und Mond nach der Uhrzeit, Dämmerung, Mondnacht, fahles Totes Land"}, {"date": "30.12. 17:35", "text": "Arbeitsstand: Kampfregeln in Unreal fertig"}, {"date": "30.12. 17:35", "text": "3D-Figuren als Standard: Kampf bemalt, Lich-Armee und Expeditionen auf der Weltkarte als bemalte Figuren"}, {"date": "30.12. 17:20", "text": "3D-Figuren als Standard: Kampf bemalt, Lich-Armee und Expeditionen auf der Weltkarte als bemalte Figuren"}, {"date": "30.12. 17:12", "text": "BUGS: Versionsnummer"}, {"date": "30.12. 17:12", "text": "Kampf: Zug nach dem Fall des Lichs bleibt erhalten, keine negativen Verluste, Glockenläufer wirklich schneller"}, {"date": "30.12. 16:48", "text": "Unreal-Projekt in eigenes Repo umgezogen"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -6661,13 +6661,15 @@ const BattleView = {
         (alwaysShown ? game.view.battleRoot : this.optionalEdges).add(mesh);
         this.edgeMeshes.push(mesh);
         if (type === 'COVER' && !alwaysShown) {
-          const h = hash2(t.q, t.r, 910 + d), kind = h < 0.34 ? 'k_steinmauer' : h < 0.62 ? 'k_flechtzaun' : h < 0.72 ? 'k_faesser' : h < 0.82 ? 'k_kisten' : h < 0.9 ? 'k_karren2' : ((game.battle || {}).node || {}).type === 'CHRISTIAN' ? 'k_sarkophag' : 'k_scheiterhaufen', size = { k_sarkophag: R * 0.6, k_scheiterhaufen: R * 0.62, k_steinmauer: R * 1.02, k_flechtzaun: R * 1.02, k_faesser: R * 0.5, k_kisten: R * 0.42, k_karren2: R * 0.8 }[kind];
+          const h = hash2(t.q, t.r, 910 + d), kind = this.coverKind(t, d), size = { k_sarkophag: R * 0.6, k_scheiterhaufen: R * 0.62, k_steinmauer: R * 1.02, k_flechtzaun: R * 1.02, k_faesser: R * 0.5, k_kisten: R * 0.42, k_karren2: R * 0.8 }[kind];
           WorldModels.prop(kind, h, o => { o.scale.setScalar(size); if (kind === 'k_steinmauer') o.scale.y *= 1.6; o.position.set(p.x + ed.x * INRADIUS, lo - 0.05, p.z + ed.z * INRADIUS); o.rotation.y = -d * Math.PI / 3 + (kind === 'k_steinmauer' ? Math.PI / 2 : 0); props.add(o); });
         }
       }
     }
     this.optionalEdges.visible = game.showEdges;
   },
+  // What stands on a cover edge drawn from tile t (the one with the smaller index): field wall, wattle fence, barrels, ... (fire.js asks too).
+  coverKind(t, d) { const h = hash2(t.q, t.r, 910 + d); return h < 0.34 ? 'k_steinmauer' : h < 0.62 ? 'k_flechtzaun' : h < 0.72 ? 'k_faesser' : h < 0.82 ? 'k_kisten' : h < 0.9 ? 'k_karren2' : ((game.battle || {}).node || {}).type === 'CHRISTIAN' ? 'k_sarkophag' : 'k_scheiterhaufen'; },
   rebuildEdges(field) {
     for (const m of this.edgeMeshes) if (m.parent) m.parent.remove(m);
     for (const g of [this.optionalEdges, this.coverProps]) if (g && g.parent) g.parent.remove(g);
@@ -7129,8 +7131,7 @@ const Torches = {
     const g = new THREE.Group(); g.position.set(p.x, p.y, p.z);
     if (kind !== 'pole') return this.small(g, root, kind, p);
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 3.2, 5), new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: 0.9 })); pole.position.y = 1.6;
-    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.7, 6), new THREE.MeshBasicMaterial({ color: 0xffb050, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
-    flame.position.y = 3.55; flame.userData.noShadow = true;
+    const flame = FireView.flame(1.2); flame.position.y = 3.25;      // the same soft flames as fires
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.haloTex(), color: 0xff9a48, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
     halo.scale.setScalar(2.6); halo.position.y = 3.5; halo.userData.noShadow = true;
     g.add(pole, flame, halo); root.add(g);
@@ -7139,11 +7140,11 @@ const Torches = {
   // Hand torch (child of a guard's figure, in his left hand) or a torch lying on the ground.
   small(g, root, kind, p) {
     const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 1.1, 5), new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: 0.9 }));
-    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.5, 6), new THREE.MeshBasicMaterial({ color: 0xffb050, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const flame = FireView.flame(kind === 'hand' ? 0.8 : 0.7);
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.haloTex(), color: 0xff9a48, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
     flame.userData.noShadow = halo.userData.noShadow = true; halo.scale.setScalar(2);
-    if (kind === 'hand') { g.position.set(0.55, 1.5, 0.3); g.rotation.z = -0.25; stick.position.y = 0; flame.position.y = 0.75; halo.position.y = 0.75; }
-    else { g.rotation.y = p.h * Math.PI * 2; stick.rotation.z = Math.PI / 2 - 0.12; stick.position.set(0, 0.12, 0); flame.rotation.z = -Math.PI / 2 + 0.5; flame.position.set(0.68, 0.22, 0); halo.position.set(0.7, 0.3, 0); }
+    if (kind === 'hand') { g.position.set(0.55, 1.5, 0.3); g.rotation.z = -0.25; stick.position.y = 0; flame.position.y = 0.5; halo.position.y = 0.75; }
+    else { g.rotation.y = p.h * Math.PI * 2; stick.rotation.z = Math.PI / 2 - 0.12; stick.position.set(0, 0.12, 0); flame.position.set(0.62, 0.1, 0); halo.position.set(0.7, 0.3, 0); }
     g.add(stick, flame, halo); root.add(g);
     return { g, flame, halo, at: new THREE.Vector3(), phase: (p.h || 0) * 50, moving: true };
   },
@@ -7159,7 +7160,7 @@ const Torches = {
       if (!u.view) continue;
       if (u.view.torch && (!u.torch || !u.alive)) { u.view.torch.g.removeFromParent(); u.view.torch = null; }
       if (u.torch && u.alive && !u.view.torch) u.view.torch = this.post({ x: 0, y: 0, z: 0, h: (u.id || 0) * 0.37 % 1 }, u.view.group, 'hand');
-      if (u.view.torch) { const t = u.view.torch; t.flame.getWorldPosition(t.at); t.flame.visible = t.halo.visible = true; out.push(t); }
+      if (u.view.torch) { const t = u.view.torch; t.flame.getWorldPosition(t.at); t.flame.visible = t.halo.visible = true; FireView.flicker(t.flame, performance.now(), 1); out.push(t); }
       if (!u.alive) continue;
       if (u.view.flame === undefined) { let f = null; u.view.group.traverse(o => { if (!f && /FackelFlamme/.test(o.name)) f = o; }); u.view.flame = f; }
       if (u.view.flame && u.view.flame.visible !== false) out.push({ at: u.view.flame.getWorldPosition(new THREE.Vector3()), phase: u.id * 7.3 || 0, carried: true });
@@ -7192,7 +7193,7 @@ const Torches = {
       const lying = this.post({ x: p.x, y: t ? t.y : 0, z: p.z, h: d.h }, game.view.battleRoot, 'ground'); lying.flame.getWorldPosition(lying.at); lying.ground = true; this.list.push(lying);
     }
     const lit = this.lit(), b = game.battle, power = TORCH.power[b.time] || 0;
-    for (const t of this.list) { const on = lit || t.ground; t.flame.visible = t.halo.visible = on; if (on) { const f = 0.85 + 0.15 * Math.sin(now * 0.013 + t.phase) * Math.sin(now * 0.0071 + t.phase * 2); t.flame.scale.set(1, f, 1); t.halo.material.opacity = 0.45 * f; } }
+    for (const t of this.list) { const on = lit || t.ground; t.flame.visible = t.halo.visible = on; if (on) { const f = 0.85 + 0.15 * Math.sin(now * 0.013 + t.phase) * Math.sin(now * 0.0071 + t.phase * 2); FireView.flicker(t.flame, now); t.halo.material.opacity = 0.45 * f; } }
     const all = (lit ? this.list : this.list.filter(t => t.ground)).concat(this.carried(), FireView.sources()), piv = game.view.cam.pivot;
     all.sort((a, c) => a.at.distanceToSquared(piv) - c.at.distanceToSquared(piv));
     this.pool.forEach((L, i) => {
@@ -7206,41 +7207,62 @@ const Torches = {
 };
 // ##### src/battle/fire_view.js #####
 // =============================================================================
-// Pictures of fire (rules in fire.js): flames over every burning tile, smoke rising and drifting with the wind,
-// warm light (the fires join the torches in torch_light.js), ash where something burnt down. A house burns piece by
-// piece (Kevin, 30.12.2026): the flames spread from where it was lit over its tiles round by round, grow, and the
-// timber chars black; when it is burnt out the roof is gone and the walls stay charred.
+// Pictures of fire (rules in fire.js): soft flickering flames (sprites from a drawn tongue of flame, several per spot,
+// each breathing on its own), smoke rising and drifting with the wind, warm light (the fires join the torches in
+// torch_light.js), ash where something burnt down. A house burns piece by piece (Kevin, 30.12.2026): the flames
+// spread from where it was lit over its tiles round by round and grow, the timber chars black; when it is burnt
+// out the roof is gone and the walls stay charred. Torches use the same flames (FireView.flame).
 // =============================================================================
 const FireView = {
-  items: new Map(),
+  items: new Map(), black: new THREE.Color(0x15110e),
+  // A tongue of flame on a 64 x 128 canvas: white-yellow core, orange body, dark-red fringe, soft edges.
+  flameTex() {
+    if (this._flame) return this._flame; const cv = document.createElement('canvas'); cv.width = 64; cv.height = 128; const x = cv.getContext('2d');
+    const tongue = (w, top, col) => { x.beginPath(); x.moveTo(32, top); x.bezierCurveTo(32 + w * 0.2, top + 30, 32 + w, 70, 32 + w * 0.8, 100); x.bezierCurveTo(32 + w * 0.6, 122, 32 - w * 0.6, 122, 32 - w * 0.8, 100);
+      x.bezierCurveTo(32 - w, 70, 32 - w * 0.2, top + 30, 32, top); x.fillStyle = col; x.fill(); };
+    x.filter = 'blur(5px)'; tongue(28, 6, 'rgba(200,50,10,0.55)'); x.filter = 'blur(3px)'; tongue(20, 22, 'rgba(255,130,30,0.85)'); tongue(11, 50, 'rgba(255,190,80,0.9)'); tongue(5, 80, 'rgba(255,235,170,0.9)');
+    return (this._flame = new THREE.CanvasTexture(cv));
+  },
   smokeTex() {
     if (this._smoke) return this._smoke; const cv = document.createElement('canvas'); cv.width = cv.height = 64; const x = cv.getContext('2d');
     const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(70,66,62,0.9)'); g.addColorStop(0.6, 'rgba(60,58,56,0.35)'); g.addColorStop(1, 'rgba(60,58,56,0)');
     x.fillStyle = g; x.fillRect(0, 0, 64, 64); return (this._smoke = new THREE.CanvasTexture(cv));
   },
-  // Where the flames stand: tile centres of a thing, for a house over its roof.
+  // A flame of `size` (height in units): three sprites that flicker separately. Animated by FireView.flicker.
+  flame(size) {
+    const g = new THREE.Group(); g.userData.flame = true;
+    for (let i = 0; i < 3; i++) {
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.flameTex(), transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false }));
+      s.center.set(0.5, 0.1); s.userData = { w: size * (0.55 - i * 0.1), h: size * (1 - i * 0.15), phase: Math.random() * 9, dx: (i - 1) * size * 0.12, noShadow: true }; s.position.x = s.userData.dx; g.add(s);
+    }
+    this.flicker(g, 0); return g;
+  },
+  flicker(g, now, k = 1) {
+    for (const s of g.children) { const d = s.userData, f = 0.82 + 0.2 * Math.sin(now * 0.013 + d.phase) * Math.sin(now * 0.0071 + d.phase * 2.3);
+      s.scale.set(d.w * k * (1.05 - 0.1 * f), d.h * k * f, 1); s.position.x = d.dx + Math.sin(now * 0.004 + d.phase) * d.w * 0.08; }
+  },
+  // Where the flames stand: tile centres of a thing, over the roof of a house, the middle of a burning edge.
   spots(e) {
-    const house = e.kind === 'house', y0 = house ? e.ref.y : null;
-    return e.tiles.map(t => { const p = hexToWorld(t.q, t.r); return new THREE.Vector3(p.x, (house ? y0 + 6.2 : t.y + 0.4), p.z); });      // houses: on the roof
+    if (e.kind === 'edge' || e.kind === 'palisade') { const [a, b] = e.tiles, p = hexToWorld(a.q, a.r), q = hexToWorld(b.q, b.r); return [new THREE.Vector3((p.x + q.x) / 2, Math.max(a.y, b.y) + (e.kind === 'palisade' ? 1.2 : 0.2), (p.z + q.z) / 2)]; }
+    const house = e.kind === 'house';
+    return e.tiles.map(t => { const p = hexToWorld(t.q, t.r); return new THREE.Vector3(p.x, (house ? e.ref.y + 7.4 : t.y + 0.4), p.z); });      // houses: on the roof
   },
   start(e) {
     const root = game.view.battleRoot; if (!root) return;
     const g = new THREE.Group(), house = e.kind === 'house', flames = [], smoke = [], from = hexToWorld(e.from.q, e.from.r);
     const spots = this.spots(e).sort((a, c) => Math.hypot(a.x - from.x, a.z - from.z) - Math.hypot(c.x - from.x, c.z - from.z));      // nearest to the spark first
-    const fmat = new THREE.MeshBasicMaterial({ color: 0xffa040, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false });
-    for (const s of spots) for (let i = 0; i < (house ? 3 : 3); i++) {
-      const f = new THREE.Mesh(new THREE.ConeGeometry(house ? 1.1 : 0.8, house ? 4 : 2.8, 7), fmat); f.userData.noShadow = true;
-      f.position.set(s.x + (Math.random() - 0.5) * 1.4, s.y + (house ? 1.6 : 1), s.z + (Math.random() - 0.5) * 1.4); f.userData.base = f.position.clone(); f.userData.phase = Math.random() * 9; g.add(f); flames.push(f);
-      const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: Torches.haloTex(), color: 0xff8a38, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false }));
-      h.scale.setScalar(house ? 7 : 4.5); h.position.copy(f.position); h.userData.noShadow = true; g.add(h); flames.push(h);
+    for (const s of spots) for (let i = 0; i < (house ? 3 : 2); i++) {
+      const f = this.flame(house ? 5 : e.kind === 'prop' ? 3.6 : 2.6); f.position.set(s.x + (Math.random() - 0.5) * (house ? 2 : 1.2), s.y, s.z + (Math.random() - 0.5) * (house ? 2 : 1.2)); g.add(f); flames.push(f);
     }
     for (let i = 0; i < (house ? 8 : 4); i++) {
       const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.smokeTex(), transparent: true, opacity: 0.5, depthWrite: false }));
       sp.userData = { from: spots[i % spots.length].clone(), age: i / (house ? 8 : 4), noShadow: true }; g.add(sp); smoke.push(sp);
     }
-    root.add(g);
     const c = spots.reduce((a, s) => a.add(s), new THREE.Vector3()).multiplyScalar(1 / spots.length);
-    this.items.set(e.key, { e, g, flames, smoke, s: 0, char: house ? this.charable(e.ref) : [], light: { at: c.add(new THREE.Vector3(0, 1.5, 0)), phase: Math.random() * 40, mul: house ? 2.6 : 1.6, fire: true } });
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: Torches.haloTex(), color: 0xff8a38, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false }));
+    halo.position.copy(c).add(new THREE.Vector3(0, 1.5, 0)); halo.scale.setScalar(house ? 14 : 7); halo.userData.noShadow = true; g.add(halo);
+    root.add(g);
+    this.items.set(e.key, { e, g, flames, smoke, halo, s: 0, char: [], light: { at: c.clone().add(new THREE.Vector3(0, 1.5, 0)), phase: Math.random() * 40, mul: house ? 2.6 : 1.6, fire: true } });
   },
   // Materials of a house (own copies, so its neighbours keep their colour) with their colour before the fire.
   // Looked up again every frame: the house model may arrive after the fire started.
@@ -7251,12 +7273,12 @@ const FireView = {
   },
   stop(e) {
     const it = this.items.get(e.key); if (it) { it.g.removeFromParent(); this.items.delete(e.key); if (e.kind === 'house') this.charable(e.ref, it.char); for (const x of it.char) x.m.color.copy(x.c).lerp(this.black, 0.82); }      // burnt out: charred
+    if (e.kind === 'edge' || e.kind === 'palisade') return;      // the gap is enough
     const ash = new THREE.MeshStandardMaterial({ color: 0x1c1a18, roughness: 1 }), y = t => e.kind === 'house' ? e.ref.y + 0.08 : t.y + 0.06;
     for (const t of e.tiles) { const p = hexToWorld(t.q, t.r), m = new THREE.Mesh(new THREE.CircleGeometry(R * 0.7, 10).rotateX(-Math.PI / 2), ash); m.position.set(p.x, y(t), p.z); m.receiveShadow = true; game.view.battleRoot.add(m); }
     if (e.kind !== 'prop') return;
     const v = e.ref.view; if (v) { v.whole.removeFromParent(); v.glass.removeFromParent(); if (BattleView.blocks) BattleView.blocks = BattleView.blocks.filter(B => B.whole !== v.whole); }
   },
-  black: new THREE.Color(0x15110e),
   clear() { this.items.clear(); },
   // Light sources for torch_light.js.
   sources() { return [...this.items.values()].map(i => i.light); },
@@ -7266,14 +7288,15 @@ const FireView = {
     for (const it of this.items.values()) {
       // How far it has burnt (0 just lit .. 1 about to go out), gliding from round to round.
       const target = Math.min(1, (it.e.total - it.e.left + 1) / it.e.total); it.s += (target - it.s) * Math.min(1, dt * 1.5); const s = it.s;
-      const show = Math.max(2, Math.ceil(it.flames.length * (0.25 + 0.75 * s)));
-      it.flames.forEach((f, i) => { f.visible = i < show; if (f.isMesh) { const k = (0.8 + 0.25 * Math.sin(now * 0.011 + f.userData.phase) * Math.sin(now * 0.0063 + f.userData.phase * 2)) * (0.6 + 0.6 * s); f.scale.set(0.7 + 0.5 * s, k, 0.7 + 0.5 * s); } });
+      const show = Math.max(1, Math.ceil(it.flames.length * (0.25 + 0.75 * s)));
+      it.flames.forEach((f, i) => { f.visible = i < show; if (f.visible) this.flicker(f, now, 0.6 + 0.6 * s); });
+      it.halo.material.opacity = 0.35 + 0.25 * s;
       if (it.e.kind === 'house') this.charable(it.e.ref, it.char);
       for (const x of it.char) x.m.color.copy(x.c).lerp(this.black, 0.75 * s);
       it.light.mul = (it.e.kind === 'house' ? 2.6 : 1.6) * (0.5 + 0.7 * s);
-      for (const s of it.smoke) {
-        const d = s.userData; d.age = (d.age + dt * 0.12) % 1; const a = d.age;
-        s.position.set(d.from.x + wx * a * 6, d.from.y + 1.5 + a * 9, d.from.z + wz * a * 6); s.scale.setScalar(2 + a * 6); s.material.opacity = 0.65 * Math.sin(Math.PI * a);
+      for (const sm of it.smoke) {
+        const d = sm.userData; d.age = (d.age + dt * 0.12) % 1; const a = d.age;
+        sm.position.set(d.from.x + wx * a * 6, d.from.y + 1.5 + a * 9, d.from.z + wz * a * 6); sm.scale.setScalar(2 + a * 6); sm.material.opacity = 0.65 * Math.sin(Math.PI * a);
       }
     }
   }
@@ -7281,21 +7304,25 @@ const FireView = {
 // ##### src/battle/fire.js #####
 // =============================================================================
 // Fire on the battlefield (Kevin, 30.12.2026): whoever of the undead stands next to a flame – a torch at a door,
-// a torch a guard dropped, something already burning – can set hay, wood piles, carts, beehives or a timber
-// house beside him alight (ability "Anzünden", uses the attack). Fire hurts whoever stands in or next to it,
-// jumps to burnable things next door (more readily with the wind), lights the night, its smoke blocks sight,
-// guards who see it come to look, and the weak among the living flee from it. Burnt things fall to ash and
-// free their tiles; a burnt house stays open (roof gone). Pictures in fire_view.js.
+// a torch a guard dropped, something already burning – can set things beside him alight (ability "Anzünden",
+// uses the attack): hay, wood piles, carts, beehives, timber houses, and on the edges between tiles wattle fences,
+// barrels, crates, carts, pyres and palisades. Fire hurts whoever stands in or next to it, jumps to burnable
+// things next door (more readily with the wind), lights the night, its smoke blocks sight, guards who see it come
+// to look. The living never stay in the fire: whoever can strike from outside it does so, the others flee.
+// Burnt things fall to ash and free their tiles; a burnt house stays open (roof gone); a burnt fence or palisade
+// leaves a gap. Pictures in fire_view.js.
 // =============================================================================
 const FIRE = {
   things: { heuhaufen: { rounds: 2, catch: 0.6 }, holzstapel: { rounds: 3, catch: 0.45 }, karren: { rounds: 3, catch: 0.35 }, bienenkoerbe: { rounds: 2, catch: 0.5 } },
   house: { floor: 'WOOD_FLOOR', rounds: 4, catch: 0.3 },          // timber houses (hut, house, longhouse, barn, inn, granary)
+  covers: { k_flechtzaun: { rounds: 2, catch: 0.5 }, k_faesser: { rounds: 2, catch: 0.4 }, k_kisten: { rounds: 2, catch: 0.45 }, k_karren2: { rounds: 3, catch: 0.35 }, k_scheiterhaufen: { rounds: 3, catch: 0.6 } },
+  palisade: { rounds: 3, catch: 0.35 },
   wind: { down: 1.6, side: 1, up: 0.5 },
   hurt: { inside: 8, beside: 3 },        // damage per creature and round (FIRE against the armour), at most half a creature's life
   lure: 6                                 // guards within this many tiles come to look
 };
 const IGNITE = { name: 'Anzünden', trigger: 'ACTIVE', target: 'GROUND', pattern: 'SINGLE_POINT', area: 0, range: 1, effect: 'IGNITE', power: 'FIRE', value: 0, status: 'NONE',
-  duration: 0, energy: 0, cooldown: 0, corpse: false, floors: [], desc: 'Setzt Heu, Holz, Karren, Bienenkörbe oder ein Fachwerkhaus neben dir in Brand. Nur neben einer Flamme: Fackel, fallengelassene Fackel oder ein Brand.' };
+  duration: 0, energy: 0, cooldown: 0, corpse: false, floors: [], desc: 'Setzt Heu, Holz, Karren, Bienenkörbe, ein Fachwerkhaus, einen Zaun, Fässer oder eine Palisade neben dir in Brand. Nur neben einer Flamme: Fackel, fallengelassene Fackel oder ein Brand.' };
 
 const Fire = {
   def() { if (!DATA.abilities.Ignite) DATA.abilities.Ignite = IGNITE; return DATA.abilities.Ignite; },
@@ -7310,12 +7337,27 @@ const Fire = {
     }
     return null;
   },
+  // What burns on edge d of tile t: a wooden cover (fence, barrels, crates, cart, pyre) or a palisade.
+  edge(t, d) {
+    const f = game.battle && game.battle.field, n = f && f.neighborTile(t, d); if (!n) return null;
+    const info = f.edgeInfoOf(t, d), key = 'e' + f.edgeKey(t, d);
+    if (t.edges[d] === 'COVER' && t.building === null && n.building === null) {
+      const [a, da] = f.index(t) < f.index(n) ? [t, d] : [n, opposite(d)], F = FIRE.covers[BattleView.coverKind(a, da)];
+      return F ? { key, kind: 'edge', ref: { t, d, name: 'die Deckung' }, tiles: [t, n], rounds: F.rounds, catch: F.catch } : null;
+    }
+    if (info && info.kind === 'palisade') return { key, kind: 'palisade', ref: { t, d, name: 'die Palisade' }, tiles: [t, n], rounds: FIRE.palisade.rounds, catch: FIRE.palisade.catch };
+    return null;
+  },
+  // Everything burnable on tile t and on its six edges.
+  around(t) { const out = [], x = this.thing(t); if (x) out.push(x); for (let d = 0; d < 6; d++) { const e = this.edge(t, d); if (e) out.push(e); } return out; },
+  fresh(x) { const b = this.state(); return !!x && !b.fire.has(x.key) && !b.burnt.has(x.key); },
   burning(t) { const b = game.battle; if (!b || !b.fire || !t) return false; const x = this.thing(t); return !!x && b.fire.has(x.key); },
   smoky(t) { return this.burning(t); },
-  // Within one tile of a fire (for damage, fleeing and keeping away).
+  // Tiles where the heat hurts: a thing's tiles and the ring around them; the two tiles beside a burning edge.
+  zone(e) { const f = game.battle.field, s = new Set(); for (const t of e.tiles) { s.add(f.index(t)); if (e.kind === 'prop' || e.kind === 'house') for (const n of f.tilesWithin(t.q, t.r, 1)) s.add(f.index(n)); } return s; },
   near(q, r) {
-    const b = game.battle; if (!b || !b.fire || !b.fire.size) return false;
-    for (const e of b.fire.values()) for (const t of e.tiles) if (hexDistance(q, r, t.q, t.r) <= 1) return true;
+    const b = game.battle; if (!b || !b.fire || !b.fire.size) return false; const t = b.field.get(q, r); if (!t) return false;
+    const i = b.field.index(t); for (const e of b.fire.values()) if (e.zone.has(i)) return true;
     return false;
   },
   // Flames one may light from: torches at doors and gates (while they burn), dropped torches, fires.
@@ -7327,39 +7369,48 @@ const Fire = {
     for (const e of (b.fire || new Map()).values()) out.push(...e.tiles);
     return out;
   },
-  // Tiles u may set alight now (empty if he may not).
+  // Tiles u may click to set something alight (empty if he may not): burnable things beside him, and across his own edges.
   targets(u) {
     const b = game.battle; if (!b || u.side !== 'player' || !u.alive || u.def.spectral || b.auto) return [];
     if (!this.sources(b).some(s => hexDistance(u.q, u.r, s.q, s.r) <= 1)) return [];
-    this.state(b); const f = b.field, out = [];
-    for (const t of f.tilesWithin(u.q, u.r, 1)) { const x = this.thing(t); if (x && !b.fire.has(x.key) && !b.burnt.has(x.key)) out.push(t); }
-    return out;
+    const f = b.field, here = f.get(u.q, u.r), out = new Set();
+    for (const t of f.tilesWithin(u.q, u.r, 1)) if (this.fresh(this.thing(t))) out.add(t);
+    for (let d = 0; d < 6; d++) { const n = f.neighborTile(here, d); if (n && this.fresh(this.edge(here, d))) out.add(n); }
+    return [...out];
   },
   canIgnite(u) { return this.targets(u).length > 0; },
-  // Start a fire at tile t (by `who`, or spread from another fire).
-  ignite(t, who) {
-    const b = this.state(), x = this.thing(t); if (!x || b.fire.has(x.key) || b.burnt.has(x.key)) return false;
-    b.fire.set(x.key, { key: x.key, kind: x.kind, ref: x.ref, tiles: x.tiles, left: x.rounds, total: x.rounds, catch: x.catch, from: { q: t.q, r: t.r } });
+  // What clicking tile t sets alight for u: the thing on it, else the edge between u and t.
+  pick(t, u) {
+    const x = this.thing(t); if (this.fresh(x)) return x;
+    const f = game.battle.field, here = u && f.get(u.q, u.r); if (!here) return null;
+    for (let d = 0; d < 6; d++) if (f.neighborTile(here, d) === t) { const e = this.edge(here, d); return this.fresh(e) ? e : null; }
+    return null;
+  },
+  // Start a fire: x from pick/thing/edge, by `who` (null: it spread).
+  ignite(x, who) {
+    const b = this.state(); if (!this.fresh(x)) return false;
+    const e = { key: x.key, kind: x.kind, ref: x.ref, tiles: x.tiles, left: x.rounds, total: x.rounds, catch: x.catch, from: who ? { q: who.q, r: who.r } : { q: x.tiles[0].q, r: x.tiles[0].r } };
+    e.zone = this.zone(e); b.fire.set(x.key, e);
     const name = x.kind === 'house' ? DATA.buildings[x.ref.key].name : x.ref.name;
     Battle.log(who ? `${who.def.name} steckt ${name === 'Heuhaufen' ? 'einen Heuhaufen' : name} in Brand.` : `Das Feuer springt über: ${name} brennt.`, 'good');
-    const k = Alarm.lure(t, FIRE.lure, 'Feuer');
+    const k = Alarm.lure(x.tiles[0], FIRE.lure, 'Feuer');
     if (k) Battle.log(`${k} ${k === 1 ? 'Wache sieht' : 'Wachen sehen'} das Feuer und ${k === 1 ? 'kommt' : 'kommen'} nachsehen.`, 'good');
-    FireView.start(b.fire.get(x.key)); Battle.refreshCones();
+    FireView.start(e); Battle.refreshCones();
     return true;
   },
   // Once per round: burn, hurt, spread, go out.
   roundEnd() {
     const b = game.battle; if (!b || !b.fire || !b.fire.size) return;
     this.hurt(b); if (b.over) return;
-    const spread = [];
-    for (const e of b.fire.values()) for (const t of e.tiles) for (const n of b.field.tilesWithin(t.q, t.r, 1)) {
-      const x = this.thing(n); if (!x || b.fire.has(x.key) || b.burnt.has(x.key) || spread.some(s => s.key === x.key)) continue;
-      const a = hexToWorld(t.q, t.r), c = hexToWorld(n.q, n.r), dir = vectorToDirection(c.x - a.x, c.z - a.z);
+    const spread = new Map(), f = b.field;
+    for (const e of b.fire.values()) for (const t of e.tiles) for (const n of f.tilesWithin(t.q, t.r, 1)) for (const x of this.around(n)) {
+      if (!this.fresh(x) || spread.has(x.key)) continue;
+      const a = hexToWorld(t.q, t.r), c = hexToWorld(x.tiles[0].q, x.tiles[0].r), dir = vectorToDirection(c.x - a.x, c.z - a.z);
       const diff = Math.min((dir - b.wind + 6) % 6, (b.wind - dir + 6) % 6), W = FIRE.wind, mul = diff <= 1 ? W.down : diff >= 3 ? W.up : W.side;
-      if (Math.random() < x.catch * mul) spread.push({ key: x.key, t: n });
+      spread.set(x.key, Math.random() < x.catch * mul ? x : null);
     }
     for (const e of [...b.fire.values()]) if (--e.left <= 0) this.burnOut(b, e);
-    for (const s of spread) this.ignite(s.t, null);
+    for (const x of spread.values()) if (x) this.ignite(x, null);
     Battle.refreshCones();
   },
   hurt(b) {
@@ -7376,19 +7427,27 @@ const Fire = {
     }
   },
   burnOut(b, e) {
-    b.fire.delete(e.key); b.burnt.add(e.key);
+    b.fire.delete(e.key); b.burnt.add(e.key); const f = b.field;
     if (e.kind === 'prop') { for (const t of e.tiles) { t.solid = false; t.low = false; t.prop = null; } Battle.log(`${e.ref.name} ist verbrannt.`); }
-    else { e.ref.broken = true; Battle.log(`${DATA.buildings[e.ref.key].name} ist ausgebrannt.`); }
+    else if (e.kind === 'house') { e.ref.broken = true; Battle.log(`${DATA.buildings[e.ref.key].name} ist ausgebrannt.`); }
+    else {      // a fence or palisade: a gap
+      if (e.kind === 'palisade') f.breach(e.ref.t, e.ref.d); else f.setEdge(e.ref.t, e.ref.d, 'OPEN');
+      game.view.tiles.rebuild(); BattleView.rebuildEdges(f);
+      Battle.log(e.kind === 'palisade' ? 'Die Palisade ist durchgebrannt – eine Lücke!' : 'Die Deckung ist verbrannt.');
+    }
     FireView.stop(e);
   },
-  // The living keep away from fire; the weak (cannon fodder) next to it flee first. Returns true if u fled.
+  // The living never stay in the fire (Kevin, 30.12.2026): whoever can strike from a tile outside it stays in the
+  // fight (EnemyAI then only chooses such tiles), the others flee out of it. Returns true if u fled.
   async flee(u, reach) {
-    if (u.side !== 'enemy' || u.def.rank !== 'CANNON_FODDER' || !this.near(u.q, u.r)) return false;
-    const far = t => { let d = 99; for (const e of game.battle.fire.values()) for (const x of e.tiles) d = Math.min(d, hexDistance(t.q, t.r, x.q, x.r)); return d; };
-    const best = reach.tiles.filter(t => !t.unit && far(t) >= 2).sort((a, c) => far(c) - far(a) || hexDistance(u.q, u.r, a.q, a.r) - hexDistance(u.q, u.r, c.q, c.r))[0];
+    const b = game.battle; if (u.side !== 'enemy' || u.def.flying || !b.fire || !b.fire.size || !this.near(u.q, u.r)) return false;
+    const f = b.field, cool = reach.tiles.filter(t => !t.unit && !this.near(t.q, t.r));
+    if (cool.some(t => Battle.alive('player').some(p => Combat.canAttack(f, u, t, p).ok))) return false;
+    const far = t => { let d = 99; for (const e of b.fire.values()) for (const x of e.tiles) d = Math.min(d, hexDistance(t.q, t.r, x.q, x.r)); return d; };
+    const best = cool.sort((a, c) => far(c) - far(a) || hexDistance(u.q, u.r, a.q, a.r) - hexDistance(u.q, u.r, c.q, c.r))[0];
     if (!best) return false;
     Battle.log(`${u.def.name} fliehen vor dem Feuer.`, 'good');
-    await Battle.moveAlong(u, Pathfinding.path(game.battle.field, reach, best)); return true;
+    await Battle.moveAlong(u, Pathfinding.path(f, reach, best)); return true;
   }
 };
 // ##### src/battle/stealth.js #####
@@ -9611,7 +9670,7 @@ const Abilities = {
       const k = Alarm.lure(t || f.get(u.q, u.r), Math.max(1, a.area), a.name);
       Battle.log(k ? `${k} ${k === 1 ? 'Gruppe geht' : 'Gruppen gehen'} nachsehen.` : 'Niemand achtet darauf.', k ? 'good' : ''); return true;
     }
-    if (a.effect === 'IGNITE') { Fire.ignite(t, u); return true; }
+    if (a.effect === 'IGNITE') { Fire.ignite(Fire.pick(t, u), u); return true; }
     if (a.effect === 'FOG') { this.fog(t || f.get(u.q, u.r), Math.max(1, a.area), Math.max(1, a.duration)); return true; }
     if (a.effect === 'MODIFY_TERRAIN' && TERRAIN_FLOOR[id]) this.changeGround(t || f.get(u.q, u.r), Math.max(1, a.area), TERRAIN_FLOOR[id], Math.max(1, a.duration));
     const targets = this.affected(u, a, t);
@@ -9733,7 +9792,7 @@ const EnemyAI = {
     const A = u.side === 'enemy' ? LIVING().ai : DATA.automatic;
     // Fire (fire.js): the weak flee from it; nobody chooses to stand next to it.
     if (await Fire.flee(u, reach)) return;
-    if (u.side === 'enemy' && game.battle.fire && game.battle.fire.size) spots = spots.filter(t => t === here || !Fire.near(t.q, t.r));
+    if (u.side === 'enemy' && game.battle.fire && game.battle.fire.size) { const cool = spots.filter(t => !Fire.near(t.q, t.r)); spots = cool.length ? cool : [here]; }      // never stay in the heat
     // 0. Abilities (spells, buffs, summons) from where the unit stands.
     if (Math.random() < A.ability && await Abilities.aiUse(u)) return;
 

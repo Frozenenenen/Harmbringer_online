@@ -45,14 +45,35 @@ const { open } = require('./harness');
     const prop2 = f.props.find(p => p !== prop && ['heuhaufen', 'holzstapel', 'karren', 'bienenkoerbe'].includes(p.kind) && !b.burnt.has('p' + f.props.indexOf(p)));
     const weak = b.units.find(u => u.side === 'enemy' && u.alive && u.def.rank === 'CANNON_FODDER');
     if (prop2 && weak) {
-      Fire.ignite(prop2.tiles[0], null); const near = f.tilesWithin(prop2.tiles[0].q, prop2.tiles[0].r, 1).find(t => !t.solid && !t.unit && f.walkable(t) && t.building === null);
+      Fire.ignite(Fire.thing(prop2.tiles[0]), null); const near = f.tilesWithin(prop2.tiles[0].q, prop2.tiles[0].r, 1).find(t => !t.solid && !t.unit && f.walkable(t) && t.building === null);
       if (near) { put(b, weak, near); const reach = T.Pathfinding.reachable(f, weak); const fled = await Fire.flee(weak, reach); out.flucht = fled; if (!fled || Fire.near(weak.q, weak.r)) fehler.push('Schwache fliehen nicht vor dem Feuer'); }
     }
     // A timber house burns out and stays open.
     const hi = f.buildings.findIndex(B => B.tiles && DATA.buildings[B.key] && DATA.buildings[B.key].floor === 'WOOD_FLOOR');
-    if (hi >= 0) { const B = f.buildings[hi]; Fire.ignite(B.tiles[0], null); for (let i = 0; i < 5 && !b.over; i++) Fire.roundEnd(); out.haus = DATA.buildings[B.key].name; if (!B.broken) fehler.push('Haus brennt nicht aus'); }
+    if (hi >= 0) { const B = f.buildings[hi]; Fire.ignite(Fire.thing(B.tiles[0]), null); for (let i = 0; i < 5 && !b.over; i++) Fire.roundEnd(); out.haus = DATA.buildings[B.key].name; if (!B.broken) fehler.push('Haus brennt nicht aus'); }
+    // Nobody stays in the heat: a foe in the fire with nobody to strike from outside flees out of it.
+    const prop3 = f.props.find(p => Fire.fresh(Fire.thing(p.tiles[0]))), foe = b.units.find(u => u.side === 'enemy' && u.alive && !u.def.flying && u.def.move >= 2);
+    if (prop3 && foe) {
+      Fire.ignite(Fire.thing(prop3.tiles[0]), null); const nt = f.tilesWithin(prop3.tiles[0].q, prop3.tiles[0].r, 1).find(t => !t.solid && !t.unit && f.walkable(t));
+      if (nt) { put(b, foe, nt); foe.alert = 'alarmed'; foe.shouted = true; foe.hasMoved = foe.hasAttacked = false; await T.EnemyAI.takeTurn(foe);
+        out.raus = !Fire.near(foe.q, foe.r); if (foe.alive && Fire.near(foe.q, foe.r)) fehler.push('Gegner bleibt im Feuer stehen'); }
+    }
     const stone = f.buildings.findIndex(B => B.tiles && DATA.buildings[B.key] && DATA.buildings[B.key].floor === 'STONE_FLOOR'); if (stone >= 0 && Fire.thing(f.buildings[stone].tiles[0])) fehler.push('Steinhaus brennt');
-    T.Battle.exit(); delete window.__forceArrival;
+    T.Battle.exit();
+    // Fences, barrels or palisades on edges: burn through and leave a gap. Looked for in several places.
+    out.kanten = {};
+    for (const n of ['soltau', 'celle', 'uelzen', 'bispingen', 'hermannsburg', 'salzhausen', 'egestorf', 'amelinghausen', 'bevensen', 'winsen']) {
+      if (!NODE_BY_ID[n] || (out.kanten.edge && out.kanten.palisade)) continue; const b2 = await fight(n, 12), f2 = b2.field;
+      for (const kind of ['edge', 'palisade']) {
+        if (out.kanten[kind]) continue; let hit = null;
+        for (const t of f2.tiles) { if (!t || hit) continue; for (let d = 0; d < 6 && !hit; d++) { const x = Fire.edge(t, d); if (x && x.kind === kind && Fire.fresh(x)) hit = { x, t, d }; } }
+        if (!hit) continue; Fire.ignite(hit.x, null); for (let i = 0; i < 4 && !b2.over && b2.fire.has(hit.x.key); i++) Fire.roundEnd();
+        out.kanten[kind] = n; if (hit.t.edges[hit.d] !== 'OPEN') fehler.push(`${kind === 'edge' ? 'Deckung' : 'Palisade'} in ${n} brennt nicht durch`);
+      }
+      T.Battle.exit();
+    }
+    if (!out.kanten.edge) fehler.push('keine brennbare Deckung gefunden');
+    delete window.__forceArrival;
     return { out, fehler };
   });
   console.log(JSON.stringify(res.out)); for (const f of res.fehler) console.log('FEHL ' + f);
