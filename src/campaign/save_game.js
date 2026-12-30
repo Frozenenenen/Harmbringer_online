@@ -1,7 +1,9 @@
 const SaveGame = {
   save() {
     if (Coop.role === 'guest') return;   // a guest never overwrites his own save with the host's world
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify(game.campaign)); } catch (e) { /* storage unavailable */ }
+    const json = JSON.stringify(game.campaign);
+    try { localStorage.setItem(SAVE_KEY, json); this.writeOwn(json); this.full = false; }
+    catch (e) { if (!this.full) UI.toast('Speichern nicht möglich (Browser-Speicher voll oder gesperrt).', 5, false); this.full = true; }
     if (Coop.role === 'host') Coop.pushSoon();
   },
   load() {
@@ -45,6 +47,7 @@ const SaveGame = {
     if (Array.isArray(c.news)) c.news = c.news.slice(-400);
     if (c.construction && !(c.construction.k && DATA.baseBuildings[c.construction.k])) c.construction = null;
     if (c.order && !NODE_BY_ID[c.order]) c.order = null;
+    if (!(Number.isInteger(c.slot) && c.slot >= 0 && c.slot < this.SLOTS)) delete c.slot;
     if (c.march && !(Array.isArray(c.march.legs) && c.march.legs.every(l => l && NODE_BY_ID[l.fromId] && NODE_BY_ID[l.toId]))) c.march = null;
     return c;
   },
@@ -54,7 +57,7 @@ const SaveGame = {
       if (!s) return null;
       const raw = JSON.parse(s);
       // A save of another epoch needs other data: it is only described here, startGame reloads the page for it.
-      if (raw && Array.isArray(raw.army) && raw.owners && !Era.fits(raw)) return { foreign: s, era: Math.round(+raw.era) || Era.BASE, ngLevel: Math.round(+raw.ngLevel) || 0, dayCount: Math.round(+raw.dayCount) || 0, army: raw.army, owners: raw.owners };
+      if (raw && Array.isArray(raw.army) && raw.owners && !Era.fits(raw)) return { foreign: s, era: Math.round(+raw.era) || Era.BASE, ngLevel: Math.round(+raw.ngLevel) || 0, dayCount: Math.round(+raw.dayCount) || 0, army: raw.army, owners: raw.owners, slot: raw.slot };
       const c = this.sanitize(raw);
       if (!c || !Array.isArray(c.army) || !c.owners || !NODE_BY_ID[c.nodeId]) return null;
       // Fill in fields that may be missing in older saves.
@@ -70,63 +73,5 @@ const SaveGame = {
         owners: { ...fresh.owners, ...c.owners } };   // new places added since the save keep their default owner
     } catch (e) { return null; }
   },
-  clear() { try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* ignore */ } },
-  // ---- save slots and files -------------------------------------------------
-  SLOTS: 5,
-  slotKey(i) { return SAVE_KEY + '_slot' + i; },
-  info(c) {
-    if (!c) return null;
-    const won = Object.entries(c.owners).filter(([id, f]) => id !== PHYLACTERY.id && f === 'UNDEAD').length;
-    return `${Campaign.dateString(c.dayCount, c.era || Era.BASE)} · Tag ${c.dayCount} · ${won} Orte erobert · ${c.army.length} Untote`;
-  },
-  readSlot(i) { try { const raw = localStorage.getItem(this.slotKey(i)); if (!raw) return null; const w = JSON.parse(raw); return { at: w.at, name: w.name, c: this.parse(JSON.stringify(w.c)) }; } catch (e) { return null; } },
-  writeSlot(i) {
-    try { localStorage.setItem(this.slotKey(i), JSON.stringify({ at: new Date().toLocaleString('de-DE'), name: `Platz ${i + 1}`, c: game.campaign })); UI.toast(`Gespeichert in Platz ${i + 1}.`, 3.5, false); }
-    catch (e) { UI.toast('Speichern nicht möglich (Browser-Speicher voll oder gesperrt).', 3.5, false); }
-  },
-  deleteSlot(i) { try { localStorage.removeItem(this.slotKey(i)); } catch (e) { /* ignore */ } },
-  // Download the current campaign as a file (works under file:// too).
-  exportFile() {
-    const blob = new Blob([JSON.stringify({ game: 'Harmbringer', version: typeof BUILD !== 'undefined' ? BUILD.version : 0, savedAt: new Date().toISOString(), glory: Glory.read(), c: game.campaign })], { type: 'application/json' });
-    const a = document.createElement('a'), c = game.campaign;
-    a.href = URL.createObjectURL(blob); a.download = `harmbringer_tag${c.dayCount}.json`;
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  },
-  importFile() {
-    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
-    inp.onchange = async () => {
-      const f = inp.files[0]; if (!f) return;
-      try {
-        const w = JSON.parse(await f.text()), c = this.parse(JSON.stringify(w.c || w));
-        if (!c) throw new Error('bad');
-        if (w.glory) Glory.merge(w.glory);
-        UI.closeModal(); if (game.battle) Battle.exit(); startGame(c); UI.toast(`Spielstand geladen: ${this.info(c)}`, 5, false);
-      } catch (e) { UI.toast('Diese Datei ist kein Harmbringer-Spielstand.', 3.5, false); }
-    };
-    inp.click();
-  },
-  // Modal with autosave, slots, export and import.
-  open(fromIntro = false) {
-    const auto = this.load(), inGame = !fromIntro && game.campaign && (game.mode === 'world');
-    const row = (label, info, btns) => `<div class="recruitRow"><div></div><div><b>${label}</b><br><span class="small">${info || 'leer'}</span></div><div class="recruitBtns">${btns}</div></div>`;
-    let html = `${Art.banner('spielstaende')}<h2>Spielstände</h2><p class="small">Gespeichert wird automatisch nach Kämpfen, Reisen und Aktionen. Zusätzlich gibt es ${this.SLOTS} feste Plätze und die Sicherung als Datei (z. B. für einen anderen Browser oder Rechner).</p>`;
-    html += row('Automatisch', auto ? esc(this.info(auto)) : null, auto && fromIntro ? `<button data-sv="loadauto">Laden</button>` : '');
-    for (let i = 0; i < this.SLOTS; i++) {
-      const sl = this.readSlot(i);
-      html += row(`Platz ${i + 1}`, sl ? `${esc(sl.at)} · ${esc(this.info(sl.c))}` : null,
-        `${inGame ? `<button data-sv="save" data-i="${i}">Speichern</button>` : ''}${sl ? `<button data-sv="load" data-i="${i}">Laden</button><button data-sv="del" data-i="${i}">Löschen</button>` : ''}`);
-    }
-    html += `<p>${inGame ? '<button data-sv="export">Als Datei sichern</button> ' : ''}<button data-sv="import">Datei laden</button></p>`;
-    UI.modal(html, [{ label: 'Schließen', primary: true, action: () => { if (fromIntro) showIntro(); } }]);
-    document.querySelectorAll('[data-sv]').forEach(b => b.onclick = () => {
-      const i = +b.dataset.i, k = b.dataset.sv;
-      if (k === 'save') { this.writeSlot(i); this.open(fromIntro); }
-      else if (k === 'del') { this.deleteSlot(i); this.open(fromIntro); }
-      else if (k === 'load') { const sl = this.readSlot(i); if (sl && sl.c) { UI.closeModal(); if (game.battle) Battle.exit(); startGame(sl.c); UI.toast(`Platz ${i + 1} geladen.`, 3.5, false); } else UI.toast('Dieser Stand passt nicht mehr zum Spiel.'); }
-      else if (k === 'loadauto') { UI.closeModal(); startGame(auto); }
-      else if (k === 'export') this.exportFile();
-      else if (k === 'import') this.importFile();
-    });
-  }
+  clear() { try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* ignore */ } }
 };
-

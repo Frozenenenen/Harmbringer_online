@@ -1,7 +1,7 @@
 // Alle Tests, drei zugleich. Läuft vor jeder Veröffentlichung (tools/publish.sh).
 // Aufruf: NODE_PATH=$(npm root -g) node tools/test/all.js [schnell]      schnell = nur die ersten fünf (halbe Minute)
 const { execFile } = require('child_process'), path = require('path'), ROOT = path.join(__dirname, '..', '..'), quick = process.argv[2] === 'schnell';
-const LIST = [['python3', 'tools/build_index.py', '--check'], ['names'], ['unitbook'], ['save'], ['windows'], ['command'], ['deck'], ['deeds'], ['retrospect'], ['debug_era'], ['lod'], ['rig'], ['livery'], ['era'], ['later_eras', '1571'], ['later_eras', '1671'], ['glory'], ['debugmenu'], ['song', 'flow'], ['pictures'], ['battle_ui'], ['arrival'], ['figures'], ['walls'], ['ground'], ['nature'], ['farview'], ['battlefields'], ['edges'], ['slowground']].slice(0, quick ? 5 : 99);
+const LIST = [['python3', 'tools/build_index.py', '--check'], ['names'], ['unitbook'], ['save'], ['slots'], ['windows'], ['command'], ['deck'], ['deeds'], ['retrospect'], ['debug_era'], ['lod'], ['rig'], ['livery'], ['era'], ['later_eras', '1571'], ['later_eras', '1671'], ['glory'], ['debugmenu'], ['song', 'flow'], ['pictures'], ['battle_ui'], ['arrival'], ['figures'], ['walls'], ['ground'], ['nature'], ['farview'], ['battlefields'], ['edges'], ['slowground']].slice(0, quick ? 5 : 99);
 let bad = 0;
 const run = ([cmd, ...a]) => new Promise(done => {
   const t = Date.now(), py = cmd === 'python3';

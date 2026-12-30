@@ -19,7 +19,12 @@ const DebugEra = {
     try { const raw = localStorage.getItem(SAVE_KEY); if (raw && !JSON.parse(raw).debugJump) localStorage.setItem(this.BACKUP, raw); return true; }
     catch (e) { UI.toast('Der Spielstand ließ sich nicht sichern, deshalb kein Zeitsprung.', 5); return false; }
   },
-  restore() { const raw = this.backup(); if (!raw) return; localStorage.setItem(SAVE_KEY, raw); localStorage.removeItem(this.BACKUP); Era.open(raw); },
+  // From its slot if it is still there: it may have been played on since.
+  restore() {
+    let raw = this.backup(); if (!raw) return;
+    try { const c = JSON.parse(raw), w = JSON.parse(localStorage.getItem(SaveGame.slotKey(c.slot)) || 'null'); if (w && w.c.runId === c.runId) raw = JSON.stringify({ ...w.c, slot: c.slot }); } catch (e) { /* the backup it is */ }
+    localStorage.setItem(SAVE_KEY, raw); localStorage.removeItem(this.BACKUP); Era.open(raw);
+  },
   open(back) {
     const P = this.pick, old = this.backup(), seg = (k, list, on) => list.map(([v, n]) => `<button data-de="${k}" data-v="${v}" class="${String(v) === String(on) ? 'primary' : ''}">${n}</button>`).join(''); P.era = P.era || Era.later() || Era.year;
     const past = old && (() => { try { const c = JSON.parse(old); return `${c.era || Era.BASE}, Tag ${Math.round(+c.dayCount || 0) + 1}`; } catch (e) { return '?'; } })();

@@ -81,7 +81,7 @@ Object.assign(Coop, {
   },
   applySnap(json) {
     if (this.inBattle || game.mode === 'battle') { this.pendingSnap = json; return; }   // never in the middle of his own battle
-    const c = SaveGame.parse(json); if (!c) return;
+    const c = SaveGame.parse(json); if (!c) return; delete c.slot;      // the slot of the host, not of this browser
     if (c.foreign) { const o = { action: 'era', era: c.era, ngLevel: c.ngLevel }; this.leave && this.leave(); UI.modal(`<h2>Anderes Jahrhundert</h2><p>Der Gastgeber spielt im Jahr ${o.era}. Die Seite stellt sich um, danach bitte noch einmal beitreten.</p>`, [{ label: 'Umstellen', primary: true, action: () => Era.go(o) }]); return; }
     if (!c.coop || !(c.expeditions || []).some(e => e.id === 'coop')) { game.campaign = c; this.status('verbunden (Gast) – Kommandeur wählen'); return; }   // before the pick (the welcome comes after it)
     this.swapSides(c);                        // the guest's own army is the main army in his view

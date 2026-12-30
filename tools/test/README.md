@@ -7,6 +7,7 @@
 - `save.js` – Speichern, Laden, Speicherplätze, kaputte Spielstände.
 - `windows.js` – alle Fenster und alle Orte in allen Epochen: keine Fehler, kein „undefined“.
 - `era.js` – New Game+ 1471. `later_eras.js 1571|1671` – spätere Epochen: Schichten, Orte, Forschung, Jagdzug, Probekämpfe.
+- `slots.js` – Spielstände: jeder neue Feldzug auf eigenem Platz, Nachfrage bei fünf vollen.
 - `unitbook.js` – Einheitenbuch, alle Seiten. `deeds.js` – Heldentaten nach der Schlacht. `retrospect.js` – Rückblick auf den Feldzug. `debug_era.js` – Debug-Zeitsprung in jede Epoche und zurück.
 - `compare.js` – alte gegen neue Fassung: gleiche Zufallszahlen, elf Kämpfe, alle Orte und Fenster müssen gleich sein. Für Umbauten ohne Spieländerung.
 

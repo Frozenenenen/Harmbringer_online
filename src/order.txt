@@ -33,6 +33,7 @@ coop/coop.js
 coop/play.js
 coop/messages.js
 campaign/save_game.js
+campaign/save_slots.js
 world/settlements.js
 world/world_view.js
 campaign/travel.js

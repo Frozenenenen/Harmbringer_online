@@ -62,11 +62,12 @@ function frame(now) {
   v.labelRenderer.render(v.scene, v.camera);
 }
 
-function newGame() {
-  if (Era.year !== Era.BASE) return Era.go({ action: 'new', era: Era.BASE, ngLevel: 0 });
+// slot: where the new campaign is saved (SaveGame.fresh)
+function newGame(slot) {
+  if (Era.year !== Era.BASE) return Era.go({ action: 'new', era: Era.BASE, ngLevel: 0, slot });
   SaveGame.clear();
   if (game.battle) Battle.exit();
-  game.campaign = Campaign.create(); Glory.begin(game.campaign);
+  game.campaign = Campaign.create(); Glory.begin(game.campaign); SaveGame.claim(game.campaign, slot); SaveGame.settle(game.campaign);
   game.mode = 'world'; UI.selectedRaid = null; UI.activeArmy = 'lich';
   UI.closeModal();
   WorldView.placeArmy();
@@ -84,24 +85,24 @@ function showIntro() {
   const buttons = [];
   if (saved) buttons.push({ label: 'Fortsetzen', action: () => startGame(saved) });
   buttons.push({ label: 'Spielstände …', action: () => setTimeout(() => SaveGame.open(true), 0) });
-  buttons.push({ label: 'Erwachen', primary: true, keepOpen: true, action: () => Glory.choose('Erwachen', Era.year, 'Erwachen', () => { if (Era.data) return Era.go({ action: 'new', era: Era.year, ngLevel: Era.level }); newGame(); Story.on('start').then(() => setTimeout(() => { Narrator.speak('lich', LICH_LINES.awaken, 'awaken');
+  buttons.push({ label: 'Erwachen', primary: true, keepOpen: true, action: () => Glory.choose('Erwachen', Era.year, 'Erwachen', () => SaveGame.fresh(slot => { if (Era.data) return Era.go({ action: 'new', era: Era.year, ngLevel: Era.level, slot }); newGame(slot); Story.on('start').then(() => setTimeout(() => { Narrator.speak('lich', LICH_LINES.awaken, 'awaken');
     Narrator.hint('Klicke auf der Karte ein nahes Dorf an, zum Beispiel Undeloh, und wähle „Hierher ziehen“. Die Farbe links am Ortsnamen zeigt die Gefahr: grün, gelb, rot.', 'start');
-    Narrator.hint('Kamera: W/A/S/D oder Maus an den Rand, rechte Maustaste drehen, Mausrad zoomen. H springt zum Hügelgrab, F3 zeigt das Debug-Fenster.', 'camera'); }, 1200)); }, showIntro) });
-  if (Era.data) buttons.push({ label: 'Neues Spiel (1371)', keepOpen: true, action: () => Glory.choose('Neues Spiel (1371)', Era.BASE, 'Erwachen', newGame, showIntro) });
-  else if (Era.finished() && Era.later()) buttons.push({ label: `Feldzug ${Era.later()}`, keepOpen: true, action: () => Glory.choose(`Feldzug ${Era.later()}`, Era.later(), 'Erwachen', () => Era.go({ action: 'new', era: Era.later(), ngLevel: 1 }), showIntro) });
+    Narrator.hint('Kamera: W/A/S/D oder Maus an den Rand, rechte Maustaste drehen, Mausrad zoomen. H springt zum Hügelgrab, F3 zeigt das Debug-Fenster.', 'camera'); }, 1200)); }, showIntro), showIntro) });
+  if (Era.data) buttons.push({ label: 'Neues Spiel (1371)', keepOpen: true, action: () => Glory.choose('Neues Spiel (1371)', Era.BASE, 'Erwachen', () => SaveGame.fresh(newGame, showIntro), showIntro) });
+  else if (Era.finished() && Era.later()) buttons.push({ label: `Feldzug ${Era.later()}`, keepOpen: true, action: () => Glory.choose(`Feldzug ${Era.later()}`, Era.later(), 'Erwachen', () => SaveGame.fresh(slot => Era.go({ action: 'new', era: Era.later(), ngLevel: 1, slot }), showIntro), showIntro) });
   UI.modal(`${Art.window('erwachen')}<h2>Harmbringer</h2>
     ${Era.data ? Era.data.introText : `<p>Mai 1371. Unter dem Wilseder Berg, in einem Hügelgrab aus der Bronzezeit, öffnet ein Toter die Augen.
     Dreitausend Jahre lag der Lich unter einem Bann, nun ist er zerrissen. Wer ihn dort begrub, weiß er nicht mehr. Noch nicht.</p>
     <p>Über die Heide ziehen Bauern, Mönche und Hansekaufleute, und keiner von ihnen ahnt, was sich unter ihren Füßen regt.
     Erhebe die Toten, nimm Dorf um Dorf und Kloster um Kloster, bis der Brocken dir gehört. Dort brennt ein Feuer, an das du dich erinnerst.</p>`}
-    ${saved ? `<p class="small">Gespeicherter Stand: ${Campaign.dateString(saved.dayCount)}, ${saved.army.length} Untote.</p>` : ''}
+    ${saved ? `<p class="small">Zuletzt gespielt${Number.isInteger(saved.slot) ? ` (Platz ${saved.slot + 1})` : ''}: ${Campaign.dateString(saved.dayCount)}, ${saved.army.length} Untote.</p>` : ''}
     <p class="small" id="introVersion">Version ${BUILD.version} · ${BUILD.date.split('-').reverse().join('.')} · <a href="#" id="introJump">Debug: Zeitsprung</a></p>`, buttons);
   $('introJump').onclick = e => { e.preventDefault(); DebugEra.open(showIntro); };
 }
 
 function startGame(campaign) {
   if (campaign.foreign) return Era.open(campaign.foreign);
-  game.campaign = campaign;
+  SaveGame.settle(campaign); game.campaign = campaign;
   game.mode = 'world';
   const n = Campaign.armyNode();
   WorldView.placeArmy();
@@ -138,7 +139,7 @@ async function boot() {
   if (nx && nx.action === 'load') { const c = SaveGame.load(); if (c) return startGame(c); }
   if (nx && nx.action === 'new') {
     if (nx.setup) Glory.setup = nx.setup;
-    SaveGame.clear(); { const c = Campaign.create(); Glory.begin(c); startGame(c); } { const c = game.campaign; Era.grant(c, nx.debug ? DebugEra.legacy(nx.debug) : nx.legacy); if (nx.debug) { DebugEra.outfit(c, nx.debug); startGame(c); } if (nx.test) c.debugJump = true; }
+    SaveGame.clear(); { const c = Campaign.create(); Glory.begin(c); SaveGame.claim(c, nx.slot); if (nx.debug || nx.test) c.debugJump = true; startGame(c); } { const c = game.campaign; Era.grant(c, nx.debug ? DebugEra.legacy(nx.debug) : nx.legacy); if (nx.debug) { DebugEra.outfit(c, nx.debug); startGame(c); } }
     SaveGame.save(); UI.updateHeader(); WorldView.refresh(); UI.selectNode(Campaign.armyNode().id);
     if (nx.debug && nx.debug.story !== '1') return;
     return void Story.on('start').then(() => setTimeout(() => Narrator.speak('lich', Era.data ? LICH_LINES.awakenAgain : LICH_LINES.awaken, 'awaken'), 1200));

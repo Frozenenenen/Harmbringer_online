@@ -27,7 +27,7 @@ Object.assign(UI, {
       <tr><td>Eroberte Orte</td><td>${conquered} von ${DATA.nodes.length - 1}</td></tr><tr><td>Datum</td><td>${Campaign.dateString(c.dayCount)}</td></tr>
       <tr><td>Ruhm</td><td><b>+${glory}</b> (insgesamt ${Glory.total()}, ${esc(Glory.rank().name)})</td></tr></table>`,
       [{ label: Era.later() ? `Hundert Jahre schlafen (${Era.later()})` : `Noch einmal erwachen (${Era.year}, Runde ${Era.level + 1})`, primary: true, keepOpen: true, action: () => this.sleep() },
-        { label: 'Neues Spiel', keepOpen: true, action: () => Glory.choose('Neues Spiel', Era.BASE, 'Erwachen', newGame, () => this.showEndModal()) },
+        { label: 'Neues Spiel', keepOpen: true, action: () => Glory.choose('Neues Spiel', Era.BASE, 'Erwachen', () => SaveGame.fresh(newGame, () => this.showEndModal()), () => this.showEndModal()) },
         { label: 'Rückblick', keepOpen: true, action: () => Retrospect.open(() => this.showEndModal()) },
         ...(TrueName.complete() ? [{ label: 'Anders entscheiden', action: () => this.chooseEnding() }] : []),
         ...(named ? [] : [{ label: 'Weiter umherziehen', action: () => { game.mode = 'world'; } }])]);

@@ -86,7 +86,7 @@ const Era = {
   go(order) { if (order.action === 'new') order.setup = Glory.setup; try { localStorage.setItem(this.NEXT, JSON.stringify(order)); } catch (e) { UI.toast('Der Browser erlaubt kein Speichern, der Zeitsprung geht hier nicht.', 5); return; } location.reload(); },
   nextRound(c) {
     const era = this.later() || this.year;
-    this.go({ action: 'new', era, ngLevel: era === this.year ? this.level + 1 : 1, legacy: this.legacy(c), test: !!c.debugJump });
+    this.go({ action: 'new', era, ngLevel: era === this.year ? this.level + 1 : 1, legacy: this.legacy(c), test: !!c.debugJump, slot: c.slot });
   },
   open(raw) { try { localStorage.setItem('harmbringer_save_v1', raw); } catch (e) { return; } const c = JSON.parse(raw); this.go({ action: 'load', era: c.era || this.BASE, ngLevel: c.ngLevel || 0 }); },
   finished() { return this.read('hb_finished') === true; },

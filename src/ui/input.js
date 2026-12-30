@@ -298,8 +298,7 @@ function initInput() {
   $('volume').onchange = () => Sfx.drum();
   $('btnSound').textContent = Sfx.muted ? 'Ton: aus (M)' : 'Ton: an (M)';
   $('btnSaves').onclick = () => { if (game.mode === 'world') SaveGame.open(); else UI.toast('Spielstände gibt es auf der Weltkarte.', 3.5, false); };
-  $('btnNewGame').onclick = () => UI.modal('<h2>Neues Spiel?</h2><p>Der gespeicherte Stand wird gelöscht.</p>',
-    [{ label: 'Abbrechen' }, { label: 'Neues Spiel', primary: true, keepOpen: true, action: () => Glory.choose('Neues Spiel', Era.BASE, 'Erwachen', newGame) }]);
+  $('btnNewGame').onclick = () => { UI.show('menuPop', false); Glory.choose('Neues Spiel', Era.BASE, 'Erwachen', () => SaveGame.fresh(newGame)); };
   $('btnGlory').onclick = () => { UI.show('menuPop', false); Glory.open(); };
 }
 function toggleEdges() {

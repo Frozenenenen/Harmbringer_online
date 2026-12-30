@@ -14,7 +14,7 @@ const REPO = path.join(__dirname, '..', '..'), OUT = process.argv[2];
   await pg.goto('file://' + REPO + '/index.html'); await ready();
   const a = await pg.evaluate(() => { const T = window.__T, c = T.Campaign.create(); T.startGame(c);
     c.upgrades = ['sharpBones', 'limePitch', 'roadLore']; c.skills = ['sh1', 'sh2', 'fl1']; c.resources.knowledge = 30; c.equipped = ['zwergenhammer']; c.inventory = ['zwergenhammer', 'jagdhorn'];
-    c.buildings = { ...Object.fromEntries(Object.keys(T.DATA.baseBuildings).map(k => [k, 0])), phylactery: 3, boneWorkshop: 3, corpsePit: 2, deadHall: 2, knowledgeAltar: 1 }; c.owners.soltau = 'UNDEAD'; T.SaveGame.writeSlot(0);
+    c.buildings = { ...Object.fromEntries(Object.keys(T.DATA.baseBuildings).map(k => [k, 0])), phylactery: 3, boneWorkshop: 3, corpsePit: 2, deadHall: 2, knowledgeAltar: 1 }; c.owners.soltau = 'UNDEAD'; T.SaveGame.writeSlot(1);
     c.won = true; c.ending = 'silence'; T.UI.showEndModal();
     return { year: T.Era.year, units: Object.values(T.DATA.units).filter(u => u.era).length, nodes: T.DATA.nodes.length, end: document.getElementById('modalBody').innerText.slice(-160) }; });
   console.log('1371', a);
@@ -55,8 +55,8 @@ const REPO = path.join(__dirname, '..', '..'), OUT = process.argv[2];
     console.log('Kampf', JSON.stringify(r));
   }
   // Loading the slot of 1371 switches the epoch back.
-  const inf = await pg.evaluate(() => { const T = window.__T, s = T.SaveGame.readSlot(0); T.SaveGame.writeSlot(1); return [T.SaveGame.info(s.c), !!s.c.foreign, T.SaveGame.info(T.SaveGame.readSlot(1).c), !!T.SaveGame.readSlot(1).c.foreign]; }); console.log('Plätze', inf);
-  await Promise.all([pg.waitForNavigation(), pg.evaluate(() => { const T = window.__T; T.startGame(T.SaveGame.readSlot(0).c); })]); await ready();
+  const inf = await pg.evaluate(() => { const T = window.__T, s = T.SaveGame.readSlot(1); T.SaveGame.writeSlot(2); return [T.SaveGame.info(s.c), !!s.c.foreign, T.SaveGame.info(T.SaveGame.readSlot(1).c), !!T.SaveGame.readSlot(1).c.foreign]; }); console.log('Plätze', inf);
+  await Promise.all([pg.waitForNavigation(), pg.evaluate(() => { const T = window.__T; T.startGame(T.SaveGame.readSlot(1).c); })]); await ready();
   console.log('zurück', await pg.evaluate(() => { const T = window.__T; return { year: T.Era.year, mode: T.game.mode, soltau: T.game.campaign.owners.soltau, nodes: T.DATA.nodes.length, slot2: T.SaveGame.readSlot(1).c.era }; }));
   console.log('errs', errs); await br.close();
 })();
