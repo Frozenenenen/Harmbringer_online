@@ -14,7 +14,7 @@ const Era = {
     // Every epoch lies on top of the earlier ones: 1571 = 1371 + 1471 + 1571. Pictures: the newest that exists.
     const layers = Object.keys(all).map(Number).filter(y => y <= this.year).sort((a, b) => a - b).map(y => all[y]); this.prefixes = layers.map(E => E.prefix).reverse(); this.layers = layers;
     for (const [k, u] of Object.entries(DATA.units)) if ((u.era || 0) > this.year) delete DATA.units[k];
-    layers.forEach(E => this.apply(E));
+    layers.forEach(E => this.apply(E)); if (this.data) document.documentElement.dataset.era = this.year;      // paper and frame of the epoch, src/style.css
   },
   // Same epoch and round as the running page? Older saves have neither.
   fits(c) { return (c.era || this.BASE) === this.year && (c.ngLevel || 0) === this.level; },

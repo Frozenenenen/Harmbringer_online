@@ -378,5 +378,65 @@
   "h": 1.15,
   "beast": 0,
   "d": "a living old grand master with a long white beard, bare head, black plate armour, a white tabard with a red cross, a dark red cloak, a long two-handed sword in the right hand and a thick black book in the left hand"
+ },
+ "aschenhexe": {
+  "h": 1.0,
+  "beast": 0,
+  "d": "a woman burnt at the stake who came back: charred cracked skin, hair of drifting ash, a torn one-shouldered penitent shift with burnt holes, a broken chain around the waist, one hand open with a small flame"
+ },
+ "galgenmann": {
+  "h": 1.0,
+  "beast": 0,
+  "d": "a dead hanged highwayman: broken long neck with the head on one shoulder, a noose with a hanging end around it, tongue out, torn doublet, one tall boot and one bare foot, a crow on the shoulder"
+ },
+ "musketier": {
+  "h": 1.0,
+  "beast": 0,
+  "d": "a musketeer of 1571 with a morion helmet, moustache, doublet, wide paned breeches and a bandolier of small powder flasks, holding a long matchlock musket upright at his side"
+ },
+ "hexenjaeger": {
+  "h": 1.08,
+  "beast": 0,
+  "d": "a haggard witch hunter with a tall black buckled hat, long coat, shoulder cape, silver cross on the chest and high boots, a burning torch in one hand and a sword in the other"
+ },
+ "praedikant": {
+  "h": 1.0,
+  "beast": 0,
+  "d": "a stout Lutheran preacher with a square beard, flat beret, big ruff and a wide gown with fur collar, holding up a thick book"
+ },
+ "hexenrichter": {
+  "h": 1.1,
+  "beast": 0,
+  "d": "an old gaunt judge with a divided long beard, a tall square cap, a huge ruff, an ermine-trimmed robe over a breastplate, holding a long staff with a cross"
+ },
+ "grenadier": {
+  "h": 1.05,
+  "beast": 0,
+  "d": "a grenadier of 1671 with a tall pointed cap with fur border, moustache, knee-length coat with wide cuffs and a big bomb pouch, holding an iron bomb with a burning fuse in the raised hand"
+ },
+ "pestarzt": {
+  "h": 1.03,
+  "beast": 0,
+  "d": "a plague doctor with a long beak mask with round glass eyes, a flat wide-brimmed hat, a long waxed coat, small bottles on the belt, a stick in one hand and a smoking censer on a chain in the other"
+ },
+ "kommandant": {
+  "h": 1.15,
+  "beast": 0,
+  "d": "a stout old colonel with an eye patch, a huge hat with two ostrich feathers, a breastplate over a long buff coat, a broad sash, funnel-shaped riding boots, a sword in the hand and a ring of big keys at the belt"
+ },
+ "kuerassier": {
+  "h": 1.6,
+  "beast": 1,
+  "d": "a cuirassier of 1671 with a lobster-tailed helmet with a nose bar, a breastplate over a buff coat, a sash, thigh-high boots and a raised straight sword, riding a heavy war horse with pistol holsters at the saddle"
+ },
+ "marodeur": {
+  "h": 1.0,
+  "beast": 0,
+  "d": "an undead marauder of the Thirty Years' War: face half skull half dried skin, a crushed feathered hat, a torn doublet with one sleeve, one steel shoulder plate, stolen cups and a sack at the belt, a rapier in the hand"
+ },
+ "mineur": {
+  "h": 0.98,
+  "beast": 0,
+  "d": "an undead sapper: hunched, a leather cap with a burning candle, one arm huge and clay-covered and the other only bones, a leather apron, a powder keg on the back, a pickaxe in the hands"
  }
 }

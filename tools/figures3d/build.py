@@ -25,6 +25,9 @@ def reduce(c, n):
         if f <= n * 1.05: break
         m = c.modifiers.new('d', 'DECIMATE'); m.ratio = min(1, max(n / f, .05)); m.use_collapse_triangulate = True; m.vertex_group = 'frei' if 'frei' in c.vertex_groups else ''; bpy.ops.object.modifier_apply(modifier='d')
         if len(c.data.polygons) > f * .98: break
+def melt(o, size):
+    """Hundreds of loose leaves cannot be reduced: one closed skin around them. Colours come from the model by baking anyway."""
+    sel([o], o); m = o.modifiers.new('v', 'REMESH'); m.mode = 'VOXEL'; m.voxel_size = size; bpy.ops.object.modifier_apply(modifier='v')
 def layout(c, cloth, scale):
     if not cloth:
         while c.data.uv_layers: c.data.uv_layers.remove(c.data.uv_layers[0])
@@ -115,7 +118,7 @@ def build(name, make):
         return o
     src = [source(i, P) for i, P in enumerate(f.parts)]; X = getattr(f, 'beilagen', []); high = [H]; parts = list(f.parts); bodies = []
     for Z in X:
-        high.append(body_source(Z, len(parts), parts)); parts.append((Z['name'], Z['p'], Z['t'], None, None, Z['tris'])); src.append(mesh(Z['name'], Z['p'] + np.array([(len(parts) - 1) * GAP, 0, 0]), seen(Z) if 'idx' in Z else Z['t'])); weld(src[-1]); 'idx' in Z and shield_head(src[-1], Z, len(parts) - 1)
+        high.append(body_source(Z, len(parts), parts)); parts.append((Z['name'], Z['p'], Z['t'], None, None, Z['tris'])); vox = getattr(f, 'voxel', {}).get(Z['name']); src.append(mesh(Z['name'], Z['p'] + np.array([(len(parts) - 1) * GAP, 0, 0]), seen(Z) if 'idx' in Z and not vox else Z['t'])); weld(src[-1]); vox and melt(src[-1], vox); 'idx' in Z and shield_head(src[-1], Z, len(parts) - 1)
         if 'idx' in Z: T = KDTree(len(Z['p'])); [T.insert(p, i) for i, p in enumerate(Z['p'])]; T.balance(); bodies.append((len(parts) - 1, Z, T))
     if X: TEX[:], LEVELS[:] = (2048, 1024, 256), (26000, 9000, 4000)
     [setattr(o, 'hide_render', True) for o in src]; LV, imgs = [], []; tree = None; say(f'{len(P3)} Punkte')

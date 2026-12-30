@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..', '..'), read = f => fs.readFileSync(path.join(R, f), 'utf8');
 const { RIG_CLIPS, RIG_UNITS, RIG_PARTS, RIG_CLOTH } = new Function(read('src/battle/rig_clips.js') + ';return { RIG_CLIPS, RIG_UNITS, RIG_PARTS, RIG_CLOTH };')();
 let bad = 0; const note = t => { bad++; console.log('  ' + t); };
-const OPEN = ['musketier', 'hexenjaeger', 'praedikant', 'hexenrichter', 'aschenhexe', 'galgenmann', 'grenadier', 'pestarzt', 'kommandant', 'kuerassier', 'marodeur', 'mineur'];      // still to be built (1571, 1671)
+const OPEN = [];      // figures still to be built
 const BONES = ['hip', 'chest', 'head', 'weapon', 'sling', 'bullet', 'string', 'arrow', 'cape', 'lantern', 'orb', 'aimR', 'aimL', 'body', 'neck', 'tail', 'barrel', 'cord', 'bolt', ...'RL'.split('').flatMap(s => ['leg', 'knee', 'ankle', 'shoulder', 'elbow', 'wrist', 'fore', 'foreKnee', 'hind', 'hindKnee', 'wing', 'arm'].map(b => b + s))];
 const channels = (o, where) => { for (const [c, v] of Object.entries(o)) { const [b, a] = c.split('.'); if (!BONES.includes(b) || !/^(x|y|z|px|py|pz|s|k)$/.test(a) || !Number.isFinite(v)) note(`${where}: unbekannter Kanal ${c}`); } };
 for (const [n, c] of Object.entries(RIG_CLIPS)) {

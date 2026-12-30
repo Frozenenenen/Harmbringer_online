@@ -11,6 +11,12 @@
     --blood: #8a2f2f;
     --gold: #c9a227;
   }
+  /* Paper, ink and frame of the epoch (Era sets data-era). 1471: warm paper, red initials like in early prints. 1571: engraver's
+     green-black ink, thick and thin frame. 1671: grey laid paper, slate and dull red, a wide cartouche frame. */
+  :root[data-era="1471"] { --parchment: #ecdcb4; --parchment-dark: #dcc592; --ink: #2d1d12; --ink-soft: #61452c; --bg: #64574a; --blood: #a3281e; --gold: #c79414; --frame: 0 0 0 3px var(--parchment), 0 0 0 5px #8e2a1e, 0 6px 18px rgba(0,0,0,.45); }
+  :root[data-era="1571"] { --parchment: #e4dec6; --parchment-dark: #cdcaac; --ink: #1b2724; --ink-soft: #465650; --bg: #4e5a56; --blood: #8f3a24; --gold: #a98f35; --frame: 0 0 0 2px var(--parchment), 0 0 0 3px var(--ink), 0 0 0 6px var(--parchment), 0 0 0 9px var(--ink), 0 6px 18px rgba(0,0,0,.45); }
+  :root[data-era="1671"] { --parchment: #dfdbd0; --parchment-dark: #c5c1b6; --ink: #232428; --ink-soft: #515560; --bg: #4a4f59; --undead: #4b2f86; --blood: #84312f; --gold: #a88a3c; --frame: 0 0 0 5px #8b8f98, 0 0 0 6px var(--ink), 0 0 0 9px var(--parchment), 0 0 0 10px var(--ink), 0 6px 18px rgba(0,0,0,.45); }
+  :root[data-era] #modalBody > h2::first-letter { font-size: 1.55em; line-height: .7; color: var(--blood); }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink);
     font-family: "IM Fell English", Georgia, "Times New Roman", serif; }
@@ -21,7 +27,7 @@
   #labels { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
   .hidden { display: none !important; }
 
-  .panel { background: var(--parchment); border: 1px solid var(--ink); box-shadow: 0 0 0 3px var(--parchment), 0 0 0 4px var(--ink), 0 6px 18px rgba(0,0,0,.45); }
+  .panel { background: var(--parchment); border: 1px solid var(--ink); box-shadow: var(--frame, 0 0 0 3px var(--parchment), 0 0 0 4px var(--ink), 0 6px 18px rgba(0,0,0,.45)); }
   button { font-family: inherit; font-size: 15px; color: var(--ink); background: var(--parchment-dark);
     border: 1px solid var(--ink); padding: 4px 12px; cursor: pointer; }
   button:hover:not(:disabled) { background: #f4ecd6; }

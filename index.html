@@ -20,6 +20,12 @@
     --blood: #8a2f2f;
     --gold: #c9a227;
   }
+  /* Paper, ink and frame of the epoch (Era sets data-era). 1471: warm paper, red initials like in early prints. 1571: engraver's
+     green-black ink, thick and thin frame. 1671: grey laid paper, slate and dull red, a wide cartouche frame. */
+  :root[data-era="1471"] { --parchment: #ecdcb4; --parchment-dark: #dcc592; --ink: #2d1d12; --ink-soft: #61452c; --bg: #64574a; --blood: #a3281e; --gold: #c79414; --frame: 0 0 0 3px var(--parchment), 0 0 0 5px #8e2a1e, 0 6px 18px rgba(0,0,0,.45); }
+  :root[data-era="1571"] { --parchment: #e4dec6; --parchment-dark: #cdcaac; --ink: #1b2724; --ink-soft: #465650; --bg: #4e5a56; --blood: #8f3a24; --gold: #a98f35; --frame: 0 0 0 2px var(--parchment), 0 0 0 3px var(--ink), 0 0 0 6px var(--parchment), 0 0 0 9px var(--ink), 0 6px 18px rgba(0,0,0,.45); }
+  :root[data-era="1671"] { --parchment: #dfdbd0; --parchment-dark: #c5c1b6; --ink: #232428; --ink-soft: #515560; --bg: #4a4f59; --undead: #4b2f86; --blood: #84312f; --gold: #a88a3c; --frame: 0 0 0 5px #8b8f98, 0 0 0 6px var(--ink), 0 0 0 9px var(--parchment), 0 0 0 10px var(--ink), 0 6px 18px rgba(0,0,0,.45); }
+  :root[data-era] #modalBody > h2::first-letter { font-size: 1.55em; line-height: .7; color: var(--blood); }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink);
     font-family: "IM Fell English", Georgia, "Times New Roman", serif; }
@@ -30,7 +36,7 @@
   #labels { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
   .hidden { display: none !important; }
 
-  .panel { background: var(--parchment); border: 1px solid var(--ink); box-shadow: 0 0 0 3px var(--parchment), 0 0 0 4px var(--ink), 0 6px 18px rgba(0,0,0,.45); }
+  .panel { background: var(--parchment); border: 1px solid var(--ink); box-shadow: var(--frame, 0 0 0 3px var(--parchment), 0 0 0 4px var(--ink), 0 6px 18px rgba(0,0,0,.45)); }
   button { font-family: inherit; font-size: 15px; color: var(--ink); background: var(--parchment-dark);
     border: 1px solid var(--ink); padding: 4px 12px; cursor: pointer; }
   button:hover:not(:disabled) { background: #f4ecd6; }
@@ -412,9 +418,9 @@
 <script src="data/world_objects.js?v=aa62d8ee"></script>
 <script src="data/world_models.js?v=f0a2d876"></script>
 <script src="data/ground_textures.js?v=13235cc0"></script>
-<script src="data/portraits.js?v=e06dae93"></script>
+<script src="data/portraits.js?v=32f70eed"></script>
 <script src="data/ui_art.js?v=d5ec38c9"></script>
-<script src="data/figure_styles.js?v=38137020"></script>
+<script src="data/figure_styles.js?v=5297d930"></script>
 <script type="importmap">
 { "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -556,7 +562,7 @@ const Era = {
     // Every epoch lies on top of the earlier ones: 1571 = 1371 + 1471 + 1571. Pictures: the newest that exists.
     const layers = Object.keys(all).map(Number).filter(y => y <= this.year).sort((a, b) => a - b).map(y => all[y]); this.prefixes = layers.map(E => E.prefix).reverse(); this.layers = layers;
     for (const [k, u] of Object.entries(DATA.units)) if ((u.era || 0) > this.year) delete DATA.units[k];
-    layers.forEach(E => this.apply(E));
+    layers.forEach(E => this.apply(E)); if (this.data) document.documentElement.dataset.era = this.year;      // paper and frame of the epoch, src/style.css
   },
   // Same epoch and round as the running page? Older saves have neither.
   fits(c) { return (c.era || this.BASE) === this.year && (c.ngLevel || 0) === this.level; },
@@ -640,7 +646,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 298, "date": "2026-12-30", "changes": [{"date": "30.12. 06:52", "text": "Epoche 1671 (New Game+++), Heldentaten nach der Schlacht"}, {"date": "30.12. 06:27", "text": "Neue Epoche 1571 (New Game++), Einheitenbuch und Werkzeuge für bemalte Figuren"}, {"date": "30.12. 01:12", "text": "Werkzeuge für farbige Figuren aus Bildern, Gelenke für Körper aus einem Stück"}, {"date": "29.12. 23:40", "text": "Wappen der Welfen: Sachsenross statt Löwe"}, {"date": "29.12. 23:36", "text": "Wappen der Hexen: Kessel und Besen statt Mondsichel"}, {"date": "29.12. 23:29", "text": "Zinnfiguren: Haare, Flügel, Lich und Schatten sauberer; Flaggen größer, Wappenschild an Pappfiguren"}, {"date": "29.12. 23:00", "text": "Alle 79 Zinnfiguren neu und beweglich, Wappen, Trachten und Flaggen der Fraktionen"}, {"date": "29.12. 21:41", "text": "Zwölf Lebende neu mit Gesichtern und Bewegung"}, {"date": "29.12. 21:06", "text": "Sechs neue Figuren mit Bewegung, Köpfe und Kleidung ohne Durchstechen, feinste Stufe nicht mehr auf Pages"}, {"date": "29.12. 19:45", "text": "Bewegliche Arme und Beine für fünf Skelette: Laufen, Schlagen, Schießen, Schleudern, Trommeln"}, {"date": "29.12. 19:32", "text": "Figuren größer, Skelette mit dickeren Knochen"}, {"date": "29.12. 19:17", "text": "Fünf Skelette neu aus Blender mit drei Detailstufen, Figuren-Baukasten"}]};
+const BUILD = {"version": 299, "date": "2026-12-30", "changes": [{"date": "30.12. 09:43", "text": "Alle 91 Figuren bemalt: Menschen, Untote, Geister und Tiere neu, zwölf neue Einheiten, Papier und Rahmen je Epoche"}, {"date": "30.12. 06:55", "text": "Epoche 1671 (New Game+++), Heldentaten nach der Schlacht"}, {"date": "30.12. 06:27", "text": "Neue Epoche 1571 (New Game++), Einheitenbuch und Werkzeuge für bemalte Figuren"}, {"date": "30.12. 01:12", "text": "Werkzeuge für farbige Figuren aus Bildern, Gelenke für Körper aus einem Stück"}, {"date": "29.12. 23:40", "text": "Wappen der Welfen: Sachsenross statt Löwe"}, {"date": "29.12. 23:36", "text": "Wappen der Hexen: Kessel und Besen statt Mondsichel"}, {"date": "29.12. 23:29", "text": "Zinnfiguren: Haare, Flügel, Lich und Schatten sauberer; Flaggen größer, Wappenschild an Pappfiguren"}, {"date": "29.12. 23:00", "text": "Alle 79 Zinnfiguren neu und beweglich, Wappen, Trachten und Flaggen der Fraktionen"}, {"date": "29.12. 21:41", "text": "Zwölf Lebende neu mit Gesichtern und Bewegung"}, {"date": "29.12. 21:06", "text": "Sechs neue Figuren mit Bewegung, Köpfe und Kleidung ohne Durchstechen, feinste Stufe nicht mehr auf Pages"}, {"date": "29.12. 19:45", "text": "Bewegliche Arme und Beine für fünf Skelette: Laufen, Schlagen, Schießen, Schleudern, Trommeln"}, {"date": "29.12. 19:32", "text": "Figuren größer, Skelette mit dickeren Knochen"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
