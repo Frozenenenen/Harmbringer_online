@@ -228,6 +228,7 @@ Object.assign(Battle, {
       this.log(`Der Tod von ${u.def.name} erschüttert die Lebenden (Bedrohung steigt).`, 'hit');
       if (BOSS_LINES[u.type]) Narrator.speak('lich', LICH_LINES.bossDown, 'bossDown');
     }
+    Torches.drop(u);      // a torch bearer's torch falls where he dies
     u.alive = false;
     b.field.get(u.q, u.r).unit = null;
     BattleView.removeUnit(u);

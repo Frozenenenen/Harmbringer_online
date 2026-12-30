@@ -58,7 +58,7 @@ const Arrival = {
 };
 const Weather = {
   time(b) { return TIMES[b.time]; },
-  sightOf(b, u) { return Math.max(1, u.def.sight + (u.side === 'enemy' ? TIMES[b.time].sight : 0)); },
+  sightOf(b, u) { return Math.max(1, u.def.sight + (u.side === 'enemy' ? TIMES[b.time].sight + (u.torch ? TORCH.sight : 0) : 0)); },
   damageMul(b, u) { const t = TIMES[b.time]; return u.side === 'player' ? t.undead : t.living; },
   // Smell is carried by the wind: downwind of the undead the radius grows, upwind it shrinks.
   smellOf(b, enemy, u) {

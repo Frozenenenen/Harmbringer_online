@@ -9,7 +9,7 @@ const Alarm = {
     const was = e.alert; e.alert = state; e.asleep = false;
     // A guard who did not take turns so far needs a moment to get going.
     if (was === 'unaware' && e.role !== 'patrol' && !e.away) e.nextTick = Math.max(e.nextTick, (b.lastTick || 0) + Math.round(turnTicks(e.def) * 0.5));
-    if (state === 'alarmed') { e.aw = STEALTH.alarmed; e.shouted = false; BattleView.floatText(e, '!'); }
+    if (state === 'alarmed') { e.aw = STEALTH.alarmed; e.shouted = false; BattleView.floatText(e, '!'); Torches.drop(e); }
     else { e.aw = Math.max(e.aw || 0, STEALTH.suspicious); BattleView.floatText(e, '?'); }
     BattleView.updateHp(e);
     if (why) Battle.log(why, 'hit');
@@ -225,11 +225,12 @@ const Alarm = {
       e.home = { q: e.q, r: e.r }; e.homeFacing = e.facing;
       e.asleep = night && e.role === 'rest' && this.sleeper(e);
     }
+    Torches.arm(b);      // posts and patrols carry torches at night and in the evening
   },
   // Dusk and dawn: sleepers wake, resting guards lie down.
   timeChanged() {
     const b = game.battle, night = this.sleepTime(b);
-    let n = 0;
+    let n = 0; Torches.arm(b);
     for (const e of this.enemies('unaware')) {
       if (e.role !== 'rest' || e.away || !this.sleeper(e) || e.asleep === night) continue;
       e.asleep = night; n++; BattleView.updateHp(e);

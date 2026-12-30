@@ -591,6 +591,8 @@ Sonne und Mond folgen der Uhrzeit (`Light`, `LIGHT_KEYS` in `src/world/light.js`
 
 **Fackeln und Schatten im Kampf:** Sonne und Mond werfen Schatten. Nachts und abends brennen Fackeln an Türen, Häusern und Toren; alle wärmen den Boden, die nächsten zur Kamera sind echte Lichter, an denen vorbeilaufende Figuren Schatten werfen. Wie viele, stellt der Spieler im Grafik-Fenster ein.
 
+**Wachen mit Fackeln:** Nachts und abends tragen Posten und Streifen eine Fackel. Sie sehen damit 2 Felder weiter (gleicht die Nacht aus), sind aber von Weitem zu erkennen. Wird eine Wache alarmiert oder stirbt sie, lässt sie die Fackel fallen; die brennt am Boden weiter. Bei Tagesanbruch stecken sie sie weg.
+
 ### Zeitfortschritt im Kampf
 
 - **Tageszeit ändert sich alle 3 Runden um 6 Stunden** (Hybrid-Variante)
