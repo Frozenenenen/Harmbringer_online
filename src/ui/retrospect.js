@@ -28,7 +28,7 @@ const Retrospect = {
     let t = performance.now(); $('rtPlay').textContent = '❚❚';
     const step = now => {
       if (!$('rtMap')) { this.timer = 0; return; }                       // the window was closed
-      this.show(Math.min(this.last, this.day + Math.min(200, now - t) / 1000 * this.last / this.SECONDS)); t = now;
+      this.show(Math.min(this.last, this.day + Math.max(0, Math.min(200, now - t)) / 1000 * this.last / this.SECONDS)); t = now;
       this.timer = this.day < this.last ? requestAnimationFrame(step) : 0; if (!this.timer) this.stop();
     };
     this.timer = requestAnimationFrame(step);

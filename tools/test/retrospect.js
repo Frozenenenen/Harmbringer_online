@@ -11,7 +11,7 @@ const { open } = require('./harness');
     near.forEach((n, i) => { c.dayCount = 1 + i * 3; c.owners[n.id] = 'UNDEAD'; (c.conqueredDay = c.conqueredDay || {})[n.id] = c.dayCount; if (i > 1) Retrospect.note(n.id); });      // the first two as in an older save
     c.dayCount += 2; Retrospect.note(near[4].id, true); delete c.conqueredDay[near[4].id]; c.dayCount += 2; c.deeds = { ghul: { battles: 9, slain: 81, dealt: 900 }, skelett: { battles: 9, slain: 40, dealt: 400 } };
     const E = Retrospect.events(); fail(E.length === 27, `Ereignisse ${E.length}`); fail(E.every((e, i) => !i || e.d >= E[i - 1].d), 'nicht nach Tagen geordnet');
-    Retrospect.open(); await wait(400); fail(Retrospect.day > 0, 'läuft nicht von allein'); $('rtPlay').click(); const d = Retrospect.day; await wait(200); fail(d === Retrospect.day, 'hält nicht an');
+    Retrospect.open(); for (let i = 0; i < 40 && !(Retrospect.day > 0); i++) await wait(100); fail(Retrospect.day > 0, 'läuft nicht von allein'); $('rtPlay').click(); const d = Retrospect.day; await wait(200); fail(d === Retrospect.day, 'hält nicht an');
     $('rtDay').value = 10; $('rtDay').oninput(); fail(/Tag 11/.test($('rtText').innerText) && /4 Orte/.test($('rtText').innerText), 'Tag 11: ' + $('rtText').innerText);
     $('rtDay').value = c.dayCount; $('rtDay').oninput(); fail(/25 Orte/.test($('rtText').innerText) && /verloren/.test($('rtText').innerText), 'Ende: ' + $('rtText').innerText);
     for (const n of near) { const [x, y] = Retrospect.at(n); fail(x > 0 && y > 0 && x < 1200 && y < 640, n.id + ' liegt außerhalb'); } fail(/gefürchtet/.test($('modalBody').innerText), 'Beiname fehlt'); fail(!/undefined|NaN/.test($('modalBody').innerHTML), 'undefined im Fenster');

@@ -83,4 +83,5 @@ ui/battle_ui.js
 ui/action_deck.js
 ui/input.js
 ui/debug.js
+ui/debug_era.js
 main.js

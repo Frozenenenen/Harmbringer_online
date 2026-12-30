@@ -63,7 +63,7 @@ const Glory = {
   },
   // Points for a deed, once per campaign. Loading an older save and doing it again gives nothing new.
   earn(reason, points, text) {
-    const c = game.campaign; if (!c || Coop.role === 'guest' || points <= 0) return 0;
+    const c = game.campaign; if (!c || c.debugJump || Coop.role === 'guest' || points <= 0) return 0;      // no glory for test campaigns
     c.runId = c.runId || Date.now().toString(36);
     const P = this.read(), before = this.total(P), r = P.runs[c.runId] = P.runs[c.runId] || { got: {} };
     const had = r.got[reason] || 0; r.got[reason] = Math.max(had, points);

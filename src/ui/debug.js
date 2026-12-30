@@ -31,7 +31,9 @@ const Debug = {
       <button data-dres="all" title="Von allem viel">Alles ×10</button>
       <div style="flex-basis:100%"></div><button id="dbgRecruit" title="Rekrutieren wie im Hügelgrab, egal wo die Armee steht">Rekrutieren aus der Ferne</button>
       <button id="dbgFog" class="${c.debugNoFog ? 'primary' : ''}" title="Nebel des Krieges auf der Weltkarte an- oder ausschalten">Nebel des Krieges ${c.debugNoFog ? 'aus' : 'an'}</button>
-      <button id="dbgEra" title="New Game+ sofort beginnen, mit Forschung, Pfaden und Wissen dieses Feldzugs">Zeitsprung: ${Era.later() || Era.year + ', nächste Runde'}</button>`;
+      <div style="flex-basis:100%"></div><b>Epoche</b> <button id="dbgEra" title="Testfeldzug in 1371, 1471, 1571 oder 1671 beginnen, auf Wunsch mit Forschung, Heer und eroberten Orten">Zeitsprung …</button>
+      <button id="dbgEnd" title="Den Sieg am Brocken auslösen: Ende, hundert Jahre Schlaf, nächste Epoche mit dem Erbe dieses Feldzugs">Feldzug beenden</button>
+      ${DebugEra.backup() ? '<button id="dbgBack" title="Den Feldzug vor dem Zeitsprung weiterspielen">Zurück zum gesicherten Feldzug</button>' : ''}`;
     el.querySelectorAll('[data-dres]').forEach(b => b.onclick = () => {
       const r = c.resources;
       if (b.dataset.dres === 'all') { r.corpses += 1000; r.bones += 10000; r.souls += 200; r.knowledge += 50; Knowledge.discover(); }
@@ -39,7 +41,7 @@ const Debug = {
       SaveGame.save(); UI.updateHeader(); UI.renderInfo(); this.tools(true);
     });
     $('dbgRecruit').onclick = () => { if (game.mode !== 'world') return; Recruitment.remote = true; UI.openRecruit(); };
-    $('dbgEra').onclick = () => Era.nextRound(c);
+    $('dbgEra').onclick = () => DebugEra.open(); $('dbgEnd').onclick = () => DebugEra.finish(); if ($('dbgBack')) $('dbgBack').onclick = () => DebugEra.restore();
     $('dbgFog').onclick = () => { c.debugNoFog = !c.debugNoFog; Fow.sig = ''; SaveGame.save(); this.tools(true); };
     const apply = v => { c.debugCommand = v; SaveGame.save(); UI.updateHeader(); UI.renderInfo(); this.tools(true); };
     el.querySelectorAll('[data-dc]').forEach(b => b.onclick = () => {
