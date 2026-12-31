@@ -39,7 +39,7 @@ const Garrisons = {
     const def = g.map(u => ({ ...u }));
     const dmgOf = (list, target, mul) => list.reduce((s, u) => {
       const d = DATA.units[u.type], tgt = DATA.units[target.type];
-      return s + d.damage * (DATA.powerDefense[d.power][tgt.defense] || 0) / 100 * mul;
+      return s + d.damage * ((DATA.powerDefense[d.power] || {})[tgt.defense] || 0) / 100 * mul;      // healers (HEAL) have no row: they do no damage
     }, 0);
     const hit = (list, amount) => { let left = amount; list.sort((a, b) => a.hp - b.hp); while (left > 0 && list.length) { const u = list[0]; const d = Math.min(u.hp, left); u.hp -= d; left -= d; if (u.hp <= 0) list.shift(); } };
     for (let r = 0; r < 30 && att.length && def.length; r++) {

@@ -101,7 +101,8 @@ const Raids = {
     UI.toast(`${t.name} ist verloren! Ein Trupp aus ${NODE_BY_ID[p.originId].name} hat den Ort zurückerobert.`, 6, 'world');
     if (game.view && game.view.nodeViews) WorldView.refresh();
   },
-  remove(id) { const c = game.campaign; c.raids = this.list().filter(p => p.id !== id); },
+  // In place: day() walks the same list and may add a new party after one has ended (found by the Unreal rule comparison, 31.12.2026).
+  remove(id) { const l = this.list(), k = l.findIndex(p => p.id === id); if (k >= 0) l.splice(k, 1); },
   total(p) { return Object.values(p.garrison).reduce((a, b) => a + b, 0); },
   name(p) { return p.hunter ? 'Jagdzug des Ordens' : `Trupp aus ${NODE_BY_ID[p.originId].name}`; },
   // Pseudo node for the battle against a party.

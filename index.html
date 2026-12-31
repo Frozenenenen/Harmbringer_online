@@ -755,7 +755,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 325, "date": "2026-12-30", "changes": [{"date": "30.12. 21:37", "text": "Leisten: untere Leiste über die ganze Breite, Seitenleiste mit durchgehendem Rand wie unten"}, {"date": "30.12. 21:29", "text": "Tageszeit-Medaillon rund statt eckigem hellem Kasten"}, {"date": "30.12. 21:26", "text": "Bildlauf am Rand des sichtbaren Kartenbereichs statt über den Leisten"}, {"date": "30.12. 21:05", "text": "Feuer: weiche Flammen, Zäune, Fässer und Palisaden brennen, Lebende bleiben nie in der Hitze"}, {"date": "30.12. 20:31", "text": "Feuer im Kampf: Anzünden neben einer Flamme, Heu, Holz, Karren und Fachwerkhäuser brennen Stück für Stück, Rauch, Ablenkung, Flucht"}, {"date": "30.12. 19:42", "text": "Wachen mit Fackeln: nachts Sicht +2, Fackel fällt bei Alarm oder Tod und brennt am Boden weiter"}, {"date": "30.12. 19:31", "text": "Erinnerung „Der Schwur“ (1471) verständlich erzählt"}, {"date": "30.12. 19:29", "text": "Fackeln und Schatten im Kampf: Sonne und Mond werfen Schatten, Fackeln an Türen und Toren, nahe Fackeln als echte Lichter"}, {"date": "30.12. 19:07", "text": "Lichtstimmung: Sonne und Mond nach der Uhrzeit, Dämmerung, Mondnacht, fahles Totes Land"}, {"date": "30.12. 17:35", "text": "Arbeitsstand: Kampfregeln in Unreal fertig"}, {"date": "30.12. 17:35", "text": "3D-Figuren als Standard: Kampf bemalt, Lich-Armee und Expeditionen auf der Weltkarte als bemalte Figuren"}, {"date": "30.12. 17:20", "text": "3D-Figuren als Standard: Kampf bemalt, Lich-Armee und Expeditionen auf der Weltkarte als bemalte Figuren"}]};
+const BUILD = {"version": 326, "date": "2026-12-31", "changes": [{"date": "31.12. 02:20", "text": "Zwei Fehler aus dem Regelvergleich: Trupp geht beim Entfernen verloren, Trupp mit Priestern ließ den Tageswechsel abstürzen"}, {"date": "30.12. 21:45", "text": "Leisten: untere Leiste über die ganze Breite, Seitenleiste mit durchgehendem Rand wie unten"}, {"date": "30.12. 21:29", "text": "Tageszeit-Medaillon rund statt eckigem hellem Kasten"}, {"date": "30.12. 21:26", "text": "Bildlauf am Rand des sichtbaren Kartenbereichs statt über den Leisten"}, {"date": "30.12. 21:05", "text": "Feuer: weiche Flammen, Zäune, Fässer und Palisaden brennen, Lebende bleiben nie in der Hitze"}, {"date": "30.12. 20:31", "text": "Feuer im Kampf: Anzünden neben einer Flamme, Heu, Holz, Karren und Fachwerkhäuser brennen Stück für Stück, Rauch, Ablenkung, Flucht"}, {"date": "30.12. 19:42", "text": "Wachen mit Fackeln: nachts Sicht +2, Fackel fällt bei Alarm oder Tod und brennt am Boden weiter"}, {"date": "30.12. 19:31", "text": "Erinnerung „Der Schwur“ (1471) verständlich erzählt"}, {"date": "30.12. 19:29", "text": "Fackeln und Schatten im Kampf: Sonne und Mond werfen Schatten, Fackeln an Türen und Toren, nahe Fackeln als echte Lichter"}, {"date": "30.12. 19:07", "text": "Lichtstimmung: Sonne und Mond nach der Uhrzeit, Dämmerung, Mondnacht, fahles Totes Land"}, {"date": "30.12. 17:35", "text": "Arbeitsstand: Kampfregeln in Unreal fertig"}, {"date": "30.12. 17:35", "text": "3D-Figuren als Standard: Kampf bemalt, Lich-Armee und Expeditionen auf der Weltkarte als bemalte Figuren"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -2951,7 +2951,8 @@ const Raids = {
     UI.toast(`${t.name} ist verloren! Ein Trupp aus ${NODE_BY_ID[p.originId].name} hat den Ort zurückerobert.`, 6, 'world');
     if (game.view && game.view.nodeViews) WorldView.refresh();
   },
-  remove(id) { const c = game.campaign; c.raids = this.list().filter(p => p.id !== id); },
+  // In place: day() walks the same list and may add a new party after one has ended (found by the Unreal rule comparison, 31.12.2026).
+  remove(id) { const l = this.list(), k = l.findIndex(p => p.id === id); if (k >= 0) l.splice(k, 1); },
   total(p) { return Object.values(p.garrison).reduce((a, b) => a + b, 0); },
   name(p) { return p.hunter ? 'Jagdzug des Ordens' : `Trupp aus ${NODE_BY_ID[p.originId].name}`; },
   // Pseudo node for the battle against a party.
@@ -3117,7 +3118,7 @@ const Garrisons = {
     const def = g.map(u => ({ ...u }));
     const dmgOf = (list, target, mul) => list.reduce((s, u) => {
       const d = DATA.units[u.type], tgt = DATA.units[target.type];
-      return s + d.damage * (DATA.powerDefense[d.power][tgt.defense] || 0) / 100 * mul;
+      return s + d.damage * ((DATA.powerDefense[d.power] || {})[tgt.defense] || 0) / 100 * mul;      // healers (HEAL) have no row: they do no damage
     }, 0);
     const hit = (list, amount) => { let left = amount; list.sort((a, b) => a.hp - b.hp); while (left > 0 && list.length) { const u = list[0]; const d = Math.min(u.hp, left); u.hp -= d; left -= d; if (u.hp <= 0) list.shift(); } };
     for (let r = 0; r < 30 && att.length && def.length; r++) {
