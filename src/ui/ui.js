@@ -8,6 +8,12 @@ const UI = {
   toastTimer: null,
   show(id, on) { $(id).classList.toggle('hidden', !on); },
   // kind: chronicle category ('info', 'world', 'battle'); false = do not log (pure UI feedback).
+  // While a battle is being prepared: a turning arrow and a line in the middle (Kevin, 02.01.2027).
+  loading(on) {
+    let el = $('battleLoading');
+    if (on && !el) { el = document.createElement('div'); el.id = 'battleLoading'; el.className = 'panel'; el.innerHTML = '<span class="spin">↻</span> Die Toten erheben sich …'; document.body.appendChild(el); }
+    if (el) el.classList.toggle('hidden', !on);
+  },
   toast(text, seconds = 3.5, kind = 'info') {
     if (kind && game.mode !== 'battle') this.news(text, kind);
     const t = $('toast');

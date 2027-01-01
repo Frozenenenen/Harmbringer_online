@@ -111,3 +111,13 @@
   #travelClock .tcBar { background: #050308; } #travelClock .tcBar div { background: var(--gilt); }
   #fastTip { background: #0b0810; color: var(--silver); border-color: var(--gilt); } #debug { background: rgba(11,8,16,.92); }
   #loading .bar { background: #050308; } #loading .bar div { background: linear-gradient(90deg, #2a1a40, var(--folium)); }
+
+/* Battle is being prepared (UI.loading) and the attack button turns (Kevin, 02.01.2027). */
+@keyframes hbSpin { to { transform: rotate(360deg); } }
+#battleLoading { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 150; padding: 12px 22px; font-size: 19px; pointer-events: none; }
+#battleLoading .spin, button.busy::before { display: inline-block; animation: hbSpin .9s linear infinite; }
+#battleLoading .spin { font-size: 24px; margin-right: 8px; vertical-align: -2px; }
+button.busy { pointer-events: none; }
+button.busy::before { content: '↻'; margin-right: 6px; }
+/* New parts of the barrow and what knowledge is for, in the battle result. */
+.unlockNote, .knowNote { margin: 10px 0; padding: 8px 12px; border: 1px solid color-mix(in srgb, var(--gilt) 55%, transparent); background: color-mix(in srgb, var(--gilt) 10%, transparent); line-height: 1.45; }

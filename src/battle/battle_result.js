@@ -47,7 +47,7 @@ Object.assign(Battle, {
     const heirWas = !node.encounter && !!Song.heir(node) && !plundered;
     const factionWasLiving = !node.encounter && Campaign.isLiving(Campaign.owner(node)) ? Campaign.owner(node) : null;
     if (!node.encounter) { c.owners[node.id] = 'UNDEAD'; (c.conqueredDay = c.conqueredDay || {})[node.id] = c.dayCount; Retrospect.note(node.id); }
-    setTimeout(() => Narrator.hint('Nach dem Sieg: Im Hügelgrab (Taste H) kannst du neue Untote rekrutieren und Gebäude bauen. Eroberte Orte wie Städte und Klöster sind auch Rekrutierungsorte.', 'victory'), 3200);
+    setTimeout(() => Narrator.hint('Nach dem Sieg: Im Hügelgrab (Taste H) kannst du neue Untote rekrutieren; Pfade, Gebäude und Forschung öffnen sich nach und nach. Eroberte Orte wie Städte und Klöster sind auch Rekrutierungsorte.', 'victory'), 3200);
     if (!node.encounter) Story.on('firstConquest');
     if (!node.encounter && !node.finale) {
       if (heirWas) Story.gain('heir', node.id);

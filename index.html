@@ -515,6 +515,16 @@
   #travelClock .tcBar { background: #050308; } #travelClock .tcBar div { background: var(--gilt); }
   #fastTip { background: #0b0810; color: var(--silver); border-color: var(--gilt); } #debug { background: rgba(11,8,16,.92); }
   #loading .bar { background: #050308; } #loading .bar div { background: linear-gradient(90deg, #2a1a40, var(--folium)); }
+
+/* Battle is being prepared (UI.loading) and the attack button turns (Kevin, 02.01.2027). */
+@keyframes hbSpin { to { transform: rotate(360deg); } }
+#battleLoading { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 150; padding: 12px 22px; font-size: 19px; pointer-events: none; }
+#battleLoading .spin, button.busy::before { display: inline-block; animation: hbSpin .9s linear infinite; }
+#battleLoading .spin { font-size: 24px; margin-right: 8px; vertical-align: -2px; }
+button.busy { pointer-events: none; }
+button.busy::before { content: '↻'; margin-right: 6px; }
+/* New parts of the barrow and what knowledge is for, in the battle result. */
+.unlockNote, .knowNote { margin: 10px 0; padding: 8px 12px; border: 1px solid color-mix(in srgb, var(--gilt) 55%, transparent); background: color-mix(in srgb, var(--gilt) 10%, transparent); line-height: 1.45; }
 </style>
 <!-- Game data: classic scripts, loaded before the game module -->
 <!-- ?v=… forces browsers (GitHub Pages caches 10 min) to load data that matches this index.html.
@@ -755,7 +765,7 @@ const MAP = DATA.map;
 const HEX = DATA.hex;
 const CAM = DATA.camera;
 // <GEN:VERSION> written by tools/make_version.py - do not edit by hand
-const BUILD = {"version": 326, "date": "2026-12-31", "changes": [{"date": "31.12. 02:20", "text": "Zwei Fehler aus dem Regelvergleich: Trupp geht beim Entfernen verloren, Trupp mit Priestern ließ den Tageswechsel abstürzen"}, {"date": "30.12. 21:45", "text": "Leisten: untere Leiste über die ganze Breite, Seitenleiste mit durchgehendem Rand wie unten"}, {"date": "30.12. 21:29", "text": "Tageszeit-Medaillon rund statt eckigem hellem Kasten"}, {"date": "30.12. 21:26", "text": "Bildlauf am Rand des sichtbaren Kartenbereichs statt über den Leisten"}, {"date": "30.12. 21:05", "text": "Feuer: weiche Flammen, Zäune, Fässer und Palisaden brennen, Lebende bleiben nie in der Hitze"}, {"date": "30.12. 20:31", "text": "Feuer im Kampf: Anzünden neben einer Flamme, Heu, Holz, Karren und Fachwerkhäuser brennen Stück für Stück, Rauch, Ablenkung, Flucht"}, {"date": "30.12. 19:42", "text": "Wachen mit Fackeln: nachts Sicht +2, Fackel fällt bei Alarm oder Tod und brennt am Boden weiter"}, {"date": "30.12. 19:31", "text": "Erinnerung „Der Schwur“ (1471) verständlich erzählt"}, {"date": "30.12. 19:29", "text": "Fackeln und Schatten im Kampf: Sonne und Mond werfen Schatten, Fackeln an Türen und Toren, nahe Fackeln als echte Lichter"}, {"date": "30.12. 19:07", "text": "Lichtstimmung: Sonne und Mond nach der Uhrzeit, Dämmerung, Mondnacht, fahles Totes Land"}, {"date": "30.12. 17:35", "text": "Arbeitsstand: Kampfregeln in Unreal fertig"}, {"date": "30.12. 17:35", "text": "3D-Figuren als Standard: Kampf bemalt, Lich-Armee und Expeditionen auf der Weltkarte als bemalte Figuren"}]};
+const BUILD = {"version": 327, "date": "2027-01-02", "changes": [{"date": "02.01. 00:32", "text": "Einstieg: Ladepfeil beim Angreifen, Pfade/Gebäude/Forschung schrittweise, Wissens-Hinweis nach Klöstern, Heimsuchungen per Knopf"}, {"date": "31.12. 02:27", "text": "Zwei Fehler aus dem Regelvergleich: Trupp geht beim Entfernen verloren, Trupp mit Priestern ließ den Tageswechsel abstürzen"}, {"date": "30.12. 21:45", "text": "Leisten: untere Leiste über die ganze Breite, Seitenleiste mit durchgehendem Rand wie unten"}, {"date": "30.12. 21:29", "text": "Tageszeit-Medaillon rund statt eckigem hellem Kasten"}, {"date": "30.12. 21:26", "text": "Bildlauf am Rand des sichtbaren Kartenbereichs statt über den Leisten"}, {"date": "30.12. 21:05", "text": "Feuer: weiche Flammen, Zäune, Fässer und Palisaden brennen, Lebende bleiben nie in der Hitze"}, {"date": "30.12. 20:31", "text": "Feuer im Kampf: Anzünden neben einer Flamme, Heu, Holz, Karren und Fachwerkhäuser brennen Stück für Stück, Rauch, Ablenkung, Flucht"}, {"date": "30.12. 19:42", "text": "Wachen mit Fackeln: nachts Sicht +2, Fackel fällt bei Alarm oder Tod und brennt am Boden weiter"}, {"date": "30.12. 19:31", "text": "Erinnerung „Der Schwur“ (1471) verständlich erzählt"}, {"date": "30.12. 19:29", "text": "Fackeln und Schatten im Kampf: Sonne und Mond werfen Schatten, Fackeln an Türen und Toren, nahe Fackeln als echte Lichter"}, {"date": "30.12. 19:07", "text": "Lichtstimmung: Sonne und Mond nach der Uhrzeit, Dämmerung, Mondnacht, fahles Totes Land"}, {"date": "30.12. 17:35", "text": "Arbeitsstand: Kampfregeln in Unreal fertig"}]};
 // </GEN:VERSION>
 const ECON = DATA.economy;
 const THREAT = DATA.threat;
@@ -2737,20 +2747,27 @@ const Glory = {
   // ---- windows --------------------------------------------------------------------------------
   // The start of a new game: afflictions and company, then onStart(). onBack: what the other button does (default: just close).
   choose(title, year, label, onStart, onBack) {
-    UI.modal(`<h2>${title}</h2>${this.setupHtml(year)}`, [{ label: 'Zurück', keepOpen: !!onBack, action: () => onBack && onBack() }, { label, primary: true, action: () => onStart() }]);
+    // Afflictions are hidden at first (Kevin, 02.01.2027): the button shows them; hiding them again switches them all off.
+    const toggle = () => { const box = $('setupAff'), show = box.classList.contains('hidden'); box.classList.toggle('hidden', !show);
+      if (!show) { box.querySelectorAll('[data-aff]').forEach(x => { x.checked = false; }); this.setup.afflictions = []; $('setupGlory').textContent = this.gloryNote(); }
+      const b = [...document.querySelectorAll('#modalBody .buttons button')].find(x => x.dataset.affToggle === '1'); if (b) b.textContent = show ? 'Heimsuchungen: an' : 'Heimsuchungen: aus'; };
+    UI.modal(`<h2>${title}</h2>${this.setupHtml(year)}`, [{ label: 'Zurück', keepOpen: !!onBack, action: () => onBack && onBack() }, { label: 'Heimsuchungen: aus', keepOpen: true, action: toggle }, { label, primary: true, action: () => onStart() }]);
+    const tb = [...document.querySelectorAll('#modalBody .buttons button')].find(x => x.textContent === 'Heimsuchungen: aus');
+    if (tb) { tb.dataset.affToggle = '1'; tb.title = 'Freiwillige Erschwernisse für mehr Ruhm zeigen oder ausschalten'; }
     this.bindSetup();
   },
   setupHtml(year) {
     this.setup = { afflictions: [], escort: 'usual' };
     const E = DATA.glory.escorts, mine = this.escorts(), army = a => Object.entries(a).map(([t, n]) => `${n} ${esc(DATA.units[t].name)}`).join(', ');
-    return `<div class="setup"><p><b>Heimsuchungen</b> <span id="setupGlory" class="small">freiwillige Erschwernisse für mehr Ruhm</span></p><div class="setupList">
+    return `<div class="setup hidden" id="setupAff"><p><b>Heimsuchungen</b> <span id="setupGlory" class="small">${this.gloryNote()}</span></p><div class="setupList">
       ${Affliction.available(year).map(([id, a]) => `<label><input type="checkbox" data-aff="${id}"> <span><b>${esc(a.name)}</b> +${a.glory}<br><span class="small">${esc(a.text)}</span></span></label>`).join('')}</div></div>
       ${mine.length > 1 ? `<p><label><b>Gefolge beim Erwachen</b> <select id="setupEscort">${mine.map(k => `<option value="${k}">${esc(E[k].name)}: ${army(E[k].army)}</option>`).join('')}</select></label></p>` : ''}`;
   },
+  gloryNote() { const a = (this.setup || {}).afflictions || []; return a.length ? `${a.length} gewählt, Ruhm beim Sieg +${Affliction.glory(a)}` : 'freiwillige Erschwernisse für mehr Ruhm'; },
   bindSetup() {
     document.querySelectorAll('#modalBody [data-aff]').forEach(x => x.onchange = () => {
       this.setup.afflictions = [...document.querySelectorAll('#modalBody [data-aff]:checked')].map(y => y.dataset.aff);
-      $('setupGlory').textContent = this.setup.afflictions.length ? `${this.setup.afflictions.length} gewählt, Ruhm beim Sieg +${Affliction.glory(this.setup.afflictions)}` : 'freiwillige Erschwernisse für mehr Ruhm';
+      $('setupGlory').textContent = this.gloryNote();
     });
     const s = $('setupEscort'); if (s) s.onchange = () => { this.setup.escort = s.value; };
   },
@@ -3174,6 +3191,14 @@ const Knowledge = {
       .map(u => u.requiresKnowledge);
     return t.length ? Math.min(...t) : null;
   },
+  // Won a place with knowledge (monasteries, mythic places): say plainly what knowledge is for (Kevin, 02.01.2027).
+  victoryHtml(gain) {
+    const c = game.campaign, have = c.resources.knowledge || 0, n = this.next(), fresh = c.lastFresh || [];
+    const waiting = Object.values(DATA.units).filter(u => u.side === 'undead' && (u.requiresKnowledge || 0) > have && (!u.requiresPantheon || Pantheons.assimilated(u.requiresPantheon))).length;
+    return `<div class="knowNote"><b>📖 Wissen +${gain}</b> (jetzt ${have}). Wissen wird nicht verbraucht: <b>Je mehr Wissen der Lich sammelt, desto mehr Arten von Untoten kann er rekrutieren.</b>
+      ${fresh.length ? `<br>Neu erkannt: <b>${fresh.map(t => esc(DATA.units[t].name)).join(', ')}</b>${fresh.some(t => !Base.hasProducer(t)) ? ' – dafür fehlt noch ein Gebäude im Hügelgrab.' : ' – jetzt rekrutierbar.'}` : ''}
+      ${n !== null ? `<br>Nächste Erkenntnis bei <b>${n} Wissen</b> (noch ${n - have}). ${waiting} ${waiting === 1 ? 'Art wartet' : 'Arten warten'} noch auf mehr Wissen – Klöster und mythische Orte bringen es.` : '<br>Mit diesem Wissen ist alles erkannt, was sich erkennen lässt.'}</div>`;
+  },
   hiddenInPantheons() { return Object.values(DATA.units).some(u => u.side === 'undead' && u.requiresPantheon && !Pantheons.assimilated(u.requiresPantheon)); },
   hint() {
     const n = this.next(), have = game.campaign.resources.knowledge || 0;
@@ -3184,12 +3209,12 @@ const Knowledge = {
   },
   // Announces newly known units (called whenever knowledge or pantheons change).
   discover() {
-    const c = game.campaign; if (!c) return;
+    const c = game.campaign; if (!c) return; c.lastFresh = [];
     if ((c.resources.knowledge || 0) > 0) Narrator.hint('Wissen bekommst du aus Klöstern und mythischen Orten. Es wird nicht verbraucht: Mit jeder Schwelle erkennt der Lich neue Untote. Welche, weiß er erst, wenn es so weit ist.', 'knowledge');
     c.known = c.known || Object.keys(DATA.units).filter(t => this.known(t));
     const fresh = Object.keys(DATA.units).filter(t => t !== 'lich' && this.known(t) && !c.known.includes(t));
     if (!fresh.length) return;
-    c.known.push(...fresh);
+    c.known.push(...fresh); c.lastFresh = fresh;      // for the battle result (Knowledge.victoryHtml)
     const names = fresh.map(t => DATA.units[t].name).join(', ');
     UI.toast(`Erkenntnis: ${names}. ${fresh.some(t => !Base.hasProducer(t)) ? 'Das passende Gebäude im Hügelgrab fehlt noch.' : 'Jetzt rekrutierbar.'}`, 7, 'world');
   }
@@ -3347,13 +3372,16 @@ const Base = {
       ${cmds ? `<h3>Auren eurer Kommandeure</h3><p class="small">Ein Kommandeur gibt seine Aura dem ganzen Heer, mit dem er kämpft.</p><p>${cmds}</p>` : ''}`;
   },
   open(tab) {
+    if (!Unlock.any()) { UI.toast(`Das Hügelgrab schläft noch. ${Unlock.why('lich')}`, 5); return; }      // unlock.js: step by step
     if (typeof tab === 'string') this.tab = tab;
+    if (!Unlock.has(this.tab || 'build')) this.tab = ['lich', 'build', 'research'].find(k => Unlock.has(k));
     const c = game.campaign, r = c.resources, keep = !$('modal').classList.contains('hidden') && $('modalBody').querySelector('.tabs') ? $('modalBody').scrollTop : 0;
     const openB = Object.keys(DATA.baseBuildings).filter(k => !this.blocker(k)).length, openR = c.research ? 0 : DATA.upgrades.filter(u => !Upgrades.blocker(u)).length;
     const tabs = [['build', '⚒ Gebäude', c.construction ? `${c.construction.daysLeft} T.` : openB || ''], ['research', '⚗ Forschung', c.research ? `${c.research.daysLeft} T.` : openR ? '!' : ''], ['lich', '♛ Pfade des Lichs', Skills.free() || '']];
     const body = this.tab === 'research' ? this.researchHtml() : this.tab === 'lich' ? this.lichHtml() : this.buildHtml();
+    const shut = k => !Unlock.has(k);
     UI.modal(`${Art.banner('bauen')}<h2>Hügelgrab</h2>
-      <div class="tabs">${tabs.map(([k, name, badge]) => `<button data-tab="${k}" class="${this.tab === k ? 'on' : ''}">${name}${badge ? ` <span class="tBadge">${badge}</span>` : ''}</button>`).join('')}</div>
+      <div class="tabs">${tabs.map(([k, name, badge]) => `<button data-tab="${k}" class="${this.tab === k ? 'on' : ''}"${shut(k) ? ` disabled title="${esc(Unlock.why(k))}"` : ''}>${shut(k) ? '🔒 ' : ''}${name}${badge && !shut(k) ? ` <span class="tBadge">${badge}</span>` : ''}</button>`).join('')}</div>
       <div class="stickyRes">${resSummary(r)} <span class="cost" title="Kommando">${resIcon('command')}${Campaign.commandUsed()} / ${Campaign.commandLimit()}</span></div>
       ${body}`, [{ label: 'Schließen', primary: true, action: () => { UI.renderInfo(); UI.updateHeader(); } }]);
     $('modalBody').classList.add('wide');
@@ -3366,6 +3394,45 @@ const Base = {
 };
 const PATH_PAINT = ['var(--lapis)', 'var(--malachite)', 'var(--orpiment)', 'var(--cinnabar)', 'var(--folium)', 'var(--verdigris)', 'var(--madder)', 'var(--lead)'];      // one pigment per path (theme.css)
 const GROUP_NAMES = { bone: 'Knochen-Untote', flesh: 'Fleisch-Untote', spirit: 'Geister', leaders: 'Anführer und Elite', ranged: 'Fernkämpfer', ...(Era.data ? Era.data.groupNames : {}) };
+// ##### src/campaign/unlock.js #####
+// =============================================================================
+// The barrow opens step by step (Kevin, 02.01.2027): the paths of the Lich after the first battle, building after
+// the third, research once the first medium-sized place (battlefield 32 or larger) is taken. Later eras and test
+// campaigns have everything from the start. Each new part is announced once (c.unlocked) in the battle result.
+// =============================================================================
+const UNLOCK = {
+  lich: { battles: 1, name: 'Pfade des Lichs', why: 'nach dem ersten Kampf' },
+  build: { battles: 3, name: 'Gebäude', why: 'nach dem dritten Kampf' },
+  research: { size: 32, name: 'Forschung', why: 'sobald ein mittelgroßer Ort erobert ist' }
+};
+const Unlock = {
+  all() { const c = game.campaign; return !c || Era.year !== Era.BASE || !!c.debugJump || !!c.debugInstant; },
+  has(k) {
+    const c = game.campaign, U = UNLOCK[k]; if (!U || this.all()) return true;
+    if (U.battles) return (c.battles || 0) >= U.battles;
+    return DATA.nodes.some(n => (n.size || 0) >= U.size && Campaign.isConquered(n));
+  },
+  any() { return Object.keys(UNLOCK).some(k => this.has(k)); },
+  // Why a part is still closed, with how far it is (for tabs and the barrow button).
+  why(k) {
+    const c = game.campaign, U = UNLOCK[k]; if (this.has(k)) return '';
+    const left = U.battles ? U.battles - (c.battles || 0) : 0;
+    return `${U.name}: ${U.why}${left > 1 ? ` (noch ${left} Kämpfe)` : ''}.`;
+  },
+  // After a battle: what has just opened (announced once). Returns HTML for the result window.
+  check() {
+    const c = game.campaign; if (!c || this.all()) return '';
+    c.unlocked = c.unlocked || [];
+    const fresh = Object.keys(UNLOCK).filter(k => this.has(k) && !c.unlocked.includes(k)); if (!fresh.length) return '';
+    c.unlocked.push(...fresh);
+    const names = fresh.map(k => `<b>${UNLOCK[k].name}</b>`).join(' und ');
+    const text = { lich: 'Der Lich erinnert sich an alte Kräfte: Mit jedem Kampf wächst er und kann Punkte auf seine Pfade verteilen.',
+      build: 'Im Hügelgrab ist Platz für Werkstätten der Toten: Sie bringen neue Untote hervor und stärken die alten.',
+      research: 'Aus den Schriften der eroberten Stadt lässt sich forschen: Jede Frage hat zwei Antworten, nur eine kann der Lich wählen.' };
+    Narrator.say(`Neu im Hügelgrab: ${fresh.map(k => UNLOCK[k].name).join(' und ')}. ${fresh.map(k => text[k]).join(' ')}`);
+    return `<div class="unlockNote"><b>Neu im Hügelgrab:</b> ${names}. ${fresh.map(k => text[k]).join(' ')} <span class="small">Öffnen: „Ausbau“ unten oder Taste B.</span></div>`;
+  }
+};
 // ##### src/campaign/living.js #####
 // How the living fight and keep watch (data: living), with the chosen afflictions laid over it.
 // There are no levels of difficulty: who wants it harder takes afflictions (glory.js).
@@ -8301,14 +8368,14 @@ const Battle = {
   async start(node, exp = null, plan = null) {
     if (Coop.role === 'guest' && !(exp && exp.coopSelf)) return Coop.guestBattle(node, plan);
     this.arrivalState = Arrival.state(node, exp ? exp.army : game.campaign.army);
-    await Story.beforeBattle(node, this.arrivalState);
-    try { return await this.startBattle(node, exp, plan); }
+    UI.loading(true);      // turning arrow until the field stands
+    try { await Story.beforeBattle(node, this.arrivalState); return await this.startBattle(node, exp, plan); }
     catch (e) {
       console.error(e);
       if (this.saved) { const c = game.campaign, sv = this.saved; c.army = sv.army; c.nodeId = sv.nodeId; c.prevNodeId = sv.prevNodeId; c.travel = sv.travel; this.saved = null; }
       try { this.exit(); } catch (e2) { console.error(e2); game.mode = 'world'; UI.enterWorld(); WorldView.setVisible(true); }
       UI.toast(`Der Kampf konnte nicht beginnen (${e.message}). Bitte melden.`, 8, false);
-    }
+    } finally { UI.loading(false); }
   },
   async startBattle(node, exp = null, plan = null) {
     const c = game.campaign;
@@ -8321,7 +8388,6 @@ const Battle = {
     }
     // Load the figures of everyone taking part first (scripts, on demand).
     this.starting = true;
-    UI.toast('Die Toten erheben sich …');
     await Figures.ensure([...c.army.map(a => a.type), ...Campaign.garrisonFor(node), ...Object.values(SUMMON_TYPE)]);
     this.starting = false;
     const thr0 = { ...c.threat };
@@ -9167,6 +9233,7 @@ Object.assign(Battle, {
       const won = this.conquer(b, c, node, loot, plundered), pantheonText = this.regionHtml(c, node, plundered, won), ancestorText = this.ancestorHtml(b, c, node), found = this.specialHtml(c, node);
       const { healed, healShare } = this.healSurvivors(b, c, fx);
       html = this.victoryHtml(b, node, { loot, recycled, healed, healShare, found, ancestorText, pantheonText });
+      if (loot.knowledge > 0) html += Knowledge.victoryHtml(loot.knowledge);      // what knowledge is for, plainly
       // Show the end screen only once (the campaign may go on afterwards).
       if (node.finale && !c.won) { c.won = true; c.endingOpen = true; endNow = true; }
       // Fallen leaders stand up again (at least one undead is left after a victory).
@@ -9185,6 +9252,7 @@ Object.assign(Battle, {
       this.saved = null;
     }
     html += Deeds.html(b, Deeds.record(b)) + this.lossesHtml(b, result);
+    html += Unlock.check();      // barrow parts that open with this battle (unlock.js)
     swapRes();
     Campaign.advanceHours(hours);
     html += `<p class="small">Der Kampf dauerte ${b.round} ${b.round === 1 ? 'Runde' : 'Runden'} (etwa ${hours} Stunden). Jetzt: ${Campaign.clockString(c.dayCount, Campaign.hour())}.</p>`;
@@ -9269,7 +9337,7 @@ Object.assign(Battle, {
     const heirWas = !node.encounter && !!Song.heir(node) && !plundered;
     const factionWasLiving = !node.encounter && Campaign.isLiving(Campaign.owner(node)) ? Campaign.owner(node) : null;
     if (!node.encounter) { c.owners[node.id] = 'UNDEAD'; (c.conqueredDay = c.conqueredDay || {})[node.id] = c.dayCount; Retrospect.note(node.id); }
-    setTimeout(() => Narrator.hint('Nach dem Sieg: Im Hügelgrab (Taste H) kannst du neue Untote rekrutieren und Gebäude bauen. Eroberte Orte wie Städte und Klöster sind auch Rekrutierungsorte.', 'victory'), 3200);
+    setTimeout(() => Narrator.hint('Nach dem Sieg: Im Hügelgrab (Taste H) kannst du neue Untote rekrutieren; Pfade, Gebäude und Forschung öffnen sich nach und nach. Eroberte Orte wie Städte und Klöster sind auch Rekrutierungsorte.', 'victory'), 3200);
     if (!node.encounter) Story.on('firstConquest');
     if (!node.encounter && !node.finale) {
       if (heirWas) Story.gain('heir', node.id);
@@ -9939,6 +10007,12 @@ const UI = {
   toastTimer: null,
   show(id, on) { $(id).classList.toggle('hidden', !on); },
   // kind: chronicle category ('info', 'world', 'battle'); false = do not log (pure UI feedback).
+  // While a battle is being prepared: a turning arrow and a line in the middle (Kevin, 02.01.2027).
+  loading(on) {
+    let el = $('battleLoading');
+    if (on && !el) { el = document.createElement('div'); el.id = 'battleLoading'; el.className = 'panel'; el.innerHTML = '<span class="spin">↻</span> Die Toten erheben sich …'; document.body.appendChild(el); }
+    if (el) el.classList.toggle('hidden', !on);
+  },
   toast(text, seconds = 3.5, kind = 'info') {
     if (kind && game.mode !== 'battle') this.news(text, kind);
     const t = $('toast');
@@ -10176,11 +10250,11 @@ Object.assign(UI, {
   todoList() {
     const c = game.campaign, out = [];
     if (!c) return out;
-    const B = Object.keys(DATA.baseBuildings).filter(k => !Base.blocker(k));
+    const B = Unlock.has('build') ? Object.keys(DATA.baseBuildings).filter(k => !Base.blocker(k)) : [];
     if (!c.construction && B.length) out.push({ key: 'build', tab: 'build', label: '⚒ Bauplatz frei', sub: B.length === 1 ? `${DATA.baseBuildings[B[0]].name} kann ${Base.level(B[0]) ? 'ausgebaut' : 'gebaut'} werden` : `${B.length} Gebäude zur Wahl` });
-    const R = c.research ? [] : DATA.upgrades.filter(u => !Upgrades.blocker(u));
+    const R = c.research || !Unlock.has('research') ? [] : DATA.upgrades.filter(u => !Upgrades.blocker(u));
     if (R.length) out.push({ key: 'research', tab: 'research', label: '⚗ Forschung frei', sub: `${new Set(R.map(u => u.slot)).size} ${new Set(R.map(u => u.slot)).size === 1 ? 'Frage' : 'Fragen'} offen` });
-    const S = Coop.role === 'guest' ? [] : Skills.all().filter(x => !Skills.blocker(x));
+    const S = Coop.role === 'guest' || !Unlock.has('lich') ? [] : Skills.all().filter(x => !Skills.blocker(x));
     if (S.length) out.push({ key: 'lich', tab: 'lich', label: '♛ Pfad wählen', sub: `${Skills.free()} ${Skills.free() === 1 ? 'Punkt' : 'Punkte'} frei` });
     return out;
   },
@@ -10203,8 +10277,9 @@ Object.assign(UI, {
   buildBadge() {
     const c = game.campaign, btn = $('btnBuild'); if (!c || !btn) return;
     const w = c.construction;
-    const r = c.research, pts = Skills.free() && Coop.role !== 'guest' ? Skills.free() : 0;
-    const open = Object.keys(DATA.baseBuildings).filter(k => !Base.blocker(k)).length + (r ? 0 : DATA.upgrades.some(u => !Upgrades.blocker(u)) ? 1 : 0) + pts;
+    const r = c.research, pts = Skills.free() && Coop.role !== 'guest' && Unlock.has('lich') ? Skills.free() : 0;
+    btn.classList.toggle('hidden', !Unlock.any());      // unlock.js: the barrow opens after the first battle
+    const open = (Unlock.has('build') ? Object.keys(DATA.baseBuildings).filter(k => !Base.blocker(k)).length : 0) + (r || !Unlock.has('research') ? 0 : DATA.upgrades.some(u => !Upgrades.blocker(u)) ? 1 : 0) + pts;
     const busy = w || r, days = Math.min(w ? w.daysLeft : 99, r ? r.daysLeft : 99);
     btn.innerHTML = `<span class="ic">${Art.has('icons', 'act_bauen') ? `<img class="artIcon" src="${Art.url('icons', 'act_bauen')}" alt="">` : '⚒'}</span>Ausbau` + (busy ? `<span class="badge busy" title="in Arbeit">${days} T.</span>` : open ? `<span class="badge">${open}</span>` : '');
     const ru = r && DATA.upgrades.find(u => u.id === r.id);
@@ -10479,16 +10554,18 @@ Object.assign(UI, {
         b.onclick = fn; bx.appendChild(b);
       };
       const exps = Expeditions.list(), act = Expeditions.active();
+      // A turning arrow on the button until the battle stands (Kevin, 02.01.2027: loading confused players).
+      const busy = fn => e => { const b = e.currentTarget; b.classList.add('busy'); Promise.resolve(fn()).finally(() => b.classList.remove('busy')); };
       if (!exps.length) {
         if (here.id !== node.id) add('Hierher ziehen', () => startTravel(node), true);
-        else if (Campaign.isEnemy(node)) add('Angreifen', () => UI.attack(node), true);
+        else if (Campaign.isEnemy(node)) add('Angreifen', busy(() => UI.attack(node)), true);
       } else {
         // Several armies: orders first, then "Los".
         if (act.node.id !== node.id) add(act.order === node.id ? `Befehl aufheben (${act.label})` : `Befehl: ${act.label} hierher (${Expeditions.days(act.army, act.node, node)} T.)`,
           () => Expeditions.setOrder(act.id, act.order === node.id ? null : node), true);
         if (Campaign.isEnemy(node)) {
-          if (here.id === node.id) add(Coop.role === 'guest' ? 'Angreifen' : 'Angreifen (Lich)', () => UI.attack(node), true);
-          for (const e of exps) if (e.nodeId === node.id && e.id !== 'coop') add(`Angreifen (${Expeditions.name(e)})`, () => UI.attack(node, e), true);
+          if (here.id === node.id) add(Coop.role === 'guest' ? 'Angreifen' : 'Angreifen (Lich)', busy(() => UI.attack(node)), true);
+          for (const e of exps) if (e.nodeId === node.id && e.id !== 'coop') add(`Angreifen (${Expeditions.name(e)})`, busy(() => UI.attack(node, e)), true);
         }
         for (const e of exps) if (e.nodeId === node.id && here.id === node.id) add(`${Expeditions.name(e)} vereinen`, () => Expeditions.merge(e), false);
       }
@@ -10498,7 +10575,7 @@ Object.assign(UI, {
       if (Garrisons.canGarrison(node)) add('Besatzung zurücklassen', () => Garrisons.openLeave(node), false);
       if (Garrisons.canGarrison(node) && Garrisons.of(node).length) add('Besatzung aufnehmen', () => Garrisons.takeBack(node), false);
       if (here.id === node.id && Pantheons.portalPossible(node)) add(`Portal errichten (${Object.entries(LEY.portalCost).map(([k, v]) => v + ' ' + RESOURCE_NAMES[k]).join(', ')}, ${LEY.portalDays} Tage)`, () => Pantheons.buildPortal(node), true, !!Pantheons.portalBlocker());
-      if (here.id === node.id && node === PHYLACTERY) add('Ausbau', () => Base.open(), true);
+      if (here.id === node.id && node === PHYLACTERY && Unlock.any()) add('Ausbau', () => Base.open(), true);
       if (here.id === node.id && Stranded.of(node).length) add(`Verwaiste aufnehmen (${Stranded.of(node).length})`, () => Stranded.pickUp(node), true);
     }
   },

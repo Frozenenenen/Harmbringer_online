@@ -9,14 +9,14 @@ const Battle = {
   async start(node, exp = null, plan = null) {
     if (Coop.role === 'guest' && !(exp && exp.coopSelf)) return Coop.guestBattle(node, plan);
     this.arrivalState = Arrival.state(node, exp ? exp.army : game.campaign.army);
-    await Story.beforeBattle(node, this.arrivalState);
-    try { return await this.startBattle(node, exp, plan); }
+    UI.loading(true);      // turning arrow until the field stands
+    try { await Story.beforeBattle(node, this.arrivalState); return await this.startBattle(node, exp, plan); }
     catch (e) {
       console.error(e);
       if (this.saved) { const c = game.campaign, sv = this.saved; c.army = sv.army; c.nodeId = sv.nodeId; c.prevNodeId = sv.prevNodeId; c.travel = sv.travel; this.saved = null; }
       try { this.exit(); } catch (e2) { console.error(e2); game.mode = 'world'; UI.enterWorld(); WorldView.setVisible(true); }
       UI.toast(`Der Kampf konnte nicht beginnen (${e.message}). Bitte melden.`, 8, false);
-    }
+    } finally { UI.loading(false); }
   },
   async startBattle(node, exp = null, plan = null) {
     const c = game.campaign;
@@ -29,7 +29,6 @@ const Battle = {
     }
     // Load the figures of everyone taking part first (scripts, on demand).
     this.starting = true;
-    UI.toast('Die Toten erheben sich …');
     await Figures.ensure([...c.army.map(a => a.type), ...Campaign.garrisonFor(node), ...Object.values(SUMMON_TYPE)]);
     this.starting = false;
     const thr0 = { ...c.threat };

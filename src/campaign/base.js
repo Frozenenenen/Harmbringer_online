@@ -28,6 +28,14 @@ const Knowledge = {
       .map(u => u.requiresKnowledge);
     return t.length ? Math.min(...t) : null;
   },
+  // Won a place with knowledge (monasteries, mythic places): say plainly what knowledge is for (Kevin, 02.01.2027).
+  victoryHtml(gain) {
+    const c = game.campaign, have = c.resources.knowledge || 0, n = this.next(), fresh = c.lastFresh || [];
+    const waiting = Object.values(DATA.units).filter(u => u.side === 'undead' && (u.requiresKnowledge || 0) > have && (!u.requiresPantheon || Pantheons.assimilated(u.requiresPantheon))).length;
+    return `<div class="knowNote"><b>📖 Wissen +${gain}</b> (jetzt ${have}). Wissen wird nicht verbraucht: <b>Je mehr Wissen der Lich sammelt, desto mehr Arten von Untoten kann er rekrutieren.</b>
+      ${fresh.length ? `<br>Neu erkannt: <b>${fresh.map(t => esc(DATA.units[t].name)).join(', ')}</b>${fresh.some(t => !Base.hasProducer(t)) ? ' – dafür fehlt noch ein Gebäude im Hügelgrab.' : ' – jetzt rekrutierbar.'}` : ''}
+      ${n !== null ? `<br>Nächste Erkenntnis bei <b>${n} Wissen</b> (noch ${n - have}). ${waiting} ${waiting === 1 ? 'Art wartet' : 'Arten warten'} noch auf mehr Wissen – Klöster und mythische Orte bringen es.` : '<br>Mit diesem Wissen ist alles erkannt, was sich erkennen lässt.'}</div>`;
+  },
   hiddenInPantheons() { return Object.values(DATA.units).some(u => u.side === 'undead' && u.requiresPantheon && !Pantheons.assimilated(u.requiresPantheon)); },
   hint() {
     const n = this.next(), have = game.campaign.resources.knowledge || 0;
@@ -38,12 +46,12 @@ const Knowledge = {
   },
   // Announces newly known units (called whenever knowledge or pantheons change).
   discover() {
-    const c = game.campaign; if (!c) return;
+    const c = game.campaign; if (!c) return; c.lastFresh = [];
     if ((c.resources.knowledge || 0) > 0) Narrator.hint('Wissen bekommst du aus Klöstern und mythischen Orten. Es wird nicht verbraucht: Mit jeder Schwelle erkennt der Lich neue Untote. Welche, weiß er erst, wenn es so weit ist.', 'knowledge');
     c.known = c.known || Object.keys(DATA.units).filter(t => this.known(t));
     const fresh = Object.keys(DATA.units).filter(t => t !== 'lich' && this.known(t) && !c.known.includes(t));
     if (!fresh.length) return;
-    c.known.push(...fresh);
+    c.known.push(...fresh); c.lastFresh = fresh;      // for the battle result (Knowledge.victoryHtml)
     const names = fresh.map(t => DATA.units[t].name).join(', ');
     UI.toast(`Erkenntnis: ${names}. ${fresh.some(t => !Base.hasProducer(t)) ? 'Das passende Gebäude im Hügelgrab fehlt noch.' : 'Jetzt rekrutierbar.'}`, 7, 'world');
   }
@@ -201,13 +209,16 @@ const Base = {
       ${cmds ? `<h3>Auren eurer Kommandeure</h3><p class="small">Ein Kommandeur gibt seine Aura dem ganzen Heer, mit dem er kämpft.</p><p>${cmds}</p>` : ''}`;
   },
   open(tab) {
+    if (!Unlock.any()) { UI.toast(`Das Hügelgrab schläft noch. ${Unlock.why('lich')}`, 5); return; }      // unlock.js: step by step
     if (typeof tab === 'string') this.tab = tab;
+    if (!Unlock.has(this.tab || 'build')) this.tab = ['lich', 'build', 'research'].find(k => Unlock.has(k));
     const c = game.campaign, r = c.resources, keep = !$('modal').classList.contains('hidden') && $('modalBody').querySelector('.tabs') ? $('modalBody').scrollTop : 0;
     const openB = Object.keys(DATA.baseBuildings).filter(k => !this.blocker(k)).length, openR = c.research ? 0 : DATA.upgrades.filter(u => !Upgrades.blocker(u)).length;
     const tabs = [['build', '⚒ Gebäude', c.construction ? `${c.construction.daysLeft} T.` : openB || ''], ['research', '⚗ Forschung', c.research ? `${c.research.daysLeft} T.` : openR ? '!' : ''], ['lich', '♛ Pfade des Lichs', Skills.free() || '']];
     const body = this.tab === 'research' ? this.researchHtml() : this.tab === 'lich' ? this.lichHtml() : this.buildHtml();
+    const shut = k => !Unlock.has(k);
     UI.modal(`${Art.banner('bauen')}<h2>Hügelgrab</h2>
-      <div class="tabs">${tabs.map(([k, name, badge]) => `<button data-tab="${k}" class="${this.tab === k ? 'on' : ''}">${name}${badge ? ` <span class="tBadge">${badge}</span>` : ''}</button>`).join('')}</div>
+      <div class="tabs">${tabs.map(([k, name, badge]) => `<button data-tab="${k}" class="${this.tab === k ? 'on' : ''}"${shut(k) ? ` disabled title="${esc(Unlock.why(k))}"` : ''}>${shut(k) ? '🔒 ' : ''}${name}${badge && !shut(k) ? ` <span class="tBadge">${badge}</span>` : ''}</button>`).join('')}</div>
       <div class="stickyRes">${resSummary(r)} <span class="cost" title="Kommando">${resIcon('command')}${Campaign.commandUsed()} / ${Campaign.commandLimit()}</span></div>
       ${body}`, [{ label: 'Schließen', primary: true, action: () => { UI.renderInfo(); UI.updateHeader(); } }]);
     $('modalBody').classList.add('wide');

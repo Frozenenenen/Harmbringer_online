@@ -113,6 +113,7 @@ Object.assign(Battle, {
       const won = this.conquer(b, c, node, loot, plundered), pantheonText = this.regionHtml(c, node, plundered, won), ancestorText = this.ancestorHtml(b, c, node), found = this.specialHtml(c, node);
       const { healed, healShare } = this.healSurvivors(b, c, fx);
       html = this.victoryHtml(b, node, { loot, recycled, healed, healShare, found, ancestorText, pantheonText });
+      if (loot.knowledge > 0) html += Knowledge.victoryHtml(loot.knowledge);      // what knowledge is for, plainly
       // Show the end screen only once (the campaign may go on afterwards).
       if (node.finale && !c.won) { c.won = true; c.endingOpen = true; endNow = true; }
       // Fallen leaders stand up again (at least one undead is left after a victory).
@@ -131,6 +132,7 @@ Object.assign(Battle, {
       this.saved = null;
     }
     html += Deeds.html(b, Deeds.record(b)) + this.lossesHtml(b, result);
+    html += Unlock.check();      // barrow parts that open with this battle (unlock.js)
     swapRes();
     Campaign.advanceHours(hours);
     html += `<p class="small">Der Kampf dauerte ${b.round} ${b.round === 1 ? 'Runde' : 'Runden'} (etwa ${hours} Stunden). Jetzt: ${Campaign.clockString(c.dayCount, Campaign.hour())}.</p>`;

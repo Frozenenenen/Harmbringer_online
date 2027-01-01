@@ -12,6 +12,7 @@ const { open } = require('./harness');
       for (const k of Object.keys(DATA.baseBuildings)) c.buildings[k] = DATA.baseBuildings[k].levels.length - 1;
       const look = (n, el = body()) => { const t = el.innerText, h = el.innerHTML; const m = t.match(/.{0,40}(undefined|NaN|\[object).{0,40}/) || (h.match(/.{0,60}(undefined|\[object).{0,40}/)); if (m || t.trim().length < 5) out.push(`${n}: ${m ? m[0] : 'leer'}`); n0++; }; let n0 = 0;
       const win = async (n, f) => { UI.closeModal(); try { await f(); await wait(30); look(n); } catch (e) { out.push(`${n}: ${e.message}`); } };
+      { const c = T.game.campaign; c.battles = 3; c.owners[T.DATA.nodes.find(n => n.size === 32).id] = 'UNDEAD'; }      // all parts of the barrow open (unlock.js)
       for (const t of ['build', 'research', 'lich']) await win('Hügelgrab ' + t, () => T.Base.open(t));
       for (const k of ['all', 'melee', 'ranged', 'siege', 'caster', 'st_stealth', 'st_mass', 'st_elite', 'st_tank', 'st_mobile', 'st_magic']) await win('Rekrutieren ' + k, () => { UI.recruitCat = k; UI.openRecruit(); });
       await win('Inventar', () => { c.inventory = Object.keys(DATA.artifacts); UI.openInventory(); }); const fxKeys = new Set(), walk = x => { for (const [k, v] of Object.entries(x || {})) if (v && typeof v === 'object') { if (['effect', 'fx', 'buff'].includes(k)) Object.keys(v).forEach(j => fxKeys.add(j)); else walk(v); } }; ['artifacts', 'specials', 'upgrades', 'skills', 'baseBuildings'].forEach(k => walk(DATA[k]));

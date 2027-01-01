@@ -89,20 +89,27 @@ const Glory = {
   // ---- windows --------------------------------------------------------------------------------
   // The start of a new game: afflictions and company, then onStart(). onBack: what the other button does (default: just close).
   choose(title, year, label, onStart, onBack) {
-    UI.modal(`<h2>${title}</h2>${this.setupHtml(year)}`, [{ label: 'Zurück', keepOpen: !!onBack, action: () => onBack && onBack() }, { label, primary: true, action: () => onStart() }]);
+    // Afflictions are hidden at first (Kevin, 02.01.2027): the button shows them; hiding them again switches them all off.
+    const toggle = () => { const box = $('setupAff'), show = box.classList.contains('hidden'); box.classList.toggle('hidden', !show);
+      if (!show) { box.querySelectorAll('[data-aff]').forEach(x => { x.checked = false; }); this.setup.afflictions = []; $('setupGlory').textContent = this.gloryNote(); }
+      const b = [...document.querySelectorAll('#modalBody .buttons button')].find(x => x.dataset.affToggle === '1'); if (b) b.textContent = show ? 'Heimsuchungen: an' : 'Heimsuchungen: aus'; };
+    UI.modal(`<h2>${title}</h2>${this.setupHtml(year)}`, [{ label: 'Zurück', keepOpen: !!onBack, action: () => onBack && onBack() }, { label: 'Heimsuchungen: aus', keepOpen: true, action: toggle }, { label, primary: true, action: () => onStart() }]);
+    const tb = [...document.querySelectorAll('#modalBody .buttons button')].find(x => x.textContent === 'Heimsuchungen: aus');
+    if (tb) { tb.dataset.affToggle = '1'; tb.title = 'Freiwillige Erschwernisse für mehr Ruhm zeigen oder ausschalten'; }
     this.bindSetup();
   },
   setupHtml(year) {
     this.setup = { afflictions: [], escort: 'usual' };
     const E = DATA.glory.escorts, mine = this.escorts(), army = a => Object.entries(a).map(([t, n]) => `${n} ${esc(DATA.units[t].name)}`).join(', ');
-    return `<div class="setup"><p><b>Heimsuchungen</b> <span id="setupGlory" class="small">freiwillige Erschwernisse für mehr Ruhm</span></p><div class="setupList">
+    return `<div class="setup hidden" id="setupAff"><p><b>Heimsuchungen</b> <span id="setupGlory" class="small">${this.gloryNote()}</span></p><div class="setupList">
       ${Affliction.available(year).map(([id, a]) => `<label><input type="checkbox" data-aff="${id}"> <span><b>${esc(a.name)}</b> +${a.glory}<br><span class="small">${esc(a.text)}</span></span></label>`).join('')}</div></div>
       ${mine.length > 1 ? `<p><label><b>Gefolge beim Erwachen</b> <select id="setupEscort">${mine.map(k => `<option value="${k}">${esc(E[k].name)}: ${army(E[k].army)}</option>`).join('')}</select></label></p>` : ''}`;
   },
+  gloryNote() { const a = (this.setup || {}).afflictions || []; return a.length ? `${a.length} gewählt, Ruhm beim Sieg +${Affliction.glory(a)}` : 'freiwillige Erschwernisse für mehr Ruhm'; },
   bindSetup() {
     document.querySelectorAll('#modalBody [data-aff]').forEach(x => x.onchange = () => {
       this.setup.afflictions = [...document.querySelectorAll('#modalBody [data-aff]:checked')].map(y => y.dataset.aff);
-      $('setupGlory').textContent = this.setup.afflictions.length ? `${this.setup.afflictions.length} gewählt, Ruhm beim Sieg +${Affliction.glory(this.setup.afflictions)}` : 'freiwillige Erschwernisse für mehr Ruhm';
+      $('setupGlory').textContent = this.gloryNote();
     });
     const s = $('setupEscort'); if (s) s.onchange = () => { this.setup.escort = s.value; };
   },

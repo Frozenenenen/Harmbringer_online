@@ -261,16 +261,18 @@ Object.assign(UI, {
         b.onclick = fn; bx.appendChild(b);
       };
       const exps = Expeditions.list(), act = Expeditions.active();
+      // A turning arrow on the button until the battle stands (Kevin, 02.01.2027: loading confused players).
+      const busy = fn => e => { const b = e.currentTarget; b.classList.add('busy'); Promise.resolve(fn()).finally(() => b.classList.remove('busy')); };
       if (!exps.length) {
         if (here.id !== node.id) add('Hierher ziehen', () => startTravel(node), true);
-        else if (Campaign.isEnemy(node)) add('Angreifen', () => UI.attack(node), true);
+        else if (Campaign.isEnemy(node)) add('Angreifen', busy(() => UI.attack(node)), true);
       } else {
         // Several armies: orders first, then "Los".
         if (act.node.id !== node.id) add(act.order === node.id ? `Befehl aufheben (${act.label})` : `Befehl: ${act.label} hierher (${Expeditions.days(act.army, act.node, node)} T.)`,
           () => Expeditions.setOrder(act.id, act.order === node.id ? null : node), true);
         if (Campaign.isEnemy(node)) {
-          if (here.id === node.id) add(Coop.role === 'guest' ? 'Angreifen' : 'Angreifen (Lich)', () => UI.attack(node), true);
-          for (const e of exps) if (e.nodeId === node.id && e.id !== 'coop') add(`Angreifen (${Expeditions.name(e)})`, () => UI.attack(node, e), true);
+          if (here.id === node.id) add(Coop.role === 'guest' ? 'Angreifen' : 'Angreifen (Lich)', busy(() => UI.attack(node)), true);
+          for (const e of exps) if (e.nodeId === node.id && e.id !== 'coop') add(`Angreifen (${Expeditions.name(e)})`, busy(() => UI.attack(node, e)), true);
         }
         for (const e of exps) if (e.nodeId === node.id && here.id === node.id) add(`${Expeditions.name(e)} vereinen`, () => Expeditions.merge(e), false);
       }
@@ -280,7 +282,7 @@ Object.assign(UI, {
       if (Garrisons.canGarrison(node)) add('Besatzung zurücklassen', () => Garrisons.openLeave(node), false);
       if (Garrisons.canGarrison(node) && Garrisons.of(node).length) add('Besatzung aufnehmen', () => Garrisons.takeBack(node), false);
       if (here.id === node.id && Pantheons.portalPossible(node)) add(`Portal errichten (${Object.entries(LEY.portalCost).map(([k, v]) => v + ' ' + RESOURCE_NAMES[k]).join(', ')}, ${LEY.portalDays} Tage)`, () => Pantheons.buildPortal(node), true, !!Pantheons.portalBlocker());
-      if (here.id === node.id && node === PHYLACTERY) add('Ausbau', () => Base.open(), true);
+      if (here.id === node.id && node === PHYLACTERY && Unlock.any()) add('Ausbau', () => Base.open(), true);
       if (here.id === node.id && Stranded.of(node).length) add(`Verwaiste aufnehmen (${Stranded.of(node).length})`, () => Stranded.pickUp(node), true);
     }
   },

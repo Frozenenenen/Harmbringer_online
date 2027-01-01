@@ -26,6 +26,7 @@ campaign/raids.js
 campaign/hunter.js
 campaign/garrisons.js
 campaign/base.js
+campaign/unlock.js
 campaign/living.js
 campaign/doctrine.js
 campaign/skills.js

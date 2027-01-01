@@ -111,11 +111,11 @@ Object.assign(UI, {
   todoList() {
     const c = game.campaign, out = [];
     if (!c) return out;
-    const B = Object.keys(DATA.baseBuildings).filter(k => !Base.blocker(k));
+    const B = Unlock.has('build') ? Object.keys(DATA.baseBuildings).filter(k => !Base.blocker(k)) : [];
     if (!c.construction && B.length) out.push({ key: 'build', tab: 'build', label: '⚒ Bauplatz frei', sub: B.length === 1 ? `${DATA.baseBuildings[B[0]].name} kann ${Base.level(B[0]) ? 'ausgebaut' : 'gebaut'} werden` : `${B.length} Gebäude zur Wahl` });
-    const R = c.research ? [] : DATA.upgrades.filter(u => !Upgrades.blocker(u));
+    const R = c.research || !Unlock.has('research') ? [] : DATA.upgrades.filter(u => !Upgrades.blocker(u));
     if (R.length) out.push({ key: 'research', tab: 'research', label: '⚗ Forschung frei', sub: `${new Set(R.map(u => u.slot)).size} ${new Set(R.map(u => u.slot)).size === 1 ? 'Frage' : 'Fragen'} offen` });
-    const S = Coop.role === 'guest' ? [] : Skills.all().filter(x => !Skills.blocker(x));
+    const S = Coop.role === 'guest' || !Unlock.has('lich') ? [] : Skills.all().filter(x => !Skills.blocker(x));
     if (S.length) out.push({ key: 'lich', tab: 'lich', label: '♛ Pfad wählen', sub: `${Skills.free()} ${Skills.free() === 1 ? 'Punkt' : 'Punkte'} frei` });
     return out;
   },
@@ -138,8 +138,9 @@ Object.assign(UI, {
   buildBadge() {
     const c = game.campaign, btn = $('btnBuild'); if (!c || !btn) return;
     const w = c.construction;
-    const r = c.research, pts = Skills.free() && Coop.role !== 'guest' ? Skills.free() : 0;
-    const open = Object.keys(DATA.baseBuildings).filter(k => !Base.blocker(k)).length + (r ? 0 : DATA.upgrades.some(u => !Upgrades.blocker(u)) ? 1 : 0) + pts;
+    const r = c.research, pts = Skills.free() && Coop.role !== 'guest' && Unlock.has('lich') ? Skills.free() : 0;
+    btn.classList.toggle('hidden', !Unlock.any());      // unlock.js: the barrow opens after the first battle
+    const open = (Unlock.has('build') ? Object.keys(DATA.baseBuildings).filter(k => !Base.blocker(k)).length : 0) + (r || !Unlock.has('research') ? 0 : DATA.upgrades.some(u => !Upgrades.blocker(u)) ? 1 : 0) + pts;
     const busy = w || r, days = Math.min(w ? w.daysLeft : 99, r ? r.daysLeft : 99);
     btn.innerHTML = `<span class="ic">${Art.has('icons', 'act_bauen') ? `<img class="artIcon" src="${Art.url('icons', 'act_bauen')}" alt="">` : '⚒'}</span>Ausbau` + (busy ? `<span class="badge busy" title="in Arbeit">${days} T.</span>` : open ? `<span class="badge">${open}</span>` : '');
     const ru = r && DATA.upgrades.find(u => u.id === r.id);
